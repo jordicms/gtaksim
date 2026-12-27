@@ -67,22 +67,43 @@ export function reordenadas(mesh,es){
      quitadas=[];version=undefined
    }}
 }
+// Entre qué puntos están las piezas de un lote. Vale hasta que el lote cambie.
+const cajas=new WeakMap()
+export function cajaDe({instanceMatrix:a,count}){
+ let c=cajas.get(a)
+ if(c&&c.version===a.version&&c.count===count)return c
+ c={version:a.version,count,x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity}
+ for(let k=0;k<count*16;k+=16){
+   const x=a.array[k+12],z=a.array[k+14]
+   if(x<c.x0)c.x0=x
+   if(x>c.x1)c.x1=x
+   if(z<c.z0)c.z0=z
+   if(z>c.z1)c.z1=z
+ }
+ cajas.set(a,c);return c
+}
 // Esconde piezas sueltas de los lotes del juego y las devuelve al apagar.
 export function almacen(){
  const lista=[]
  return {
-   *apartar(scene,dentro,prueba){
+   // `caja`: si `dentro` es un rectángulo, así no se le pregunta por cada pieza de la ciudad.
+   *apartar(scene,dentro,prueba,caja){
+     const {x0,x1,z0,z1}=caja??{x0:-Infinity,x1:Infinity,z0:-Infinity,z1:Infinity}
      const mallas=[]
      let vistas=0
      scene.traverse(o=>{if(o.isInstancedMesh&&o.instanceMatrix&&o.parent?.name!=='Árboles de calle · antes')mallas.push(o)})
      for(const o of mallas){
+       if(caja){
+         const c=cajaDe(o)
+         if(!(c.x1>x0&&c.x0<x1&&c.z1>z0&&c.z0<z1)){if((vistas+=20)>6000){vistas=0;yield}continue}
+       }
        const e=o.instanceMatrix.array
        let fila
        vistas+=o.count+20
        if(vistas>6000){vistas=0;yield}
        for(let i=0;i<o.count;i++){
          const k=i*16,x=e[k+12],z=e[k+14]
-         if(!dentro(x,z)||!prueba(o,x,e[k+13],z,e,k))continue
+         if(!(x>x0&&x<x1&&z>z0&&z<z1)||!dentro(x,z)||!prueba(o,x,e[k+13],z,e,k))continue
          fila??={o,i:[],m:[]};fila.i.push(i);fila.m.push(e.slice(k,k+16))
        }
        if(fila)lista.push(fila)
@@ -245,7 +266,7 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
    if(junto(luces,x,z,.17,true)||junto(anchas,x,z,0,true))return true
    if(g===tube&&(junto(S.bolardos,x,z,.03)||junto(S.hitos,x,z,.03)||junto(S.senales,x,z,.03)||junto(postes,x,z,.03)))return true
    return g===box&&junto(hoyos,x,z,.02)&&e[k+5]<.12
- })
+ },suelo.tramo)
  const sitio=new T.Vector3(1e6,0,0)
  return {lote,tapas,bancos,filas,guardado,
    soltar(){

@@ -72,8 +72,10 @@ class Malla{
 // `porRacimo` son las ramitas de cada racimo: cuantas menos, más grandes. La
 // semilla cambia el porte: altura de la cruz, ramas, huecos y anchura de la copa.
 export function formas(porRacimo=56,semilla=3307){
- const r=random(semilla),lejos=porRacimo<20,madera=new Malla(),hojas=new Malla()
+ const r=random(semilla),lejos=porRacimo<20,minimo=porRacimo<6,madera=new Malla(),hojas=new Malla()
  const tramo=(puntos,radios,lados=9)=>{
+   // A más de cien metros una ramita no llega a un punto de pantalla.
+   if(minimo&&lados===3)return
    if(lejos)lados=lados>6?6:3
    const curva=new T.CatmullRomCurve3(puntos),pasos=puntos.length*(lejos?1:lados>6?3:2),anillos=[]
    for(let i=0;i<=pasos;i++){
@@ -109,7 +111,7 @@ export function formas(porRacimo=56,semilla=3307){
    const y=1-2*(i+.5)/porRacimo,a=i*2.39996+r()*.5,s=sqrt(1-y*y),f=.55+.45*sqrt(r())
    const fuera=V(cos(a)*s,y*.62,sin(a)*s),p=o.clone().addScaledVector(fuera,rad*f)
    const lado=V(r()-.5,(r()-.5)*.7,r()-.5).normalize(),alza=fuera.clone().add(V((r()-.5)*.9,.35+r()*.5,(r()-.5)*.9)).normalize()
-   const u=lado.cross(alza).normalize(),talla=min(1.5,sqrt(30/porRacimo)*(lejos?.92:1.04)),w=(.062+r()*.03)*talla,l=(.115+r()*.06)*talla
+   const u=lado.cross(alza).normalize(),talla=min(minimo?2.3:1.5,sqrt(30/porRacimo)*(lejos?.92:1.04)),w=(.062+r()*.03)*talla,l=(.115+r()*.06)*talla
    // La normal sale de la copa entera, no de cada hoja: luz suave y con volumen.
    const n=fuera.clone().normalize().multiplyScalar(.55).add(p.clone().sub(centro).multiply(V(1,2.1,1)).normalize()).normalize()
    const hondo=.44+.56*Math.min(1,Math.max(0,(f-.5)*1.5+.38*y+.35)),tono=hondo*(.86+r()*.28)
@@ -125,7 +127,7 @@ export function formas(porRacimo=56,semilla=3307){
 const CASILLA=112,ALCANCE=420
 const casillaDe=(x,z)=>[Math.floor(x/CASILLA),Math.floor(z/CASILLA)]
 export function arboles(scene,sol,huerto,small){
- const portes=small?[3307,811]:[3307,811,5209],niveles=small?[16,11]:[56,26,11],alcances=small?[18]:[15,38]
+ const portes=small?[3307,811]:[3307,811,5209],niveles=small?[16,11]:[56,26,11,4],alcances=small?[18]:[15,38,120]
  const corteza=mapaCorteza(),viento={value:0}
  const matMadera=new T.MeshLambertMaterial({map:corteza,vertexColors:true})
  const matHojas=new T.MeshLambertMaterial({map:mapaHojas(),vertexColors:true,side:T.DoubleSide,alphaTest:.42,alphaToCoverage:true})

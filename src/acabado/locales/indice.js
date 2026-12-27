@@ -11,7 +11,7 @@ import {abecedario} from './letras.js'
 import {calles} from '../calles/indice.js'
 import {MallaViva} from '../fachada/malla.js'
 import {falta} from '../piloto/zona.js'
-import {ritmo} from '../piloto/obra.js'
+import {ritmo,turnos} from '../piloto/obra.js'
 import {RANURAS} from './ranuras.js'
 export {RANURAS}
 
@@ -337,7 +337,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      if(leidos<bloques.length){const n=locales.length;leer();if(n!==locales.length)cuadricula()}
      if(!locales.length)return
      if(si&&(cuadro%8===0||ritmo.prisa))residencia()
-     if(si&&cola.length)construir(ritmo.prisa||(cuadro<4?60:asentado?1.5:6))
+     if(si&&cola.length&&turnos.toca('tiendas',cuadro<4))construir(ritmo.prisa||(cuadro<4?60:asentado?1.5:small?4:6))
      if(!mallas){cuadro++;return}
      // Al llegar se levanta de golpe lo que se tiene al lado.
      if(si&&!cola.length){if(!asentado){for(let i=0;i<6&&afinar(true);i++);asentado=true}else afinar(false)}

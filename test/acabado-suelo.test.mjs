@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import {capas,pixelesCapa,texturasSuelo,cambiarCapa} from '../src/acabado/suelo/texturas.js'
 import {tipoDe,tipos,paso,junta,orientar,rellenos} from '../src/acabado/suelo/plano.js'
-import {reordenadas} from '../src/acabado/suelo/mobiliario.js'
+import {reordenadas,almacen,cajaDe} from '../src/acabado/suelo/mobiliario.js'
 import {farola,banco,alcorque,bolardo,hito,poste,mata,canto} from '../src/acabado/suelo/piezas.js'
 
 import santTomas from '../src/acabado/calles/sant-tomas/calle.js'
@@ -70,4 +70,12 @@ test('las bombillas viejas siguen escondidas cuando el juego las reordena, y vue
  pon([1,5,9]);r.poner(false);assert.deepEqual([e(0),e(1),e(2)],[1,0,1])
  pon([5,7]);r.repasar();assert.deepEqual([e(0),e(1)],[0,1])
  r.poner(true);assert.deepEqual(xs(),[5,7]);assert.deepEqual([e(0),e(1)],[1,1])
+})
+test('las piezas de un lote se buscan por su caja, y la caja sigue al lote',()=>{
+ const s=new T.Scene(),m=new T.Matrix4(),lote=x=>{const o=new T.InstancedMesh(new T.BufferGeometry(),new T.MeshBasicMaterial(),4);for(let i=0;i<4;i++)o.setMatrixAt(i,m.makeTranslation(x+i,0,5));s.add(o);return o}
+ const cerca=lote(10),lejos=lote(500),caja={x0:9,x1:12,z0:0,z1:9},dentro=(x,z)=>x>9&&x<12&&z>0&&z<9
+ const cuenta=()=>{const a=almacen();for(const _ of a.apartar(s,dentro,()=>true,caja));return a.piezas}
+ assert.equal(cuenta(),2)
+ lejos.setMatrixAt(0,m.makeTranslation(10.5,0,5));lejos.instanceMatrix.needsUpdate=true
+ assert.equal(cuenta(),3);assert.equal(cajaDe(cerca).x1,13)
 })

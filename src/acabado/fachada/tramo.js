@@ -6,7 +6,7 @@ import {platePosition} from '../../fronts.js'
 import {estimado} from './estimado.js'
 import {MallaViva,Hojas,Lamina,compactar,trocear,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
-import {ritmo} from '../piloto/obra.js'
+import {ritmo,turnos} from '../piloto/obra.js'
 import {preparar} from '../../programs.js'
 
 // Fachadas en volumen de las calles registradas, con las esquinas y medianeras
@@ -60,6 +60,8 @@ export const MENUDO=.18
 export const HOLGURA={levanta:[18,14,9],suelta:[34,26,18]}
 // Y los que hay que andar para volver a pedir sitio si no lo hubo.
 export const ANDADO=9
+// Cuánto se abre de más lo que ve la cámara, en radianes, y lo que asoma un balcón.
+const GIRO=.2,VUELO=3
 // Triángulos a la vista como mucho; con su sombra se dibujan dos veces. Cuando
 // hay muchas casas delante, el detalle completo se queda en las más próximas.
 const TOPE=72000
@@ -70,12 +72,15 @@ const JUNTA=60
 // En el móvil, menos materiales: menos llamadas.
 export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Vértices e índices de cada hoja por material, y tiras de la lámina de huellas.
+// En el ordenador son grandes para que salgan pocos dibujos: con cinco de revoco, de
+// `vario` y de piedra basta junto a las torres de Ferrandis, donde más se junta. Más
+// grandes tampoco conviene: allí la última quedaría medio vacía y pasaría del tope.
 // Las hojas se abren según hacen falta hasta `tope` bytes, con la lámina incluida.
 // No crece con las calles: es lo que cabe alrededor del jugador en la más cargada.
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{tope:205e5,piezas:500,revoco:[28e3,434e2],piedra:[305e2,473e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[365e2,566e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
+ ordenador:{tope:205e5,piezas:500,revoco:[56e3,87e3],piedra:[4e4,621e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[605e2,939e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
  movil:{tope:595e4,piezas:250,revoco:[95e2,148e2],vario:[158e2,2465e1],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
 }
 // Bytes por vértice, y los de la lámina de huellas. `compacta=no` en la dirección
@@ -128,8 +133,8 @@ export function fachadasDe(grupo){
  return out
 }
 
-export function tramo({scene,renderer,world},maps,small){
- const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no'
+export function tramo({scene,renderer,world,camera:camara},maps,small){
+ const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no',lados=pide.get('lados')!=='no'
  const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
@@ -155,6 +160,7 @@ export function tramo({scene,renderer,world},maps,small){
      // Lo opaco va delante de todo: así no se pinta lo que luego tapa.
      malla.renderOrder={vario:-9,piedra:-8,madera:-7,revoco:-6,ladrillo:-5,vidrio:2,mate:3,hierro:4}[nombre]
      if(nombre==='hierro')malla.customDepthMaterial=mat.sombra
+     malla.principal=camara
      raiz.add(malla);return malla
    },anchoDe(nombre,compacta),comun)
  }
@@ -444,7 +450,26 @@ export function tramo({scene,renderer,world},maps,small){
    mat.ambiente(entorno.texture);antes?.dispose();luzEntorno=dia;origen=null
  }
  // Distancia de la cámara a la fachada, no a su centro.
- const ojo=new T.Vector3(),frente=new T.Vector3()
+ const ojo=new T.Vector3(),frente=new T.Vector3(),mirado=new T.Vector3(),mirador=new T.Vector3()
+ // Los dos costados de lo que ve la cámara, abiertos GIRO de más: esto se mira cada
+ // cuatro cuadros, y al girar no puede faltar una casa. Solo cuenta en planta.
+ const costados=[[0,0],[0,0]]
+ function abrir(camera){
+   // Mirando hacia arriba o hacia abajo se abren las esquinas; si es mucho, no se quita nada.
+   const l=Math.hypot(frente.x,frente.z),t=Math.tan(camera.fov*Math.PI/360),d=l-Math.abs(frente.y)*t
+   costados.vale=lados&&d>.3
+   if(!costados.vale)return
+   const a=Math.atan(t*camera.aspect/d)+GIRO,x=frente.x/l,z=frente.z/l,s=Math.sin(a),k=Math.cos(a)
+   costados.vale=a<1.5
+   costados[0][0]=x*s-z*k;costados[0][1]=z*s+x*k
+   costados[1][0]=x*s+z*k;costados[1][1]=z*s-x*k
+ }
+ // `p` va de la fachada a la cámara. Fuera si sus dos puntas quedan pasado el mismo costado.
+ function aUnLado(c){
+   if(!costados.vale)return false
+   for(const [x,z] of costados)if(-(p.x*x+p.z*z)+Math.abs(c.u.x*x+c.u.z*z)*c.marco.mitad<-VUELO)return true
+   return false
+ }
  function lejania(c){
    p.copy(ojo).sub(c.o)
    const u=p.dot(c.u),v=p.dot(c.v),du=Math.max(0,Math.abs(u)-c.marco.mitad)
@@ -453,6 +478,8 @@ export function tramo({scene,renderer,world},maps,small){
    c.q=c.espalda?1e9:relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
    // De espaldas no se ve la cara; detrás de la cámara, tampoco nada.
    c.fuera=v<-1.5||c.d>40&&p.dot(frente)>c.marco.mitad+6
+   // Las que caen a un lado de la pantalla siguen puestas: dan sombra y salen en el espejo.
+   c.lado=aUnLado(c)
  }
  const base=c=>c.hecho[1]?1:0
  function completas(lista){
@@ -486,14 +513,16 @@ export function tramo({scene,renderer,world},maps,small){
    actualizar(camera,activa,rhythm){
      if(!casas.length&&!altas.length)return
      activa=activa&&!this.apagada
-     ojo.copy(camera.position);camera.getWorldDirection(frente)
+     ojo.copy(camera.position);camera.getWorldDirection(frente);abrir(camera)
+     // Un giro brusco o un cambio de vista se miran ya, sin esperar a su cuadro.
+     const gira=frente.dot(mirado)<.99||ojo.distanceToSquared(mirador)>4
      // Lejos de las calles no hay nada que hacer.
      const lista=alrededor()
      if(!lista.length&&!cola.length&&!altas.length)return
      if((!(cuadro++%20)||ritmo.prisa)&&!altas.length)repasar()
      let faltan=false
-     if(cuadro%4===1||activa!==activas){
-       activas=activa
+     if(cuadro%4===1||gira||activa!==activas){
+       activas=activa;mirado.copy(frente);mirador.copy(ojo)
        for(const c of lista)lejania(c)
        const finas=cerca&&activa?completas(lista):null
        for(const c of lista){
@@ -507,6 +536,7 @@ export function tramo({scene,renderer,world},maps,small){
          }
          if(c.oculta){c.oculta=false;for(const [malla,id] of c.ids[c.nivel]??[])malla.setVisibleAt(id,true)}
          if(n!==c.nivel)mostrar(c,n)
+         if(c.nivel>=0)for(const [malla,id] of c.ids[c.nivel])malla.apartar(id,c.lado)
        }
        aligerar();limpiar(false)
        if(junta){juntar();esconder()}
@@ -514,13 +544,15 @@ export function tramo({scene,renderer,world},maps,small){
      }
      if(activa){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
-       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length+altas.length>8?small?4:9:small?.8:1.2))
-       while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
-       while((busca||cola.length)&&performance.now()<fin){
-         busca??=buscar(cola.shift(),vistos)
-         if(busca.next().done)busca=null
+       if((altas.length||busca||cola.length||obra||cuadro>=descansa)&&turnos.toca('fachadas',false,this.faltan)){
+         const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length+altas.length>8?small?4:9:small?.8:1.2))
+         while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
+         while((busca||cola.length)&&performance.now()<fin){
+           busca??=buscar(cola.shift(),vistos)
+           if(busca.next().done)busca=null
+         }
+         trabajar(fin)
        }
-       trabajar(fin)
        if(listas.length&&cuadro%(ritmo.prisa?1:this.faltan?4:SUBE)===0)meter()
      }
      if(!activa||!lista.some(c=>c.nivel>=0))return

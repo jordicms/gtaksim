@@ -154,7 +154,7 @@ export function horas({scene,sun,fill,world,camera},locales){
    actualizar(rhythm){
      const {noche,dorado,crepusculo}=momento(cielo.sunDir.value.y,rhythm.light)
      const encendida=smoothstep(noche,.06,.6)
-     if(encendida>0){if(turno++%30===0)horarios(rhythm.h);mapa.seguir(camera.position.x,camera.position.z,turno===1?200:1)}
+     if(encendida>0){if(turno++%30===0)horarios(rhythm.h);mapa.seguir(camera.position.x,camera.position.z,turno===1?200:1,turno===1?null:'luz')}
      farolas.farolasLuz.value.copy(tono.farola).multiplyScalar(4.6*encendida)
      farolas.farolasTienda.value.copy(tono.tienda).multiplyScalar(5*encendida)
      for(const l of luces)if(enAlguna(l.position.x,l.position.z,BORDE))l.intensity=0
