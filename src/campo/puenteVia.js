@@ -1,11 +1,13 @@
 import {box,tube} from '../art.js'
+import {cercaVia} from '../viario/n340/via.js'
 
 // Los dos tramos de vía del cruce de la Parreta van por encima del camino: el mapa los
 // trae sueltos, y sin esto los carriles copiaban el fondo del paso inferior.
 export function puentesVia(map,height){
  const puentes=[]
  for(const [k,p] of map.tracks||[]){
-   if(k!=='rail'||p.length!==2)continue
+   // Bajo la N-340 la vía no salva nada: va por su trinchera.
+   if(k!=='rail'||p.length!==2||cercaVia(...p[0]))continue
    const [a,b]=p,l=Math.hypot(b[0]-a[0],b[1]-a[1]),ya=height(...a),yb=height(...b)
    if(l<20||l>90||(ya+yb)/2-height((a[0]+b[0])/2,(a[1]+b[1])/2)<2)continue
    puentes.push({a,b,l,ya,yb})
@@ -17,19 +19,6 @@ export function puentesVia(map,height){
      if(s>=-.05&&s<=l+.05&&Math.abs((x-a[0])*v-(z-a[1])*u)<.2)return ya+(yb-ya)*s/l
    }
  }
-}
-
-// La N-340 pasa por encima de la vía en Z 3750…3832 (vista pública de julio de 2025). El relieve
-// no trae el desnivel, así que los carriles se cortan en el borde de la calzada en vez de cruzarla.
-const cruces=[[-1455.3,3750,3814],[-1460.5,3770,3832]]
-export const libraNacional=linea=>{
- const [k,a,b,...resto]=linea,[x,z]=[(a[0]+b[0])/2,(a[1]+b[1])/2]
- if(k!=='rail'||x>-1448||x<-1463||Math.max(a[1],b[1])<3750||Math.min(a[1],b[1])>3832)return [linea]
- const [,z0,z1]=cruces[x>cruces[0][0]?0:1],en=w=>[a[0]+(b[0]-a[0])*(w-a[1])/(b[1]-a[1]||1),w]
- const [p,q]=a[1]<b[1]?[a,b]:[b,a],o=[]
- if(p[1]<z0)o.push([k,p,q[1]>z0?en(z0):q,...resto])
- if(q[1]>z1)o.push([k,p[1]<z1?en(z1):p,q,...resto])
- return o
 }
 
 // Paso sobre el camino de la Parreta: dos filas de pilas con su cabezal, a los lados de la

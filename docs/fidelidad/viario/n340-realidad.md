@@ -69,9 +69,13 @@ Texto y reparto leídos en la vista pública; el tamaño sale de comparar con el
 - El alto y el fondo de la roca. A levante, en z −700, el relieve público no la trae.
 - El metro justo del croquis de la rotonda: va en el césped, a 3,2 m del carril más cercano.
 
+## Paso sobre la vía del tren, z 3732 a 3852
+
+La nacional sube en terraplén y la vía baja a una trinchera con muros; al norte la tapa una losa de hormigón y al sur, vigas al aire. La planta sale del mapa y de la vista aérea. Las cotas son estimadas: el relieve público no trae ninguno de los dos desniveles.
+
 ## Pendiente
 
-- En z 3750–3832 la nacional pasa por encima de la vía del tren. El relieve del juego no trae el desnivel: los carriles se cortan en el borde de la calzada. Falta hacer el paso.
+- El paso no se recorre por debajo: las bocas llevan un fondo oscuro.
 
 ## Criterio de cierre por tramos
 
@@ -82,7 +86,7 @@ Dos comparaciones con la ciudad real y ninguna diferencia segura sin arreglar.
 | N-340, z −2713 a −600 | Sí |
 | N-340, z −600 a 70 | Sí, pero una de las vistas (z −480) es de 2012 |
 | N-340, z 70 a 3400, con el enlace de Heliòpolis | Sí |
-| N-340, z 3400 a 4200 | No: falta el paso sobre la vía |
+| N-340, z 3400 a 4200 | Sí |
 | N-340, z 4200 a 4915 | Sí |
 | Carretera de Castelló, z 3310 a 4940 | Sí |
 | Carrerassa de la Parreta | No: una sola vista |

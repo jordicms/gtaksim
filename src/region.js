@@ -2,7 +2,7 @@ import {cercaDesnivel} from './viario/d1/rasante.js'
 import {cercaPaso} from './viario/d8/rasante.js'
 import {cercaMontornes} from './viario/h2/rasante.js'
 import {sueloN340,matorral} from './viario/n340/terreno.js'
-import {enPlataforma} from './viario/ap7/nivel.js'
+import {enPlataforma as enAutopista} from './viario/ap7/nivel.js'
 import {aLaAcera,enCalzada} from './viario/arrimo.js'
 import {enSenda} from './parcelasH/sueltas/sendas.js'
 import {enSolera} from './parcelasE/norte/pasajes.js'
@@ -33,7 +33,8 @@ import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
-import {puentesVia,parreta,pilasVia,libraNacional} from './campo/puenteVia.js'
+import {puentesVia,parreta,pilasVia} from './campo/puenteVia.js'
+import {libraNacional,barrancoVisto,enTrinchera} from './viario/n340/via.js'
 import {pieles,piel,veteado} from './campo/roca.js'
 import {curvas,panelCurva} from './campo/curvas.js'
 import {urbanizacion} from './calleviva/tipos.js'
@@ -89,6 +90,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const walls=partyWalls(map),wallAt=buildingIndex(walls.obstacles)
  const deckAt=buildingIndex([...edges.values()].filter(q=>q.outer).map(q=>({p:q.outer})))
  const paths=buildingIndex(walls.frames.flatMap(t=>t.walk.slice(1).map((p,j)=>({p:[t.walk[j],p]}))))
+ const enPlataforma=(x,z,m)=>enAutopista(x,z,m)||enTrinchera(x,z,m)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -114,7 +116,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     // A seasonal channel follows the actual facets, even where it crosses
     // a steep hairpin. Include the same overlap as other terrain markings.
     const a=p[i-1],b=p[i]
-    cover([a,b],5,cell=>cell.rivers.push([a,b]))
+    for(const t of barrancoVisto(a,b))cover(t,5,cell=>cell.rivers.push(t))
     continue
   }
   for(const [a,b] of keepLine(lots.cut,p,i-1)){

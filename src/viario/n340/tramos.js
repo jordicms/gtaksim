@@ -10,6 +10,7 @@ import {calleHospital} from './hospital.js'
 import {ejeNorte} from './trazas.js'
 import {ejeRoca} from '../../campo/roca.js'
 import {dibujaAquarama} from './aquarama.js'
+import {dibujaVia,solidosVia} from './viaVista.js'
 import {baliza} from '../carretera/senales.js'
 import {dibujaSenales} from './senales.js'
 import {fustes} from './carteles.js'
@@ -36,7 +37,7 @@ const arboles=[
 const defensas={
  troncoNorte:[[-2290,-2204,1],[-1676,-1500,-1],[-1300,-1012,-1],[-1300,-1040,1]],
  troncoSur:[[2126,2236,-1],[2126,2236,1],[1689,1744,-1],[1760,1880,-1],[1689,1810,1],[1828,1945,1],[1960,2118,-1],[1962,2118,1],[2244,2322,-1],[2340,2392,-1],[2522,2800,-1],[2522,2597,1],[2612,2800,1]],
- troncoFinal:[[3404,3766,-1],[3404,3766,1],[3794,3880,1],[3945,4075,-1],[3945,4075,1],[4080,4200,-1],[4208,4390,1],[4215,4270,-1],[4298,4400,-1],[4576,4684,1],[4580,4710,-1],[4825,4900,1]]
+ troncoFinal:[[3404,3766,-1],[3404,3736,1],[3858,3890,-1],[3794,3880,1],[3945,4075,-1],[3945,4075,1],[4080,4200,-1],[4208,4390,1],[4215,4270,-1],[4298,4400,-1],[4576,4684,1],[4580,4710,-1],[4825,4900,1]]
 }
 // Barrera de hormigón, vista en las fotos: la curva del corte de roca, el paso bajo la autopista
 // y la entrada al enlace del centro. Los extremos son estimados.
@@ -50,8 +51,8 @@ const ejeMedio=trazado([[-1213.3,239.9],[-1214.7,271],[-1207.2,386.8],[-1199.2,4
 const murete=[136,282,7.45]
 // Lo mismo en el corte del hospital (Z −742…−648).
 const tapias=[[6,88,7.45,1.25,'#f6f3ec'],[10,88,-7.45,1.05,'#a08a6c']]
-// Pretiles del puente sobre el barranco (Z 3915): bloques de hormigón y pasamanos azul.
-const pretiles=[[3768,3856,-1],[3768,3792,1],[3892,3940,-1],[3892,3940,1]]
+// Pretiles del paso sobre la vía y del puente del barranco (Z 3915): bloques de hormigón y pasamanos azul.
+const pretiles=[[3768,3856,-1],[3738,3792,1],[3892,3940,-1],[3892,3940,1]]
 const cadena=(ids,run)=>encadena(ids.map(run).filter(Boolean))
 const enZ=(e,z)=>{let a=0,b=e.length;const sube=e.at(b)[1]>e.at(0)[1];for(let i=0;i<30;i++){const m=(a+b)/2;(e.at(m)[1]<z)===sube?a=m:b=m}return a}
 const biondas=run=>{
@@ -65,7 +66,7 @@ const barreras=run=>Object.entries(hormigon).flatMap(([n,l])=>{
 })
 // Muro bajo de piedra suelta, a poniente de los carriles laterales de Heliòpolis.
 const piedra=[[-1372.6,3297],[-1370.4,3262],[-1368.2,3228]]
-export const solidosTramos=plan=>[...fustes(),...cuerpos(isletas),...solidosHospital(),
+export const solidosTramos=plan=>[...fustes(),...cuerpos(isletas),...solidosHospital(),...solidosVia(),
  ...[...biondas(id=>plan.runs.get(id)),...enPuente(id=>plan.runs.get(id)),...barreras(id=>plan.runs.get(id)),[ejeNorte,...murete],...tapias.map(t=>[ejeRoca,...t])].flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
 
 export function dibujaTramos(base){
@@ -93,6 +94,7 @@ export function dibujaTramos(base){
    barandilla(v,ejeRoca,{desde,hasta,d,color:'#d9d6cb',alto:.8,tubos:[.4,.75],base:alto,paso:2.6})
  }
  dibujaAquarama(v,pisa)
+ dibujaVia(v,pisa)
  barrera(v,trazado(piedra),{alto:.55,recto:true,paso:4,modulo:2.4,color:'#a59a88'})
  // Cuneta de hormigón de la finca de naranjos y balizas en la nariz de la gasolinera del polígono.
  franja(v,v.paving,sur,{desde:enZ(sur,2522),hasta:enZ(sur,2597),de:6.9,a:8.5,y:.02,color:'#c9c1b2',paso:6})
