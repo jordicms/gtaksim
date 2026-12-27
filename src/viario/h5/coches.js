@@ -3,7 +3,8 @@
 // árbol sin que se reconozcan ni los que en la foto van circulando.
 export const coches=[
  [23997153,-1,406,1],[23997153,-1,442,1],[23997153,-1,466,1],[23997153,-1,522,1],
- [24270898,-1,84,1],[24270898,-1,127.5,1],[24270898,-1,137.5,1],
+ // En Riu Tajo hay tres, en los metros 84, 127,5 y 137,5 de la izquierda. La calzada
+ // del juego mide 4,4 m y cortarían la ruta de Montornés, que va por el centro.
  [24271382,1,80,2],[24271382,1,141.5,1],
  [24272160,1,74.8,1],[24272162,1,86,1],
  [24272871,1,30,2],[24272871,1,73.5,1],[24272871,1,99.5,1],
