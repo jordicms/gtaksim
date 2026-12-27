@@ -90,7 +90,7 @@ export function perfil(map,survey,[z0,z1]){
    const filas=[...new Set(cortes)].filter(z=>z>=z0&&z<=z1).sort((a,b)=>a-b)
    return {at,tz:(x,z)=>[z,x-survey.x(z)],pasos:cruces.map(c=>c[1]),muro:[],
      tramos:filas.slice(1).map((b,i)=>({a:filas[i],b,L:seccionNorte((filas[i]+b)/2)})),
-     cierres:survey.runs.filter(r=>r.b>z0&&r.a<z1&&(r.a+r.b)/2>=z0&&(r.a+r.b)/2<z1).map(({a,b,k,style})=>[a,b,7.42*k,k,style])}
+     cierres:survey.runs.filter(r=>r.b>z0&&r.a<z1&&(r.a+r.b)/2>=z0&&(r.a+r.b)/2<z1).map(({a,b,k,style})=>[a,b,7.42*k,k,k<0&&b<477&&style==='iron'?'zocalo-rosado':style])}
  }
  const at=crossSection(map),pasos=crossings(map),tramos=[],muro=[],dentro=(a,b)=>(a+b)/2>=z0&&(a+b)/2<z1
  for(let a=sur[0];a<endBassot;a+=1.5){

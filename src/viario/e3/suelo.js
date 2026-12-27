@@ -19,7 +19,7 @@ export function dibuja(view){
  firmeSinAcera(view)
  for(const filas of aparcamientos)plataforma(filas,asphalt,height,'#f0f0ee',.008)
  dibujaGlorietas(glorietas,view)
- const {run,marca,barra,rumbo,alto,ceda,treinta,zigzag,cebreado}=trazos(view)
+ const {run,linea,marca,barra,rumbo,alto,ceda,treinta,zigzag,cebreado}=trazos(view)
  // Bandas verdes con su borde discontinuo a los lados de la glorieta.
  for(const [id,a,b,d,e] of [[norteBaja,1668,1684,2.6,5],[surBaja,1712,1728.5,2.8,5.6]]){
    const r=run(id),[lo,hi]=[r.chain(a),r.chain(b)].sort((x,y)=>x-y)

@@ -133,7 +133,11 @@ const adoquines=calles.flatMap(c=>c.suelo?.adoquin??[]).map(lineal),cintas=calle
 export const tipos={losa:1,banda:2,disco:3,bordillo:4,cara:5,calzada:6,adoquin:7,cinta:8}
 // Despiece de la acera: 9, la losa de 40 cm de Sant Tomàs. Va en `borde`, que en
 // las losas solo lleva detrás el ancho de la acera.
-export const despieces={tomas:9,grande:10,rojiza:11,rosa:12}
+// 13 a 16 son de losetas de un palmo: gris con paños rojizos (Jaume I), paños
+// rosas largos (Jaume I sur), crema recuadrada en granate (avinguda de Barcelona)
+// y crema con una cinta roja a lo largo (casco alto). 17, rosa lisa (el Clot).
+export const despieces={tomas:9,grande:10,rojiza:11,rosa:12,panos:13,largos:14,recuadros:15,cinta:16,rosada:17}
+const dibujada=l=>despieces[l]>11
 export function tipoDe(c){
  if(adoquines.some(q=>igual(c,q)))return tipos.adoquin
  if(cintas.some(q=>igual(c,q)))return tipos.cinta
@@ -182,7 +186,7 @@ export function* orientando(geometry,ejes,calzada=false){
    // `llano`: una plaza donde la baldosa va lisa, sin franjas, mande la calle que mande.
    const llano=llanos.some(l=>cx>l.x0&&cx<l.x1&&cz>l.z0&&cz<l.z1)
    if(llano&&(tipo===tipos.banda||tipo===tipos.disco))tipo=tipos.losa
-   const rosa=llano||suelo?.losa==='rosa',sobra=suelo?.losa==='rosa'&&(tipo===tipos.banda||tipo===tipos.disco)
+   const rosa=llano||dibujada(suelo?.losa),sobra=dibujada(suelo?.losa)&&(tipo===tipos.banda||tipo===tipos.disco)
    const fondo=llano?-1:rosa&&mejor?mejor.e.fuera(mejor.h.s,mejor.k)-mejor.e.borde(mejor.h.s,mejor.k):9
    // La espiga sigue de lado a lado y de un tramo al siguiente.
    if(tipo===tipos.adoquin&&!calzada&&mejor)mejor.k=1

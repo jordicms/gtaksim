@@ -61,3 +61,11 @@ test('E3 · el garaje del supermercado se entra y se sale por el patio, sin atra
    assert.ok(c.game.walkable(q,.84),e.r.id+' cortada en '+q)
  }
 })
+test('E3 · el lote se dibuja entero, con las dos plazas azules del hotel',()=>{
+ const azules=[],capa={quad(...v){assert.ok(v.slice(0,4).flat().every(Number.isFinite))},tri(){}}
+ lote.draw({viario:lote,map:c.map,height,paint:capa,asphalt:capa,paving:capa,gravel:capa,strip:(l,p,q,w,o,y,color)=>{
+   assert.ok([...p,...q,w,y].every(Number.isFinite));if(color==='#6ba6cb')azules.push(p)
+ }})
+ assert.equal(azules.length,2)
+ for(const p of azules)assert.ok(run(gimenoHotel).project(...p).d<4)
+})
