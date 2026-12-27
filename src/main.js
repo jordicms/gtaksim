@@ -88,6 +88,7 @@ addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})
 document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('input,a'))e.preventDefault()})
 import {visits} from './visits.js'
 import {pieza} from './acabado/pieza.js'
+let panelYa=false
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
 try{
  const saved=JSON.parse(localStorage.getItem(recordsKey))
@@ -275,6 +276,8 @@ async function setContacts(value){
 function controls(){
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
  function command(code,target){
+  // Lo que dice el panel cambia ya, sin esperar a su turno.
+  panelYa=true
   if(s.dialog)return
   if(code==='Escape'||code==='KeyP'){return paused?resume():menu('jobs')}
   if(code==='KeyL')return paused&&!$('garage').hidden?resume():menu('garage')
@@ -808,7 +811,7 @@ function pasa(ms){
      view.draw(frameTime?dt:0,cam,orbit,lift)
      if(photoPending){photoPending=false;$('view').toBlob(savePhoto)}
    }
-   if(!frameTime||ms-frameTime>alivio.panel){const era=reloj.pon?.('panel');hud();frameTime=ms;reloj.pon?.(era)}
+   if(panelYa||!frameTime||ms-frameTime>alivio.panel){panelYa=false;const era=reloj.pon?.('panel');hud();frameTime=ms;reloj.pon?.(era)}
    audio()
  }
  // The first RAF timestamp can predate world construction. Measure when

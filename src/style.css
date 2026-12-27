@@ -577,7 +577,8 @@ body.shooting{--fh:min(calc(100dvh - 180px),calc((100vw - 32px)/1.5));--fw:calc(
  #hud #objective{width:181px}
  #hud #tip{max-width:calc(100vw - 209px)}
  #touch #actions #exit{padding:0 6px;font-size:10px}
- #hud #speak{max-width:calc(100vw - 207px)}
+ /* En el hueco entre el mapa y el velocímetro. */
+ #hud #speak{left:calc(50vw - 23px);max-width:calc(100vw - 234px)}
  #touch #actions button{font-size:10px}
  #hud #km{font-size:30px;letter-spacing:-2px}
 }
