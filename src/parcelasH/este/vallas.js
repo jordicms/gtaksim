@@ -26,7 +26,7 @@ pon(2384,'E',T,con(tapia(cal,1.413,[gris,'lamas',1.813])),'C p')
 pon(2385,'E',R,con(tapia(cal,.913,[pardo,'liston',1.613])))
 pon(2386,'F',R,con(malla(cal,.613)),'C p')
 pon(2169,'F',R,malla(bloque,.387),'C')
-pon(2170,'F',R,con(tapia('#4d4f52',.813,[negro,'lamas',1.713])),'C p')
+pon(2170,'F',R,con(tapia('#77797c',.813,[negro,'lamas',1.713])),'C p')
 pon(2406,'F',T,con(barras(crema,negro)))
 
 // ── Calle de les Finques
@@ -59,7 +59,7 @@ barrio('F',[
  [2470,muroSeto('#efe4d0'),'p C'],
  [2471,con(tapia(cal,1.013,[cal,'barras',1.713])),'C'],
  [2472,opaca(cal,1.313,[gris,'lamas',1.813]),'C'],
- [2478,malla(bloque,.387,gris),'C'],
+ [2478,{muro:[.387,.213,bloque],reja:[1.413,'brezo','#9a8468',1.813],hoja:[gris,'alambre',1.713]},'C'],
  [2486,con(malla(cal,.713)),'C'],
  [2654,muroSeto('#6f8a72',1.013),'p C'],
  [2655,opaca(cal,1.213,[cal,'barras',1.613]),'p C'],

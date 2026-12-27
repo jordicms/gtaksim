@@ -163,7 +163,7 @@ pon(2523,'F','Sureres',{muro:[.413,.213,'#5b5d60'],reja:[1.413,'barras','#5b5d60
 pon(2525,'F','Carrasca',{muro:[1.113,.313,amarilla,'mamposteria'],reja:[.413,'lamas','#66696c',1.513],jamba:[.613,2.013,amarilla,tapa,'mamposteria'],hoja:['#66696c','lamas',1.813]})
 pon(2529,'F','Carrasca',{muro:[1.513,.213,'#e2d3bc','ladrillo'],hoja:['#8d979b','lamas',1.713]})
 pon(2530,'F','Carrasca',{...roca('barras',negro,amarilla),hoja:[negro,'lisa',1.813]})
-pon(2563,'E','Sureres',{muro:[.813,.213,'#c98f62'],reja:[.813,'celosia','#b9775f',1.713],pilar:[.387,1.813,'#c98f62',tapa,undefined,4.8],hoja:[cal,'lisa',1.813]})
+pon(2563,'E','Sureres',{muro:[.813,.213,'#cba192'],reja:[.813,'celosia','#b98876',1.713],pilar:[.387,1.813,'#cba192',tapa,undefined,4.8],hoja:[cal,'lisa',1.813]})
 pon(2564,'F','Sureres',barras('#a83f42',negro))
 pon(2571,'F','Sureres',{muro:[1.613,.313,amarilla,'mamposteria'],reja:[.813,'alambre',gris,2.413],hoja:[pardo,'liston',1.813]})
 pon(2572,'F','Sureres',{muro:[.713,.313,rojiza,'mamposteria'],reja:[1.013,'brezo','#6b5a4c',1.713],hoja:[pardo,'liston',1.713]})

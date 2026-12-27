@@ -76,7 +76,7 @@ pon(540,'E',T,malla(),'C')
 // ── El bucle del oeste
 pon(4714,'F',A,piedra(careada,1.013))
 pon(4715,'E',A,piedra(careada,1.213))
-pon(4716,'E',A,{muro:[.913,.213,'#c8694a'],reja:[.787,'lamasBlancas',cal,1.713],pilar:[.413,1.813,'#c8694a',tapa,undefined,4.8],hoja:[cal,'lisa',1.813]},'p')
+pon(4716,'E',A,{muro:[.913,.213,'#c79284'],reja:[.787,'lamasBlancas',cal,1.713],pilar:[.413,1.813,'#c79284',tapa,undefined,4.8],hoja:[cal,'lisa',1.813]},'p')
 pon(4749,'F',A,tapia('#ecd59a',1.413,[negro,'barras',1.713]))
 pon(4753,'F',A,piedra(careada,1.613,[gris,'lisa',1.913]))
 pon(4754,'F',A,conCelosia())

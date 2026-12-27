@@ -164,7 +164,8 @@ pon(2234,'E','Garb',con(malla()))
 pon(1953,'F','meda',piedra(careada,1.813))
 pon(1957,'F','meda',{muro:[1.013,.313,careada,'mamposteria'],reja:[.813,'barras',negro,1.813],hoja:['#4a4d50','lisa',1.813]})
 pon(1960,'F','meda',{muro:[1.513,.313,amarilla,'mamposteria'],reja:[.813,'barras','#4f5a56',1.913],hoja:['#4f5a56','barras',1.813]})
-pon(1964,'F','meda',tapia(bloque,.913,[negro,'barras',1.413]))
+// A media altura, celosía de bloque crema sobre el murete gris.
+pon(1964,'F','meda',{muro:[.713,.213,bloque],reja:[.813,'celosia','#ece0c8',1.613],pilar:[.387,1.713,bloque,tapa,undefined,4.8],hoja:[negro,'barras',1.413]})
 pon(1965,'F','meda',{muro:[.413,.213,bloque],reja:[.713,'barras',negro,1.213],hoja:[negro,'barras',1.413]})
 pon(2069,'F','meda',tapia(cal,1.413,[cal,'lisa',1.713]))
 pon(1946,'F','meda',piedra('#e3e4e1',1.613,[gris,'lisa',1.913]))
@@ -251,5 +252,5 @@ pon(1889,'F','Timonet',con(tapia(cal,.913)))
 pon(1897,'F','Teuladins|Timonet',con(piedra(amarilla,.813,['#7a4a30','barras',1.513])))
 export const fincas=[...vallas.keys()]
 // A Teuladins, tapia color teja con la enredadera por encima; a Timonet, la blanca.
-const teja=con(tapia('#b5684f',1.413),1.713)
+const teja=con(tapia('#a87a6b',1.413),1.713)
 vallas.get(1889).frentes={1:teja,2:teja,3:teja,4:teja,5:teja,6:teja}

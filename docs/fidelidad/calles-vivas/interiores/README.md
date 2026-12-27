@@ -11,6 +11,8 @@ Octavo encargo, diciembre de 2026. Otras cuarenta cámaras del juego en el mismo
 - **Caminos de tierra:** Murillo, Zucaina y Rafael Balaguer, que eran de asfalto.
 - **Cañar:** seis manchas de la marjal, leídas en la ortofoto. Antes era pasto.
 - **Bordillos de hormigón:** en dos caminos de huerta de Termalisme y en Acàcies, este con alambrada.
+- **Carrer del Jardí:** firme de hormigón claro en lugar de asfalto.
+- **Tonos teja y salmón:** más apagados en Fleming, Teuladins, Les Sureres y Montemolino, donde salían naranja vivo.
 - **Aceras:** paños rojizos en Fleming y Ribalta, y losa rojiza en Castell de Polpís.
 - **Molinàs:** el ficus de la esquina estaba medido como pino.
 - **Escaleras de las puertas en alto:** se ha repetido el programa con las casillas de Les Palmes. No cambia ninguna de las 431.
@@ -28,3 +30,10 @@ Octavo encargo, diciembre de 2026. Otras cuarenta cámaras del juego en el mismo
 - La hilera de Mestre Penella: colores, portones de cochera y firme de cemento.
 - Palmeras altas de Borriol y falsos pimenteros de Moncofa, por medir.
 - El portón verde de la bajada al convento no se pone: cortaría el camino.
+- Llimeres y Riu Tajo, lado derecho: celosía roja, seto y pino sin finca donde colgarlos.
+- Avinguda de la Parreta: el pinar real es más cerrado junto a la calle.
+- Avinguda de Montemolino: en la vista pública no hay aceras y en el juego sí. Falta medirlo.
+
+## Mirado
+
+Las 80 cámaras de las dos tablas con el código final, en Alta. En Eco, seis; en móvil, cuatro de lo nuevo y diez de la entrega anterior. Nada flota ni falta. Las fotos no se guardan.
