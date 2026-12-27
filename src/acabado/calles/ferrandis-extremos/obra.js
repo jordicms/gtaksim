@@ -1,5 +1,6 @@
 import {offset,localPoint} from '../../../ratlla.js'
 import {OBRA as O} from '../ferrandis/obra.js'
+import {baldosa,TEJA} from '../ferrandis/firme.js'
 import {murete,tubos} from '../ferrandis/muros.js'
 import {perfil} from '../../../viario/ferrandis-extremos/perfil.js'
 
@@ -7,7 +8,7 @@ import {perfil} from '../../../viario/ferrandis-extremos/perfil.js'
 // paseo, muro de la arena, farolas y cierres de parcela. La sección sale de
 // src/viario/ferrandis-extremos; aquí solo se le pone material y volumen.
 const {round,max,sin,cos,ceil,abs,PI,hypot,atan2}=Math
-const TIPOS={acera:[O.acera,'#ffffff'],botones:[O.botones,'#a8584a'],rojo:[O.carril,'#ffffff'],gris:[O.gres,'#7d7f7e'],paseo:[O.granito,'#c9c4b7'],bordillo:[O.granito,'#c4c0b6']}
+const TIPOS={acera:[O.acera,'#ffffff'],botones:[O.botones,'#a8584a'],rojo:[O.carril,'#ffffff'],gris:[O.gres,'#7d7f7e'],paseo:[O.granito,'#c9c4b7'],bordillo:[O.granito,'#c4c0b6'],teja:[O.granito,TEJA],mar:baldosa(0)}
 export function plano({map},franja){
  const survey=map.street||map.inland,p=perfil(map,survey,franja)
  return {...p,*hacer(t){yield* suelo(t,p);yield* muro(t,p);yield* farolas(t,p,franja);yield* cierres(t,p)}}
@@ -33,7 +34,7 @@ function* suelo({o,height},{at,tramos}){
      const g=tipo==='acera'&&w<1.2?[O.granito,'#cdc8bb']:TIPOS[tipo],uv=[[S,0],[S+l,0],[S+l,abs(D-B)],[S,abs(C-A)]]
      if(tipo==='acera'&&a>4021&&b<4091&&C<0&&w>1.2){rosada(o,punto,a,b,[A,B],[C,D],y);continue}
      if(tipo==='paseo'){losas(o,punto,a,b,S,l,[A,B],[C,D],y);continue}
-     o.cara([punto(a,A,y),punto(b,B,y),punto(b,D,y),punto(a,C,y)],g[0],g[1],uv,undefined,tipo==='bordillo'||tipo==='botones'?0:w)
+     o.cara([punto(a,A,y),punto(b,B,y),punto(b,D,y),punto(a,C,y)],g[0],g[1],uv,undefined,tipo==='bordillo'||tipo==='teja'||tipo==='botones'?0:w)
    }
  }
 }

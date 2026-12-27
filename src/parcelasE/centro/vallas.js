@@ -19,13 +19,15 @@ const jamba=(c=cal,h=1.913,w=.413)=>[w,h,c,tapa]
 // FERRANDIS SALVADOR, lado del mar. Hacia la arena, muro bajo con barandilla
 // estimado con la ortofoto.
 const playa={Passeig:{muro:[.813,.213,cal],reja:[.613,'barras','#a9adad',1.813],hoja:[cal,'barras',1.513]}}
-pon(4870,'F','Ferrandis',{muro:[1.113,.313,'#7f7e7b'],seto:seto(1.413,.713,cipres),jamba:[.413,1.313,'#6f6e6c'],hoja:['#6f6e6c','lisa',1.213]},'G@.9 p',{lados:playa})
+// Zócalo y pilares crema con paños lisos gris oscuro, sin seto: vista de noviembre de 2024.
+pon(4870,'F','Ferrandis',{muro:[.613,.213,crema],reja:[.887,'chapaVertical','#6d727b',3.413],pilar:[.313,1.613,crema,undefined,undefined,3.613],jamba:[.313,1.613,crema],hoja:['#6d727b','lisa',1.513]},'G@.9 p',{lados:playa})
 pon(4882,'F','Ferrandis',{muro:[.987,.213,crema],reja:[.713,'lamas','#b7a69a',3.213],pilar:[.387,1.813,crema,undefined,undefined,3.613],jamba:[.413,1.813,crema],hoja:['#b7a69a','lamas',1.713]},'p C',{lados:playa})
 pon(4673,'F','Ferrandis',{muro:[1.013,.313,roca,'mamposteria'],reja:[.613,'liston','#e6d8b4',2.413],pilar:[.387,1.713,piedra,tapa,undefined,4.8],seto:seto(2.313,.713,cipres),jamba:[.513,1.813,piedra,tapa],hoja:[pardo,'lisa',1.813]},'p',{lados:playa})
 const doble={muro:[.613,.313,arena,'sillar'],reja:[1.013,'celosia','#5d4335',2.013],pilar:[.387,1.713,'#e0c793',tapa,undefined,2.413],jamba:[.513,1.913,'#e0c793',tapa],hoja:['#5d3c2c','liston',1.813]}
 pon(4672,'F','Ferrandis',doble,'C@.25 p',{lados:playa})
 pon(4671,'F','Ferrandis',doble,'p@.6 C',{lados:playa,abierto:[[3,0,.12]]})
-pon(4670,'E','Ferrandis',{muro:[1.213,.313,'#ecbda4','mamposteria'],seto:seto(1.713,.613,cipres),jamba:[.513,1.713,rojiza,tapa],hoja:[cal,'liston',1.513]},'p',{lados:playa,abierto:[[0,0,.09],[1,.93,1]]})
+// Bloque calado crema sobre zócalo de piedra: vista pública de noviembre de 2024.
+pon(4670,'F','Ferrandis',{muro:[.513,.313,'#ecbda4','mamposteria'],reja:[1.113,'calado','#eadfc6',1.613],jamba:[.513,1.713,rojiza,tapa],hoja:[cal,'liston',1.513]},'p',{lados:playa,abierto:[[0,0,.09],[1,.93,1]]})
 pon(4669,'F','Ferrandis',{muro:[1.513,.313,'#ecbda4','mamposteria'],jamba:[.613,1.613,rojiza,tapa],hoja:[cal,'liston',1.413]},'C@.3 p@.55',{lados:playa})
 pon(4668,'F','Ferrandis',{muro:[.813,.313,roca,'mamposteria'],reja:[.913,'lamas','#ded5bf',2.413],jamba:[.613,1.813,piedra,tapa],hoja:['#ded5bf','lamas',1.713]},'G',{lados:playa})
 pon(4667,'E','Ferrandis',{muro:[.813,.313,roca,'mamposteria'],seto:seto(1.913,.813,cipres),jamba:[.513,1.713,cal,tapa],hoja:['#6a3034','lamas',1.613]},'C p',{lados:playa})

@@ -1,6 +1,6 @@
 import {vestir,vestirSitio} from './costa/playa.js'
 import {box,tube,ball} from './art.js'
-import {streetFrame,curvedLight,waterTap,archedShelter,busPaint} from './coastProps.js'
+import {streetFrame,curvedLight,waterTap,archedShelter,busPaint,acero,chapa} from './coastProps.js'
 import {dist,random} from './geo.js'
 import {endBassot} from './bassot.js'
 import {blocks,cycleAt,curbAt,stopBay,inlandCurb,bays,fences,streets,sideRoad,parada,fountains,square} from './ratlla.js'
@@ -117,8 +117,8 @@ function furnishings(view){
    if(z>4036&&z<4125||i%11===7)spot(pine,z,d,6.8+1.6*rng())
    else spot(palm,z,d,6.79+rng()*2.14)
    if(i%2===0){
-     place(props.Banco,0xffffff,z+2.01,d,.136,1,1,1,Math.PI/2)
-     place(props.Papelera,0xffffff,z+3.46,d+.14,.129,1,1,1)
+     place(props.Banco,acero,z+2.01,d,.136,1,1,1,Math.PI/2)
+     place(props.Papelera,chapa,z+3.46,d+.14,.129,1,1,1)
    }
  }
  for(let z=3688;z<4272;z+=22.36){
