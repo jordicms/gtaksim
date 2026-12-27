@@ -14,19 +14,12 @@ Z desde 720. Se han recorrido los límites entre D centro, D sur, Ametlers, E no
 | Antes | Después |
 |---|---|
 | **Ferrandis Salvador 52.** Solar de tierra. Se retira la casa de 2017 y se conserva la valla. | |
-| ![](vistas/ferrandis-52-0.jpg) | ![](vistas/ferrandis-52-1.jpg) |
 | **CP 4997, Jaume I.** Casa añadida. | |
-| ![](vistas/jaume-4997-0.jpg) | ![](vistas/jaume-4997-1.jpg) |
 | **CP 4879, Ferrandis Salvador.** Casa añadida. | |
-| ![](vistas/ferrandis-4879-0.jpg) | ![](vistas/ferrandis-4879-1.jpg) |
 | **CP 4881, Ferrandis Salvador.** Casa añadida. | |
-| ![](vistas/ferrandis-4881-0.jpg) | ![](vistas/ferrandis-4881-1.jpg) |
 | **Villas de Frares (CP 4991).** Ventanas en los lados y la trasera. | |
-| ![](vistas/frares-4991-0.jpg) | ![](vistas/frares-4991-1.jpg) |
 | **La Òpera (CP 4811).** Ventanas en las alas y la trasera. | |
-| ![](vistas/opera-4811-0.jpg) | ![](vistas/opera-4811-1.jpg) |
 | **Consum (CP 4651).** Paneles y ventanas altas hacia les Barraques. | |
-| ![](vistas/consum-4651-0.jpg) | ![](vistas/consum-4651-1.jpg) |
 
 También se han abierto ventanas en los lados de Serviverd (CP 4661), el Barret (CP 4923), Rogesmar (CP 5108) y las dos villas junto al tren (CP 4812).
 

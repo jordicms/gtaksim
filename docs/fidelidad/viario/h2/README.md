@@ -1,6 +1,6 @@
 # Viario H2 · Montornés y Les Palmes, lado oeste
 
-[Edificios y cierres](../../parcelas/h-montornes/README.md) · [Antes y después](../../parcelas/h-montornes/comparar.html#c-01)
+[Edificios y cierres](../../parcelas/h-montornes/README.md) · Antes y después
 
 H2 va de X −3600 a −2880 y de Z 2880 a 3600: 33 vías.
 

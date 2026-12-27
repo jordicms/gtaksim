@@ -1,6 +1,6 @@
 # Viario D5 · Quatre Vents, Ametlers, Cervantes, Vila-real y Albacete
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 D5 cierra la fila Z 720 a 900 entre [D4](../d4/README.md) y [D2](../d2/README.md). Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

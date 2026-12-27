@@ -1,6 +1,6 @@
 # Montemolino y Termalisme: monte y huertos
 
-[Comparador](comparar.html). Antes: `bdc66b44`. Casillas X −11 y −10, Z 0 a 3, y X −7 a −5, Z −11 y −10.
+Comparador. Antes: `bdc66b44`. Casillas X −11 y −10, Z 0 a 3, y X −7 a −5, Z −11 y −10.
 
 **Hecho**
 - Monte y pinar con los árboles de la ortofoto: 6.358 entre las dos zonas.

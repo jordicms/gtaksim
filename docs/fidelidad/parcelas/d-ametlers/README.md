@@ -1,17 +1,17 @@
 # Benicàssim a pie de calle · D, Ametlers y Cervantes
 
-[Comparador](comparar.html) · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
+Comparador · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
 
 Seis casillas: X de −5 a 0, Z 4. Cinco tienen edificios.
 
 | Casilla | Ficha | Empieza por | Parejas |
 |---|---|---|---:|
-| −1,4 | [Ferrandis Salvador, 61 a 73](d14.md) | [Ferrandis 63](comparar.html#14-ferrandis-63) | 6 |
-| −3,4 | [Jaume I, Serra de les Santes y Albacete](d34.md) | [Vila-real 24](comparar.html#34-vilareal-24) | 8 |
-| −2,4 | [Bloques de Cervantes y Vila-real](d24.md) | [Vila-real 1](comparar.html#24-vilareal-1) | 8 |
-| −4,4 | [Cervantes, Ametlers y Quatre Vents](d44.md) | [Cervantes 41 y 43](comparar.html#44-cervantes-41) | 8 |
-| −5,4 | [Ametlers 15 y la bolera](d54.md) | [Ametlers 15](comparar.html#54-ametlers-15) | 1 |
-| 0,4 | Sin edificios: arena y mar. No se añade nada. | [Orilla](comparar.html#04-orilla) | vista |
+| −1,4 | [Ferrandis Salvador, 61 a 73](d14.md) | Ferrandis 63 | 6 |
+| −3,4 | [Jaume I, Serra de les Santes y Albacete](d34.md) | Vila-real 24 | 8 |
+| −2,4 | [Bloques de Cervantes y Vila-real](d24.md) | Vila-real 1 | 8 |
+| −4,4 | [Cervantes, Ametlers y Quatre Vents](d44.md) | Cervantes 41 y 43 | 8 |
+| −5,4 | [Ametlers 15 y la bolera](d54.md) | Ametlers 15 | 1 |
+| 0,4 | Sin edificios: arena y mar. No se añade nada. | Orilla | vista |
 
 ## Cómo se ha hecho
 

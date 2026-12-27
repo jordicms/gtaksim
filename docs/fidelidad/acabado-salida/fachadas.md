@@ -4,21 +4,13 @@ De Z 10 a Z −520, en las dos aceras, con esquinas y medianeras que se ven desd
 
 | Antes | Después |
 |---|---|
-| ![Z −84, izquierda: balcones, puertas en arco y tejas](fachadas-i84-antes.jpg) | ![Z −84, izquierda: balcones, puertas en arco y tejas](fachadas-i84-despues.jpg) |
 | Z −84, izquierda: balcones, puertas en arco y tejas | |
-| ![Z −132, izquierda: remate ondulado, rejas y bloque de ladrillo](fachadas-i132-antes.jpg) | ![Z −132, izquierda: remate ondulado, rejas y bloque de ladrillo](fachadas-i132-despues.jpg) |
 | Z −132, izquierda: remate ondulado, rejas y bloque de ladrillo | |
-| ![Z −132, derecha: bloques altos de ladrillo](fachadas-d132-antes.jpg) | ![Z −132, derecha: bloques altos de ladrillo](fachadas-d132-despues.jpg) |
 | Z −132, derecha: bloques altos de ladrillo | |
-| ![Z −180, derecha: balcones de planta curva](fachadas-d180-antes.jpg) | ![Z −180, derecha: balcones de planta curva](fachadas-d180-despues.jpg) |
 | Z −180, derecha: balcones de planta curva | |
-| ![Z −300, izquierda: antepecho calado, crestería y puerta en arco](fachadas-i300-antes.jpg) | ![Z −300, izquierda: antepecho calado, crestería y puerta en arco](fachadas-i300-despues.jpg) |
 | Z −300, izquierda: antepecho calado, crestería y puerta en arco | |
-| ![Z −420, izquierda: bloque con terrazas metidas](fachadas-i420-antes.jpg) | ![Z −420, izquierda: bloque con terrazas metidas](fachadas-i420-despues.jpg) |
 | Z −420, izquierda: bloque con terrazas metidas | |
-| ![Z −460 hacia el sur: desaparecen las franjas amarillas que volaban](fachadas-s460-antes.jpg) | ![Z −460 hacia el sur: desaparecen las franjas amarillas que volaban](fachadas-s460-despues.jpg) |
 | Z −460 hacia el sur: desaparecen las franjas amarillas que volaban | |
-| ![Z −540, izquierda: final de la calle](fachadas-i540-antes.jpg) | ![Z −540, izquierda: final de la calle](fachadas-i540-despues.jpg) |
 | Z −540, izquierda: final de la calle | |
 
 ## Hecho

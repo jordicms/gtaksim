@@ -1,6 +1,6 @@
 # Repaso de las calles de las urbanizaciones
 
-[Comparador](comparar.html). 170 vistas a la altura de la bici: las calles de Heliòpolis (100), Montornés (38) y La Parreta (32) que no se habían mirado antes.
+Comparador. 170 vistas a la altura de la bici: las calles de Heliòpolis (100), Montornés (38) y La Parreta (32) que no se habían mirado antes.
 
 **Los fallos vistos**
 - Carrer del Jardí: el porche solo se abre hacia la casa.

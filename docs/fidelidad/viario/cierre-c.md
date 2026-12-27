@@ -4,14 +4,14 @@ Base local `8ed4d16`. La revisión de [C4](c4r/README.md) cubre los encuentros d
 
 | Parte | Casillas | Eje con sección (m) | Pasos | Plazas estimadas | Vados | Viajes | Coche (m) | A pie (m) | Pares Alta + Eco |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [C5](./c5/README.md) · [comparar](./c5/comparar.html) | 6 | 1197 | 9 | 121 | 2 | 52 | 10996 | 822 | 52 |
-| [C6](./c6/README.md) · [comparar](./c6/comparar.html) | 6 | 2676 | 16 | 193 | 10 | 60 | 11004 | 1191 | 74 |
-| [C7](./c7/README.md) · [comparar](./c7/comparar.html) | 5 | 2084 | 4 | 102 | 8 | 84 | 12294 | 848 | 84 |
-| [C8](./c8/README.md) · [comparar](./c8/comparar.html) | 5 | 1051 | 4 | 89 | 15 | 72 | 10906 | 1008 | 100 |
-| [C9](./c9/README.md) · [comparar](./c9/comparar.html) | 8 | 1170 | 7 | 70 | 4 | 84 | 23425 | 2201 | 110 |
+| [C5](./c5/README.md) · comparar | 6 | 1197 | 9 | 121 | 2 | 52 | 10996 | 822 | 52 |
+| [C6](./c6/README.md) · comparar | 6 | 2676 | 16 | 193 | 10 | 60 | 11004 | 1191 | 74 |
+| [C7](./c7/README.md) · comparar | 5 | 2084 | 4 | 102 | 8 | 84 | 12294 | 848 | 84 |
+| [C8](./c8/README.md) · comparar | 5 | 1051 | 4 | 89 | 15 | 72 | 10906 | 1008 | 100 |
+| [C9](./c9/README.md) · comparar | 8 | 1170 | 7 | 70 | 4 | 84 | 23425 | 2201 | 110 |
 | Suma redondeada | 30 | 8178 | 40 | 575 | 39 | 352 | 68625 | 6070 | 420 |
 
-Se han examinado las 30 celdas que faltaban. El [mapa de alcance](../alcance.png) distingue 15 con sección, 8 parciales y 7 sin calzada. Se mantienen los caminos y los servicios interiores sin sección pública acreditada. La longitud de paso del jugador acumula las pruebas y puede repetir calles. Cada par visual corresponde a una pose y un perfil.
+Se han examinado las 30 celdas que faltaban. El mapa de alcance distingue 15 con sección, 8 parciales y 7 sin calzada. Se mantienen los caminos y los servicios interiores sin sección pública acreditada. La longitud de paso del jugador acumula las pruebas y puede repetir calles. Cada par visual corresponde a una pose y un perfil.
 
 ## Validación sobre el conjunto
 

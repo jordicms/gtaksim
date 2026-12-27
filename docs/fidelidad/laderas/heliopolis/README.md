@@ -1,6 +1,6 @@
 # Heliòpolis: jardines comunes y piscinas
 
-[Comparador](comparar.html). Antes: `bdc66b44`. 54 casillas entre X −3 y 3, Z 11 y 23, sin la primera línea de mar.
+Comparador. Antes: `bdc66b44`. 54 casillas entre X −3 y 3, Z 11 y 23, sin la primera línea de mar.
 
 **Hecho**
 - Jardines comunes, parcelas y descampados con los árboles de la ortofoto: 13.859.

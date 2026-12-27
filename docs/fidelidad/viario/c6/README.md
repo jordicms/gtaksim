@@ -1,6 +1,6 @@
 # Viario C6 · Joan Fuster, Vila-roig y los accesos de València a las Villas
 
-[Comparar en el juego](comparar.html) · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · [Mapa de las 167 casillas](../../alcance.png)
+Comparar en el juego · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · Mapa de las 167 casillas
 
 La referencia anterior corresponde a `8a41bd8`, con las secciones de C5. Hay 42 ejes con sección propia en C6, unos 2676 m dentro de la selección, 16 pasos, 193 plazas estimadas con 101 coches y 189 elementos colocados. [Secciones](secciones.csv) y [posiciones](mobiliario.csv).
 

@@ -1,6 +1,6 @@
 # Viario G1 · Montemolino
 
-[Edificios y vallas](../../parcelas/g-montemolino/README.md) · [Antes y después](../../parcelas/g-montemolino/comparar.html#m-01)
+[Edificios y vallas](../../parcelas/g-montemolino/README.md) · Antes y después
 
 G1 va de X −1980 a −1620 y de Z 0 a 720. En el límite iguala la sección de D1, que hizo el puente y la cebra.
 

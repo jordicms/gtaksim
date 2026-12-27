@@ -33,24 +33,24 @@ Tabla en [secciones.csv](secciones.csv), vado en [accesos.csv](accesos.csv). Lec
 
 ### Primera parte · columnas −5 y −4
 
-- **Leopoldo Querol (24011190)**. Perfil de A (calzada de 3,52 m y cordón oeste de 1,97 m). Las aceras se ajustan a las fachadas: la calle es más estrecha aquí que en A. La acera este mide unos 2 m hasta Tárrega y menos de 1 m después. Nueve pasos. **Incógnita**: en la ortofoto la fachada este proyecta sombra sobre la calzada y no se distingue si hay también coches en línea a ese lado. [tira](evidencia/tira-querol-sur.jpg)
-- **Miquel Peris sur (Z de 0 a 107)**. Cuatro ejes cartografiados sobre dos bandas de asfalto. Banda oeste: calzada (24806992) y pasillo de servicio (246433480) juntos, con batería en espiga al oeste. Banda este: calzada (223025593) y pasillo (246433481) juntos, con espiga y luego línea al este. Entre ambas, dos filas en línea a los lados de la mediana verde. Las tres vías que llegan de A conservan su perfil. **Discrepancia**: los ejes del mapa quedan entre 1,5 y 2,5 m al este de las bandas reales. No se han movido. [oeste](evidencia/tira-peris-oeste-sur.jpg) · [este](evidencia/tira-peris-este-sur.jpg) · [pasillo oeste](evidencia/tira-peris-pasillo-oeste.jpg)
-- **Miquel Peris norte (223025596 y 223025594)**. Dos calzadas de 4 m. Filas en línea a los lados de la mediana, espiga junto a las casas al oeste, y línea y espiga al este. Al norte de Z ≈ 228 solo queda la mediana plantada. [oeste](evidencia/tira-peris-oeste-norte.jpg) · [este](evidencia/tira-peris-este-norte.jpg)
-- **Mossén Elíes (23957917)**. Perfil de A, con la batería oeste hasta Z ≈ 95 y eje pintado. **Pendiente**: la batería este entre los árboles (Z de 30 a 84) no se ha dibujado. [tira](evidencia/tira-elies-sur.jpg)
-- **Romerets (223025597, 586081294, 586081293)**. Calzada de 4,6 a 5 m entre tapias, con acera solo junto a las casas. El primer tramo (586081298) queda sin sección: la lectura no es fiable. [centro](evidencia/tira-romerets-centro.jpg) · [este](evidencia/tira-romerets-este.jpg)
-- **Ferrocarril (563917383)**. Dos carriles con eje pintado, 6,6 m. Solo 39 m dentro del lote. **Observación**: la acera oeste tapa parte del carril bici cartografiado en los primeros metros. [tira](evidencia/tira-ferrocarril.jpg)
-- **Cremaller (24035207)**. Un carril y una fila en línea sin marcar junto a la tapia. [tira](evidencia/tira-cremaller.jpg)
-- **Farja oeste (24018422)**. Asfalto de 6,2 m de tapia a acera. Los coches aparcan en línea dentro de la calzada, sin marcas: no se dibujan plazas. [tira](evidencia/tira-farja-oeste.jpg)
+- **Leopoldo Querol (24011190)**. Perfil de A (calzada de 3,52 m y cordón oeste de 1,97 m). Las aceras se ajustan a las fachadas: la calle es más estrecha aquí que en A. La acera este mide unos 2 m hasta Tárrega y menos de 1 m después. Nueve pasos. **Incógnita**: en la ortofoto la fachada este proyecta sombra sobre la calzada y no se distingue si hay también coches en línea a ese lado. tira
+- **Miquel Peris sur (Z de 0 a 107)**. Cuatro ejes cartografiados sobre dos bandas de asfalto. Banda oeste: calzada (24806992) y pasillo de servicio (246433480) juntos, con batería en espiga al oeste. Banda este: calzada (223025593) y pasillo (246433481) juntos, con espiga y luego línea al este. Entre ambas, dos filas en línea a los lados de la mediana verde. Las tres vías que llegan de A conservan su perfil. **Discrepancia**: los ejes del mapa quedan entre 1,5 y 2,5 m al este de las bandas reales. No se han movido. oeste · este · pasillo oeste
+- **Miquel Peris norte (223025596 y 223025594)**. Dos calzadas de 4 m. Filas en línea a los lados de la mediana, espiga junto a las casas al oeste, y línea y espiga al este. Al norte de Z ≈ 228 solo queda la mediana plantada. oeste · este
+- **Mossén Elíes (23957917)**. Perfil de A, con la batería oeste hasta Z ≈ 95 y eje pintado. **Pendiente**: la batería este entre los árboles (Z de 30 a 84) no se ha dibujado. tira
+- **Romerets (223025597, 586081294, 586081293)**. Calzada de 4,6 a 5 m entre tapias, con acera solo junto a las casas. El primer tramo (586081298) queda sin sección: la lectura no es fiable. centro · este
+- **Ferrocarril (563917383)**. Dos carriles con eje pintado, 6,6 m. Solo 39 m dentro del lote. **Observación**: la acera oeste tapa parte del carril bici cartografiado en los primeros metros. tira
+- **Cremaller (24035207)**. Un carril y una fila en línea sin marcar junto a la tapia. tira
+- **Farja oeste (24018422)**. Asfalto de 6,2 m de tapia a acera. Los coches aparcan en línea dentro de la calzada, sin marcas: no se dibujan plazas. tira
 
 ### Segunda parte · columnas −3 y −2
 
-- **Tramuntana (24003378)**. Perfil de A. [tira](evidencia/tira-tramuntana-sur.jpg)
-- **Gran Avinguda Jaume I**. Los primeros 26 m conservan el ensanche de A (9,9 m). El resto reutiliza la sección de dos carriles de A (6,6 m con cordones de 2,17 y 2,01 m), con las plazas donde se ven en la ortofoto. Ante Farja se ensancha a 8 m para el carril de giro. Tres pasos. [sur](evidencia/tira-jaume-sur.jpg) · [norte](evidencia/tira-jaume-norte.jpg)
-- **Remolins (24019529)**. 4,8 m con acera estrecha al norte y tapia al sur. Los coches en línea del lado sur quedan dentro de la calzada, sin dibujar. [tira](evidencia/tira-remolins-oeste.jpg)
-- **Gregal (24019527)**. Un carril de 3,4 m, fila en línea sin marcar al sur y paseo de palmeras de unos 6 m al norte. Sin plazas frente a las dos calles de la plaza, donde gira el tráfico; en el cierre el hueco de la calle este se alargó 6 m porque un monovolumen rozaba un coche aparcado al salir. [tira](evidencia/tira-gregal-oeste.jpg)
-- **Farja este (1154856032) y final (24018449)**. Un carril, con batería en espiga bajo los árboles al norte en el tramo este. [este](evidencia/tira-farja-este.jpg) · [final](evidencia/tira-farja-fin.jpg)
+- **Tramuntana (24003378)**. Perfil de A. tira
+- **Gran Avinguda Jaume I**. Los primeros 26 m conservan el ensanche de A (9,9 m). El resto reutiliza la sección de dos carriles de A (6,6 m con cordones de 2,17 y 2,01 m), con las plazas donde se ven en la ortofoto. Ante Farja se ensancha a 8 m para el carril de giro. Tres pasos. sur · norte
+- **Remolins (24019529)**. 4,8 m con acera estrecha al norte y tapia al sur. Los coches en línea del lado sur quedan dentro de la calzada, sin dibujar. tira
+- **Gregal (24019527)**. Un carril de 3,4 m, fila en línea sin marcar al sur y paseo de palmeras de unos 6 m al norte. Sin plazas frente a las dos calles de la plaza, donde gira el tráfico; en el cierre el hueco de la calle este se alargó 6 m porque un monovolumen rozaba un coche aparcado al salir. tira
+- **Farja este (1154856032) y final (24018449)**. Un carril, con batería en espiga bajo los árboles al norte en el tramo este. este · final
 - **Mas Castell (24018474) y Josep García (24018475)**. 5 m de tapia a tapia. Los coches en línea quedan dentro de la calzada, sin dibujar.
-- **La Corte (169409381, 169409383, 24842278)**. Perfil de A en los tres tramos y **carril bici rojo al este, a cota de calzada**, como el de A. Cuatro pasos. La discrepancia de anchura anotada en la ficha de B5 se resolvió en el cierre y no afecta a este tramo: al sur de la boca de la Torre el bordillo oeste ya coincidía. [sur](evidencia/tira-corte-sur.jpg) · [norte](evidencia/tira-corte-norte.jpg)
+- **La Corte (169409381, 169409383, 24842278)**. Perfil de A en los tres tramos y **carril bici rojo al este, a cota de calzada**, como el de A. Cuatro pasos. La discrepancia de anchura anotada en la ficha de B5 se resolvió en el cierre y no afecta a este tramo: al sur de la boca de la Torre el bordillo oeste ya coincidía. sur · norte
 
 ### Añadido en el cierre del bloque B
 
@@ -116,9 +116,9 @@ Fallos conocidos, anteriores al lote e iguales con `--sin-lote` (se reproducen c
 
 Mismas 48 cámaras antes y después, en Alta y Eco, a 1,2 m y a las 15:43: [camaras.csv](camaras.csv), [antes/](antes/), [despues/](despues/) y [comparativas/](comparativas/). Vistas de sonda, no recorridos jugados.
 
-Cambios más visibles: [Miquel Peris sur](comparativas/peris-oeste-sur.jpg), [Miquel Peris norte](comparativas/peris-este-norte.jpg), [Elíes](comparativas/elies-sur.jpg), [Querol](comparativas/querol-norte.jpg), [Jaume I](comparativas/jaume-centro.jpg), [Gregal](comparativas/gregal-este.jpg), [Farja este](comparativas/farja-este.jpg), [la Corte](comparativas/corte-sur.jpg). Las trece vistas de calles sin tratar (casco, Magnòlia, Gladiol, plaza y servicio) no deben cambiar.
+Cambios más visibles: Miquel Peris sur, Miquel Peris norte, Elíes, Querol, Jaume I, Gregal, Farja este, la Corte. Las trece vistas de calles sin tratar (casco, Magnòlia, Gladiol, plaza y servicio) no deben cambiar.
 
-**Observación**: en [la Corte centro](comparativas/corte-centro.jpg) el carril bici cambia de tono en los 20 m del tramo corto 169409383, donde asoma la franja cartografiada.
+**Observación**: en la Corte centro el carril bici cambia de tono en los 20 m del tramo corto 169409383, donde asoma la franja cartografiada.
 
 ## Fuentes
 

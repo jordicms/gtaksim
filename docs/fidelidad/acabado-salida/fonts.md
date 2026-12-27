@@ -2,17 +2,6 @@
 
 Agulles, Pollosa, l'Ullat, Bonet Tàrrega, l'Almadrava, Font Bartola, Font Parreta, Font Agueda y Colòmbia este. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Agulles](fonts-agulles-antes.jpg) | ![Agulles](fonts-agulles-despues.jpg) |
-| ![Pollosa](fonts-pollosa-antes.jpg) | ![Pollosa](fonts-pollosa-despues.jpg) |
-| ![L'Ullat](fonts-ullat-antes.jpg) | ![L'Ullat](fonts-ullat-despues.jpg) |
-| ![Bonet Tàrrega](fonts-bonet-antes.jpg) | ![Bonet Tàrrega](fonts-bonet-despues.jpg) |
-| ![L'Almadrava](fonts-almadrava-antes.jpg) | ![L'Almadrava](fonts-almadrava-despues.jpg) |
-| ![Font Parreta](fonts-parreta-antes.jpg) | ![Font Parreta](fonts-parreta-despues.jpg) |
-| ![Colòmbia](fonts-colombia-antes.jpg) | ![Colòmbia](fonts-colombia-despues.jpg) |
-| ![De noche](fonts-noche-antes.jpg) | ![De noche](fonts-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-entremig.mjs`.
 
 ## Hecho

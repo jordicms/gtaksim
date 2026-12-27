@@ -1,6 +1,6 @@
 # Rótulos de playa
 
-[Antes y después](comparar.html)
+Antes y después
 
 **Hecho**
 

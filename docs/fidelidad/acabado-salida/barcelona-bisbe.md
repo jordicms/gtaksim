@@ -2,17 +2,6 @@
 
 La avenida entera, de la rotonda del Pont de Ferro a la salida hacia Orpesa, y Bisbe Serra con los comercios de Pinarlandia. Son nueve tramos. El «antes» es `a199531c` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![De Pont de Ferro a Jorge Comín](bcn-dalt-antes.jpg) | ![De Pont de Ferro a Jorge Comín](bcn-dalt-despues.jpg) |
-| ![Bonterra](bcn-bonterra-antes.jpg) | ![Bonterra](bcn-bonterra-despues.jpg) |
-| ![Del lavadero a Vilamar](bcn-lavalu-antes.jpg) | ![Del lavadero a Vilamar](bcn-lavalu-despues.jpg) |
-| ![Vilamar](bcn-vilamar-antes.jpg) | ![Vilamar](bcn-vilamar-despues.jpg) |
-| ![Llegada a Voramar](bcn-voramar-antes.jpg) | ![Llegada a Voramar](bcn-voramar-despues.jpg) |
-| ![Al atardecer](bcn-tarde-antes.jpg) | ![Al atardecer](bcn-tarde-despues.jpg) |
-| ![Comercios de Bisbe Serra](bisbe-locals-antes.jpg) | ![Comercios de Bisbe Serra](bisbe-locals-despues.jpg) |
-| ![Bisbe Serra, de noche](bisbe-noche-antes.jpg) | ![Bisbe Serra, de noche](bisbe-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-voramar.mjs`.
 
 ## Hecho

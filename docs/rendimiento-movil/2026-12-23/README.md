@@ -52,7 +52,7 @@ Donde hay una sola cifra, es la misma en las dos.
 - Mismo resultado de la simulación tras 600 pasos en las seis paradas.
 - Las 44.012 fachadas de las tablas, idénticas una a una.
 - Las 38 láminas que sueltan su lienzo se repintan con los mismos trazos.
-- En Alta, las diferencias entre `main` y la rama son del mismo tipo que entre dos capturas de `main`: viento, nubes, reloj, sombras y gente. Ejemplo en Voramar: [antes](voramar-antes.jpg) y [después](voramar-despues.jpg).
+- En Alta, las diferencias entre `main` y la rama son del mismo tipo que entre dos capturas de `main`: viento, nubes, reloj, sombras y gente. Ejemplo en Voramar: antes y después.
 - Pérdida de contexto forzada en Chrome: vuelve sin errores y con las texturas en su sitio.
 
 ## Opciones que no se han hecho

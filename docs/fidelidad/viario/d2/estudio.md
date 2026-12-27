@@ -1,12 +1,11 @@
 # D2 · Estudio previo
 
-[Resultado aplicado](README.md). Este texto recoge la propuesta y las medidas sobre `02aa7ef`, antes de construir el lote. Las 112 imágenes de aquella base están en la carpeta `partida` y se abren desde [las vistas](vistas.html).
+[Resultado aplicado](README.md). Este texto recoge la propuesta y las medidas sobre `02aa7ef`, antes de construir el lote. Las 112 imágenes de aquella base están en la carpeta `partida` y se abren desde las vistas.
 
 **Propuesta para después de integrar D1.** Ocho casillas contiguas de D. El juego conserva el viario que había aquí. Los estudios, las medidas y las imágenes de esta carpeta quedan fuera de la compilación. El [inventario de avance](../avance.json) se mantiene en **98 de 167** en la candidata. Siguen pendientes 42 de D y 27 de E.
 
-[Abrir las 56 vistas en Alta y Eco](vistas.html) · [Fotos de calle](calle.md) · [Fuentes y método](lecturas.md) · [Aquarama y la bajada a la playa](accesos.md) · [Probar D1](../d1/jugar.html)
+Abrir las 56 vistas en Alta y Eco · [Fotos de calle](calle.md) · [Fuentes y método](lecturas.md) · [Aquarama y la bajada a la playa](accesos.md) · Probar D1
 
-[![Plano de la propuesta con los recorridos actuales entre D1, Aquarama y Els Terrers](corredor.png)](corredor.png)
 
 ## Por qué este bloque
 
@@ -31,14 +30,14 @@ La [tabla de casillas](casillas.csv) suma **6.006,41 m de ejes**, incluidos los 
 
 | Casilla · longitud | Referencias y escenas de partida | Intervención que se propone comprobar |
 |---|---|---|
-| **−6,4** · 336,60 m | V1–5, V15, V24–25 · cortes 1–4, 15, 23–24 · [empalme](vistas.html#empalme) y [Tauro](vistas.html#stop-frares) | Pasar de cordón a bionda en la curva, con rodadura de 7,2 a 7,4 m y luego 6,7 m. Despejar Morales y Caravanas. El STOP y la cebra cortan la boca de Frares. No hay paso recto a Repsol. |
-| **−7,5** · 939,29 m | V8–17 · cortes 7–8, 16–22 · [gasolinera](vistas.html#repsol), [N-340](vistas.html#nacional) y [puerta](vistas.html#puerta) | Separar los 7,2–7,3 m del tronco, arcenes y cuñas de incorporación del lateral de 5,1–5,4 m. Mantener ceda, flechas, malla y cipreses. Verificar los surtidores y el camino oculto antes de abrir accesos. |
-| **−6,5** · 640,24 m | V6–11, V25 · cortes 5–6, 9–14, 25 · [Buddha](vistas.html#buddha) y [aparcamiento](vistas.html#aparcamiento) | Distinguir la acera que termina junto al poste, la maniobra de la sala y el vial de la explanada, que pasa de 5,9 a 4,2 m. Conservar ambas llegadas al parque. Corroborar el cierre de 297971756 y la vista de 2018. |
-| **−5,5** · 610,03 m | V25–34 · cortes 26–29, 31, 36–37 · [bolera](vistas.html#bolera), [bandas](vistas.html#bandas) y [paso bici](vistas.html#paso-bici) | Calzada de 6,9–7,3 m. Dar continuidad a la acera de hormigón en el lado de los locales y a la cuneta opuesta. Distinguir la explanada de grava y los dos pares de bandas blancas de los pasos de peatones. |
-| **−4,5** · 771,46 m | V29–40 · cortes 30, 32–35, 38–40, 43 · [STOP ciclista](vistas.html#stop-bici), [isleta](vistas.html#isleta) y [rejilla](vistas.html#rejilla) | Resolver el carril de coche de 3,1–3,7 m y la bici verde de doble sentido de 2,9–3,1 m con radios distintos. Conservar las dos detenciones, la marca de 30, balizas e isleta. Tras el cruce hay 6,1–6,2 m de rodadura, alcorques y cordones. El ceda de Quatre Vents y la rejilla preceden a la cebra. |
-| **−3,5** · 1.115,74 m | V39–54 · cortes 41–42, 44–56, 61 · [Albacete](vistas.html#albacete), [mediana](vistas.html#mediana), [glorieta](vistas.html#glorieta) y [Sufera](vistas.html#sufera) | Mantener el desfase entre bocas de Albacete, el refugio, los dos ramales de 3,6 y 3,7 m, el seto de la glorieta y las cebras de Jaume I. El anillo de 7,4–7,7 m requiere comprobar las marcas. Confirmar sentido de Albacete sur y prioridad del callejón de Sant Pasqual. Sufera sale hacia el mar. |
-| **−2,5** · 901,19 m | V54–62 · cortes 57–59, 62 · [Lluís Vives](vistas.html#vives), [horno](vistas.html#forn) y [garajes](vistas.html#garajes) | Carril de unos 3,5 m entre dos bandas de estacionamiento. Cortar el cordón en vados, jardineras, accesos y la cebra del horno. Verificar aceras de 1,2–1,4 m y puertas frente a Vives. Los ejes interiores requieren contraste con arquitectura. |
-| **−1,5** · 691,85 m | V63–72 · cortes 60, 63–69 · [STOP](vistas.html#frares-mar), [parada](vistas.html#parada) y [bajada](vistas.html#escalera) | Encajar el giro en T, la plataforma del autobús y el paso desplazado. Rodadura de 6,0–6,3 m en Ferrandis y bici roja de unos 2,2 m por detrás de la parada. Enlazar la acera del mar con el pasillo estrecho, la escalera y la pasarela existente. |
+| **−6,4** · 336,60 m | V1–5, V15, V24–25 · cortes 1–4, 15, 23–24 · empalme y Tauro | Pasar de cordón a bionda en la curva, con rodadura de 7,2 a 7,4 m y luego 6,7 m. Despejar Morales y Caravanas. El STOP y la cebra cortan la boca de Frares. No hay paso recto a Repsol. |
+| **−7,5** · 939,29 m | V8–17 · cortes 7–8, 16–22 · gasolinera, N-340 y puerta | Separar los 7,2–7,3 m del tronco, arcenes y cuñas de incorporación del lateral de 5,1–5,4 m. Mantener ceda, flechas, malla y cipreses. Verificar los surtidores y el camino oculto antes de abrir accesos. |
+| **−6,5** · 640,24 m | V6–11, V25 · cortes 5–6, 9–14, 25 · Buddha y aparcamiento | Distinguir la acera que termina junto al poste, la maniobra de la sala y el vial de la explanada, que pasa de 5,9 a 4,2 m. Conservar ambas llegadas al parque. Corroborar el cierre de 297971756 y la vista de 2018. |
+| **−5,5** · 610,03 m | V25–34 · cortes 26–29, 31, 36–37 · bolera, bandas y paso bici | Calzada de 6,9–7,3 m. Dar continuidad a la acera de hormigón en el lado de los locales y a la cuneta opuesta. Distinguir la explanada de grava y los dos pares de bandas blancas de los pasos de peatones. |
+| **−4,5** · 771,46 m | V29–40 · cortes 30, 32–35, 38–40, 43 · STOP ciclista, isleta y rejilla | Resolver el carril de coche de 3,1–3,7 m y la bici verde de doble sentido de 2,9–3,1 m con radios distintos. Conservar las dos detenciones, la marca de 30, balizas e isleta. Tras el cruce hay 6,1–6,2 m de rodadura, alcorques y cordones. El ceda de Quatre Vents y la rejilla preceden a la cebra. |
+| **−3,5** · 1.115,74 m | V39–54 · cortes 41–42, 44–56, 61 · Albacete, mediana, glorieta y Sufera | Mantener el desfase entre bocas de Albacete, el refugio, los dos ramales de 3,6 y 3,7 m, el seto de la glorieta y las cebras de Jaume I. El anillo de 7,4–7,7 m requiere comprobar las marcas. Confirmar sentido de Albacete sur y prioridad del callejón de Sant Pasqual. Sufera sale hacia el mar. |
+| **−2,5** · 901,19 m | V54–62 · cortes 57–59, 62 · Lluís Vives, horno y garajes | Carril de unos 3,5 m entre dos bandas de estacionamiento. Cortar el cordón en vados, jardineras, accesos y la cebra del horno. Verificar aceras de 1,2–1,4 m y puertas frente a Vives. Los ejes interiores requieren contraste con arquitectura. |
+| **−1,5** · 691,85 m | V63–72 · cortes 60, 63–69 · STOP, parada y bajada | Encajar el giro en T, la plataforma del autobús y el paso desplazado. Rodadura de 6,0–6,3 m en Ferrandis y bici roja de unos 2,2 m por detrás de la parada. Enlazar la acera del mar con el pasillo estrecho, la escalera y la pasarela existente. |
 
 ## Punto de integración previo
 

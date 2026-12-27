@@ -1,13 +1,13 @@
 # Benicàssim a pie de calle · B2, junto al casco
 
-[Comparador](comparar.html#72-comba-bar) · [Fuentes](fuentes.md) · [Accesos para viario](viario.md) · [Umbrales](umbrales.csv)
+Comparador · [Fuentes](fuentes.md) · [Accesos para viario](viario.md) · [Umbrales](umbrales.csv)
 
-B2 son seis casillas entre Mediterrània y el casco, todas con fachada. Este índice detalla las dos pegadas a A. Las otras cuatro, `-6,0`, `-7,0`, `-6,1` y `-7,1`, tienen su [ficha](casco.md) y su [comparador](casco.html).
+B2 son seis casillas entre Mediterrània y el casco, todas con fachada. Este índice detalla las dos pegadas a A. Las otras cuatro, `-6,0`, `-7,0`, `-6,1` y `-7,1`, tienen su [ficha](casco.md) y su comparador.
 
 | Casilla | Primera comparación sugerida | Vistas | Ficha |
 |---|---|---:|---|
-| −7,−2 | [La Comba 4](comparar.html#72-comba-bar) y [25 d'Abril](comparar.html#72-abril-norte) | 22 | [Frentes](72.md) |
-| −7,−1 | [Oliveres 26](comparar.html#71-olivers-26) y [Dolors 92 y 94](comparar.html#71-dolors-94) | 28 | [Frentes](71.md) |
+| −7,−2 | La Comba 4 y 25 d'Abril | 22 | [Frentes](72.md) |
+| −7,−1 | Oliveres 26 y Dolors 92 y 94 | 28 | [Frentes](71.md) |
 
 Tres fincas salen de estas casillas y se han cerrado completas: CP 5436 (25 d'Abril) y CP 5263 (hileras de Muntaner), hacia B1, y CP 5409 (Oliveres 29), hacia `-7,0`.
 

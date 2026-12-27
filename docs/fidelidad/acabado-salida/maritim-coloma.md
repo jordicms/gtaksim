@@ -2,32 +2,11 @@
 
 Con el acabado de Sant Tomàs, de la Biblioteca del Mar (Z −718) a la CP 1709 (Z −1669), con las villas históricas.
 
-| Antes | Después |
-|---|---|
-| ![Villa Amparo](maritim-coloma-villa-amparo-antes.jpg) | ![Villa Amparo](maritim-coloma-villa-amparo-despues.jpg) |
-| ![Villa de columnas negras](maritim-coloma-columnas-negras-antes.jpg) | ![Villa de columnas negras](maritim-coloma-columnas-negras-despues.jpg) |
-| ![Villa Paquita](maritim-coloma-villa-paquita-antes.jpg) | ![Villa Paquita](maritim-coloma-villa-paquita-despues.jpg) |
-| ![Villa Isabel](maritim-coloma-villa-isabel-antes.jpg) | ![Villa Isabel](maritim-coloma-villa-isabel-despues.jpg) |
-| ![Pavimento](maritim-coloma-pavimento-antes.jpg) | ![Pavimento](maritim-coloma-pavimento-despues.jpg) |
-| ![Frente de villas](maritim-coloma-villas-antes.jpg) | ![Frente de villas](maritim-coloma-villas-despues.jpg) |
-| ![Puestos](maritim-coloma-puestos-antes.jpg) | ![Puestos](maritim-coloma-puestos-despues.jpg) |
-| ![Noche](maritim-coloma-noche-antes.jpg) | ![Noche](maritim-coloma-noche-despues.jpg) |
-
 Las vistas largas están en `scripts/acabado/vistas-paseo.mjs` (`coloma-*`).
 
 ### Entradas de las villas
 
 El «antes» es la versión anterior con el acabado puesto.
-
-| Antes | Después |
-|---|---|
-| ![Méndez Vigo](maritim-coloma-mendez-antes.jpg) | ![Méndez Vigo](maritim-coloma-mendez-despues.jpg) |
-| ![Escalera de Méndez Vigo](maritim-coloma-mendez-escalera-antes.jpg) | ![Escalera de Méndez Vigo](maritim-coloma-mendez-escalera-despues.jpg) |
-| ![CP 1666](maritim-coloma-turquesa-antes.jpg) | ![CP 1666](maritim-coloma-turquesa-despues.jpg) |
-| ![CP 1666, al atardecer](maritim-coloma-turquesa-ocaso-antes.jpg) | ![CP 1666, al atardecer](maritim-coloma-turquesa-ocaso-despues.jpg) |
-| ![CP 1651](maritim-coloma-mirador-antes.jpg) | ![CP 1651](maritim-coloma-mirador-despues.jpg) |
-| ![Faldones de Villa Amparo](maritim-coloma-amparo-antes.jpg) | ![Faldones de Villa Amparo](maritim-coloma-amparo-despues.jpg) |
-| ![Méndez Vigo, de noche](maritim-coloma-mendez-noche-antes.jpg) | ![Méndez Vigo, de noche](maritim-coloma-mendez-noche-despues.jpg) |
 
 ## Hecho
 

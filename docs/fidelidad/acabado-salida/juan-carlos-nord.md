@@ -2,17 +2,6 @@
 
 Fuster, Tirado, los dos tramos finales de Juan Carlos I, la Sardana, el camino de Vila-roig y Baladres. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Fuster](carlos-fuster-antes.jpg) | ![Fuster](carlos-fuster-despues.jpg) |
-| ![Tirado](carlos-tirado-antes.jpg) | ![Tirado](carlos-tirado-despues.jpg) |
-| ![Juan Carlos I](carlos-carlos-antes.jpg) | ![Juan Carlos I](carlos-carlos-despues.jpg) |
-| ![Juan Carlos I, el final](carlos-carlos-final-antes.jpg) | ![Juan Carlos I, el final](carlos-carlos-final-despues.jpg) |
-| ![La Sardana](carlos-sardana-antes.jpg) | ![La Sardana](carlos-sardana-despues.jpg) |
-| ![El camino de Vila-roig](carlos-cami-antes.jpg) | ![El camino de Vila-roig](carlos-cami-despues.jpg) |
-| ![Baladres](carlos-baladres-antes.jpg) | ![Baladres](carlos-baladres-despues.jpg) |
-| ![Al atardecer](carlos-tarde-antes.jpg) | ![Al atardecer](carlos-tarde-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-entremig.mjs`.
 
 ## Hecho

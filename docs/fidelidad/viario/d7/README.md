@@ -1,6 +1,6 @@
 # Viario D7 · Mas dels Frares, Mas de Xiva y Tossalet
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 D7 es la zona rural a poniente de la N-340, entre [D1](../d1/README.md) y [D2](../d2/README.md). Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

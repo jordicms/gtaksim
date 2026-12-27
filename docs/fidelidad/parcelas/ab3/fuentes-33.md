@@ -1,6 +1,6 @@
 # Fuentes de B3.3 · -3,-2
 
-[Ficha de la casilla](b33.md) · [Comparador](comparar.html) · [Método](README.md)
+[Ficha de la casilla](b33.md) · Comparador · [Método](README.md)
 
 ## Planta y alturas
 
@@ -8,7 +8,7 @@ Intersección con el cuadrado de 180 m incluyendo sus bordes. Hay 156 partes edi
 
 [Ortofoto del entorno](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=40.049058644,0.066206828,40.053705786,0.072253585&WIDTH=3225&HEIGHT=3225&FORMAT=image/jpeg) · PNOA MA del IGN, CC BY 4.0 scne.es. Se comparó con el vuelo de julio de 2024 a 15 cm del [expediente de viario](../../viario-b3/README.md). El mosaico en línea puede cambiar. Tiras conservadas en el proyecto
 
-[oceania](../../viario-b3/evidencia/tira-oceania.jpg) · [jaume](../../viario-b3/evidencia/tira-jaume.jpg) · [america](../../viario-b3/evidencia/tira-america.jpg) · [europa](../../viario-b3/evidencia/tira-europa.jpg) · [vegas](../../viario-b3/evidencia/tira-vegas.jpg) · [asin](../../viario-b3/evidencia/tira-asin.jpg) · [borriana-este](../../viario-b3/evidencia/tira-borriana-este.jpg) · [marti](../../viario-b3/evidencia/tira-marti.jpg) · [alacant](../../viario-b3/evidencia/tira-alacant.jpg)
+oceania · jaume · america · europa · vegas · asin · borriana-este · marti · alacant
 
 ## Vistas de calle
 

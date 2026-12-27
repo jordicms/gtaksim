@@ -1,6 +1,6 @@
 # Viario C9 · Voramar, Pontazgo, la Pedrera y Termalisme
 
-[Comparar en el juego](comparar.html) · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · [Mapa de las 167 casillas](../../alcance.png)
+Comparar en el juego · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · Mapa de las 167 casillas
 
 La referencia anterior corresponde a `bfb4ce0`, con los empalmes de Villa Elisa y la Vía Verde de C8. Hay 21 ejes con sección propia en C9, unos 1170 m dentro de la selección, 7 pasos, 70 plazas estimadas con 39 coches y 102 elementos colocados. [Secciones](secciones.csv) y [posiciones](mobiliario.csv).
 

@@ -1,6 +1,6 @@
 # Viario D3 · Del puente de Farja a la playa por Boniche
 
-[Comparar en el juego](comparar.html) · [Pruebas](pruebas.md) · [Fuentes y método](fuentes.md) · [Lecturas](lecturas.csv)
+Comparar en el juego · [Pruebas](pruebas.md) · [Fuentes y método](fuentes.md) · [Lecturas](lecturas.csv)
 
 D3 cierra la fila Z 360 a 540 entre [D1](../d1/README.md) y el mar. Une la plaza de Farja con el Ferrocarril, sigue por Boniche, cruza la Gran Avinguda Jaume I y acaba en Ferrandis. El [inventario](../avance.json) pasa de 106 a **112 de 167** casillas.
 
@@ -31,7 +31,7 @@ Los anchos son estimaciones en planta sobre la ortofoto y las vistas de calle, c
 - **Ferrocarril.** Dos carriles con raya central y de borde continuas, andén de tierra a poniente, mediana verde con matas y vía de servicio junto a las casas. La pista ciclista pasa de color teja a asfalto gris.
 - **Batería al sur de Boniche.** Un carril hacia el norte, arcén, tres bandas de aviso y coches en ángulo.
 
-Vistas: [querol](comparar.html#querol), [puente-farja](comparar.html#puente-farja), [solar](comparar.html#solar), [ferrocarril](comparar.html#ferrocarril), [via-servicio](comparar.html#via-servicio), [bateria](comparar.html#bateria).
+Vistas: querol, puente-farja, solar, ferrocarril, via-servicio, bateria.
 
 ### −4,2 · Boniche, Cremaller, Martos, Riu Anna, Nou d'Octubre y Romerets
 
@@ -41,24 +41,24 @@ Vistas: [querol](comparar.html#querol), [puente-farja](comparar.html#puente-farj
 - **Nou d'Octubre.** Un carril con coches a la derecha al norte de Boniche y dos sentidos al sur.
 - **Romerets.** Un carril con fila sin marcar a la izquierda, tres bandas de aviso y ceda el paso ante Boniche.
 
-Vistas: [boniche-cremaller](comparar.html#boniche-cremaller), [martos](comparar.html#martos), [riu-anna](comparar.html#riu-anna), [nou-norte](comparar.html#nou-norte), [romerets-paso](comparar.html#romerets-paso).
+Vistas: boniche-cremaller, martos, riu-anna, nou-norte, romerets-paso.
 
 ### −3,2 · Gran Avinguda Jaume I, Gladiol y Josep García
 
 - **Jaume I.** Al norte del cruce hay carril de giro, flechas y raya de detención. Al sur, doble raya continua y una fila de coches. Dos cebras en el cruce.
 - **Gladiol y Josep García.** Callejones estrechos sin acera, entre setos y tapias. Mantienen el ancho de B4.
 
-Vistas: [jaume-cruce](comparar.html#jaume-cruce), [jaume-sur](comparar.html#jaume-sur), [gladiol](comparar.html#gladiol), [josep](comparar.html#josep).
+Vistas: jaume-cruce, jaume-sur, gladiol, josep.
 
 ### −2,2 · Boniche hasta Ferrandis
 
 Un carril hacia la playa con el cordón recto a cada lado. Delante de los dos garajes de la entrada va el zigzag amarillo, sin coches. La cebra del final desemboca en Ferrandis.
 
-Vistas: [boniche-este](comparar.html#boniche-este), [boniche-pinos](comparar.html#boniche-pinos), [boniche-mar](comparar.html#boniche-mar), [ferrandis](comparar.html#ferrandis), [corte](comparar.html#corte).
+Vistas: boniche-este, boniche-pinos, boniche-mar, ferrandis, corte.
 
 ### −1,2 · Paseo
 
-Solo quedan 17 m de Ferrandis, que ya tenía sección. El resto es la pista ciclista, el paseo y las pasarelas de madera, sin cambios. Vista: [paseo](comparar.html#paseo).
+Solo quedan 17 m de Ferrandis, que ya tenía sección. El resto es la pista ciclista, el paseo y las pasarelas de madera, sin cambios. Vista: paseo.
 
 ### 0,2 · Playa
 

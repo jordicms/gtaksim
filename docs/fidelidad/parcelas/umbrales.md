@@ -1,6 +1,6 @@
 # Encuentros con la calle
 
-[Recorrido](recorrido.md) · [Comparador](comparar.html) · [Referencia visual](fuentes.md)
+[Recorrido](recorrido.md) · Comparador · [Referencia visual](fuentes.md)
 
 Bocas de paso registradas en los tramos de cerramiento. Las coordenadas X / Z siguen el orden de izquierda a derecha desde el exterior. Se indican las dos cotas del terreno del juego en el límite de propiedad y la distancia hasta la hoja o la cadena. Todo en metros, redondeado a centímetros para reproducir los encuentros. Las dimensiones visuales se estiman a partir de las fotos y del plano. No son mediciones de obra.
 

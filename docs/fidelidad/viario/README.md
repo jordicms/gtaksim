@@ -2,7 +2,7 @@
 
 **Lote A listo para revisión visual local** · 17 de diciembre de 2026 · rama `fidelidad/viario-a`
 
-[Abrir el comparador](comparacion.html) · [Jugar desde Sant Tomàs](../../../Brisa.html?ruta=centro-mar) · [Conducir desde la Corte](../../../Brisa.html?ruta=corte-estacio) · [Pruebas y coste](pruebas.md)
+Abrir el comparador · [Jugar desde Sant Tomàs](../../../Brisa.html?ruta=centro-mar) · [Conducir desde la Corte](../../../Brisa.html?ruta=corte-estacio) · [Pruebas y coste](pruebas.md)
 
 ## Cómo probarlo
 
@@ -29,15 +29,15 @@ Los ejes de la tabla son los de origen que tocan cada casilla, primero los que a
 
 | Orden | Casilla | Ejes con y sin motor | Pasos | Plazas ocupadas / total | Elementos locales | Comparar |
 |---|---|---:|---:|---:|---:|---|
-| A1 | `-6,-2` | 14 + 70 | 7 | 7 / 12 | 26 | [Sant Tomàs y la Constitució](comparacion.html#constitucio/Alta/par) |
-| A2 | `-6,-1` | 9 + 1 | 2 | 0 / 0 | 109 | [Els Dolors y las conexiones del centro](comparacion.html#dolors-plaza/Alta/par) |
-| A3 | `-5,-1` | 28 + 15 | 10 | 42 / 82 | 62 | [Plaça de l’Estació y Mossén Elíes](comparacion.html#vial/Alta/par) |
-| A4 | `-4,-1` | 6 + 9 | 3 | 10 / 19 | 30 | [Polideportivo, Tirant y Tramuntana](comparacion.html#tirant/Alta/par) |
-| A5 | `-3,-1` | 10 + 6 | 4 | 6 / 10 | 55 | [Gran Avinguda Jaume I](comparacion.html#jaume-eje/Alta/par) |
-| A6 | `-2,-1` | 10 + 10 | 3 | 18 / 36 | 51 | [Torre Sant Vicent hasta la Corte](comparacion.html#corte/Alta/par) |
-| A7 | `-1,-1` | 7 + 13 | 0 | 10 / 19 | 99 | [La Corte, alameda y paseo](comparacion.html#peatonal/Alta/par) |
-| A8 | `-1,0` | 4 + 27 | 0 | 0 / 0 | 15 | [Ferrandis y Farcha](comparacion.html#rotonda/Alta/par) |
-| A9 | `0,0` | 0 + 2 | 0 | 0 / 0 | 15 | [Torre, parque y playa](comparacion.html#torre/Alta/par) |
+| A1 | `-6,-2` | 14 + 70 | 7 | 7 / 12 | 26 | Sant Tomàs y la Constitució |
+| A2 | `-6,-1` | 9 + 1 | 2 | 0 / 0 | 109 | Els Dolors y las conexiones del centro |
+| A3 | `-5,-1` | 28 + 15 | 10 | 42 / 82 | 62 | Plaça de l’Estació y Mossén Elíes |
+| A4 | `-4,-1` | 6 + 9 | 3 | 10 / 19 | 30 | Polideportivo, Tirant y Tramuntana |
+| A5 | `-3,-1` | 10 + 6 | 4 | 6 / 10 | 55 | Gran Avinguda Jaume I |
+| A6 | `-2,-1` | 10 + 10 | 3 | 18 / 36 | 51 | Torre Sant Vicent hasta la Corte |
+| A7 | `-1,-1` | 7 + 13 | 0 | 10 / 19 | 99 | La Corte, alameda y paseo |
+| A8 | `-1,0` | 4 + 27 | 0 | 0 / 0 | 15 | Ferrandis y Farcha |
+| A9 | `0,0` | 0 + 2 | 0 | 0 / 0 | 15 | Torre, parque y playa |
 
 ### A1 · Sant Tomàs y el entorno de la Constitució
 
@@ -75,7 +75,7 @@ Los ejes de la tabla son los de origen que tocan cada casilla, primero los que a
 
 **Observado** en O2, V17–20, V41 y V54–55. Desde el sur hay carril recto y giro a la izquierda hacia el centro. Desde el norte se gira a la derecha. Se ven las líneas dobles, los semáforos en brazo, el paso sur, el cruce ciclista y la detención del brazo norte sin otra cebra.
 
-**Verificado en este ámbito**. Se modelan tres bandas de 3,30 m en el cruce, con transición a dos al norte. Los vehículos eligen carril antes de la línea. Las luces, los vehículos y los peatones comparten reloj. Se probaron las dos rectas de la avenida, los dos giros hacia el centro, las tres salidas legales de Torre y la espera del peatón. [Ver la aproximación contraria](comparacion.html#jaume-vuelta/Alta/par).
+**Verificado en este ámbito**. Se modelan tres bandas de 3,30 m en el cruce, con transición a dos al norte. Los vehículos eligen carril antes de la línea. Las luces, los vehículos y los peatones comparten reloj. Se probaron las dos rectas de la avenida, los dos giros hacia el centro, las tres salidas legales de Torre y la espera del peatón. Ver la aproximación contraria.
 
 **Parcial** en el estrechamiento y los tres rebajes inferidos junto a Oceania y Torre. El ciclo de 46 s es una decisión de simulación. Para confirmarlo hace falta observar varias fases completas desde la esquina del supermercado. Falta una vista hacia el fondo de José Santa Cruz Teijeiro y fotos perpendiculares a los cierres 22321, 22324 y 22361.
 
@@ -93,7 +93,7 @@ Los ejes de la tabla son los de origen que tocan cada casilla, primero los que a
 
 **Verificado en este ámbito**. Se invierte el circuito de las vías 1075174454–56, se ajustan las dos bocas y se comprueba entrada, giro, salida y paso recto. Hay 44 posiciones entre A6 y A7 en el aparcamiento público, incluidas las dos azules libres. El GPS de paso evita el aparcamiento y el Pouet. El coche sale de Rafael Gil hacia la Corte. La alameda, de 7,84 m en el modelo, enlaza a pie con el paseo.
 
-**Parcial** en la autorización de reparto del Pouet, los vados y la vigencia de las reservas. Falta una toma desde el paseo mirando al Pouet hacia el interior que permita leer las excepciones, y otra de frente desde Bon Repòs hacia los portones y la conexión 1155259982. [Ver la alameda](comparacion.html#paseo/Alta/par).
+**Parcial** en la autorización de reparto del Pouet, los vados y la vigencia de las reservas. Falta una toma desde el paseo mirando al Pouet hacia el interior que permita leer las excepciones, y otra de frente desde Bon Repòs hacia los portones y la conexión 1155259982. Ver la alameda.
 
 ### A8 · Ferrandis Salvador, puente de Farcha y rotonda del Torreón
 
@@ -107,7 +107,7 @@ Los ejes de la tabla son los de origen que tocan cada casilla, primero los que a
 
 **Observado** en O4 y V33–34, V61. La ortofoto permite situar el trazado de tablas y el arbolado. Las tres esferas son de junio de 2020. Solo V33 está situada en esta casilla y las otras dos se usan como referencia de material y ambiente. La referencia de la torre en obras tampoco acredita el estado actual.
 
-**Verificado en este ámbito**. La conexión peatonal desde Farcha a la tarima y la llegada frente a la torre están libres. Se han añadido 18 pinos entre A8 y A9, dejando los ramales de acceso a la arena y la vista hacia el agua. [Vista hacia la playa](comparacion.html#playa/Alta/par). Calzada, carriles y estacionamiento **no aplicables** en A9.
+**Verificado en este ámbito**. La conexión peatonal desde Farcha a la tarima y la llegada frente a la torre están libres. Se han añadido 18 pinos entre A8 y A9, dejando los ramales de acceso a la arena y la vista hacia el agua. Vista hacia la playa. Calzada, carriles y estacionamiento **no aplicables** en A9.
 
 **Parcial** en la alineación del parque. La posición exacta del monumento, su cierre, el encuentro de los peldaños y la vegetación del recinto quedan **sin comprobar** en la versión conjunta. Faltan vistas actuales desde la pasarela hacia poniente y desde la puerta del recinto hacia el mar. Se ha conservado la torre de la base.
 

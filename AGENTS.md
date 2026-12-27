@@ -18,8 +18,8 @@ Primero se completan las 167 casillas de Benicàssim con fidelidad a la ciudad r
 
 ## Documentación de fidelidad
 
-- De 6 a 8 parejas de antes y después por casilla, las que mejor enseñan el cambio.
-- Las parejas se guardan solo en Alta, en JPG de 1376 px de ancho y 200 KB como mucho. Eco se mira, pero no se archiva: el repositorio ya pesa cerca de 1 GB.
+- Las fotos de antes y después sirven para comprobar el trabajo y no se guardan: ni en git ni en `docs/`. Hazlas en una carpeta temporal. En la ficha escribe qué se ha mirado y qué se ha visto. Las fichas antiguas nombran fotos que ya no están.
+- La única imagen de `docs/` es el mapa de avance, `docs/fidelidad/ciudad.png`.
 - Una ficha corta por casilla: qué se ha hecho, qué es estimado y qué queda pendiente.
 - El coste de dibujo se mide solo si hay sospecha de que algo va lento.
 

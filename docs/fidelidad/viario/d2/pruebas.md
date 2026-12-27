@@ -1,6 +1,6 @@
 # D2 · Pruebas
 
-[Ficha por casilla](README.md) · [Comparador](comparar.html) · [Estudio previo](estudio.md)
+[Ficha por casilla](README.md) · Comparador · [Estudio previo](estudio.md)
 
 La base de comparación es el commit `406d4a3`, anterior a D2. Las cifras salen del motor del juego con mandos automáticos. No se ha probado en un teléfono físico.
 

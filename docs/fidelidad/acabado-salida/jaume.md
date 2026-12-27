@@ -2,17 +2,6 @@
 
 Quince tramos de unos 280 m, de Z −1117 a 2990, seguidos y sin solapes. El «antes» es la versión anterior con el acabado puesto (`cf5a4a10`). Las vistas están en `scripts/acabado/vistas-estacio.mjs` (`ja-*`).
 
-| Antes | Después |
-|---|---|
-| ![Z −260](jaume-nord-antes.jpg) | ![Z −260](jaume-nord-despues.jpg) |
-| ![Z 440](jaume-mig-antes.jpg) | ![Z 440](jaume-mig-despues.jpg) |
-| ![Z 1280](jaume-pins-antes.jpg) | ![Z 1280](jaume-pins-despues.jpg) |
-| ![Z 1560, hotel y Serviverd](jaume-serviverd-antes.jpg) | ![Z 1560, hotel y Serviverd](jaume-serviverd-despues.jpg) |
-| ![Rogesmar](jaume-rogesmar-antes.jpg) | ![Rogesmar](jaume-rogesmar-despues.jpg) |
-| ![Camping Gran Avenida](jaume-gran-antes.jpg) | ![Camping Gran Avenida](jaume-gran-despues.jpg) |
-| ![Los locales de Salines de Santa Pola](jaume-salines-antes.jpg) | ![Los locales de Salines de Santa Pola](jaume-salines-despues.jpg) |
-| ![Z 2540, de noche](jaume-nit-antes.jpg) | ![Z 2540, de noche](jaume-nit-despues.jpg) |
-
 ## Hecho
 
 - **Fachadas** en volumen a los dos lados, hasta donde se ven desde la calzada.

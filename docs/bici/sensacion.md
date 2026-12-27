@@ -2,10 +2,6 @@
 
 Valores elegidos y dónde se cambian. La física está en `src/bici.js`, la vista y la cámara en `src/bikeView.js` (`gaze`) y el sonido en `src/bikeUI.js` (`rolling`).
 
-![Curva a la izquierda en Sant Tomàs, con el acabado nuevo](sensacion-curva.jpg)
-
-<img src="sensacion-movil.jpg" alt="La misma curva en el móvil, en primera persona" width="260">
-
 ## Qué se nota
 
 | | Qué hace | Valor |

@@ -1,6 +1,6 @@
 # D3 · Pruebas
 
-[Ficha por casilla](README.md) · [Comparador](comparar.html) · [Fuentes y método](fuentes.md)
+[Ficha por casilla](README.md) · Comparador · [Fuentes y método](fuentes.md)
 
 La base de comparación es el commit `3b5e95b`, anterior a los accesos de B4 y a D3. Las cifras salen del motor del juego con mandos automáticos. No se ha probado en un teléfono físico.
 

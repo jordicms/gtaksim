@@ -12,17 +12,6 @@ Fachadas en volumen, materiales, suelo, rótulos y luz de noche alrededor de los
 | `fabrica` | Fábrica de Lacus y Jobelsa, en la N-340 |
 | `cementeri` | Cementerio y tanatorio |
 
-| Antes | Después |
-|---|---|
-| ![Colegio de Santa Àgueda](publicos-escola-este-antes.jpg) | ![Colegio de Santa Àgueda](publicos-escola-este-despues.jpg) |
-| ![El colegio, de noche](publicos-noche-escola-antes.jpg) | ![El colegio, de noche](publicos-noche-escola-despues.jpg) |
-| ![Pabellón municipal](publicos-pavello-oest-antes.jpg) | ![Pabellón municipal](publicos-pavello-oest-despues.jpg) |
-| ![Nave de Fobesa](publicos-fobesa-antes.jpg) | ![Nave de Fobesa](publicos-fobesa-despues.jpg) |
-| ![Galileo con Isaac Peral](publicos-galileo-est-antes.jpg) | ![Galileo con Isaac Peral](publicos-galileo-est-despues.jpg) |
-| ![Naves de Isaac Peral](publicos-peral-turquesa-antes.jpg) | ![Naves de Isaac Peral](publicos-peral-turquesa-despues.jpg) |
-| ![Carrer Argentina](publicos-convent-antes.jpg) | ![Carrer Argentina](publicos-convent-despues.jpg) |
-| ![Fábrica de Lacus](publicos-fabrica-antes.jpg) | ![Fábrica de Lacus](publicos-fabrica-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-publicos.json`.
 
 ## Hecho

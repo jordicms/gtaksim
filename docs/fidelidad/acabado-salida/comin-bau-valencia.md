@@ -2,17 +2,6 @@
 
 Las calles entre la avenida de Barcelona y el paseo. Son siete tramos. El «antes» es `a199531c` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Jorge Comín](comin-mig-antes.jpg) | ![Jorge Comín](comin-mig-despues.jpg) |
-| ![Jorge Comín, cerca del paseo](comin-mar-antes.jpg) | ![Jorge Comín, cerca del paseo](comin-mar-despues.jpg) |
-| ![Mas de Sirera](sirera-antes.jpg) | ![Mas de Sirera](sirera-despues.jpg) |
-| ![Mas de Sirera, desde Jaume I](sirera-boca-antes.jpg) | ![Mas de Sirera, desde Jaume I](sirera-boca-despues.jpg) |
-| ![Conde Bau](bau-mig-antes.jpg) | ![Conde Bau](bau-mig-despues.jpg) |
-| ![Conde Bau, hacia Baladres](bau-baix-antes.jpg) | ![Conde Bau, hacia Baladres](bau-baix-despues.jpg) |
-| ![Conde Bau, al atardecer](bau-tarde-antes.jpg) | ![Conde Bau, al atardecer](bau-tarde-despues.jpg) |
-| ![València](valencia-antes.jpg) | ![València](valencia-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-voramar.mjs`.
 
 ## Hecho

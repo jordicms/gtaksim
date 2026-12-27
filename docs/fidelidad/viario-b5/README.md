@@ -28,9 +28,9 @@ Metros de eje dentro de cada casilla, de [casillas.csv](casillas.csv).
 
 Tabla en [secciones.csv](secciones.csv), vados en [accesos.csv](accesos.csv). Lecturas sobre PNOA (vuelo 2024-07, 0,15 m por píxel, consultado el 2026-12-18) en las tiras de [evidencia/](evidencia/), ±0,5 m. No son medidas de campo.
 
-- **La Corte (169409381)**. Conserva el perfil de A al norte de Z = −180: calzada de 3,19 m y cordón oeste de 2,04 m, interrumpido en los dos pasos y en las bocas de Las Vegas y Europa. **Discrepancia resuelta en el [cierre del bloque B](../viario-cierre-b/README.md)**: la ortofoto muestra unos 6,2 m entre bordillos y el juego tenía 4,7. La primera lectura la atribuyó al bordillo este; el perfil numérico mostró que el desplazado era el **oeste**, 1,5 m más lejos del eje. El tramo lleva ahora ese ensanche de Z = −360 a −180, y A lo continúa hasta la boca de la Torre. [tira](evidencia/tira-corte.jpg)
+- **La Corte (169409381)**. Conserva el perfil de A al norte de Z = −180: calzada de 3,19 m y cordón oeste de 2,04 m, interrumpido en los dos pasos y en las bocas de Las Vegas y Europa. **Discrepancia resuelta en el [cierre del bloque B](../viario-cierre-b/README.md)**: la ortofoto muestra unos 6,2 m entre bordillos y el juego tenía 4,7. La primera lectura la atribuyó al bordillo este; el perfil numérico mostró que el desplazado era el **oeste**, 1,5 m más lejos del eje. El tramo lleva ahora ese ensanche de Z = −360 a −180, y A lo continúa hasta la boca de la Torre. tira
 - **Europa (23995891)** y **Las Vegas (24034795)**. Misma sección que en B3 hasta su encuentro con la Corte.
-- **Ferrandis Salvador (24842276)**. Lectura: cordón en línea al lado de tierra con bordillo a unos −5,5 m, dos carriles, aparcamiento en espiga al lado del mar con bordillo a unos +7 m, y un paso en Z ≈ 280. El módulo existente coloca el bordillo de tierra entre −5,4 y −5,55 m y el del mar entre 6,05 y 7,99 m, con el mismo paso. Coincide dentro del error de lectura. [tira](evidencia/tira-ferrandis.jpg)
+- **Ferrandis Salvador (24842276)**. Lectura: cordón en línea al lado de tierra con bordillo a unos −5,5 m, dos carriles, aparcamiento en espiga al lado del mar con bordillo a unos +7 m, y un paso en Z ≈ 280. El módulo existente coloca el bordillo de tierra entre −5,4 y −5,55 m y el del mar entre 6,05 y 7,99 m, con el mismo paso. Coincide dentro del error de lectura. tira
 - **Carril bici**. No se distingue ninguno en la Corte norte ni hay vía ciclista cartografiada en el ámbito. El de Ferrandis Salvador es del módulo existente y no cambia.
 
 ## Accesos desde la Corte y Bernat Artola
@@ -78,7 +78,7 @@ Fallos investigados, sin rebajar comprobaciones:
 
 Mismas 14 cámaras antes y después, en Alta y Eco, a 1,2 m y a las 15:43: [camaras.csv](camaras.csv), [antes/](antes/), [despues/](despues/) y [comparativas/](comparativas/). Vistas de sonda, no recorridos jugados.
 
-Cambios visibles: [la Corte sur](comparativas/corte-sur.jpg), [la Corte norte](comparativas/corte-norte.jpg), [final de Europa](comparativas/europa-fin.jpg), [final de Las Vegas](comparativas/vegas-fin.jpg). Las vistas de paseo, tarima y Ferrandis Salvador no deben cambiar.
+Cambios visibles: la Corte sur, la Corte norte, final de Europa, final de Las Vegas. Las vistas de paseo, tarima y Ferrandis Salvador no deben cambiar.
 
 ## Fuentes
 

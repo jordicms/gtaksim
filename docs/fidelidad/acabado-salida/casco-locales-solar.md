@@ -2,16 +2,6 @@
 
 El «antes» es la versión anterior con el acabado puesto (`bf0255a9`).
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Lavamac | ![](casc-lavamac-antes.jpg) | ![](casc-lavamac-despues.jpg) |
-| Asador Plaça | ![](casc-asador-antes.jpg) | ![](casc-asador-despues.jpg) |
-| Hotel Eco Avenida | ![](casc-eco-antes.jpg) | ![](casc-eco-despues.jpg) |
-| ACM Nails | ![](casc-acm-antes.jpg) | ![](casc-acm-despues.jpg) |
-| Teatre Municipal, por Bayer | ![](casc-teatre-antes.jpg) | ![](casc-teatre-despues.jpg) |
-| La Cabaña | ![](casc-cabana-antes.jpg) | ![](casc-cabana-despues.jpg) |
-| Solar 15220 | ![](casc-solar-antes.jpg) | ![](casc-solar-despues.jpg) |
-
 ## Hecho
 
 - **Rótulos:** Lavamac, Asador Plaça, Hotel Eco Avenida y ACM Nails llevan el rótulo y el bajo nuevos. Lavamac tiene lavadoras dentro, y la casa rosa del hotel conserva sus balcones de obra.

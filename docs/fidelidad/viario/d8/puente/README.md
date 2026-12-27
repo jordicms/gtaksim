@@ -1,6 +1,6 @@
 # Puente de Seixa sobre la vía
 
-[Antes y después](comparar.html) · [Ficha de D8](../README.md)
+Antes y después · [Ficha de D8](../README.md)
 
 El Camí de Seixa a la Pastora cruza la vía por un puente de 44 m, en (−1554, 1224), casilla `−9,6`. Antes la cruzaba a nivel.
 

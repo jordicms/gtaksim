@@ -1,6 +1,6 @@
 # Castelló y la entrada al Camp de Farja
 
-[Informe de D1](README.md) · [Pruebas](pruebas.md) · [Vista general de la calle](comparar.html#camp-farja)
+[Informe de D1](README.md) · [Pruebas](pruebas.md) · Vista general de la calle
 
 ## Observación y ajuste
 
@@ -16,10 +16,10 @@ Se usaron [dos posiciones suplementarias](cruce/camaras.json) cercanas a los emp
 
 | Cámara | Calidad | Base 5d29e3a | Ensayo 22367e1 | D1 02aa7ef |
 |---|---|---|---|---|
-| Mirando a la plaza | Alta | [Abrir](cruce/base-Alta-plaza-cruce.webp) | [Abrir](cruce/ensayo-Alta-plaza-cruce.webp) | [Abrir](cruce/final-Alta-plaza-cruce.webp) |
-| Mirando a la plaza | Eco | [Abrir](cruce/base-Eco-plaza-cruce.webp) | [Abrir](cruce/ensayo-Eco-plaza-cruce.webp) | [Abrir](cruce/final-Eco-plaza-cruce.webp) |
-| Mirando a Castelló | Alta | [Abrir](cruce/base-Alta-estadi-curva.webp) | [Abrir](cruce/ensayo-Alta-estadi-curva.webp) | [Abrir](cruce/final-Alta-estadi-curva.webp) |
-| Mirando a Castelló | Eco | [Abrir](cruce/base-Eco-estadi-curva.webp) | [Abrir](cruce/ensayo-Eco-estadi-curva.webp) | [Abrir](cruce/final-Eco-estadi-curva.webp) |
+| Mirando a la plaza | Alta | Abrir | Abrir | Abrir |
+| Mirando a la plaza | Eco | Abrir | Abrir | Abrir |
+| Mirando a Castelló | Alta | Abrir | Abrir | Abrir |
+| Mirando a Castelló | Eco | Abrir | Abrir | Abrir |
 
 [Poses y control del ensayo](cruce/ensayo.json) · [Poses y control final](cruce/final.json)
 

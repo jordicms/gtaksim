@@ -1,6 +1,6 @@
 # Pasarela a pie sobre la N-340
 
-[Antes y después](comparar.html) · [Ficha de E5](../README.md)
+Antes y después · [Ficha de E5](../README.md)
 
 La senda que cruza la N-340 en (−1158, 1479), casilla `−7,8`, lo hace por una pasarela con una escalera a cada lado. Antes cruzaba la calzada a nivel.
 

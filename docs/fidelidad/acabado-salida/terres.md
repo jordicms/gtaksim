@@ -2,17 +2,6 @@
 
 Las Vegas, Europa, Amèrica, Àfrica, Oceania, Ramon Martí, Ibáñez García, Asín Osés y Tirant. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Las Vegas](terres-vegas-antes.jpg) | ![Las Vegas](terres-vegas-despues.jpg) |
-| ![Europa](terres-europa-antes.jpg) | ![Europa](terres-europa-despues.jpg) |
-| ![Amèrica](terres-america-antes.jpg) | ![Amèrica](terres-america-despues.jpg) |
-| ![Àfrica](terres-africa-antes.jpg) | ![Àfrica](terres-africa-despues.jpg) |
-| ![Oceania](terres-oceania-antes.jpg) | ![Oceania](terres-oceania-despues.jpg) |
-| ![Ramon Martí](terres-marti-antes.jpg) | ![Ramon Martí](terres-marti-despues.jpg) |
-| ![Tirant lo Blanc](terres-tirant-antes.jpg) | ![Tirant lo Blanc](terres-tirant-despues.jpg) |
-| ![Oceania, de noche](terres-noche-antes.jpg) | ![Oceania, de noche](terres-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-entremig.mjs`.
 
 ## Hecho

@@ -1,6 +1,6 @@
 # Fuentes de B3.4 · -2,-2
 
-[Ficha de la casilla](b34.md) · [Comparador](comparar.html) · [Método](README.md)
+[Ficha de la casilla](b34.md) · Comparador · [Método](README.md)
 
 ## Planta y alturas
 
@@ -8,7 +8,7 @@ Intersección con el cuadrado de 180 m incluyendo sus bordes. Hay 192 partes edi
 
 [Ortofoto del entorno](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=40.049058644,0.066206828,40.053705786,0.072253585&WIDTH=3225&HEIGHT=3225&FORMAT=image/jpeg) · PNOA MA del IGN, CC BY 4.0 scne.es. Se comparó con el vuelo de julio de 2024 a 15 cm del [expediente de viario](../../viario-b3/README.md). El mosaico en línea puede cambiar. Tiras conservadas en el proyecto
 
-[america](../../viario-b3/evidencia/tira-america.jpg) · [america-giro](../../viario-b3/evidencia/tira-america-giro.jpg) · [europa](../../viario-b3/evidencia/tira-europa.jpg) · [europa-ramal](../../viario-b3/evidencia/tira-europa-ramal.jpg) · [vegas](../../viario-b3/evidencia/tira-vegas.jpg) · [africa](../../viario-b3/evidencia/tira-africa.jpg) · [escoin](../../viario-b3/evidencia/tira-escoin.jpg) · [escoin-norte](../../viario-b3/evidencia/tira-escoin-norte.jpg) · [escoin-ramal](../../viario-b3/evidencia/tira-escoin-ramal.jpg)
+america · america-giro · europa · europa-ramal · vegas · africa · escoin · escoin-norte · escoin-ramal
 
 ## Vistas de calle
 

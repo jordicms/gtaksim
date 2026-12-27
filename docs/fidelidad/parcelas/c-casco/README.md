@@ -1,25 +1,25 @@
 # Benicàssim a pie de calle · C, casco y Almadrava
 
-[Comparador](comparar.html) · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
+Comparador · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
 
 Catorce casillas al norte de lo ya hecho: X de −6 a 0, Z −3 y −4. Doce tienen edificios.
 
 | Casilla | Ficha | Empieza por | Parejas |
 |---|---|---|---:|
-| −6,−3 | [Pérez Bayer, Santa Àgueda y Sant Tomàs](c63.md) | [Pérez Bayer, acera par](comparar.html#63-bayer-pares) | 8 |
-| −5,−3 | [Pérez Bayer junto al Clot y adosados de Violant](c53.md) | [Adosados de Violant desde el 56](comparar.html#53-violant-56) | 7 |
-| −4,−3 | [Carta Pobla y Violant](c43.md) | [Carta Pobla 14](comparar.html#43-pobla-14) | 7 |
-| −3,−3 | [Jaume I, Font Pollosa y Violant](c33.md) | [Font Pollosa 1](comparar.html#33-pollosa-1) | 6 |
-| −2,−3 | [Les Agulles, l’Ullat Salat y Violant](c23.md) | [Les Agulles 5](comparar.html#23-agulles-5) | 6 |
-| −1,−3 | [Bernat Artola 13 a 22 y la Corte](c13.md) | [El paseo ante la torre del 18](comparar.html#13-artola-18) | 7 |
-| −6,−4 | [Sant Antoni, Moscatell y Santa Rita](c64.md) | [Sant Antoni 16](comparar.html#64-antoni-16) | 8 |
-| −5,−4 | [L’Albereda, Barcelona y Carta Pobla](c54.md) | [L’Albereda 1](comparar.html#54-albereda-1) | 6 |
-| −4,−4 | [Albocàsser, la Balma y Carles Sarthou](c44.md) | [Albocàsser 10 a 18](comparar.html#44-albocasser-12) | 6 |
-| −3,−4 | [Carles Sarthou y Jaume I](c34.md) | [Carles Sarthou 2, el mas de piedra](comparar.html#34-sarthou-2) | 6 |
-| −2,−4 | [Les Agulles 14](c24.md) | [Les Agulles 14](comparar.html#24-agulles-14) | 1 |
-| −1,−4 | [Bernat Artola 2 a 12 y la Corte](c14.md) | [Artola 4, la casa del torreón](comparar.html#14-artola-4) | 7 |
-| 0,−3 | Sin edificios: arena y mar. No se añade nada. | [Orilla](comparar.html#03-orilla) | vista |
-| 0,−4 | Sin edificios: arena y mar. No se añade nada. | [Orilla](comparar.html#04-orilla) | vista |
+| −6,−3 | [Pérez Bayer, Santa Àgueda y Sant Tomàs](c63.md) | Pérez Bayer, acera par | 8 |
+| −5,−3 | [Pérez Bayer junto al Clot y adosados de Violant](c53.md) | Adosados de Violant desde el 56 | 7 |
+| −4,−3 | [Carta Pobla y Violant](c43.md) | Carta Pobla 14 | 7 |
+| −3,−3 | [Jaume I, Font Pollosa y Violant](c33.md) | Font Pollosa 1 | 6 |
+| −2,−3 | [Les Agulles, l’Ullat Salat y Violant](c23.md) | Les Agulles 5 | 6 |
+| −1,−3 | [Bernat Artola 13 a 22 y la Corte](c13.md) | El paseo ante la torre del 18 | 7 |
+| −6,−4 | [Sant Antoni, Moscatell y Santa Rita](c64.md) | Sant Antoni 16 | 8 |
+| −5,−4 | [L’Albereda, Barcelona y Carta Pobla](c54.md) | L’Albereda 1 | 6 |
+| −4,−4 | [Albocàsser, la Balma y Carles Sarthou](c44.md) | Albocàsser 10 a 18 | 6 |
+| −3,−4 | [Carles Sarthou y Jaume I](c34.md) | Carles Sarthou 2, el mas de piedra | 6 |
+| −2,−4 | [Les Agulles 14](c24.md) | Les Agulles 14 | 1 |
+| −1,−4 | [Bernat Artola 2 a 12 y la Corte](c14.md) | Artola 4, la casa del torreón | 7 |
+| 0,−3 | Sin edificios: arena y mar. No se añade nada. | Orilla | vista |
+| 0,−4 | Sin edificios: arena y mar. No se añade nada. | Orilla | vista |
 
 ## Cómo se ha hecho
 

@@ -1,6 +1,6 @@
 # Viario D4 · De Ferrocarril al mar por Joanot Martorell
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 D4 cierra la fila Z 540 a 720 entre [D3](../d3/README.md) y [D5](../d5/README.md). Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

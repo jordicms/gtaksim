@@ -35,9 +35,3 @@ El tiempo se ha medido alternando con y sin locales, con el ordenador ocupado po
 
 Izquierda, antes; derecha, con el acabado.
 
-| | |
-|---|---|
-| ![Centro Óptico](locales-optica.jpg) Centro Óptico | ![El Sol](locales-sombreros.jpg) El Sol |
-| ![Mone & Co](locales-horno.jpg) Mone & Co | ![Isabel](locales-fruteria.jpg) Frutería Isabel |
-| ![Montesol](locales-montesol.jpg) Montesol | ![La Manduca](locales-restaurante-noche.jpg) La Manduca, 21:30 |
-| ![Farmacia](locales-farmacia-noche.jpg) Farmacia, 21:30 | ![OpticAudio](locales-cerrado-noche.jpg) OpticAudio cerrada, 23:20 |

@@ -1,6 +1,6 @@
 # Montemolino
 
-[Comparador](comparar.html) · [Calles](../../viario/g1/README.md)
+Comparador · [Calles](../../viario/g1/README.md)
 
 Ocho casillas de 180 m: X −11 y −10, Z de 0 a 3.
 

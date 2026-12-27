@@ -78,10 +78,10 @@ Cada pareja de PNG usa la misma cámara en un pase geométrico de CPU de 1024 ×
 
 | Zona | Geometría original | Geometría optimizada | Píxeles distintos de 573 440 | WebGL de referencia |
 | --- | --- | --- | ---: | --- |
-| Sant Tomàs | [Antes](geo-antes-centro.png) | [Después](geo-despues-centro.png) | 224 | [Chrome](antes-centro.jpg) |
-| Torreón | [Antes](geo-antes-torreon.png) | [Después](geo-despues-torreon.png) | 0 | [Chrome](antes-torreon.jpg) |
-| Gran Avinguda | [Antes](geo-antes-gran-avinguda-217.png) | [Después](geo-despues-gran-avinguda-217.png) | 23 | [Chrome](antes-gran-avinguda-217.jpg) |
-| Voramar | [Antes](geo-antes-voramar.png) | [Después](geo-despues-voramar.png) | 0 | [Chrome](antes-voramar.jpg) |
+| Sant Tomàs | Antes | Después | 224 | Chrome |
+| Torreón | Antes | Después | 0 | Chrome |
+| Gran Avinguda | Antes | Después | 23 | Chrome |
+| Voramar | Antes | Después | 0 | Chrome |
 
 ## Verificación y límites de la entrega
 

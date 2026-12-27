@@ -2,18 +2,6 @@
 
 Toda la calle, de Z 11 a Z −520. Solo se ve con `?acabado`; sin él el juego no cambia. Alturas, choques y sitios son los de siempre. «Antes» es la prueba de acabado tal como estaba al empezar.
 
-| | Antes | Nuevo |
-|---|---|---|
-| Entrada norte | ![](suelo-norte-antes.jpg) | ![](suelo-norte-nuevo.jpg) |
-| Banco, tapa y sumidero | ![](suelo-banco-antes.jpg) | ![](suelo-banco-nuevo.jpg) |
-| Alcorque y círculo | ![](suelo-alcorque-antes.jpg) | ![](suelo-alcorque-nuevo.jpg) |
-| Calzada y bordillo | ![](suelo-calzada-antes.jpg) | ![](suelo-calzada-nuevo.jpg) |
-| CaixaBank | ![](suelo-caixa-antes.jpg) | ![](suelo-caixa-nuevo.jpg) |
-| Tramo sur | ![](suelo-sur-antes.jpg) | ![](suelo-sur-nuevo.jpg) |
-| Cruce sur | ![](suelo-cruce-antes.jpg) | ![](suelo-cruce-nuevo.jpg) |
-| Cruce sur, sin los trozos claros | ![](suelo-rigolas-antes.jpg) | ![](suelo-rigolas-despues.jpg) |
-| Solar de la rotonda | ![](suelo-solar-antes.jpg) | ![](suelo-solar-nuevo.jpg) |
-
 ## Hecho
 
 - **Acera:** losas de 40 cm con junta y relieve, bandas y círculos de adoquín, suciedad junto a casas, bancos y terrazas, alguna losa rota o repuesta. Llega hasta las fachadas, donde antes asomaba arena.

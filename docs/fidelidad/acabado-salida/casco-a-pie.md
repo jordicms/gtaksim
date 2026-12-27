@@ -2,17 +2,6 @@
 
 El «antes» es la versión anterior con el acabado puesto (`ed0bdb06`).
 
-| Lugar | Antes | Después |
-|---|---|---|
-| N-340 junto al hospital | ![](peu-n340-antes.jpg) | ![](peu-n340-despues.jpg) |
-| Paso de Miquel Peris | ![](peu-peris-antes.jpg) | ![](peu-peris-despues.jpg) |
-| Metge Segarra | ![](peu-metge-antes.jpg) | ![](peu-metge-despues.jpg) |
-| Secretari Chornet | ![](peu-chornet-antes.jpg) | ![](peu-chornet-despues.jpg) |
-| Passatge del Sagrat Cor | ![](peu-sagrat-antes.jpg) | ![](peu-sagrat-despues.jpg) |
-| Plaça de l'Estació | ![](peu-estacio-antes.jpg) | ![](peu-estacio-despues.jpg) |
-| Avinguda de Castelló | ![](peu-castello-antes.jpg) | ![](peu-castello-despues.jpg) |
-| Sant Tomàs | ![](peu-tomas-antes.jpg) | ![](peu-tomas-despues.jpg) |
-
 ## Hecho
 
 - **Recorrido:** fotos cada 25 m por las calles del casco, comparadas con la ortofoto del PNOA donde algo no cuadraba.

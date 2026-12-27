@@ -2,17 +2,6 @@
 
 La Corte entera (1.130 m), Carles Sarthou de la avenida de Barcelona a la Font Pollosa (430 m), el Clot (340 m) y els Romerets (850 m), en once tramos. El «antes» es `cf5a4a10` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![La Corte, en Almadrava](lacorte-almadrava-antes.jpg) | ![La Corte, en Almadrava](lacorte-almadrava-despues.jpg) |
-| ![La Corte, en Las Vegas](lacorte-vegas-antes.jpg) | ![La Corte, en Las Vegas](lacorte-vegas-despues.jpg) |
-| ![La Corte, al sur de la plaza](lacorte-sud-antes.jpg) | ![La Corte, al sur de la plaza](lacorte-sud-despues.jpg) |
-| ![Sarthou y el Ochentaynueve](sarthou-barcelona-antes.jpg) | ![Sarthou y el Ochentaynueve](sarthou-barcelona-despues.jpg) |
-| ![Sarthou, en la Parreta](sarthou-parreta-antes.jpg) | ![Sarthou, en la Parreta](sarthou-parreta-despues.jpg) |
-| ![El Clot, en Alacant](clot-alacant-antes.jpg) | ![El Clot, en Alacant](clot-alacant-despues.jpg) |
-| ![Els Romerets](romerets-llarg-antes.jpg) | ![Els Romerets](romerets-llarg-despues.jpg) |
-| ![La Corte, de noche](lacorte-noche-antes.jpg) | ![La Corte, de noche](lacorte-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-corte.mjs`.
 
 ## Hecho

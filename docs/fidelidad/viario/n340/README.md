@@ -1,6 +1,6 @@
 # Viario N-340 · Enlace de Heliòpolis, tronco y rotondas
 
-[Antes y después](comparar.html) · [Código del lote](../../../../src/viario/n340) · [Piezas de carretera](../../../../src/viario/carretera)
+Antes y después · [Código del lote](../../../../src/viario/n340) · [Piezas de carretera](../../../../src/viario/carretera)
 
 El lote lleva la N-340 fuera de los lotes D y E: de Z −2714 a 271 y de Z 1682 a 4915. Incluye el enlace de Heliòpolis, las rotondas de Heliòpolis y de la Paella, la carretera de Castelló entre ambas y los ramales menores. El enlace central (D1) no cambia: ya tenía marcas, defensas y taludes propios, y las piezas nuevas no lo mejoraban.
 

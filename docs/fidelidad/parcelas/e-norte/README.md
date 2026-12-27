@@ -1,6 +1,6 @@
 # Benicàssim a pie de calle · E, norte
 
-[Comparador](comparar.html) · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
+Comparador · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
 
 Nueve casillas: X de −9 a −1 en Z 7. Cuatro concentran los edificios.
 
@@ -11,10 +11,10 @@ Nueve casillas: X de −9 a −1 en Z 7. Cuatro concentran los edificios.
 | −3,7 | [Gran Avinguda, el Cid, Felip II y José Tárrega](c37.md) | 7 |
 | −4,7 | [Matilde Salvador, Xarq Al-Andalus y Jordi de Sant Jordi](c47.md) | 8 |
 | −6,7 | [Gimeno Tomás](c67.md) | 3 |
-| −5,7 | Sin edificios: campo. No se añade nada. | [vista](comparar.html#57-campo) |
-| −7,7 | Sin edificios: campo. No se añade nada. | [vista](comparar.html#77-campo) |
-| −8,7 | Sin edificios: campo. No se añade nada. | [vista](comparar.html#87-campo) |
-| −9,7 | Sin edificios: campo. No se añade nada. | [vista](comparar.html#97-campo) |
+| −5,7 | Sin edificios: campo. No se añade nada. | vista |
+| −7,7 | Sin edificios: campo. No se añade nada. | vista |
+| −8,7 | Sin edificios: campo. No se añade nada. | vista |
+| −9,7 | Sin edificios: campo. No se añade nada. | vista |
 
 **La calle de las imágenes es la anterior al viario nuevo de E.** Los cierres sí se han medido con las calles nuevas (`bec91ac2`), en una copia aparte. Por eso en alguna imagen sobra sitio entre la acera y la tapia.
 

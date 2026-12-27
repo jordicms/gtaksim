@@ -1,6 +1,6 @@
 # Comprobación de parcelas · A y B3
 
-[Guía de la ronda](README.md) · [Sin pistas](comparar.html#prueba) · [Selección de vistas](comparar.html#a1-enlacecreus/breve) · [Accesos y avisos para viario](viario.md)
+[Guía de la ronda](README.md) · Sin pistas · Selección de vistas · [Accesos y avisos para viario](viario.md)
 
 Base local `5d29e3a`. El [cierre selectivo de A](a.md) quedó separado en `4b6507e`. La versión jugable de A y B3 empleada en las comparaciones es `7257222`. Los controles se ejecutan desde la raíz de esta copia con las dependencias de la versión integrada.
 
@@ -16,7 +16,7 @@ La cámara del comparador se coloca directamente para repetir el encuadre. Los r
 | [B3.4](b34.md) | 26 | 2 956,94 | 19 596 | 56 |
 | **B3** | **77** | **10 185,56** | **67 362** | **209** |
 
-- **Puertas y jardines.** Se prueba el acercamiento peatonal y se comprueba que las 208 puertas cerradas detienen el movimiento. La [entrada del patio de Las Vegas](comparar.html#34-courtgate) permanece abierta. Se distinguen las 15 pendientes de sótano y el espacio disponible para maniobrar delante de las hojas. Hay [tres aproximaciones perpendiculares comprometidas por coches en Jaume I](b33.md#tres-aparcamientos-que-revisar-con-viario).
+- **Puertas y jardines.** Se prueba el acercamiento peatonal y se comprueba que las 208 puertas cerradas detienen el movimiento. La entrada del patio de Las Vegas permanece abierta. Se distinguen las 15 pendientes de sótano y el espacio disponible para maniobrar delante de las hojas. Hay [tres aproximaciones perpendiculares comprometidas por coches en Jaume I](b33.md#tres-aparcamientos-que-revisar-con-viario).
 - **Remates.** Se ensayan pequeños rodeos en U en 59 extremos que no coinciden con otro cierre medido ni con una boca abierta ni con el borde de B3. Se puede rodear la red de tenis en dos puntos, los setos interiores de los conjuntos de Las Vegas en cinco y los finales de los pasajes de garajes de Martí en cuatro. La prueba cubre ese entorno inmediato. No equivale a explorar todas las trayectorias posibles del mapa.
 - **Aceras.** La comprobación de viario da 2 081 m transitables, siete puntos ocupados, siete pasos libres y 19 aceras continuas en el límite. Se amplió a 27 564 secciones, incluidas las bandas estrechas. Persisten los mismos cuatro intervalos de Pérez Bayer. En la unión de Jaume I con A, la prueba de viario indica una interrupción. Se [pasó andando en ambos sentidos por detrás de la farola](viario.md#paso-junto-a-la-farola-de-jaume-i). [Posiciones, anchos y límites de la comprobación](viario.md#diferencias-de-planta-y-recorrido-a-pie).
 - **Comercios.** El recorrido de viario llega a [los siete locales de B3](b31.md#las-siete-llegadas-comerciales-de-b3), con ruta máxima de 1 062,67 m. La comprobación de accesos de A y su junta con B3 cubre 180 aproximaciones y 18 idas y vueltas seleccionadas, entre ellas las entradas de Consum y la Estació. Los siete locales están incluidos en el ámbito de las dos comprobaciones.
@@ -32,9 +32,9 @@ Para comprobar también lo que queda entre el final de una prueba y el principio
 
 | Dónde | Idas y vueltas | Metros | Puntos que se comprueban |
 |---|---:|---:|---|
-| B3.1 y paso a B3.2 | 6 | 681,06 | [Pérez Bayer hasta Estafeta](comparar.html#31-rebost), [parra del Clot](comparar.html#31-parra), giro del campo y las dos aproximaciones a la escuela desde [Borriana](comparar.html#31-borriana) y [Asín Osés](comparar.html#32-esc). |
-| B3.2 y B3.3 | 8 | 180,10 | Los dos lados al llegar a Oceania por [Alacant](comparar.html#33-setos), [Borriana](comparar.html#32-co4), [Asín Osés](comparar.html#32-co2) y [Martí](comparar.html#33-co6). Los ocho trayectos cruzan X = −540. |
-| B3.3 y B3.4 | 6 | 113,81 | Los dos lados de [Amèrica](comparar.html#34-americac), [Europa](comparar.html#34-casa8) y [Las Vegas](comparar.html#34-cortec) en las bocas de Àfrica. |
+| B3.1 y paso a B3.2 | 6 | 681,06 | Pérez Bayer hasta Estafeta, parra del Clot, giro del campo y las dos aproximaciones a la escuela desde Borriana y Asín Osés. |
+| B3.2 y B3.3 | 8 | 180,10 | Los dos lados al llegar a Oceania por Alacant, Borriana, Asín Osés y Martí. Los ocho trayectos cruzan X = −540. |
+| B3.3 y B3.4 | 6 | 113,81 | Los dos lados de Amèrica, Europa y Las Vegas en las bocas de Àfrica. |
 
 En Pérez Bayer se llega al extremo de la casilla por la acera ancha del lado de los edificios. Los coches y el mobiliario impiden seguir siempre por el centro de esa acera. La franja del mercado al otro lado de la calzada conserva los cuatro estrechamientos. En el Clot se recorrió la acera junto a la finca y se comprobó la vista desde el carril junto al mercado. [Cotas y diferencia de orientación del Clot](viario.md#diferencias-de-planta-y-recorrido-a-pie). Las uniones en las bocacalles comprueban que las parcelas no cierran el paso. No todas tienen un paso de peatones pintado.
 
@@ -50,17 +50,17 @@ Se abrió el archivo local `Brisa.html` sin conexión, con la interfaz y la sele
 
 | Probar el punto | Perfil y lienzo del juego | Qué se ve al empezar |
 |---|---|---|
-| [Borriana a pie](../../../../Brisa.html?vista=calle-carrer-de-borriana) | Alta, 1 376 × 774 | [El personaje aparece en la acera, junto a la hoja oscura](llegadas/entrada-borriana.jpg) |
-| [El Clot a pie](../../../../Brisa.html?vista=calle-carrer-del-clot) | Eco, 844 × 390 | [Se ve la torre de servicio desde la malla de la parra](llegadas/entrada-clot.jpg) |
-| [Europa en coche](../../../../Brisa.html?punto=-382.34,-313.57) | Alta, 1 376 × 774 | [El coche apunta al vuelo de vidrio y al seto de las casas](llegadas/entrada-europa.jpg) |
+| [Borriana a pie](../../../../Brisa.html?vista=calle-carrer-de-borriana) | Alta, 1 376 × 774 | El personaje aparece en la acera, junto a la hoja oscura |
+| [El Clot a pie](../../../../Brisa.html?vista=calle-carrer-del-clot) | Eco, 844 × 390 | Se ve la torre de servicio desde la malla de la parra |
+| [Europa en coche](../../../../Brisa.html?punto=-382.34,-313.57) | Alta, 1 376 × 774 | El coche apunta al vuelo de vidrio y al seto de las casas |
 
 En el Clot se simuló la entrada táctil con densidad 2 en Chromium. La captura de pantalla incluye los mandos y mide 1 688 × 780. El espacio de dibujo 3D mide 844 × 390. Estas tres capturas de partida sirven para revisar la llegada y se guardan aparte de las comparativas. No se midieron reinicios, temperatura ni velocidad de dibujo en un dispositivo físico.
 
 ## Comparación visual
 
-Se guardan 321 puntos. Hay 278 a la altura de los ojos, nueve a pie en tercera persona y 34 desde el coche. El mismo punto tiene dos tomas en Alta y dos en Eco. Son 642 parejas y 1 284 imágenes. La posición, orientación, hora, modo, inclinación, campo de visión, resolución y cantidad de sectores cargados se contrastan por pareja antes de exportar. Los enlaces a cada referencia aparecen debajo de la imagen. Se repite la cámara del juego entre el antes y el después. Una referencia de calle puede corresponder a otra posición desde la que se aprecia la misma finca. En [Borriana](comparar.html#31-encoche) se usó una vista oblicua desde el otro lado del mercado porque las tomas de la misma acera son anteriores a las casas. Se comprobó la lectura sin red de las 1 284 imágenes.
+Se guardan 321 puntos. Hay 278 a la altura de los ojos, nueve a pie en tercera persona y 34 desde el coche. El mismo punto tiene dos tomas en Alta y dos en Eco. Son 642 parejas y 1 284 imágenes. La posición, orientación, hora, modo, inclinación, campo de visión, resolución y cantidad de sectores cargados se contrastan por pareja antes de exportar. Los enlaces a cada referencia aparecen debajo de la imagen. Se repite la cámara del juego entre el antes y el después. Una referencia de calle puede corresponder a otra posición desde la que se aprecia la misma finca. En Borriana se usó una vista oblicua desde el otro lado del mercado porque las tomas de la misma acera son anteriores a las casas. Se comprobó la lectura sin red de las 1 284 imágenes.
 
-- **Reconocimiento.** [Sin pistas](comparar.html#prueba) presenta 16 vistas de A y B3 sin indicar la calle. Se probó el visor sin conexión en Chromium con ventanas de 1 376 × 874, 375 × 780, 320 × 620 y 844 × 390. En las cuatro se verificaron las 16 preguntas, su respuesta, la ocultación al avanzar, el selector de calidad y la recarga. También se ensayaron el teclado, los controles táctiles y el separador. Queda por medir el reconocimiento con personas que conozcan las calles.
+- **Reconocimiento.** Sin pistas presenta 16 vistas de A y B3 sin indicar la calle. Se probó el visor sin conexión en Chromium con ventanas de 1 376 × 874, 375 × 780, 320 × 620 y 844 × 390. En las cuatro se verificaron las 16 preguntas, su respuesta, la ocultación al avanzar, el selector de calidad y la recarga. También se ensayaron el teclado, los controles táctiles y el separador. Queda por medir el reconocimiento con personas que conozcan las calles.
 - **[Plano de accesos y pasajes](margenes.html).** Se probaron los siete puntos y los tres botones de posición de cada uno sin conexión en Chromium, en los cuatro tamaños anteriores y a 1 024 × 770. Se verificaron la selección táctil, el teclado, el encuadre del tramo entero, la vuelta a la posición inicial, la recarga y el paso de Pinos al comparador y de vuelta al mismo portón. Los datos se pueden [regenerar y cotejar](viario.md#reproducción). Tanto el plano como las fotografías del comparador quedan fuera del juego.
 - **Enlaces al juego.** Se comprobó la llegada a pie de los 12 destinos distintos enlazados en la guía y las fichas. Para las 34 vistas en coche, la proyección sobre el carril del juego conserva la orientación y difiere como máximo 4,81 mm de la posición de captura. Cada coche se dejó quieto tres segundos a 30 pasos de simulación por segundo. No hubo solapes con coches aparcados, contactos con el tráfico, daños ni desplazamientos de un centímetro o más.
 
@@ -77,9 +77,9 @@ El campo `arrival` de [vistas.js](vistas.js) conserva el punto que recibe el jue
 
 Para una comprobación independiente se repitieron ocho cámaras desde las dos compilaciones en Alta y Eco. Las 32 tomas coincidieron en posición y orientación. El orden de paso importa para el rendimiento. En la revisión rápida de Pérez Bayer 13, tras salir de Tamarindos, quedaron cargados 47 sectores en Alta. En la serie original son 46. La opción `--serie` repite las paradas previas, el orden de las calidades y la separación en grupos de hasta 43 imágenes por perfil.
 
-Se repitió la serie de B3.1 desde ambas copias. Para [la Estació](comparar.html#31-estacio), [Pérez Bayer 13](comparar.html#31-piscina) y [Borriana desde el coche](comparar.html#31-encoche) coincidieron los sectores, las llamadas y los triángulos. Los 12 JPEG obtenidos resultaron idénticos byte a byte a las capturas correspondientes antes de convertirlas a WebP. Es una comprobación en el mismo equipo.
+Se repitió la serie de B3.1 desde ambas copias. Para la Estació, Pérez Bayer 13 y Borriana desde el coche coincidieron los sectores, las llamadas y los triángulos. Los 12 JPEG obtenidos resultaron idénticos byte a byte a las capturas correspondientes antes de convertirlas a WebP. Es una comprobación en el mismo equipo.
 
-Tras el ajuste de [las dos medianeras de Martí](b32.md#accesos-y-viario) se volvieron a tomar las 321 vistas de la entrega en ambas calidades siguiendo todas las series. Las 642 reprodujeron la cámara guardada. Frente a la revisión anterior `8d72bd6` coincidieron los sectores, las llamadas y los triángulos en cada toma. Se conservaron los 628 archivos cuya captura JPEG era idéntica y se actualizaron los 14 restantes. En la [vista desde el coche](comparar.html#32-co3) se puede seguir la línea de las lamas junto a la acera, a la izquierda.
+Tras el ajuste de [las dos medianeras de Martí](b32.md#accesos-y-viario) se volvieron a tomar las 321 vistas de la entrega en ambas calidades siguiendo todas las series. Las 642 reprodujeron la cámara guardada. Frente a la revisión anterior `8d72bd6` coincidieron los sectores, las llamadas y los triángulos en cada toma. Se conservaron los 628 archivos cuya captura JPEG era idéntica y se actualizaron los 14 restantes. En la vista desde el coche se puede seguir la línea de las lamas junto a la acera, a la izquierda.
 
 ### Coste por encuadre
 
@@ -104,8 +104,8 @@ Los 287 puntos de B3 incluyen los dos lados de las calles, las bocacalles y vist
 
 ### Dónde sube más el coste de dibujo
 
-- En Alta, el mayor aumento de llamadas está en [Amèrica, las tres palmeras](comparar.html#34-seto). Son 574 frente a 524 con 48 sectores. En Eco se da en [la esquina de Las Vegas con Àfrica](comparar.html#34-lacurva-eco), 231 frente a 197 con 23 sectores.
-- El mayor incremento de triángulos está en [Europa con Àfrica](comparar.html#33-salida) en Alta, de 2 368 625 a 2 878 566. En Eco está en [la terraza de vidrio de Europa](comparar.html#33-geo-eco), de 1 422 484 a 1 695 217. Son buenas posiciones para contrastar en teléfono porque hay chalés, jardines y torres en una misma vista.
+- En Alta, el mayor aumento de llamadas está en Amèrica, las tres palmeras. Son 574 frente a 524 con 48 sectores. En Eco se da en la esquina de Las Vegas con Àfrica, 231 frente a 197 con 23 sectores.
+- El mayor incremento de triángulos está en Europa con Àfrica en Alta, de 2 368 625 a 2 878 566. En Eco está en la terraza de vidrio de Europa, de 1 422 484 a 1 695 217. Son buenas posiciones para contrastar en teléfono porque hay chalés, jardines y torres en una misma vista.
 
 ## Geometría residente
 

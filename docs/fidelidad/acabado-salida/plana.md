@@ -2,17 +2,6 @@
 
 Con Terramar, Hongria, Carta Pobla, la Balma, Domènec y Albocàsser. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Alacant](plana-alacant-antes.jpg) | ![Alacant](plana-alacant-despues.jpg) |
-| ![Borriana](plana-borriana-antes.jpg) | ![Borriana](plana-borriana-despues.jpg) |
-| ![Girona](plana-girona-antes.jpg) | ![Girona](plana-girona-despues.jpg) |
-| ![Lleida](plana-lleida-antes.jpg) | ![Lleida](plana-lleida-despues.jpg) |
-| ![Terramar](plana-terramar-antes.jpg) | ![Terramar](plana-terramar-despues.jpg) |
-| ![Carta Pobla](plana-pobla-antes.jpg) | ![Carta Pobla](plana-pobla-despues.jpg) |
-| ![Domènec](plana-domenec-antes.jpg) | ![Domènec](plana-domenec-despues.jpg) |
-| ![De noche](plana-noche-antes.jpg) | ![De noche](plana-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-entremig.mjs`.
 
 ## Hecho

@@ -2,15 +2,6 @@
 
 Seis tramos: Ferrocarril en tres trozos, el camino de la explanada de Gimeno Tomás, la calle del centro escolar y el camino de la bolera Kristal. El «antes» es el dibujo de siempre (`?acabado=no`), en esta misma versión.
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Ferrocarril, Z 930 | ![](naus-ferrocarril-650-antes.jpg) | ![](naus-ferrocarril-650-despues.jpg) |
-| Ferrocarril, Z 1240 | ![](naus-ferrocarril-960-antes.jpg) | ![](naus-ferrocarril-960-despues.jpg) |
-| Ferrocarril, Z 1480 | ![](naus-ferrocarril-1200-antes.jpg) | ![](naus-ferrocarril-1200-despues.jpg) |
-| Nave de Gimeno Tomás | ![](naus-gimeno-antes.jpg) | ![](naus-gimeno-despues.jpg) |
-| Centro escolar | ![](naus-centre-escolar-antes.jpg) | ![](naus-centre-escolar-despues.jpg) |
-| Bolera Kristal | ![](naus-kristal-antes.jpg) | ![](naus-kristal-despues.jpg) |
-
 ## Hecho
 
 - **Fachadas:** 260 paredes en volumen, con los huecos y colores de su registro.

@@ -2,16 +2,6 @@
 
 El «antes» es la versión anterior con el acabado puesto (`842f0246`).
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Casas en fila junto al ferrocarril | ![](patis-fila-antes.jpg) | ![](patis-fila-despues.jpg) |
-| La misma fila, de frente | ![](patis-front-antes.jpg) | ![](patis-front-despues.jpg) |
-| Casa junto al paseo | ![](patis-paseo-antes.jpg) | ![](patis-paseo-despues.jpg) |
-| Casa baja con celosía | ![](patis-celosia-antes.jpg) | ![](patis-celosia-despues.jpg) |
-| Caseta del campo de deportes | ![](patis-caseta-antes.jpg) | ![](patis-caseta-despues.jpg) |
-| Trasera de dos plantas | ![](patis-trasera-antes.jpg) | ![](patis-trasera-despues.jpg) |
-| Chalet del Farja | ![](patis-farja-antes.jpg) | ![](patis-farja-despues.jpg) |
-
 ## Hecho
 
 - **163 de los 198 edificios** de la lista, con 594 caras en ocho fichas `patis-*`. Se han elegido con rayos desde las calles, los paseos, el tren y el aire a 60 m: solo entran las caras que se ven.

@@ -1,6 +1,6 @@
 # Piscinas pendientes
 
-[Comparador](comparar.html). Antes: `cf5a4a10`. Quedaban de la ronda de laderas y jardines.
+Comparador. Antes: `cf5a4a10`. Quedaban de la ronda de laderas y jardines.
 
 **Hecho**
 - Las 5 que faltaba mover ya están en su sitio: 722, 813, 1463, 933 y 1918.

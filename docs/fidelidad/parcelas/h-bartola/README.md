@@ -1,6 +1,6 @@
 # La Bartola
 
-[Comparador](comparar.html) · [Caminos](../../viario/h4/README.md)
+Comparador · [Caminos](../../viario/h4/README.md)
 
 Ocho casillas de 180 m, X −26 y −25 y Z de 3 a 6. Los edificios están en seis fincas grandes: el monasterio del Desert, las casetas del camino del restaurante, la casa de ejercicios, la masía, La Bartola y el centro con su capilla.
 

@@ -11,19 +11,6 @@ Repaso de los encuentros entre zonas con Z menor de 720: A, B1 a B5, casco, Vil�
 - **Árboles.** 36 copas entraban más de 60 cm en una casa. Ahora la copa se estrecha hasta la pared. Una palmera y un naranjo que nacían dentro de una casa se han movido, y otros dos se han quitado.
 - **Avenida de Castelló.** De cerca se veía una bola verde claro dentro de los 70 árboles. Ahora va en el tono de las hojas.
 
-## Antes y después
-
-| Dónde | Antes | Después |
-|---|---|---|
-| Lidl, desde el aparcamiento | ![](lidl-aparcamiento-antes.jpg) | ![](lidl-aparcamiento-despues.jpg) |
-| Lidl, desde la avenida | ![](lidl-avenida-antes.jpg) | ![](lidl-avenida-despues.jpg) |
-| Ayuntamiento, norte | ![](ajuntament-norte-antes.jpg) | ![](ajuntament-norte-despues.jpg) |
-| Ayuntamiento, oeste | ![](ajuntament-oeste-antes.jpg) | ![](ajuntament-oeste-despues.jpg) |
-| Santo Tomás, medianeras del solar | ![](sant-tomas-antes.jpg) | ![](sant-tomas-despues.jpg) |
-| Casco, medianera (−1021, −190) | ![](casco-medianera-antes.jpg) | ![](casco-medianera-despues.jpg) |
-| Casco, patio (−856, 185) | ![](casco-patio-antes.jpg) | ![](casco-patio-despues.jpg) |
-| Avenida de Castelló | ![](castello-arbol-antes.jpg) | ![](castello-arbol-despues.jpg) |
-
 ## Qué sale de una fuente y qué es estimado
 
 - **De foto de Catastro:** las filas marcadas `F…` en `src/costuras/caras.js` (CP 5989, 6113 y 5318) y las caras sur y este del Lidl (CP 1271).

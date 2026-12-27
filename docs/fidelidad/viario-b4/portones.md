@@ -50,14 +50,14 @@ Respuesta a las tablas de [B4.3 y B4.4](../parcelas/b4/viario-este.md) y de [B4.
 
 | Boca | Antes, paso recto | Qué se ve | Qué se reserva |
 |---|---:|---|---|
-| Tárrega 13 y 15 (BU 18842) | No se llegaba a pie | Acera norte más ancha que en el juego, plaza azul, zona de motos y un tramo amarillo | Dos coches de [town.js](../../../src/town.js). [Vista](accesos/tarrega-portales.jpg) |
-| Tárrega sur, cocheras de BU 18867 al este de X −837 | 0 y 0,051 m en las peores | Bordillo amarillo, placas y bolardos. Ningún coche en la ortofoto | Tres coches de `town.js`. [Vista](accesos/tarrega-sur.jpg) |
-| Querol 46 (BU 18935) | 1,595 de 2,978 m | Bordillo amarillo y cuadrícula en la calzada | Cordón oeste. [Vista](accesos/querol.jpg) |
+| Tárrega 13 y 15 (BU 18842) | No se llegaba a pie | Acera norte más ancha que en el juego, plaza azul, zona de motos y un tramo amarillo | Dos coches de [town.js](../../../src/town.js). Vista |
+| Tárrega sur, cocheras de BU 18867 al este de X −837 | 0 y 0,051 m en las peores | Bordillo amarillo, placas y bolardos. Ningún coche en la ortofoto | Tres coches de `town.js`. Vista |
+| Querol 46 (BU 18935) | 1,595 de 2,978 m | Bordillo amarillo y cuadrícula en la calzada | Cordón oeste. Vista |
 | Querol 52 (CP 5214) | 0 de 2,613 m | Persiana gris con una placa pequeña, sin coches en la foto ni en la ortofoto | Cordón oeste |
-| Jaume I 108, 112, 114 y 23 | 0,863, 2,162, 0 y 1,324 m | Bordillo amarillo o fila pintada que se corta ante el portón | Cordón de cada lado. [Vista](accesos/jaume-112.jpg) |
+| Jaume I 108, 112, 114 y 23 | 0,863, 2,162, 0 y 1,324 m | Bordillo amarillo o fila pintada que se corta ante el portón | Cordón de cada lado. Vista |
 | Torre junto al cauce | 1,125 de 3,6 m | Entrada abierta, sin coches delante | Cordón este |
 | Paso peatonal de Z≈69 | Medio tapado entre Z 66 y 68,8 | Salida del paso 24883923 | Cordón oeste |
-| Gregal 14 y portillo del 12 | 0 | Portones grises | Cordón sur. Recuperan su hoja. [Vista](accesos/gregal.jpg) |
+| Gregal 14 y portillo del 12 | 0 | Portones grises | Cordón sur. Recuperan su hoja. Vista |
 | Gregal 12, portón claro | 1,742 de 2,755 m | Bordillo amarillo | Cordón sur |
 
 En siete bocas se ensayan la entrada y la salida marcha atrás con los cuatro coches, sin contactos. En Jaume I la furgoneta llega a la hoja con un giro de 73 a 75°. En Gregal hay 3,2 m del eje a la tapia y solo gira 39°: con la hoja cerrada no cabe derecha. En Jaume I 114, Gregal 14, el portillo del 12 y el paso se comprueba el paso a pie en toda la luz, porque miden 2 m o menos o son peatonales. En Tárrega se comprueba que los coches ya no están, y a pie con los umbrales.
@@ -74,7 +74,7 @@ En siete bocas se ensayan la entrada y la salida marcha atrás con los cuatro co
 
 ## Pasaje entre Peris y Albéniz
 
-La vía 563917379 no tiene salida y dentro no hay ningún portal, local ni llegada. La foto de noviembre de 2024 muestra una hoja corredera gris, otra peatonal, una placa de vado y un muro al fondo. Se cierra por Peris con [ese portón](../../../src/viario/b4/pasaje.js) y deja de tener tráfico de paso. [Vista](accesos/pasaje.jpg).
+La vía 563917379 no tiene salida y dentro no hay ningún portal, local ni llegada. La foto de noviembre de 2024 muestra una hoja corredera gris, otra peatonal, una placa de vado y un muro al fondo. Se cierra por Peris con [ese portón](../../../src/viario/b4/pasaje.js) y deja de tener tráfico de paso. Vista.
 
 Está estimado: la altura, el dibujo de las barras y el reparto de las dos hojas. En la foto el portón queda 2 o 3 m más adentro. En el juego va en la esquina del bloque violeta. **Pendiente**: no hay vista del extremo de Albéniz, que sigue como estaba.
 

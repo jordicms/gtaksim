@@ -14,3 +14,9 @@ __pycache__/
 /Brisa*.png
 /Paseo.html
 /Litoral.html
+# Las fotos de comprobación se miran y se tiran. Solo se guarda el mapa de avance.
+/docs/**/*.png
+/docs/**/*.jpg
+/docs/**/*.jpeg
+/docs/**/*.webp
+!/docs/fidelidad/ciudad.png

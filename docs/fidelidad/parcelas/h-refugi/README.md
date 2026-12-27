@@ -1,6 +1,6 @@
 # El Refugi
 
-[Comparador](comparar.html) · [Calles](../../viario/h3/README.md)
+Comparador · [Calles](../../viario/h3/README.md)
 
 Trece casillas de 180 m: X de −26 a −24 y Z de 9 a 14. La columna X −27 no tiene edificios.
 

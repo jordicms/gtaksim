@@ -1,6 +1,6 @@
 # Viario C5 · de Bonterra a las Villas por Mas de Sirera y Bisbe Serra
 
-[Comparar en el juego](comparar.html) · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · [Mapa de las 167 casillas](../../alcance.png)
+Comparar en el juego · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · Mapa de las 167 casillas
 
 La referencia anterior corresponde a `19e4e7b`, con las correcciones de C4. La geometría de C5 se guarda en `43aaf46` y `8a41bd8`. Hay 18 ejes con sección propia en C5, unos 1197 m dentro de la selección, 9 pasos, 121 plazas estimadas con 63 coches y 105 elementos colocados. [Secciones](secciones.csv) y [posiciones](mobiliario.csv).
 

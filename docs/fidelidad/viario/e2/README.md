@@ -1,6 +1,6 @@
 # Viario E2 · Gimeno Tomás, les Barraques, Azahar y Astoria
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 E2 cubre Z 1440 a 1620 entre [E1](../e1/README.md), [E3](../e3/README.md) y el mar, y la casilla `−5,7`. Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

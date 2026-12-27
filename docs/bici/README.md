@@ -4,8 +4,6 @@ La visita normal empieza en Carrer Sant Tomàs montado en una bici, en primera p
 
 Mientras carga, la cámara llega desde el mar: [la llegada desde el aire](llegada.md).
 
-![Primera persona girando en Sant Tomàs](sant-tomas.jpg)
-
 ## Controles
 
 | | Teclado | Táctil | Mando |
@@ -92,15 +90,6 @@ Mediana de seis tandas alternas en el mismo sitio (`node scripts/bici-fluidez.mj
 Se midió con otras sesiones usando la máquina. Los tiempos sirven para comparar, no como medida absoluta.
 
 ## Capturas
-
-| | |
-| --- | --- |
-| ![Desde atrás en la Corte](corte.jpg) | ![Torre de Sant Vicent](paseo.jpg) |
-| ![Bajo el puente de la Vía Verde](via-verde.jpg) | ![Sant Tomàs de noche](noche.jpg) |
-
-![Móvil apaisado](apaisado.jpg)
-
-<img src="vertical.jpg" alt="Móvil vertical, girando" width="300">
 
 Se repiten con `node scripts/bici-capturas.mjs escritorio|vertical|apaisado|enlaces <carpeta>`.
 

@@ -2,18 +2,7 @@
 
 La plaza del hotel (Z −1669 a −1775), unida a Pilar Coloma sin salto, y el hotel entero con el acabado nuevo.
 
-| Antes | Después |
-|---|---|
-| ![Frente a la calle](maritim-voramar-hotel-antes.jpg) | ![Frente a la calle](maritim-voramar-hotel-despues.jpg) |
-| ![Galerías a la playa](maritim-voramar-playa-antes.jpg) | ![Galerías a la playa](maritim-voramar-playa-despues.jpg) |
-| ![Rótulo del lado norte](maritim-voramar-rotulo-antes.jpg) | ![Rótulo del lado norte](maritim-voramar-rotulo-despues.jpg) |
-| ![Escalinata y sol de cerámica](maritim-voramar-plaza-antes.jpg) | ![Escalinata y sol de cerámica](maritim-voramar-plaza-despues.jpg) |
-| ![Pinos y terraza](maritim-voramar-pinos-antes.jpg) | ![Pinos y terraza](maritim-voramar-pinos-despues.jpg) |
-| ![Balcones con jardineras](maritim-voramar-balcones-antes.jpg) | ![Balcones con jardineras](maritim-voramar-balcones-despues.jpg) |
-| ![Noche](maritim-voramar-noche-antes.jpg) | ![Noche](maritim-voramar-noche-despues.jpg) |
-| ![Isleta](maritim-voramar-isleta-antes.jpg) | ![Isleta](maritim-voramar-isleta-despues.jpg) |
-
-En las siete primeras el «antes» es la versión anterior con el acabado puesto. Del trabajo anterior en la plaza quedan la [planta](maritim-voramar-planta-despues.jpg), la [unión con Pilar Coloma](maritim-voramar-union-despues.jpg) y la [vuelta](maritim-voramar-vuelta-despues.jpg). Las demás vistas están en `scripts/acabado/vistas-paseo.mjs` (`voramar-*`).
+En las siete primeras el «antes» es la versión anterior con el acabado puesto. Del trabajo anterior en la plaza quedan la planta, la unión con Pilar Coloma y la vuelta. Las demás vistas están en `scripts/acabado/vistas-paseo.mjs` (`voramar-*`).
 
 ## Hecho
 

@@ -1,6 +1,6 @@
 # Viario AP-7 · La autopista en todo el término
 
-[Antes y después](comparar.html) · [Código del lote](../../../../src/viario/ap7) · [Piezas de carretera](../n340/README.md#guía-de-las-piezas)
+Antes y después · [Código del lote](../../../../src/viario/ap7) · [Piezas de carretera](../n340/README.md#guía-de-las-piezas)
 
 Las dos calzadas, de Z −2930 a 4940: 8,7 km y 24 vías del mapa, más los dos puentes que la cruzan sin lote. En el término no hay ningún enlace; la única unión con el resto son los pasos.
 

@@ -13,13 +13,3 @@ En el parque de la Serra de les Santes, la mitad sin hierba es la zona de juegos
 
 La plaza de la Torre Sant Vicent, la zona de juegos del Camp de Farja, el parque del Riu Anna y el jardín con juegos de Jaume I.
 
-| Antes | Después |
-|---|---|
-| ![Asín Osés](parques-asin-oses-antes.jpg) | ![Asín Osés](parques-asin-oses-despues.jpg) |
-| ![Font de la Bartola](parques-font-bartola-antes.jpg) | ![Font de la Bartola](parques-font-bartola-despues.jpg) |
-| ![Ràdio Castelló](parques-radio-castello-antes.jpg) | ![Ràdio Castelló](parques-radio-castello-despues.jpg) |
-| ![Serra de les Santes](parques-santes-antes.jpg) | ![Serra de les Santes](parques-santes-despues.jpg) |
-| ![Jaume I, al sur](parques-jaume-sud-antes.jpg) | ![Jaume I, al sur](parques-jaume-sud-despues.jpg) |
-| ![Avinguda del Ferrocarril](parques-ferrocarril-antes.jpg) | ![Avinguda del Ferrocarril](parques-ferrocarril-despues.jpg) |
-| ![Riu Cérvol](parques-riu-cervol-antes.jpg) | ![Riu Cérvol](parques-riu-cervol-despues.jpg) |
-| ![Costa de les Perdius](parques-perdius-antes.jpg) | ![Costa de les Perdius](parques-perdius-despues.jpg) |

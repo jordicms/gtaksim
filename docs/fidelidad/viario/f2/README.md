@@ -1,6 +1,6 @@
 # Viario F2 · Heliòpolis centro y El Palmerar
 
-[Edificios y vallas](../../parcelas/f-centro/README.md) · [Antes y después](../../parcelas/f-centro/comparar.html#f1-ribalta-norte)
+[Edificios y vallas](../../parcelas/f-centro/README.md) · Antes y después
 
 F2 empieza en Z 2700 y sigue hacia dentro desde el paseo. Llega a X −1104, donde empieza el lote de la N-340, y sigue la Avinguda del Ferrocarril hasta X −1130.
 

@@ -4,17 +4,6 @@ Con el acabado de Sant Tomàs, de la iglesia (X −958) a la plaça de l'Estaci�
 
 El «antes» es la versión anterior con el acabado puesto (`0ff9a3b3`).
 
-| Antes | Después |
-|---|---|
-| ![Desde Sant Tomàs](creus-oest-antes.jpg) | ![Desde Sant Tomàs](creus-oest-despues.jpg) |
-| ![Junto a la iglesia](creus-mig-antes.jpg) | ![Junto a la iglesia](creus-mig-despues.jpg) |
-| ![Casas de enfrente de la iglesia](creus-sud-antes.jpg) | ![Casas de enfrente de la iglesia](creus-sud-despues.jpg) |
-| ![Caliu](creus-caliu-antes.jpg) | ![Caliu](creus-caliu-despues.jpg) |
-| ![De Bayer hacia la plaza](creus-est-antes.jpg) | ![De Bayer hacia la plaza](creus-est-despues.jpg) |
-| ![De vuelta](creus-tornada-antes.jpg) | ![De vuelta](creus-tornada-despues.jpg) |
-| ![Noche, hacia la plaza](creus-noche-antes.jpg) | ![Noche, hacia la plaza](creus-noche-despues.jpg) |
-| ![Noche, junto a la iglesia](creus-noche-2-antes.jpg) | ![Noche, junto a la iglesia](creus-noche-2-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-calles-3.mjs` (`creus-*`).
 
 ## Hecho

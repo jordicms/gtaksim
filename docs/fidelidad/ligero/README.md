@@ -1,6 +1,6 @@
 # Acabado ligero de las urbanizaciones
 
-[Comparador](comparar.html). Antes: `?ligero=no`. Después: esta entrega. Zonas: Heliòpolis, Montornés y La Parreta, El Refugi, La Bartola, Montemolino, Termalisme y las casas de campo del oeste. Sus límites están en `src/acabado/ligero/lugares.js`.
+Comparador. Antes: `?ligero=no`. Después: esta entrega. Zonas: Heliòpolis, Montornés y La Parreta, El Refugi, La Bartola, Montemolino, Termalisme y las casas de campo del oeste. Sus límites están en `src/acabado/ligero/lugares.js`.
 
 ## Hecho
 
@@ -54,47 +54,17 @@ Los 361 de más de 40 m² que seguían sin acabado fuera del casco:
 - Las fachadas nuevas están en `src/parcelasH/resto/`; la lista, en `src/acabado/ligero/sueltos.js`.
 - Alturas y contornos, del Catastro. Los huecos de esas traseras, costados y casas de campo son estimados: siguen el número de viviendas y plantas, no una foto.
 
-| | Antes | Después |
-|---|---|---|
-| Espaldas de la fila del Serradal | ![](vistas/s-serrano-0.jpg) | ![](vistas/s-serrano-1.jpg) |
-| Riu Millars | ![](vistas/s-millars-0.jpg) | ![](vistas/s-millars-1.jpg) |
-| Pintor Ribera, traseras | ![](vistas/s-ribera2-0.jpg) | ![](vistas/s-ribera2-1.jpg) |
-| Casa junto a la carretera, norte | ![](vistas/s-c18-0.jpg) | ![](vistas/s-c18-1.jpg) |
-| Casa de campo del norte | ![](vistas/s-c372-0.jpg) | ![](vistas/s-c372-1.jpg) |
-| Casa de campo del oeste | ![](vistas/s-c792-0.jpg) | ![](vistas/s-c792-1.jpg) |
-| Casa de campo de La Parreta | ![](vistas/s-c952-0.jpg) | ![](vistas/s-c952-1.jpg) |
-| Casa de campo de Vila-roig | ![](vistas/s-c1454-0.jpg) | ![](vistas/s-c1454-1.jpg) |
-
-| Heliòpolis | La Parreta |
-|---|---|
-| ![](vistas/b-heliopolis.jpg) | ![](vistas/b-parreta.jpg) |
-
 **Ventanas de esquina y lamas, en todas las calles con acabado completo**
 - Las ventanas que doblan la esquina ya no quedan tapadas por el canto de la fachada.
 - Las lamas de 491 huecos llevan un fondo oscuro mate: ya no se ve la pared entre ellas ni reflejan el sol en blanco.
 
-| | Antes | Después |
-|---|---|---|
-| Santa Àgueda, esquina | ![](vistas/f-agueda-0.jpg) | ![](vistas/f-agueda-1.jpg) |
-| Matilde | ![](vistas/f-matilde-0.jpg) | ![](vistas/f-matilde-1.jpg) |
-| Corte | ![](vistas/f-corte-0.jpg) | ![](vistas/f-corte-1.jpg) |
-| Ferrandis 94 | ![](vistas/f-ferrandis94-0.jpg) | ![](vistas/f-ferrandis94-1.jpg) |
-
 **Ventanas de ladera, en todas las zonas**
 - En 950 caras el muro nuevo tapaba ventanas del bajo que bajan con la cuesta. Ya se ven enteras.
-
-| Antes | Después |
-|---|---|
-| ![](vistas/l-3550-0.jpg) | ![](vistas/l-3550-1.jpg) |
 
 **Corregido al ver las fotos, también en Heliòpolis**
 - Las rejas medidas delante de una persiana echada: unas 5.000 que no salían.
 - El color de los zócalos de piedra, que salían casi blancos.
 - Las rayas claras entre las hojas de las contraventanas.
-
-| Dibujo antiguo | Acabado ligero | Acabado completo (Ferrandis) |
-|---|---|---|
-| ![](vistas/p-ribalta-0.jpg) | ![](vistas/p-ribalta-1.jpg) | ![](vistas/completo-ferrandis.jpg) |
 
 ## Coste
 

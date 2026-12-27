@@ -1,6 +1,6 @@
 # Viario E1 · Matilde Salvador, El Cid, Eivissa y Gran Avinguda
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 E1 cubre Z 1260 a 1440 entre [D6](../d6/README.md), [E2](../e2/README.md) y el mar. Eivissa cruza Z 1440 y se resuelve entera. Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

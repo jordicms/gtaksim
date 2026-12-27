@@ -1,6 +1,6 @@
 # Montornés y Les Palmes, lado oeste
 
-[Comparador](comparar.html#m-01) · [Calles](../../viario/h2/README.md)
+Comparador · [Calles](../../viario/h2/README.md)
 
 Casillas X −20 a −17, Z 16 a 19: 216 fincas y 1.037 cuerpos en catorce casillas. En −20,18 y −20,19 no hay casas.
 
@@ -14,15 +14,15 @@ Casillas X −20 a −17, Z 16 a 19: 216 fincas y 1.037 cuerpos en catorce casil
 
 ## Casillas llenas: −17,17 · −18,19 · −18,18 · −18,16
 
-89 fincas. Las casas iguales con cochera de teja de Pi Gros, las de ladrillo de Gavines, las de mampostería del Timonet y las de Riu Sil. [Parejas m-01 a m-08](comparar.html#m-01).
+89 fincas. Las casas iguales con cochera de teja de Pi Gros, las de ladrillo de Gavines, las de mampostería del Timonet y las de Riu Sil. Parejas m-01 a m-08.
 
 ## Lo alto y el norte: −20,16 · −20,17 · −19,16 · −19,17 · −18,17 · −17,16
 
-74 fincas. Andròmeda, con las casas de madera y la de piedra en la cuesta; Ferradura, la vuelta de la Costa de les Perdius y Xúquer. [Parejas m-11 a m-17](comparar.html#m-11).
+74 fincas. Andròmeda, con las casas de madera y la de piedra en la cuesta; Ferradura, la vuelta de la Costa de les Perdius y Xúquer. Parejas m-11 a m-17.
 
 ## El sur: −17,18 · −17,19 · −19,18 · −19,19
 
-53 fincas. Mimosas, Melodia, las once casas de la Quinta (finca 1823), Teuladins y el final del Timonet. [Parejas m-21 a m-28](comparar.html#m-21).
+53 fincas. Mimosas, Melodia, las once casas de la Quinta (finca 1823), Teuladins y el final del Timonet. Parejas m-21 a m-28.
 
 ## Estimado
 

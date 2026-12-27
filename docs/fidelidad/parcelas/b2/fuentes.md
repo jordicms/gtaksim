@@ -1,6 +1,6 @@
 # Fuentes de B2 · −7,−2 y −7,−1
 
-[Resumen](README.md) · [Viario](viario.md) · [Parejas](comparar.html)
+[Resumen](README.md) · [Viario](viario.md) · Parejas
 
 ## Planta y alturas
 

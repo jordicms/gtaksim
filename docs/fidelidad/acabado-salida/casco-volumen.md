@@ -2,15 +2,6 @@
 
 El «antes» es la versión anterior con el acabado puesto (`bf0255a9`).
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Jorge Comín | ![](volum-comin-antes.jpg) | ![](volum-comin-despues.jpg) |
-| Tàrrega | ![](volum-tarrega-antes.jpg) | ![](volum-tarrega-despues.jpg) |
-| Els Dolors | ![](volum-dolors-antes.jpg) | ![](volum-dolors-despues.jpg) |
-| Comte de Creus | ![](volum-creus-antes.jpg) | ![](volum-creus-despues.jpg) |
-| Mossén Peris | ![](volum-peris-antes.jpg) | ![](volum-peris-despues.jpg) |
-| El Cremaller | ![](volum-cremaller-antes.jpg) | ![](volum-cremaller-despues.jpg) |
-
 ## Hecho
 
 - **Contraventanas de las casas ocres de Ferrocarril:** ya salían cerradas y por fuera en la versión de partida. Se ha comprobado en foto; no hay cambio.

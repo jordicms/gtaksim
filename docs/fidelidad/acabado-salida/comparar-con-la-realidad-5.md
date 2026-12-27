@@ -2,16 +2,6 @@
 
 Sigue a [la tercera ficha](comparar-con-la-realidad-3.md). El «antes» es `integracion/tercera` con el acabado puesto (`74a3f1ad`). Se han mirado 43 cámaras; las vistas públicas son casi todas de agosto y noviembre de 2024.
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Ferrandis 42, acera del mar | ![](realidad4-acera-antes.jpg) | ![](realidad4-acera-despues.jpg) |
-| Ferrandis 109, valla | ![](realidad4-valla-antes.jpg) | ![](realidad4-valla-despues.jpg) |
-| Ferrandis 117, celosía | ![](realidad4-celosia-antes.jpg) | ![](realidad4-celosia-despues.jpg) |
-| Ferrandis 75, parque | ![](realidad4-parque-antes.jpg) | ![](realidad4-parque-despues.jpg) |
-| Paseo, a la altura de la Sénia | ![](realidad4-paseo-antes.jpg) | ![](realidad4-paseo-despues.jpg) |
-| Coloma, torres | ![](realidad4-adelfas-antes.jpg) | ![](realidad4-adelfas-despues.jpg) |
-| Plaza de los puestos | ![](realidad4-banderas-antes.jpg) | ![](realidad4-banderas-despues.jpg) |
-
 ## Hecho
 
 | Sitio | Ahora |

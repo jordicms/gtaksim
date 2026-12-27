@@ -2,17 +2,6 @@
 
 Los dos edificios más conocidos del casco, rehechos en volumen a partir de fotos públicas: Turismo de Benicàssim, Comunitat Valenciana y Wikimedia Commons. Las fotos se han mirado; no se guardan en el repositorio.
 
-| Antes | Después |
-|---|---|
-| ![Iglesia desde Sant Tomàs](esglesia-tomas-antes.jpg) | ![Iglesia desde Sant Tomàs](esglesia-tomas-despues.jpg) |
-| ![Puerta](esglesia-porta-antes.jpg) | ![Puerta](esglesia-porta-despues.jpg) |
-| ![Desde Bayer](esglesia-bayer-antes.jpg) | ![Desde Bayer](esglesia-bayer-despues.jpg) |
-| ![Ábside y pérgola](esglesia-creus-antes.jpg) | ![Ábside y pérgola](esglesia-creus-despues.jpg) |
-| ![Iglesia de noche](esglesia-noche-antes.jpg) | ![Iglesia de noche](esglesia-noche-despues.jpg) |
-| ![Ajuntament](ajuntament-antes.jpg) | ![Ajuntament](ajuntament-despues.jpg) |
-| ![Ajuntament de lado](ajuntament-lado-antes.jpg) | ![Ajuntament de lado](ajuntament-lado-despues.jpg) |
-| ![Ajuntament de noche](ajuntament-noche-antes.jpg) | ![Ajuntament de noche](ajuntament-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-calles-2.mjs` (`esglesia-*` y `ajuntament-*`).
 
 ## Hecho

@@ -1,6 +1,6 @@
 # A · Cierre selectivo desde la unificación
 
-[Comparar las dos torres](comparar.html#a7-ponent) · [Abrir el porche en Eco](comparar.html#a7-tamarindosporche-eco) · [Índice y método](README.md) · [Fuentes de A](../fuentes.md)
+Comparar las dos torres · Abrir el porche en Eco · [Índice y método](README.md) · [Fuentes de A](../fuentes.md)
 
 La mayor discontinuidad estaba en el extremo de Artola. En la base, tres ventanas enrejadas sustituían al porche y era posible atajar entre las fincas por ambos costados. Desde la Corte se repetía una galería de vidrio sobre el paño ciego de ladrillo. Se han corregido estos tres problemas. El trabajo recupera de la reserva local `4c70a34` el porche, el camino y dos retornos de A6. Se han revisado sobre la base unificada y se han vuelto a capturar las vistas.
 
@@ -8,15 +8,15 @@ La mayor discontinuidad estaba en el extremo de Artola. En la base, tres ventana
 
 | Casilla de 180 m | Qué se ha visto y comprobado | Reserva |
 |---|---|---|
-| A1 · −6,−2 | [Sapa y Les Creus](comparar.html#a1-enlacecreus). Dos entradas en BU 21321/3. Se llega y se vuelve de Sapa y Azahar. | Se conserva el reparto de los escaparates integrado. Falta una vista frontal reciente de las carpinterías cuando están abiertas. |
-| A2 · −6,−1 | [Canadá](comparar.html#a2-canadarecepcion) y [cruce en coche](comparar.html#a2-coche2). Se conserva la entrada de BU 21259/3, el relieve y la aproximación por La Pau. | No se ha deducido la profundidad interior del vestíbulo. |
-| A3 · −5,−1 | [Plaza](comparar.html#a3-estacio), [pabellón de la antigua estación](comparar.html#a3-norte) y [Moll](comparar.html#a3-moll). La tapia permite aproximarse a la hoja de servicio de 0,95 m. Se llega a Angelita. | El cierre de servicio detiene al personaje. Falta vista despejada del reverso del patio. |
-| A4 · −4,−1 | [El 33 de Torre Sant Vicent](comparar.html#a4-treintatres). Se conserva el escalonamiento de los tres pilares, el hueco y el seto. | Queda fuera del reconocimiento el fondo detrás de la puerta. |
-| A5 · −3,−1 | [Consum por poniente](comparar.html#a5-entradaaltura) y [por el aparcamiento](comparar.html#a5-rellano). El personaje sube por la rampa, llega a la puerta, baja los tres peldaños y vuelve. Las dos barandillas detienen el paso. | Las 13 plazas ocupadas son una hipótesis de juego. Hace falta foto actual de la distribución y del encuentro del bordillo con el aparcamiento. |
-| A6 · −2,−1 | [Costado del 14](comparar.html#a6-patiodelacurva) y [Escoin](comparar.html#a6-costadoescoin). Continúa el acabado claro en los anexos BU 407 y 431 según 6t, F1143 y F1151. Revisión de la plataforma, los pilares y la rampa de [la Corte 52](comparar.html#a6-kobra9). | No se han puesto huecos detrás de las lamas sin una foto. La caseta aislada BU 435 se revisó con [el patio de CP 1152 en B3.4](b34.md). |
-| A7 · −1,−1 | [Dos torres](comparar.html#a7-ladrillo), [lindes](comparar.html#a7-setonorte) y [porche](comparar.html#a7-patio). Se mantiene la junta integrada de [Artola](comparar.html#a7-juntatierra) y la entrada de coche del [71](comparar.html#a7-vado71). | Faltan una lateral de cada torre y una vista interior del arbolado que confirme las interrupciones de los setos. |
-| A8 · −1,0 | [Tramontana](comparar.html#a8-hotel). Barreras, jardín y entrada. Ida y vuelta al hotel desde el punto de llegada del coche. | La profundidad de algunas terrazas bajo los toldos sigue estimada. |
-| A9 · 0,0 | [La torre](comparar.html#a9-torre). Control de silueta desde el paseo y recorrido por el [acceso del restaurante](comparar.html#a7-torreon). | El mobiliario estacional queda sujeto a la fecha de las fotos. No se toca el monumento ni el paseo. |
+| A1 · −6,−2 | Sapa y Les Creus. Dos entradas en BU 21321/3. Se llega y se vuelve de Sapa y Azahar. | Se conserva el reparto de los escaparates integrado. Falta una vista frontal reciente de las carpinterías cuando están abiertas. |
+| A2 · −6,−1 | Canadá y cruce en coche. Se conserva la entrada de BU 21259/3, el relieve y la aproximación por La Pau. | No se ha deducido la profundidad interior del vestíbulo. |
+| A3 · −5,−1 | Plaza, pabellón de la antigua estación y Moll. La tapia permite aproximarse a la hoja de servicio de 0,95 m. Se llega a Angelita. | El cierre de servicio detiene al personaje. Falta vista despejada del reverso del patio. |
+| A4 · −4,−1 | El 33 de Torre Sant Vicent. Se conserva el escalonamiento de los tres pilares, el hueco y el seto. | Queda fuera del reconocimiento el fondo detrás de la puerta. |
+| A5 · −3,−1 | Consum por poniente y por el aparcamiento. El personaje sube por la rampa, llega a la puerta, baja los tres peldaños y vuelve. Las dos barandillas detienen el paso. | Las 13 plazas ocupadas son una hipótesis de juego. Hace falta foto actual de la distribución y del encuentro del bordillo con el aparcamiento. |
+| A6 · −2,−1 | Costado del 14 y Escoin. Continúa el acabado claro en los anexos BU 407 y 431 según 6t, F1143 y F1151. Revisión de la plataforma, los pilares y la rampa de la Corte 52. | No se han puesto huecos detrás de las lamas sin una foto. La caseta aislada BU 435 se revisó con [el patio de CP 1152 en B3.4](b34.md). |
+| A7 · −1,−1 | Dos torres, lindes y porche. Se mantiene la junta integrada de Artola y la entrada de coche del 71. | Faltan una lateral de cada torre y una vista interior del arbolado que confirme las interrupciones de los setos. |
+| A8 · −1,0 | Tramontana. Barreras, jardín y entrada. Ida y vuelta al hotel desde el punto de llegada del coche. | La profundidad de algunas terrazas bajo los toldos sigue estimada. |
+| A9 · 0,0 | La torre. Control de silueta desde el paseo y recorrido por el acceso del restaurante. | El mobiliario estacional queda sujeto a la fecha de las fotos. No se toca el monumento ni el paseo. |
 
 ## Los dos extremos de Tamarindos
 
@@ -36,7 +36,7 @@ La mayor discontinuidad estaba en el extremo de Artola. En la base, tres ventana
 
 Las plazas y los postes conservan su posición. La prueba llega hasta las hojas cerradas. Para las demás posiciones se mantienen las [cotas de los umbrales de A](../umbrales.md).
 
-**Detalle del fondo pendiente.** En la esquina superior derecha de la [vista desde Artola](comparar.html#a7-tamarindosporche) se ve una pieza rectangular separada de la cubierta vecina. Ya aparece en `5d29e3a`. Al comprobar el píxel en 3D, la primera cara que se ve está en X −57,63, Z −216,04, Y 37,05 m, a 0,89 m en planta de BU 879. Corresponde a CP 1272, en la casilla −1,−2, fuera de A y B3. Se deja localizada sin modificar esa finca.
+**Detalle del fondo pendiente.** En la esquina superior derecha de la vista desde Artola se ve una pieza rectangular separada de la cubierta vecina. Ya aparece en `5d29e3a`. Al comprobar el píxel en 3D, la primera cara que se ve está en X −57,63, Z −216,04, Y 37,05 m, a 0,89 m en planta de BU 879. Corresponde a CP 1272, en la casilla −1,−2, fuera de A y B3. Se deja localizada sin modificar esa finca.
 
 ## Control de la intervención
 

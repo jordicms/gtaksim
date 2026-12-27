@@ -29,14 +29,14 @@ Tabla completa en [secciones.csv](secciones.csv) y vados en [accesos.csv](acceso
 
 Observado en la ortofoto:
 
-- **Comba (23970425)**. Calzada de 4,4 m, igual que en B1. La calzada real va de −3,0 a +3,4 m del eje almacenado e incluye una fila de aparcamiento en línea al norte. [tira](evidencia/tira-comba.jpg)
-- **Teresa Tárrega (25924247)**. 4,4 m, sin acera norte, bahía sur de 2,9 m. Misma sección a ambos lados de X = −1260. [tira](evidencia/tira-tarrega.jpg)
-- **Ramón Muntaner (25924252)**. 7,6 m, cordón al sur, carril bici sobre la acera norte. Misma sección a ambos lados de X = −1260. [tira](evidencia/tira-muntaner.jpg)
-- **25 d'Abril (25924254)**. 3,9 m con bahía este de 2,1 m. Misma sección a ambos lados del límite. [tira](evidencia/tira-25-abril.jpg)
-- **Ausiàs March**. No es una calle sino tres piezas: dos pasillos de aparcamiento al oeste (455253325 y 25924251) de 6,2 m con batería de 5 m a cada lado, una calzada este (455253324) de 6,6 m con cordón a ambos lados, y un tramo norte (23970656) de unos 8,4 m sin aceras junto a la variante. [tiras](evidencia/tira-ausias-455253325.jpg), [2](evidencia/tira-ausias-25924251.jpg), [3](evidencia/tira-ausias-455253324.jpg), [4](evidencia/tira-ausias-23970656.jpg)
-- **La Granja (170245641)**. Camino de grava de unos 2,9 m. [tira](evidencia/tira-granja.jpg)
-- **Uruguay y Montevideo**. Unos 4,2 m y 4,5 m sin aceras. La sección general del juego (4,4 m) coincide y no llevan sección propia. [tiras](evidencia/tira-uruguay.jpg), [2](evidencia/tira-montevideo.jpg)
-- **Ejes de A** (Sant Tomàs, Metge Segarra, Bad Salzdetfurth, Dolors, Mossén Oliver). Calles estrechas de casco, de fachada a fachada unos 7,2 m en Dolors. Conservan el perfil de A. [tira](evidencia/tira-dolors.jpg)
+- **Comba (23970425)**. Calzada de 4,4 m, igual que en B1. La calzada real va de −3,0 a +3,4 m del eje almacenado e incluye una fila de aparcamiento en línea al norte. tira
+- **Teresa Tárrega (25924247)**. 4,4 m, sin acera norte, bahía sur de 2,9 m. Misma sección a ambos lados de X = −1260. tira
+- **Ramón Muntaner (25924252)**. 7,6 m, cordón al sur, carril bici sobre la acera norte. Misma sección a ambos lados de X = −1260. tira
+- **25 d'Abril (25924254)**. 3,9 m con bahía este de 2,1 m. Misma sección a ambos lados del límite. tira
+- **Ausiàs March**. No es una calle sino tres piezas: dos pasillos de aparcamiento al oeste (455253325 y 25924251) de 6,2 m con batería de 5 m a cada lado, una calzada este (455253324) de 6,6 m con cordón a ambos lados, y un tramo norte (23970656) de unos 8,4 m sin aceras junto a la variante. tiras, 2, 3, 4
+- **La Granja (170245641)**. Camino de grava de unos 2,9 m. tira
+- **Uruguay y Montevideo**. Unos 4,2 m y 4,5 m sin aceras. La sección general del juego (4,4 m) coincide y no llevan sección propia. tiras, 2
+- **Ejes de A** (Sant Tomàs, Metge Segarra, Bad Salzdetfurth, Dolors, Mossén Oliver). Calles estrechas de casco, de fachada a fachada unos 7,2 m en Dolors. Conservan el perfil de A. tira
 
 Inferido, no medido:
 
@@ -91,7 +91,7 @@ Fallos investigados, sin rebajar comprobaciones:
 
 Mismas 43 cámaras antes y después, en Alta (1728 × 972) y Eco (717 × 331), a 1,2 m y a las 15:43: [camaras.csv](camaras.csv), [antes/](antes/), [despues/](despues/) y una comparativa por cámara en [comparativas/](comparativas/). Son vistas de sonda (jugador colocado por guion y simulación detenida), no recorridos jugados.
 
-Cambios más visibles: [Ausiàs March centro](comparativas/ausias-centro.jpg), [sur](comparativas/ausias-sur.jpg), [norte](comparativas/ausias-norte.jpg), [Muntaner](comparativas/muntaner-este.jpg), [Tárrega](comparativas/tarrega-este.jpg), [25 d'Abril](comparativas/abril-este.jpg), [Dolors](comparativas/dolors-centro.jpg), [la Granja](comparativas/granja-este.jpg).
+Cambios más visibles: Ausiàs March centro, sur, norte, Muntaner, Tárrega, 25 d'Abril, Dolors, la Granja.
 
 ## Fuentes
 
