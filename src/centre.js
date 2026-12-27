@@ -163,7 +163,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  // `copa`: el radio medido en la ortofoto; 2,3 m es el del árbol de siempre.
  function tree(x,z,kind,copa){
    const talla=copa?Math.max(.62,Math.min(1.75,copa/2.3/treeScale(kind))):1
-   if(huerto&&pesoPropio(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,ancho:treeScale(kind)*talla,...copa&&{alto:.62+.38*talla}});return plantar(aparte,x,z,kind,talla)}
+   if(huerto&&pesoPropio(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,copa,ancho:treeScale(kind)*talla,...copa&&{alto:.62+.38*talla}});return plantar(aparte,x,z,kind,talla)}
    plantar(batch,x,z,kind,talla)
  }
  function plantar(arbolado,x,z,kind,talla=1){

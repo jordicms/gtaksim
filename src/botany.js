@@ -1,4 +1,4 @@
-import {copa,materialDeCopa,pino} from './flora/follaje.js'
+import {copa,materialDeCopa,pino,eucalipto} from './flora/follaje.js'
 
 // Las plantas sueltas del juego, por especie. Las formas y su sombreado están en
 // `flora/follaje.js`; aquí se reparten una vez, con el material ya puesto.
@@ -13,3 +13,4 @@ export function vegetation(){
  return result
 }
 export const umbrella=pino
+export {eucalipto}

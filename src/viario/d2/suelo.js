@@ -1,4 +1,5 @@
 import {dist,move,yaw} from '../../geo.js'
+import {box,seto,tube} from '../../art.js'
 import {marcasLote} from '../marcas.js'
 import {dibujaGlorietas} from '../glorieta.js'
 import {roadArrow,roadStop,roadCycle} from '../markings.js'
@@ -16,7 +17,7 @@ export function dibuja(view){
  marcasLote(view)
  firme({run,asphalt,height})
  dibujaGlorietas(glorietas,view)
- setoCentral(glorietas[0],{height,batch,plants})
+ setoCentral(glorietas[0],{height,batch})
  const linea=(p,q,w=.12,c=blanco,h=.041)=>strip(paint,p,q,w,0,h,c)
  const alto=roadStop(linea),flecha=roadArrow(linea),cicla=roadCycle(linea)
  // Un trazo por intervalo. No cruza las cebras ni las bocas indicadas.
@@ -163,10 +164,17 @@ function firme({run,asphalt,height}){
 }
 
 // Seto recortado del centro de la glorieta de Jaume I.
-function setoCentral({c},{height,batch,plants}){
- for(let i=0;i<18;i++){
-   const g=i*Math.PI/9,p=move(c,g,5.6)
-   batch.add(plants.Seto,i%2?'#5f7d42':'#6b8a4a',p[0],height(...p)+.52,p[1],1.05,.72,.95,-g)
+// El dado de ficus recortados de Jaume I: una sola copa cuadrada de tres metros
+// y medio, sobre una treintena de troncos blanqueados. En el aire se ve en rombo
+// respecto a la avenida. Medido sobre la foto, a ojo.
+function setoCentral({c},{height,batch}){
+ const lado=11.4,giro=.86,y=height(...c)+.13,u=[Math.cos(giro),Math.sin(giro)],en=(a,b)=>[c[0]+u[0]*a-u[1]*b,c[1]+u[1]*a+u[0]*b]
+ batch.add(seto,'#3f5c2b',c[0],y+3.85,c[1],lado,3.5,lado,-giro)
+ batch.add(box,'#6a4f39',c[0],y+.02,c[1],lado-1.2,.05,lado-1.2,-giro)
+ for(let i=0;i<6;i++)for(let j=0;j<5;j++){
+   // Cada tronco se ladea un poco: están plantados a ojo.
+   const s=i*5+j,[x,z]=en((i-2.5)*1.9+.28*Math.sin(s*2.3),(j-2)*2.25+.28*Math.cos(s*1.7))
+   batch.add(tube,s%3?'#d9d4c8':'#c4bdae',x,y+1.12,z,.13,2.3,.13,s,.05+.05*Math.sin(s*3.1))
  }
 }
 

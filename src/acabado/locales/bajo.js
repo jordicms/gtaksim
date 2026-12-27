@@ -1,5 +1,5 @@
 import {Taller,luzAmbiente,mezcla,tono,claridad,viveza} from './taller.js'
-import {disponer} from './trazo.js'
+import {disponiendo} from './trazo.js'
 import {interior,familia} from './interior.js'
 import {LIGERO,cabeEn} from './ranuras.js'
 import {propias} from './fichas.js'
@@ -31,9 +31,10 @@ export function horario(trade,azar){
 export const abierto=(h,t)=>{for(let i=0;i<h.length;i+=2)if(t>=h[i]&&t<h[i+1]||t+24>=h[i]&&t+24<h[i+1])return true;return false}
 
 const memoria=new Map()
-export function modelo(id){
+export function modelo(id){const g=modelando(id);for(;;){const r=g.next();if(r.done)return r.value}}
+function* modelando(id){
  let m=memoria.get(id)
- if(!m){m=disponer(id);propias.modelo[id]?.(m);memoria.set(id,m)}
+ if(!m){m=yield* disponiendo(id);propias.modelo[id]?.(m);memoria.set(id,m);yield}
  return m
 }
 // Resta huecos a un rectángulo [l,r,b,t].
@@ -60,7 +61,7 @@ export function levantar(...todo){
 }
 // Lo mismo, a pasos cortos.
 export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,fino,{aparte,lejos}={}){
- const m=modelo(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*alto,px=W/512,py=alto/256
+ const m=yield* modelando(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*alto,px=W/512,py=alto/256
  const huecos=m.huecos.map(h=>({h,l:Math.max(-W/2+.03,X(h.x)),r:Math.min(W/2-.03,X(h.x+h.w)),b:h.y+h.h>=247?0:Y(h.y+h.h),t:Math.min(H-.05,Y(h.y))})).filter(o=>o.r-o.l>.18&&o.t-o.b>.18)
  const vuelos=[],salientes=[],volada=banderaDe(store,W),sobra=repetido(volada,m)
  const t=new Taller({fino,W,H,ambiente:null}),dibujo=[]

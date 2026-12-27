@@ -159,6 +159,9 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    for(const v of locales)if(v!==l&&v.ids[0].obra!==undefined){const x=v.O.distanceTo(c);if(x>d){d=x;peor=v}}
    return peor
  }
+ // Si no va a caber, no se levanta: en una calle llena se hacían enteros, uno tras
+ // otro, para tirarlos. Lo que ocupa cada uno se sabe desde la primera vez.
+ const cabra=l=>!l.ocupa||l.ocupa.every(([n,v,i])=>mallas[n].cabria(v,i))||!!lejano(l)
  // El que está a medio levantar sigue en la cola hasta que se pone.
  let medio=null
  function construir(limite){
@@ -168,11 +171,13 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const c=camera.position,t=performance.now()
    cola.sort((a,b)=>locales[a].O.distanceToSquared(c)-locales[b].O.distanceToSquared(c))
    do{
+     if(!medio&&!cabra(locales[cola[0]])){aplazar(locales[cola[0]]);continue}
      medio??={l:locales[cola[0]],pasos:levantando(locales[cola[0]],locales[cola[0]].letra??=letra.cuaderno(),false,{lejos:!small})}
      const {l,pasos}=medio,paso=pasos.next()
      if(!paso.done)continue
      medio=null;cola=cola.filter(k=>k!==l.k)
      const r=paso.value;let cabe=entra(l,r)
+     l.ocupa??=Object.entries(r.geometrias).map(([n,g])=>[n,g.attributes.position.count,g.index.count])
      // Si no cabe, deja su sitio el más lejano: lo que se tiene delante va primero.
      for(let v;!cabe&&(v=lejano(l));cabe=entra(l,r))aplazar(v)
      // Si todos están más cerca, se queda como antes y se vuelve a probar más adelante.
@@ -250,32 +255,37 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    if(l.placa&&!suelta&&v>.06&&Math.abs(u-l.placa[0])<.7&&y>l.placa[1]-.47&&y<l.placa[1]+.03)return false
    return v<.47||y>1.9&&v<1.75
  }
- function buscar(root){
+ // Se mira cada pieza una vez, a ratos: la de un sector entero gastaba un cuadro.
+ const porMirar=[]
+ let mirando=null
+ function mirar(ms){
+   const fin=performance.now()+ms
+   while((mirando||porMirar.length)&&performance.now()<fin){mirando??=buscar(porMirar.shift());if(mirando.next().done)mirando=null}
+ }
+ function* buscar(o){
+   if(!o.parent)return
    const v=[new T.Vector3(),new T.Vector3(),new T.Vector3()]
-   for(const o of root.children){
-     if(vistos.has(o)||!o.isMesh)continue
-     vistos.add(o)
-     // En el móvil el juego junta los vértices repetidos: allí se quita del índice.
-     const pos=o.geometry.attributes.position,indice=o.isInstancedMesh?null:o.geometry.index
-     if(o.isInstancedMesh?!o.userData.detail:indice&&!small||!pos)continue
-     const a=o.isInstancedMesh?o.instanceMatrix.array:pos.array,n=o.isInstancedMesh?o.count:(indice??pos).count/3,ind=indice?.array
-     o.geometry.boundingSphere??o.geometry.computeBoundingSphere()
-     const [salto,ix,iz]=o.isInstancedMesh?[16,12,14]:[9,0,2]
-     // Por casillas de 8 m: cada triángulo solo mira los locales de su lado.
-     for(let i=0;i<n;i++){
-       const lista=rejilla.get(Math.floor(a[(ind?ind[i*3]*3:i*salto)+ix]/8)*4096+Math.floor(a[(ind?ind[i*3]*3:i*salto)+iz]/8))
-       if(!lista)continue
-       if(o.isInstancedMesh){o.getMatrixAt(i,m4);q.setFromMatrixPosition(m4)}
-       else{for(let j=0;j<3;j++)v[j].fromArray(a,ind?ind[i*3+j]*3:i*9+j*3);if(v[0].equals(v[1])&&v[1].equals(v[2]))continue}
-       for(const l of lista){
-         if(!(o.isInstancedMesh?dentro(l,q,true):v.every(x=>dentro(l,x,false))))continue
-         if(!l.tapados.has(o))l.tapados.set(o,o.isInstancedMesh?[]:Object.assign([],{pos,indice}))
-         l.tapados.get(o).push(o.isInstancedMesh?[i,m4.clone()]:[i*3,ind?[ind[i*3],ind[i*3+1],ind[i*3+2]]:v.map(x=>x.toArray())])
-         break
-       }
+   // En el móvil el juego junta los vértices repetidos: allí se quita del índice.
+   const pos=o.geometry.attributes.position,indice=o.isInstancedMesh?null:o.geometry.index
+   if(o.isInstancedMesh?!o.userData.detail:indice&&!small||!pos)return
+   const a=o.isInstancedMesh?o.instanceMatrix.array:pos.array,n=o.isInstancedMesh?o.count:(indice??pos).count/3,ind=indice?.array
+   o.geometry.boundingSphere??o.geometry.computeBoundingSphere()
+   const [salto,ix,iz]=o.isInstancedMesh?[16,12,14]:[9,0,2]
+   // Por casillas de 8 m: cada triángulo solo mira los locales de su lado.
+   for(let i=0;i<n;i++){
+     if(i%1000===999)yield
+     const lista=rejilla.get(Math.floor(a[(ind?ind[i*3]*3:i*salto)+ix]/8)*4096+Math.floor(a[(ind?ind[i*3]*3:i*salto)+iz]/8))
+     if(!lista)continue
+     if(o.isInstancedMesh){o.getMatrixAt(i,m4);q.setFromMatrixPosition(m4)}
+     else{for(let j=0;j<3;j++)v[j].fromArray(a,ind?ind[i*3+j]*3:i*9+j*3);if(v[0].equals(v[1])&&v[1].equals(v[2]))continue}
+     for(const l of lista){
+       if(!(o.isInstancedMesh?dentro(l,q,true):v.every(x=>dentro(l,x,false))))continue
+       if(!l.tapados.has(o))l.tapados.set(o,o.isInstancedMesh?[]:Object.assign([],{pos,indice}))
+       l.tapados.get(o).push(o.isInstancedMesh?[i,m4.clone()]:[i*3,ind?[ind[i*3],ind[i*3+1],ind[i*3+2]]:v.map(x=>x.toArray())])
+       break
      }
-     for(const l of locales)if(l.visible&&l.tapados.has(o))tapar(o,l.tapados.get(o),true)
    }
+   for(const l of locales)if(l.visible&&l.tapados.has(o))tapar(o,l.tapados.get(o),true)
  }
  const rejilla=new Map()
  function cuadricula(){
@@ -331,21 +341,25 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  leer();cuadricula()
  let activo
  return {
-   locales,raiz,mat,letra,get mallas(){return mallas},get pendientes(){return cola.length},ranuras,
+   locales,raiz,mat,letra,get mallas(){return mallas},get pendientes(){return cola.length+porMirar.length+(mirando?1:0)},ranuras,
    activar(v){on=v},
    actualizar(rhythm,viendo){
      const si=on&&viendo
      if(leidos<bloques.length){const n=locales.length;leer();if(n!==locales.length)cuadricula()}
      if(!locales.length)return
      if(si&&(cuadro%8===0||ritmo.prisa))residencia()
-     if(si&&cola.length){if(cuadro<4)construir(ritmo.prisa||60);else turnos.trabaja('tiendas',asentado?1.5:6,construir)}
+     if(si&&(cola.length||porMirar.length||mirando)){
+       if(cuadro<4){mirar(Infinity);construir(ritmo.prisa||60)}
+       else turnos.trabaja('tiendas',asentado?1.5:6,ms=>{const t=performance.now();mirar(ms);const queda=ms-performance.now()+t;if(queda>0)construir(queda)})
+     }
      if(!mallas){cuadro++;return}
      // Al llegar se levanta de golpe lo que se tiene al lado.
      if(si&&!cola.length){if(!asentado){for(let i=0;i<6&&afinar(true);i++);asentado=true}else afinar(false)}
      letra.subir()
      if(cuadro%20===0||ritmo.prisa){
        for(const l of locales)for(const o of l.tapados.keys())if(!o.parent)l.tapados.delete(o)
-       for(const o of scene.children)if(o.name.startsWith('Sector ')&&o.children.length)buscar(o)
+       for(const o of scene.children)if(o.name.startsWith('Sector '))for(const m of o.children)if(m.isMesh&&!vistos.has(m)){vistos.add(m);porMirar.push(m)}
+       if(ritmo.prisa||cuadro<4)mirar(Infinity)
        reflejo()
      }
      if(cuadro++%4===0||si!==activo){

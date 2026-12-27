@@ -20,4 +20,4 @@ villa(2288,F,{tone:'#ecebe6',azotea:'#a8a6a0',liso:true,w:'H3',porche:'H3 H3',al
 villa(2302,F,{tone:'#e0ab7c',trim:BLANCO,teja:'ridge',barro:PARDA,caida:.32,w:'R1.4',alta:'V1.2',tejas:[5682,5681,5685]})
 villa(2303,F,{tone:'#93464a',trim:'#5b3a34',teja:'hip',barro:ROJA,w:'V1.6#4a3430',porche:'V1.6#4a3430 W3',alta:'V1.4#4a3430 T3.4',hierro:NEGRO,zocalo:roca(1.6,'#b59a78'),tejas:[5687]})
 villa(2304,F,{tone:'#e9d3ae',teja:'ridge',barro:CLARA,w:'V1.4#8a5a3a',porche:'W4',alta:'T3 V1.4#8a5a3a',hierro:BLANCO,tejas:[5689]})
-villa(2310,F,{tone:'#dbb99a',trim:CREMA,teja:'hip',barro:ROJA,w:'V1.4',porche:'W4 W4',alta:'V1.6 V1.2',baranda:'balaustre',tejas:[5705,5707]})
+villa(2310,F,{tone:'#dbb99a',trim:CREMA,teja:'hip',barro:ROJA,w:'V1.4',porche:'W4 W4',alta:'V1.6 V1.2',baranda:'balaustre',tejas:[5705]}) // 5707 es oblicuo: su cubierta de teja volaba tres metros sobre la calle

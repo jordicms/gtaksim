@@ -42,6 +42,17 @@ test('la ventana solo rehace lo que entra y conserva lo demás',()=>{
  v.seguir(-90,-61,1e3);bien(-90,-61)
  const n=hechas.length;v.rehacer({x0:-90.5,x1:-90,z0:-61.5,z1:-61});v.seguir(-90,-61,1e3);assert.equal(hechas.length,n+1)
 })
+test('una losa a medias sale entera aunque uno se mueva, y al volver no se repite',()=>{
+ const hechas=[],v=new Ventana({paso:1,puntos:4,losas:5,guarda:200,*llenar(d,x,z){for(let j=0;j<4;j++){for(let i=0;i<4;i++)d[(j*4+i)*4]=(x+i+7*(z+j)+4e3)%251;yield}hechas.push([x,z])}})
+ const lee=(x,z)=>v.datos[(((z%20)+20)%20*20+((x%20)+20)%20)*4],bien=(a,b)=>{for(let z=b-8;z<b+8;z++)for(let x=a-8;x<a+8;x++)assert.equal(lee(x,z),(x+7*z+4e3)%251,x+','+z)}
+ // De paso en paso y andando sin esperar a que acabe.
+ for(let x=1;x<60;x+=.5)v.seguir(x,1,0)
+ while(!v.seguir(60,1,0));bien(60,1)
+ const n=hechas.length;v.seguir(41,1,1e3);bien(41,1);v.seguir(60,1,1e3);bien(60,1)
+ const m=hechas.length;v.seguir(41,1,1e3);assert.equal(hechas.length,m);bien(41,1)
+ v.seguir(400,1,0);v.seguir(41,1,1e3);bien(41,1)
+ v.rehacer({x0:41,x1:42,z0:1,z1:2});v.seguir(41,1,1e3);assert.equal(hechas.length,m+1);bien(41,1);assert.ok(m>=n)
+})
 test('la cota de cada punto de la calle llega a la luz y a los materiales',()=>{
  terreno.altura=(x,z)=>20+x*.01-z*.02
  const v=prepararTerreno(),x=-978,z=-202;v.seguir(x,z,1e4)

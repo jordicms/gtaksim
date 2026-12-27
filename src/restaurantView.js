@@ -7,20 +7,21 @@ import {kit,ivory,white,ink,red,petrol,blue,wood,green} from './hotelGardens.js'
 function barraques(view){
  const p=sites.barraques,{b,t,sign,floor,seto}=kit(view,p)
  const height=3.838,run=2.607,len=Math.hypot(run,height),a=Math.atan2(height,run)
- const tiles=['#ad9265','#ad8d5a','#b79e75','#bca374']
+ // Paja vieja, parda y sin dorar.
+ const tiles=['#7d7061','#74685a','#877a6a','#6d6254']
  for(const x of [1.84,7.04,12.24]){
    for(const z of [-14.14,.026])view.local(p,gable,ivory,x,z,3.407,5.206,height,.95)
    for(const s of [-1,1]){
      const u=x+s*run*.5
-     b('#ab936b',u,-7.2,3.438+height/2,len+.057,.239,14.34,0,0,-s*a)
-     b('#755b3c',u,.09,3.458+height/2,len+.102,.191,.161,0,0,-s*a)
+     b('#6b6053',u,-7.2,3.438+height/2,len+.057,.239,14.34,0,0,-s*a)
+     b('#5f5549',u,.09,3.458+height/2,len+.102,.191,.161,0,0,-s*a)
      for(let j=0;j<20;j++){
        const v=(j+.5)/20
        b(tiles[j%4],x+s*(v*run+.076),-7.071,3.47+height*(1-v)+.054,len/19.4,.136,14.42,0,0,-s*a)
        if(j%4===0)b(wood,x+s*run*v,.185,3.474+height*(1-v),.127,.131,.163)
      }
    }
-   t('#795a33',x,-7.098,7.413,.132,14.636,.124,0,Math.PI/2)
+   t('#5d5246',x,-7.098,7.413,.132,14.636,.124,0,Math.PI/2)
    b(ink,x,.115,7.641,.043,.746,.055)
    b(ink,x,.119,7.732,.484,.038,.057)
  }
