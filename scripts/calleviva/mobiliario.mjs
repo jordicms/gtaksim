@@ -156,6 +156,24 @@ for(const {l,r}of todas){
  }
  mejor.forEach((q,i)=>{const n=mejor[i+1];pon(l,'poste',q.p,r.angle(q.s),n&&n.s-q.s<48?n.p.map(v=>+v.toFixed(2)):undefined)})
 }
+// Y en las calles de las urbanizaciones donde la vista pública los enseña, pegados a la
+// tapia por dentro de la acera. La calle es segura; el sitio de cada poste, estimado.
+const conPostes=/^(Carrer del Doctor Fleming|Carrer Ribalta|Avinguda de la Pobla|Carrer Ample|Carrer del Timonet)$/
+for(const {l,r}of todas){
+ if(r.length<60||!conPostes.test(nombre.get(r.id)))continue
+ let mejor=[]
+ for(const k of [-1,1]){
+   const fila=[]
+   for(let s=6;s<r.length-6;s+=1){
+     if(fila.length&&s-fila.at(-1).s<34||!hueco(l,r,s,k,.4)||estrecha(r,s,k)<.95||!sola(r,s,k,.8))continue
+     const p=r.at(s,k*(outer(r,s,k)-.14))
+     if(enPuente(p)||!cabe(l,p,.12)||fijo(...p,.125)||alPaso(p)<1.4||puestos.some(q=>dist(q[1],p)<2.5)||aLlegada(...p)<2)continue
+     fila.push({s,p})
+   }
+   if(fila.length>mejor.length)mejor=fila
+ }
+ mejor.forEach((q,i)=>{const n=mejor[i+1];pon(l,'poste',q.p,r.angle(q.s),n&&n.s-q.s<48?n.p.map(v=>+v.toFixed(2)):undefined)})
+}
 writeFileSync(destino,
  '// Generado por scripts/calleviva/mobiliario.mjs. No editar.\n// Por lote: [pieza, X, Z, giro, detalle].\nexport const mobiliario={\n'+LOTES.map(l=>' '+l+':[\n'+salida[l].map(q=>'  '+JSON.stringify(q)).join(',\n')+'\n ]').join(',\n')+'\n}\n')
 console.log(cuenta,Object.fromEntries(LOTES.map(l=>[l,salida[l].length])))
