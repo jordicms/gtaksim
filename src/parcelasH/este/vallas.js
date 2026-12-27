@@ -67,13 +67,13 @@ barrio('F',[
  [2615,barras(cal,negro),'C'],
  [2616,tapia(cal,1.513,[negro,'barras',1.813]),'C p'],
  [2623,con(tapia('#e9d99c',.913,[negro,'barras',1.713])),'C'],
- [2622,{...malla('#c79482',.913,negro),pilar:pilar('#a5675a')},'C'],
+ [2622,{muro:[.913,.213,'#c79482'],reja:[.913,'barras',negro,1.913],pilar:pilar('#a5675a',2.013),hoja:[negro,'barras',1.913]},'C'],
  [2656,{muro:[.613,.313,careada,'mamposteria'],seto:[1.913,.613,verde],jamba:[.513,1.913,careada,tapa,'mamposteria'],hoja:[negro,'lamas',1.713]},'p C'],
  [2661,piedra(rojiza,1.913,[negro,'lisa',2.013]),'p C'],
  [2662,{...piedra(rojiza,1.513,[negro,'barras',1.713]),seto:[2.013,.613,verde]},'C'],
- [2663,{muro:[.913,.313,dorada,'mamposteria'],reja:[.887,'lamas',negro,1.813],pilar:pilar(dorada,1.913),hoja:[negro,'lamas',1.813]},'C p C p C'],
+ [2663,{muro:[.913,.313,dorada,'mamposteria'],reja:[.887,'barras',negro,1.813],pilar:pilar(dorada,1.913),hoja:[negro,'lamas',1.813]},'C p C p C'],
  [2664,piedra(careada,1.713,[negro,'barras',1.813]),'p'],
- [2697,opaca('#e6dcc0',1.413,[negro,'barras',1.713]),'C p'],
+ [2697,{muro:[.813,.213,cal],reja:[.513,'lamasBlancas',cal,1.413],hoja:[negro,'barras',1.713]},'C p'],
  [2698,malla(bloque,.387,gris),'C'],
  [2627,{muro:[1.213,.213,'#c9c8c4'],reja:[.887,'barras',negro,2.013],hoja:[negro,'lamas',1.813]},'p C'],
  [2628,conCelosia(dorada,cal,[cal,'lisa',1.913]),'p C'],
@@ -111,7 +111,7 @@ barrio('E',[
  [2613,muroSeto(cal,.713),'p'],[2624,muroSeto(cal,.713),'p C'],[2617,muroSeto(cal,1.013),'p C'],[2625,muroSeto(cal,1.013),'C'],
  [2657,con(malla(careada,.613)),'p C'],[2659,muroSeto(cal,.913),'p C'],[2699,muroSeto('#e6dab6',.913),'p C'],[2700,muroSeto('#e2c986',1.013),'C'],
  [2712,muroSeto(cal,.813),'C'],[2713,muroSeto('#d8c2a4',.813),'C p'],[266,con(malla()),'C'],[2626,{...piedra(careada,1.013),seto:[1.813,.613,verde]},'C'],
- [2638,muroSeto(cal,1.013),'C'],[2639,muroSeto('#dcc6b4',.913),'C'],[2643,muroSeto(cal,.913),'p C'],[2689,malla(bloque,.513),'C'],
+ [2638,muroSeto(cal,1.013),'C'],[2639,opaca(cal,1.413,[cal,'lisa',1.713]),'C'],[2643,muroSeto(cal,.913),'p C'],[2689,malla(bloque,.513),'C'],
  [2692,muroSeto('#efe4c8',.913),'p C'],[2632,opaca(cal,1.213,[negro,'barras',1.713]),'C'],[2635,opaca(cal,1.213,[negro,'barras',1.713]),'p C'],
  [2636,muroSeto('#d6c7aa',.913),'p C'],[2684,opaca('#e6cdb0',1.213,[gris,'barras',1.713]),'C'],[2685,opaca('#e8dcba',1.213,[negro,'barras',1.713]),'C p'],
  [2686,opaca(cal,1.113,[negro,'barras',1.713]),'p C'],[2687,opaca(cal,1.113,[negro,'barras',1.713]),'C']
@@ -134,7 +134,7 @@ barrio('F',[
  [2904,piedra(careada,1.813,[gris,'lisa',1.913]),'C p'],
  [2905,opaca(cal,1.313,[cal,'lamasBlancas',1.813]),'C'],
  [2906,{muro:[1.213,.213,'#c98a68'],reja:[.713,'lamasBlancas',cal,1.913],pilar:pilar('#c98a68',2.013),hoja:[cal,'lamasBlancas',1.813]},'p C'],
- [2907,opaca('#e5cf9a',1.213,['#d8d2c0','lamas',1.713]),'C'],
+ [2907,opaca('#e5cf9a',1.813,['#eeece4','lisa',1.913]),'C'],
  [2909,piedra(rojiza,1.413,[gris,'lamas',1.813]),'C'],
  [2911,tapia(cal,1.213,[negro,'barras',1.713]),'C'],
  [2913,opaca('#e6d3bb',1.113,[cal,'barras',1.713]),'C'],
@@ -155,7 +155,7 @@ barrio('F',[
  [2893,tapia(cal,1.113,[negro,'barras',1.713]),'p C'],
  [2894,piedra(dorada,1.713,[negro,'barras',1.813]),'C p'],
  [2895,{...piedra(careada,1.213,[negro,'lamas',1.813])},'C'],
- [2896,muroSeto(cal,1.013,[negro,'barras',1.613]),'C'],
+ [2896,muroSeto('#efe2c4',1.413,[negro,'barras',1.613]),'C'],
  [2897,barras(cal,negro,[gris,'lisa',1.713]),'C p'],
  [2898,{muro:[1.213,.313,dorada,'mamposteria'],reja:[.687,'balaustre',cal,1.913],pilar:pilar(dorada,1.913),hoja:[negro,'barras',1.713]},'C'],
  [2889,opaca('#e6dbb8',.913,[cal,'barras',1.613]),'C'],
@@ -163,15 +163,15 @@ barrio('F',[
  [2891,opaca('#e2c9a4',1.013,[cal,'barras',1.713]),'C'],
  [2901,opaca(cal,1.413,[negro,'barras',1.713]),'p C'],
  [2645,opaca('#5a5d62',1.213,[gris,'lamas',1.713]),'C'],
- [2646,opaca(cal,1.213,[pardo,'barras',1.713]),'C'],
+ [2646,{muro:[.713,.313,dorada,'mamposteria'],reja:[.913,'lamasBlancas',cal,1.713],pilar:pilar(dorada,1.813),hoja:[cal,'lamasBlancas',1.713]},'C'],
  [2648,{...balaustre('#efe6d2'),muro:[.913,.213,'#efe6d2']},'C'],
- [2649,opaca('#dfa88c',1.013,[negro,'barras',1.713]),'C'],
+ [2649,opaca('#dfa88c',1.613,[negro,'barras',1.713]),'C'],
  [2650,opaca(cal,1.113,[cal,'barras',1.713]),'C'],
  [2653,{muro:[1.113,.213,'#d3ac7c'],reja:[.713,'barras',cal,1.813],pilar:pilar('#d3ac7c',1.913),hoja:[cal,'barras',1.813]},'C p'],
  [2710,con(malla(careada,.613)),'C']
 ])
 barrio('E',[
- [2704,con(malla(careada,.713)),'C'],[2706,con(malla(careada,.713)),'C'],[2709,con(malla(careada,.713)),'C'],[2885,opaca('#e2cc92',1.213,[negro,'barras',1.713]),'C p'],
+ [2704,con(malla(careada,.713)),'C'],[2706,con(malla(careada,.713)),'C'],[2709,con(malla(cal,.713,cal)),'C'],[2885,opaca('#e2cc92',1.213,[negro,'barras',1.713]),'C p'],
  [2886,muroSeto(cal,.913),'p C'],[2887,muroSeto(cal,.813),'C'],[2888,muroSeto(cal,.813),'C'],[2899,opaca(careada,1.213,[negro,'barras',1.713]),'C'],
 [2910,muroSeto(cal,.813),'C'],[2644,muroSeto(cal,1.013),'p C'],[2647,opaca('#dccdae',1.213,[gris,'lamas',1.713]),'C']
 ])
@@ -188,3 +188,9 @@ barrio('F',[
 ])
 barrio('E',[[949,opaca(cal,1.213,[cal,'barras',1.713]),'C'],[35,opaca(cal,1.213,[negro,'barras',1.713]),'C']])
 export const fincas=[...vallas.keys()]
+// Les Piteres: murete crema al pinar. La Matissa: solo el seto recortado, y enfrente la piedra
+// con remate y brezo oscuro encima. El resto de cada finca sigue como estaba.
+const murete={muro:[.913,.213,'#e6dcc0'],hoja:[cal,'lisa',1.813]},recorte={muro:[.213,.213,bloque],seto:[1.213,.813,verde],hoja:[cal,'lisa',1.813]}
+vallas.get(2720).frentes={1:murete,2:murete,3:murete,4:murete,5:murete,6:murete,7:recorte,8:recorte,9:recorte}
+const conBrezo={muro:[1.313,.313,careada,'mamposteria'],reja:[1.213,'brezo','#3b3e3c',2.613]}
+vallas.get(2723).frentes={3:conBrezo,4:conBrezo,5:conBrezo,6:conBrezo,7:conBrezo}

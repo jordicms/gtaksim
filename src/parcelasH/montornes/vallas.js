@@ -33,12 +33,12 @@ pon(2226,'E','Menut',con(barras(cal,negro)))
 pon(2227,'F','Garb',barras(cal,cal),'p')
 pon(2295,'F','ria',barras('#b0806a','#8d4a3a'),'p C')
 pon(2299,'F','Molta',barras(crema,negro),'p p C')
-pon(2300,'F','Molta',tapia(cal,1.613,['#a63a3c','barras',1.613]))
+pon(2300,'F','Molta',tapia(cal,1.613,['#3a4650','lisa',1.613]))
 pon(2301,'F','Molta',con(piedra(careada,.913,['#3f4a44','lisa',1.813])))
 pon(2305,'F','Ebre',balaustre(cal))
 
 // ── El Timonet, Sírio, Amunt y els Teuladins (−18,19)
-pon(1805,'E','Timonet',malla(cal,.813))
+pon(1805,'E','Timonet',tapia(cal,1.713,[cal,'lisa',1.813]))
 pon(1806,'F','Timonet',{...roca('celosia','#b9775f'),hoja:[negro,'lisa',1.913]})
 pon(1807,'F','Timonet',con(tapia(cal,1.213,[cal,'lisa',1.613])))
 pon(1808,'E','Timonet',seto())
@@ -250,3 +250,6 @@ pon(1804,'E','Timonet',con(tapia(cal,1.113)))
 pon(1889,'F','Timonet',con(tapia(cal,.913)))
 pon(1897,'F','Teuladins|Timonet',con(piedra(amarilla,.813,['#7a4a30','barras',1.513])))
 export const fincas=[...vallas.keys()]
+// A Teuladins, tapia color teja con la enredadera por encima; a Timonet, la blanca.
+const teja=con(tapia('#b5684f',1.413),1.713)
+vallas.get(1889).frentes={1:teja,2:teja,3:teja,4:teja,5:teja,6:teja}
