@@ -39,7 +39,7 @@ export function castelloPlan(map,obstacles=[],parked=[]){
                          [-1,[21,41,60,82,102,124,148,171,192,209,231,256,274,296,319,340,364,392]]]){
    for(const z of rows){
      const t=way(z,k,1.04)
-     fixture('lamp',t,.18,.18,{k})
+     fixture('lamp',t,.18,.18,{k,fernandina:true})
    }
  }
  for(const [k,rows] of [[1,[37.59,55,67,97,102,121,128,159,172,183,200,258.45,271.57,299,308.9,326,350.9,364,373,391]],

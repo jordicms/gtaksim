@@ -3,7 +3,7 @@ import {Obra} from '../ferrandis/obra.js'
 
 // Materiales y formas de los edificios públicos hechos a mano: la iglesia y el
 // Ajuntament. Un solo material por malla; las texturas se pintan en metros.
-export const M={liso:0,ladrillo:1,almagre:2,sillar:3,teja:4,vidriada:5,madera:6,vidrio:7,travertino:8,bombilla:9,espiga:10,hierro:11}
+export const M={liso:0,ladrillo:1,almagre:2,sillar:3,teja:4,vidriada:5,madera:6,vidrio:7,travertino:8,bombilla:9,espiga:10,hierro:11,cesped:12}
 const {cos,sin,PI,hypot}=Math
 
 export class Cuerpo extends Obra{
@@ -171,7 +171,11 @@ export function materiaTemplo({acabadoRuido},small){
          float px=max(pxT.x,pxT.y)/.12,cerca=clamp(1.3-px*1.6,0.,1.);cT*=1.+(azarT(id)-.5)*.5*cerca+(gT.r-.5)*.3+(mT.g-.5)*.2;
          float j=(1.-smoothstep(.03,.03+px+.02,min(d.x,d.y)))*cerca;cT=mix(cT,tintaT(178.,160.,140.),.55*j);alzaT=-.003*j;aspT=.85;
        }else if(tT==11){cT*=.85+.3*mT.g;cT=mix(cT,tintaT(112.,66.,42.),smoothstep(.62,.76,mT.b)*.35);aspT=.5;metT=.3;}
-       else{cT*=.93+.1*mT.r+.06*fT.b;cT*=1.-.12*smoothstep(.55,.78,mT.a);}
+       else if(tT==12){
+         // Césped regado: matas en dos tonos, briznas y alguna calva.
+         float brizna=texture2D(acabadoRuido,q*vec2(3.7,2.9)).b;cT*=.78+.34*gT.g+(mT.g-.5)*.4+(brizna-.5)*.7+(fT.b-.5)*.5;
+         cT=mix(cT,cT*vec3(1.35,1.12,.7),smoothstep(.52,.75,mT.r)*.5);alzaT=.012*brizna+.008*fT.b;aspT=.96;
+       }else{cT*=.93+.1*mT.r+.06*fT.b;cT*=1.-.12*smoothstep(.55,.78,mT.a);}
        diffuseColor.rgb=cT*(.36+.64*luzT);`)
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(aspT,.06,1.);')
      .replace('#include <metalnessmap_fragment>','float metalnessFactor=metT;')

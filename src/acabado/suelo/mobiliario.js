@@ -27,11 +27,11 @@ export function sitios(survey,ejes,calle){
      if(quiere.bolardos&&t.kind==='bollard'&&t.detail!=='stone')bolardos.push({p:t.p,a:t.a})
      if(quiere.bolardos&&t.kind==='peg'&&t.detail!=='verde')hitos.push({p:t.p,a:t.a})
    }
-   const {alcorques,...avenida}=sitiosAvenida(survey,quiere,dentro)
+   const {alcorques,fernandinas,...avenida}=sitiosAvenida(survey,quiere,dentro)
    return {senales,bolardos,hitos,...avenida,
      // Piezas que trae la propia ficha: {tipo,p,a} y si dan luz o van en un alcorque.
      propias:quiere.propias?.sitios(survey,dentro)??[],
-     farolas:[...quiere.farolas?fixtures.filter(f=>f.type==='lamp'&&f.kind===quiere.farolas).map(({p,yaw})=>({p,a:yaw})):[],...quiere.plaza?plaza.lamps.map(p=>({p,a:.09})):[]],
+     farolas:[...quiere.farolas?fixtures.filter(f=>f.type==='lamp'&&f.kind===quiere.farolas).map(({p,yaw})=>({p,a:yaw})):[],...quiere.plaza?plaza.lamps.map(p=>({p,a:.09})):[],...fernandinas],
      arboles:quiere.alcorques?fixtures.filter(f=>f.type==='tree'&&dentro(f.p)&&cerca(f.p,22)).map(({p})=>({p,a:giro(p)})).concat(alcorques.map(t=>({...t,lado:1.39}))):[]}
  }
  // En un cruce, cada pieza es de la primera calle registrada que la pide.

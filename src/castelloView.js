@@ -1,4 +1,4 @@
-import {box,tube,ball,contactPatch,Batch} from './art.js'
+import {box,tube,ball,cone,contactPatch,Batch} from './art.js'
 import {offset} from './ratlla.js'
 import {streetFrame} from './coastProps.js'
 import {random} from './geo.js'
@@ -343,6 +343,16 @@ function avenueProps(view,item,p){
      break
    }
    case 'lamp':{
+     // En la avenida son fernandinas, las mismas de Sant Tomàs (centre.js).
+     if(item.fernandina){
+       const h=4.07
+       t(iron,0,0,h*.5,.062,h+.16,.062);t(iron,0,0,.46,.115,1.08,.115)
+       for(const y of [.22,.97,1.13,h-.39])t('#344140',0,0,y,.14,.103,.14)
+       t(iron,0,0,h-.28,.25,.075,.25)
+       for(const u of [-1,1])for(const v of [-1,1])b(iron,u*.154,v*.154,h,.031,.54,.031)
+       local(p,cone,iron,0,0,h+.37,.37,.31,.37)
+       lights.push([x,height(x,z)+h,z,'tomas']);break
+     }
      t('#70787a',0,0,3.54,.07,7.36,.07)
      t(iron,0,0,.57,.13,1.42,.13)
      b(iron,k*.5,0,7.16,1.18,.084,.085)

@@ -133,7 +133,8 @@ export const aceras=[
  [mar,1,fondo([-402.7,4.95],[-352,4.95],[-350,3.88],[-312,3.88],[-309,4.95],[-151,4.95],[-148.8,3.3],[-133,3.3])]
 ]
 // Isleta elevada, borde y calzada anular de la rotonda de Jaume I.
-export const glorietas=[{c:[-412.3,1020.2],isla:9.1,gorjal:9.75,fuera:17.2,verde:true}]
+// En la foto (noviembre de 2024): bordillo blanco y negro, orla gris y césped.
+export const glorietas=[{c:[-412.3,1020.2],isla:9.1,gorjal:9.75,fuera:17.2,verde:true,bordillo:'bicolor',orla:1.5,orlaColor:'#a9a59c',relleno:'#6c9140'}]
 
 const abre=abreBocas(perfiles,enD2)
 export function bocas(runs,map,borde,fondo){

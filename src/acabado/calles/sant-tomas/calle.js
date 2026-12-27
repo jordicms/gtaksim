@@ -20,7 +20,7 @@ export default {
  suelo:{
    // Sus ejes son los de este tipo dentro del tramo. `manda` decide a favor de
    // esta calle dónde acaba su acera y empieza la de una que cruza.
-   kind:'tomas',tramo:{x0:-1012,x1:-866,z0:-541,z1:23},manda:.6,acera:3.31,
+   kind:'tomas',tramo:{x0:-1012,x1:-866,z0:-541,z1:23},manda:.6,acera:3.31,losa:'rosa',
    alcance:{x0:-1071,x1:-841,z0:-559,z1:46},
    // Donde se pisan los trazados de cuatro calles: todo asfalto, sin tapas.
    cruces:[[[-897.7,-513.3],[-895.7,-511.3],[-890.9,-509.4],[-879,-512.8],[-879.8,-515.0],[-880.7,-517.0],[-881.6,-519.1],[-882.7,-519.3],[-888.4,-518.0],[-888.8,-518.4],[-890.2,-520.1],[-890.9,-520.2]]],

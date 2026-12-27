@@ -104,6 +104,12 @@ export function ejesDe({viario,town,castello}){
  return lista
 }
 
+// En una esquina el bordillo se abre. Las franjas de la acera rosa no lo siguen:
+// van rectas y el bordillo las corta. Se toma el más cercano al eje en 8 m.
+const ventana=[-8,-6,-4,-2,0,2,4,6,8],enVentana=(e,s,f)=>ventana.map(v=>f(Math.min(e.largo,Math.max(0,s+v))))
+const bordeDe=(e,s,k)=>e.borde(s,k),bordeRecto=(e,s,k)=>Math.min(...enVentana(e,s,q=>e.borde(q,k)))
+const fondoRecto=(e,s,k)=>{const b=bordeRecto(e,s,k),f=enVentana(e,s,q=>e.fuera(q,k)-b).filter(v=>v>1.5);return f.length?Math.min(...f):e.fuera(s,k)-b}
+
 function ejeCastello(plan,[a,b,izquierda,derecha],dueno,suma){
  const p=[plan.at(a),...plan.axis.filter(([,z])=>z>a+.1&&z<b-.1),plan.at(b)].map(q=>q.slice(0,2)),media=laneHalf((a+b)/2)
  const borde=(s,k)=>media+(a>=287&&!(a>=349&&k<0)?2.75:0)
@@ -132,8 +138,8 @@ const discos=['#c27b68','#f4e3cb'].map(lineal),lomos=['#f3f0de','#dedcd0',...cal
 const adoquines=calles.flatMap(c=>c.suelo?.adoquin??[]).map(lineal),cintas=calles.flatMap(c=>c.suelo?.cintas??[]).map(lineal)
 export const tipos={losa:1,banda:2,disco:3,bordillo:4,cara:5,calzada:6,adoquin:7,cinta:8}
 // Despiece de la acera: 9, la losa de 40 cm de Sant Tomàs. Va en `borde`, que en
-// las losas no lleva nada más.
-export const despieces={tomas:9,grande:10,rojiza:11}
+// las losas solo lleva detrás el ancho de la acera.
+export const despieces={tomas:9,grande:10,rojiza:11,rosa:12}
 export function tipoDe(c){
  if(adoquines.some(q=>igual(c,q)))return tipos.adoquin
  if(cintas.some(q=>igual(c,q)))return tipos.cinta
@@ -177,6 +183,10 @@ export function* orientando(geometry,ejes,calzada=false){
      if(peso<menor){menor=peso;mejor={e,k,h}}
    }
    const suelo=mejor?.e.dueno?.suelo,tipo=calzada?suelo?.adoquin?tipos.adoquin:tipos.calzada:tipoDe(c)
+   // La acera rosa trae sus franjas y sus círculos en la propia losa: las tiras
+   // sueltas de antes se marcan para no dibujarlas encima.
+   const rosa=suelo?.losa==='rosa',sobra=rosa&&(tipo===tipos.banda||tipo===tipos.disco)
+   const fondo=rosa&&mejor?fondoRecto(mejor.e,mejor.h.s,mejor.k):9
    // La espiga sigue de lado a lado y de un tramo al siguiente.
    if(tipo===tipos.adoquin&&!calzada&&mejor)mejor.k=1
    // Las cuatro esquinas de una tira: ABC ACD.
@@ -205,15 +215,16 @@ export function* orientando(geometry,ejes,calzada=false){
          calle.set([largo,lado(-1),tipo,rumbo],j*4);borde.set([ancho,lado(1)],j*2)
          continue
        }
-       s=largo*k;d=Math.abs(ancho)*(ancho*k<0?-1:1)-e.borde(dentro?g.s:h.s,k)
+       s=largo*k;d=Math.abs(ancho)*(ancho*k<0?-1:1)-(rosa&&tipo===tipos.losa?bordeRecto:bordeDe)(e,dentro?g.s:h.s,k)
        calle.set([s,d,tipo,k<0?rumbo+Math.PI:rumbo],j*4)
      }else calle.set(calzada?[s,99,tipo,0]:[s,d,tipo,0],j*4)
      if(calzada)borde.set([99,99],j*2)
+     else if(sobra)borde.set([-50,-50],j*2)
      else if(tipo===tipos.disco)borde.set([x-p.getX(q[0]),z-p.getZ(q[0])],j*2)
      else if(tipo===tipos.adoquin)borde.set([suelo?.franjas??0,mejor?mejor.e.borde(mejor.h.s,1):2],j*2)
-     else borde.set([tipo===tipos.losa?despieces[suelo?.losa]??9:9,9],j*2)
+     else borde.set([tipo===tipos.losa?despieces[suelo?.losa]??9:9,fondo],j*2)
    }
-   if(cuadro&&!calzada&&tipo!==tipos.losa&&tipo!==tipos.adoquin){
+   if(cuadro&&!calzada&&!sobra&&tipo!==tipos.losa&&tipo!==tipos.adoquin){
      const [a,b,c,d]=cuadro,lado=(m,o)=>Math.hypot(p.getX(m)-p.getX(o),p.getY(m)-p.getY(o),p.getZ(m)-p.getZ(o))
      const ab=lado(a,b),bc=lado(b,c),l=Math.min(ab,bc),primero=ab<bc?[a,d]:[a,b],segundo=ab<bc?[b,c]:[c,d]
      for(const j of primero)borde.set([0,l],j*2)

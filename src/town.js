@@ -189,8 +189,8 @@ function frontageRow(r,a,k){
    {trees:[10,23.5,38.3,44.9,57.5],lamps:[16,34.2],cars:[7,29.12,57.5]}:
    {trees:[10,17,26.67,41.7,57],lamps:[14,47],cars:[12.3,42.4,59.9]}
 }
-// Donde no cabe una farola en Sant Tomàs: el seto de una terraza y la llegada a Tropical Surf.
-const sinFarola=[[-962.87,-297.02],[-992.8,-59.67]]
+// Donde no cabe una farola en Sant Tomàs: el seto de una terraza, la llegada a Tropical Surf y el paso entre dos mesas.
+const sinFarola=[[-962.87,-297.02],[-992.8,-59.67],[-973.19,-342.37]]
 // Entradas de Marvic, Futur Cas, Macetas Pons y Asoko: un banco corrido las taparía.
 const sinBanco=[[-962,-304],[-962.6,-300.5],[-990.4,-101.9],[-990,-106.9]]
 export function townPlan(map,obstacles,parked,height){
