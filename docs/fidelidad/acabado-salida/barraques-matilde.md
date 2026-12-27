@@ -2,17 +2,6 @@
 
 También Jordi de Sant Jordi, José Tárrega y l'Azahar, que quedan en medio. Vistas en `scripts/acabado/vistas-casco-3.mjs`. El «antes» es el dibujo de siempre (`?acabado=no`), en esta misma versión.
 
-| Antes | Después |
-|---|---|
-| ![Les Barraques, tramo este](barraques-barraques-est-1-antes.jpg) | ![Les Barraques, tramo este](barraques-barraques-est-1-despues.jpg) |
-| ![Les Barraques, hacia poniente](barraques-barraques-est-2-antes.jpg) | ![Les Barraques, hacia poniente](barraques-barraques-est-2-despues.jpg) |
-| ![Les Barraques, hacia el sur](barraques-barraques-sud-1-antes.jpg) | ![Les Barraques, hacia el sur](barraques-barraques-sud-1-despues.jpg) |
-| ![L'Azahar](barraques-azahar-2-antes.jpg) | ![L'Azahar](barraques-azahar-2-despues.jpg) |
-| ![Felip II](barraques-felip-2-antes.jpg) | ![Felip II](barraques-felip-2-despues.jpg) |
-| ![Matilde Salvador](barraques-matilde-oest-2-antes.jpg) | ![Matilde Salvador](barraques-matilde-oest-2-despues.jpg) |
-| ![Felip II, al atardecer](barraques-felip-1-tarda-antes.jpg) | ![Felip II, al atardecer](barraques-felip-1-tarda-despues.jpg) |
-| ![Matilde Salvador, de noche](barraques-matilde-oest-1-nit-antes.jpg) | ![Matilde Salvador, de noche](barraques-matilde-oest-1-nit-despues.jpg) |
-
 ## Hecho
 
 - **Fachadas** en volumen, con las torres que asoman detrás.

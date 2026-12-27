@@ -2,16 +2,6 @@
 
 El «antes» es la versión anterior con el acabado puesto (`ed0bdb06`).
 
-| Lugar | Antes | Después |
-|---|---|---|
-| El Clot | ![](nit-clot-antes.jpg) | ![](nit-clot-despues.jpg) |
-| Miquel Peris | ![](nit-peris-antes.jpg) | ![](nit-peris-despues.jpg) |
-| L'Estatut | ![](nit-estatut-antes.jpg) | ![](nit-estatut-despues.jpg) |
-| Mossén Oliver | ![](nit-oliver-antes.jpg) | ![](nit-oliver-despues.jpg) |
-| La Vinya | ![](nit-vinya-antes.jpg) | ![](nit-vinya-despues.jpg) |
-| Moscatell | ![](nit-moscatell-antes.jpg) | ![](nit-moscatell-despues.jpg) |
-| Cristóbal Colón | ![](nit-colon-antes.jpg) | ![](nit-colon-despues.jpg) |
-
 ## Hecho
 
 - **Miquel Peris y el Clot:** 25 farolas de poste, con el pie leído en su sombra de la ortofoto (`src/viario/postes.js`).

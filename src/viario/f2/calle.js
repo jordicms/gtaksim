@@ -19,6 +19,9 @@ export function configura(plan,map){
  for(const t of runs.values()){
    t.lit=true
    t.tiles={color:'#cfc9bc'}
+   if(t.id===v.polpis)t.tiles={color:'#cfa391'}
+   // Ribalta: una franja roja a lo largo de la acera del este.
+   if(t.id===v.ribalta)t.tiles={color:'#cfc9bc',band:'#b4735f',desde:.6,lado:1}
    if(!t.left||!t.right)t.walkSide=t.left?-1:t.right?1:0
    // Donde el eje sale del ámbito el bordillo baja hasta la calle general.
    for(const s of [0,t.length]){

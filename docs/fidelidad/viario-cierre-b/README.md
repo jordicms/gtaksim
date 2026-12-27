@@ -20,7 +20,7 @@ Los tres roces conocidos (`--conocidos`) y el resto de recomendaciones quedan co
 
 ## 1 · La Corte
 
-Lectura sobre PNOA (vuelo 2024-07, 0,15 m por píxel) en [evidencia/tira-corte.jpg](evidencia/tira-corte.jpg) y perfil numérico de la ortofoto, ±0,5 m. Son estimaciones, no medidas de campo.
+Lectura sobre PNOA (vuelo 2024-07, 0,15 m por píxel) en evidencia/tira-corte.jpg y perfil numérico de la ortofoto, ±0,5 m. Son estimaciones, no medidas de campo.
 
 | Tramo | Bordillo oeste real | En el juego antes | Ahora |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Cómo está hecho: una franja de calzada de 1,5 m al oeste (`wides`), con la ace
 
 **Observación no aplicada**: al sur de la boca de la Torre la calzada real parece unos 0,7 m más ancha hacia el este (borde de carril a ≈ 2,3 m, banda roja hasta ≈ 4,8–5,0 m). Está dentro del error de lectura y moverlo obliga a rehacer las marcas del carril bici de A. Lo dejo anotado.
 
-Comparativas: [cruce con la Torre](comparativas/corte-cruce-torre.jpg), [A norte](comparativas/corte-a-norte.jpg), [final de A](comparativas/corte-a-fin.jpg), [B5 sur](comparativas/corte-b5-sur.jpg), [B5 norte](comparativas/corte-b5-norte.jpg), [Europa](comparativas/corte-b5-europa.jpg), [Las Vegas](comparativas/corte-b5-vegas.jpg).
+Comparativas: cruce con la Torre, A norte, final de A, B5 sur, B5 norte, Europa, Las Vegas.
 
 ## 2 · Tipos de sección
 
@@ -46,13 +46,13 @@ Tipo nuevo `b1-adoquin`: adoquín rosado de fachada a fachada, sin bordillo, con
 
 | Vía | Calzada | Lados | Aparcamiento | Evidencia |
 |---|---|---|---|---|
-| 1033556427 (oeste, 50 m) | 3,4 m | 6,9 m al oeste | Línea sin marcar al oeste, 6 plazas | [tira](evidencia/tira-plaza-oeste.jpg) |
-| 1033556428 (transversal, 171 m) | 3,2 m | 3,6 y 4,5 m | Ninguno. Dos pasos | [tira](evidencia/tira-plaza-centro.jpg) |
-| 1033556426 (este, 72 m) | 3,0 m | 4,8 y 4,1 m | Línea sin marcar a ambos lados, 12 plazas | [tira](evidencia/tira-plaza-este.jpg) |
+| 1033556427 (oeste, 50 m) | 3,4 m | 6,9 m al oeste | Línea sin marcar al oeste, 6 plazas | tira |
+| 1033556428 (transversal, 171 m) | 3,2 m | 3,6 y 4,5 m | Ninguno. Dos pasos | tira |
+| 1033556426 (este, 72 m) | 3,0 m | 4,8 y 4,1 m | Línea sin marcar a ambos lados, 12 plazas | tira |
 
 **Estimado**: el tono del adoquín y el despiece son genéricos del juego; no proceden de ninguna foto. **Incógnita**: si hay bolardos o alcorques que separen las plazas; no se distinguen.
 
-Comparativas: [oeste](comparativas/plaza-oeste.jpg), [centro](comparativas/plaza-centro.jpg), [centro-este](comparativas/plaza-centro-este.jpg), [este](comparativas/plaza-este.jpg).
+Comparativas: oeste, centro, centro-este, este.
 
 ### Carriles estrechos de doble sentido
 
@@ -62,7 +62,7 @@ Decisión: sección con la anchura real y vías **de acceso**: se puede entrar a
 
 **Incógnita**: si Gladiol tiene sentido único señalizado. No se ve en la ortofoto.
 
-Comparativas: [Magnòlia oeste](comparativas/magnolia-oeste.jpg), [Magnòlia este](comparativas/magnolia-este.jpg), [Gladiol](comparativas/gladiol.jpg), [ramal](comparativas/ramal.jpg).
+Comparativas: Magnòlia oeste, Magnòlia este, Gladiol, ramal.
 
 ### Glorietas
 
@@ -70,13 +70,13 @@ Módulo nuevo `src/viario/glorieta.js`: calzada circular, gorjal adoquinado con 
 
 | Glorieta | Centro (X, Z) | Isleta | Gorjal | Borde exterior | Evidencia |
 |---|---|---|---|---|---|
-| Romerets | −806,8 · 113 | 4,5 m | 6,7 m | 11,5 m | [orto](evidencia/orto-glorieta-romerets.jpg) |
-| Ferrocarril | −805,1 · 296,7 | 5,3 m, ajardinada | 7,8 m | 13,8 m | [orto](evidencia/orto-glorieta-ferrocarril.jpg) |
-| Elíes | −753,4 · 148 | solo la base de la farola, 1,2 m | — | 7,5 m | [orto](evidencia/orto-glorieta-elies.jpg) |
+| Romerets | −806,8 · 113 | 4,5 m | 6,7 m | 11,5 m | orto |
+| Ferrocarril | −805,1 · 296,7 | 5,3 m, ajardinada | 7,8 m | 13,8 m | orto |
+| Elíes | −753,4 · 148 | solo la base de la farola, 1,2 m | — | 7,5 m | orto |
 
 Los arcos del mapa conservan su anchura cartográfica y su tráfico; por eso las tablas los siguen contando como «sin sección». **No dibujado**: las aceras exteriores con su curva real y las isletas triangulares de los brazos. El borde exterior es el encuentro del disco de asfalto con las aceras que ya había.
 
-Comparativas: [Romerets](comparativas/glorieta-romerets.jpg), [Romerets norte](comparativas/glorieta-romerets-norte.jpg), [Ferrocarril](comparativas/glorieta-ferrocarril.jpg), [Ferrocarril sur](comparativas/glorieta-ferrocarril-sur.jpg), [Elíes](comparativas/glorieta-elies.jpg).
+Comparativas: Romerets, Romerets norte, Ferrocarril, Ferrocarril sur, Elíes.
 
 ## Comprobaciones
 

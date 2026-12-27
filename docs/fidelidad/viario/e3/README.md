@@ -1,6 +1,6 @@
 # Viario E3 · La glorieta de la Gran Avinguda, Gimeno Tomás y la Punta
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 E3 cubre Z 1620 a 1800 entre [E2](../e2/README.md), [E4](../e4/README.md) y Ferrandis Salvador. Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

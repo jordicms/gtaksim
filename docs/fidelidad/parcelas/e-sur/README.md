@@ -1,16 +1,16 @@
 # Benicàssim a pie de calle · E, sur
 
-[Comparador](comparar.html) · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
+Comparador · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
 
 Cinco casillas: X de −5 a −1, Z 10. Cuatro tienen edificios.
 
 | Casilla | Ficha | Empieza por | Parejas |
 |---|---|---|---:|
-| −5,10 | [Vicent Fuentes y Ferrocarril](e510.md) | [La Punta 53](comparar.html#510-punta-53) | 7 |
-| −4,10 | [Jaume Roig, Columbretes y Alcalà de Xivert](e410.md) | [Jaume Roig 4](comparar.html#410-roig-4) | 8 |
-| −3,10 | [Almenara, Algímia y la Punta](e310.md) | [La Punta 25](comparar.html#310-punta-25) | 8 |
-| −2,10 | [La Punta y Ferrandis Salvador](e210.md) | [La Punta 17](comparar.html#210-punta-17) | 8 |
-| −1,10 | Sin edificios: arena, palmeras y mar. No se añade nada. | [Playa](comparar.html#110-playa) | vista |
+| −5,10 | [Vicent Fuentes y Ferrocarril](e510.md) | La Punta 53 | 7 |
+| −4,10 | [Jaume Roig, Columbretes y Alcalà de Xivert](e410.md) | Jaume Roig 4 | 8 |
+| −3,10 | [Almenara, Algímia y la Punta](e310.md) | La Punta 25 | 8 |
+| −2,10 | [La Punta y Ferrandis Salvador](e210.md) | La Punta 17 | 8 |
+| −1,10 | Sin edificios: arena, palmeras y mar. No se añade nada. | Playa | vista |
 
 **La calle de las imágenes es la anterior al viario de E.** Los cierres se han medido con las calles nuevas, que ya están en `main` (`bec91ac2`).
 

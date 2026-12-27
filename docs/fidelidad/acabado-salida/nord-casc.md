@@ -2,17 +2,6 @@
 
 La Vinya, Santa Rita, Moscatell, l'Alameda y el Raïm. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![La Vinya](nord-vinya-antes.jpg) | ![La Vinya](nord-vinya-despues.jpg) |
-| ![La Vinya con Santa Àgueda](nord-vinya-dalt-antes.jpg) | ![La Vinya con Santa Àgueda](nord-vinya-dalt-despues.jpg) |
-| ![Santa Rita](nord-santa-rita-antes.jpg) | ![Santa Rita](nord-santa-rita-despues.jpg) |
-| ![Santa Rita, hacia la Alameda](nord-santa-rita-dalt-antes.jpg) | ![Santa Rita, hacia la Alameda](nord-santa-rita-dalt-despues.jpg) |
-| ![Moscatell y Aluminios Torguel](nord-moscatell-antes.jpg) | ![Moscatell y Aluminios Torguel](nord-moscatell-despues.jpg) |
-| ![El Raïm](nord-raim-antes.jpg) | ![El Raïm](nord-raim-despues.jpg) |
-| ![Moscatell, al atardecer](nord-tarde-antes.jpg) | ![Moscatell, al atardecer](nord-tarde-despues.jpg) |
-| ![L'Alameda, de noche](nord-alameda-noche-antes.jpg) | ![L'Alameda, de noche](nord-alameda-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-oeste.mjs`.
 
 ## Hecho

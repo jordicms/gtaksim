@@ -1,6 +1,6 @@
 # Mobiliario de calle
 
-[Comparador](comparar.html). Antes: `cf5a4a10`. Heliòpolis, Montemolino, Termalisme, Les Palmes, La Parreta, Montornés, El Refugi y La Bartola.
+Comparador. Antes: `cf5a4a10`. Heliòpolis, Montemolino, Termalisme, Les Palmes, La Parreta, Montornés, El Refugi y La Bartola.
 
 **Hecho**
 - 46 baterías de cuatro contenedores, una cada 230 m como mínimo, junto a un cruce y donde queda paso.

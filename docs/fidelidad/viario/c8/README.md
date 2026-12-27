@@ -1,6 +1,6 @@
 # Viario C8 · Sanchis Guarner, Vistabella y el paseo de Villa Elisa
 
-[Comparar en el juego](comparar.html) · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · [Mapa de las 167 casillas](../../alcance.png)
+Comparar en el juego · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · Mapa de las 167 casillas
 
 La referencia anterior corresponde a `8f9a39f`, con C7 y sus ajustes de paso peatonal. Para los encuadres ampliados se reconstruyó `425f7a9` y se verificó la misma huella SHA-256 de la compilación. Hay 10 ejes con sección propia en C8, unos 1051 m dentro de la selección, 4 pasos, 89 plazas estimadas con 51 coches y 102 elementos colocados. [Secciones](secciones.csv) y [posiciones](mobiliario.csv).
 

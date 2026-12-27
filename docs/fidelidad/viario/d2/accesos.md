@@ -2,7 +2,7 @@
 
 [Volver a la ficha de D2](README.md) · [Estudio previo](estudio.md) · [Mediciones](lecturas.md) · [Fotos de calle](calle.md) · [Trazas y controles](controles.json)
 
-Pruebas sobre `02aa7ef`, con D1 y sin modificar el motor para D2. Origen de los trayectos en coche en la [salida 12 de D1](../d1/jugar.html), X = −1056,40 y Z = 713,40. Las distancias siguen la red. Los puntos entre paréntesis indican X y Z locales en metros.
+Pruebas sobre `02aa7ef`, con D1 y sin modificar el motor para D2. Origen de los trayectos en coche en la salida 12 de D1, X = −1056,40 y Z = 713,40. Las distancias siguen la red. Los puntos entre paréntesis indican X y Z locales en metros.
 
 ## Aquarama
 
@@ -10,10 +10,10 @@ Pruebas sobre `02aa7ef`, con D1 y sin modificar el motor para D2. Origen de los 
 
 | Destino en el juego | Ida | Vuelta | Con la puerta norte cerrada en la simulación |
 |---|---:|---:|---|
-| [Aparcamiento](vistas.html#aparcamiento), vía 26209638, (−1082,00, 1111,40) | 413,67 m | 434,74 m | Se interrumpen ambas rutas. La red interior queda aislada. |
+| Aparcamiento, vía 26209638, (−1082,00, 1111,40) | 413,67 m | 434,74 m | Se interrumpen ambas rutas. La red interior queda aislada. |
 | [GPS de la ficha](../../../../src/shopRoutes.js), vía lateral 23945576, (−1096,91, 1121,98) | 411,84 m | 411,84 m | Conserva las dos distancias. El tramo final sigue a pie 4,80 m hasta (−1092,15, 1122,64). |
 
-La posición de la ficha (−1078,53, 1128,76) tampoco coincide con las dos anteriores. El paso a través de la [puerta norte](vistas.html#puerta) enlaza el lateral y el estacionamiento por 26209633. Entra por 26209634. A la vuelta recorre 26209635, 26209636 y de nuevo 26209635. El tramo de entrada atraviesa la línea Z = 1049 cerca de (−1073,04, 1049,00). Ahí aparece un salto de **21,2 cm** en el juego. Hay otros dos en la salida y el lateral. Las [tres discontinuidades](lecturas.md#relieve) ya están en la base `5d29e3a`. Antes de estrechar o pintar la boca, probar el apoyo de las cuatro ruedas, el giro y el STOP en ambos sentidos. Conservar la cota de los interiores de [Buddha](../../../../src/sala.js) y del [parque](../../../../src/parque.js).
+La posición de la ficha (−1078,53, 1128,76) tampoco coincide con las dos anteriores. El paso a través de la puerta norte enlaza el lateral y el estacionamiento por 26209633. Entra por 26209634. A la vuelta recorre 26209635, 26209636 y de nuevo 26209635. El tramo de entrada atraviesa la línea Z = 1049 cerca de (−1073,04, 1049,00). Ahí aparece un salto de **21,2 cm** en el juego. Hay otros dos en la salida y el lateral. Las [tres discontinuidades](lecturas.md#relieve) ya están en la base `5d29e3a`. Antes de estrechar o pintar la boca, probar el apoyo de las cuatro ruedas, el giro y el STOP en ambos sentidos. Conservar la cota de los interiores de [Buddha](../../../../src/sala.js) y del [parque](../../../../src/parque.js).
 
 ### Qué ocurre al cerrar el acceso
 
@@ -37,7 +37,7 @@ La última proyección llega a (−1088,73, 1367,83), con cotas de juego 29,97 y
 
 ## Del STOP de Frares a la madera
 
-[Final en T](vistas.html#frares-mar) · [Cebra](vistas.html#cruce) · [Espejo](vistas.html#espejo) · [Estrechamiento](vistas.html#estrecho) · [Escalera](vistas.html#escalera) · [Paseo](vistas.html#madera)
+Final en T · Cebra · Espejo · Estrechamiento · Escalera · Paseo
 
 En [V65](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0423165,0.0592974&heading=139&pitch=-12&fov=97&pano=pMcStCIVSPHhnHp2lam08g) se ve el STOP de Frares. La cebra que cruza Ferrandis y la bici roja está **8,6 m al sur** de la boca, según la red y [el levantamiento del juego](../../../../src/survey.js). Se aprecia el desfase en [V66](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0422200,0.0595983&heading=231&pitch=-10&fov=98&pano=cEIj35eMErclWW119Cg7ag) y [V67](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0419954,0.0591809&heading=54&pitch=-11&fov=94&pano=GotFhKUGGCd5DdmaR-RUXQ). La trayectoria a pie no sigue recta desde el carril del coche.
 

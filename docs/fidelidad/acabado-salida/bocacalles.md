@@ -7,17 +7,6 @@ Con el acabado de la avenida, los primeros 40 a 70 m de once calles, sin salto a
 | Hacia el mar | Sequiota, Mestre Segarra, Colón, Guitarrista Tárrega, Isaac Albéniz |
 | Hacia la montaña | Sangüesa, Mestre Cubells, Desert, Il·lustració, Pere el Cerimoniós, Jutge Manuel Gual |
 
-| Antes | Después |
-|---|---|
-| ![Sequiota](boca-sequiota-antes.jpg) | ![Sequiota](boca-sequiota-despues.jpg) |
-| ![Colón, Casa Juan](local-juan-antes.jpg) | ![Colón, Casa Juan](local-juan-despues.jpg) |
-| ![Tárrega](local-tarrega-antes.jpg) | ![Tárrega](local-tarrega-despues.jpg) |
-| ![Sangüesa](boca-sanguesa-antes.jpg) | ![Sangüesa](boca-sanguesa-despues.jpg) |
-| ![Il·lustració](boca-ilustracio-antes.jpg) | ![Il·lustració](boca-ilustracio-despues.jpg) |
-| ![Pere, Correus](local-correos-antes.jpg) | ![Pere, Correus](local-correos-despues.jpg) |
-| ![Manuel Gual](boca-gual-antes.jpg) | ![Manuel Gual](boca-gual-despues.jpg) |
-| ![Desert, de noche](noche-desert-antes.jpg) | ![Desert, de noche](noche-desert-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-calles-3.mjs` (`boca-*`, `local-*`, `noche-*`).
 
 ## Hecho

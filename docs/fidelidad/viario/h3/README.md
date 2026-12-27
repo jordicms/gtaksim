@@ -1,6 +1,6 @@
 # Viario H3 · El Refugi
 
-[Edificios y vallas](../../parcelas/h-refugi/README.md) · [Antes y después](../../parcelas/h-refugi/comparar.html#r-01)
+[Edificios y vallas](../../parcelas/h-refugi/README.md) · Antes y después
 
 H3 va de X −4860 a −4140 y de Z 1620 a 2700. Son quince calles sin acera ni bordillo.
 

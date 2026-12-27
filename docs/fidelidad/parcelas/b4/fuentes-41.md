@@ -1,6 +1,6 @@
 # Fuentes de B4.1 · -5,0
 
-[Ficha de la casilla](b41.md) · [Comparador](comparar.html) · [Método](README.md)
+[Ficha de la casilla](b41.md) · Comparador · [Método](README.md)
 
 ## Planta y alturas
 
@@ -8,7 +8,7 @@ Intersección con el cuadrado de 180 m incluyendo sus bordes. Hay 222 partes edi
 
 [Ortofoto del entorno](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=40.048612563,0.059154616,40.053728021,0.065810736&WIDTH=3550&HEIGHT=3550&FORMAT=image/jpeg) · PNOA MA del IGN, CC BY 4.0 scne.es. Se comparó con el vuelo de julio de 2024 a 15 cm del [expediente de viario](../../viario-b4/README.md). El mosaico en línea puede cambiar. El expediente conserva estos recortes.
 
-[querol-sur](../../viario-b4/evidencia/tira-querol-sur.jpg) · [sequiota](../../viario-b4/evidencia/tira-sequiota.jpg) · [colon](../../viario-b4/evidencia/tira-colon.jpg) · [peris-oeste-norte](../../viario-b4/evidencia/tira-peris-oeste-norte.jpg) · [peris-este-norte](../../viario-b4/evidencia/tira-peris-este-norte.jpg) · [peris-pasillo-oeste](../../viario-b4/evidencia/tira-peris-pasillo-oeste.jpg) · [elies-sur](../../viario-b4/evidencia/tira-elies-sur.jpg) · [romerets-norte](../../viario-b4/evidencia/tira-romerets-norte.jpg)
+querol-sur · sequiota · colon · peris-oeste-norte · peris-este-norte · peris-pasillo-oeste · elies-sur · romerets-norte
 
 ## Vistas de calle
 

@@ -2,17 +2,6 @@
 
 Alfons XIII, Ramón Muntaner, Teresa Tárrega García, 25 d'Abril y Font d'Arrufat. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Alfons XIII](oest-alfons-mig-antes.jpg) | ![Alfons XIII](oest-alfons-mig-despues.jpg) |
-| ![Alfons XIII, el ramal](oest-alfons-ramal-antes.jpg) | ![Alfons XIII, el ramal](oest-alfons-ramal-despues.jpg) |
-| ![Ramón Muntaner](oest-muntaner-antes.jpg) | ![Ramón Muntaner](oest-muntaner-despues.jpg) |
-| ![Teresa Tárrega García](oest-tarrega-baix-antes.jpg) | ![Teresa Tárrega García](oest-tarrega-baix-despues.jpg) |
-| ![25 d'Abril](oest-abril-antes.jpg) | ![25 d'Abril](oest-abril-despues.jpg) |
-| ![Font d'Arrufat](oest-arrufat-antes.jpg) | ![Font d'Arrufat](oest-arrufat-despues.jpg) |
-| ![Teresa Tárrega García, al atardecer](oest-tarde-antes.jpg) | ![Teresa Tárrega García, al atardecer](oest-tarde-despues.jpg) |
-| ![Alfons XIII, de noche](oest-noche-antes.jpg) | ![Alfons XIII, de noche](oest-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-oeste.mjs`.
 
 ## Hecho

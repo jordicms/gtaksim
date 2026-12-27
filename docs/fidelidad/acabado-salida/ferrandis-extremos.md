@@ -2,17 +2,6 @@
 
 La avenida entera con el mismo acabado: al norte de Z 397 a 1045 y al sur de Z 2806 a la rotonda, en Z 4279. Son siete tramos nuevos, unos 2.350 m, y ya no se nota dónde empezaba lo hecho.
 
-| Antes | Después |
-|---|---|
-| ![Unión del norte](ferrandis-ext-union-norte-antes.jpg) | ![Unión del norte](ferrandis-ext-union-norte-despues.jpg) |
-| ![Locales del 60](ferrandis-ext-60-antes.jpg) | ![Locales del 60](ferrandis-ext-60-despues.jpg) |
-| ![Villas del norte](ferrandis-ext-villas-antes.jpg) | ![Villas del norte](ferrandis-ext-villas-despues.jpg) |
-| ![Unión del sur](ferrandis-ext-union-sur-antes.jpg) | ![Unión del sur](ferrandis-ext-union-sur-despues.jpg) |
-| ![Bora Bora y los bloques](ferrandis-ext-bora-antes.jpg) | ![Bora Bora y los bloques](ferrandis-ext-bora-despues.jpg) |
-| ![Parada de Bassot](ferrandis-ext-bassot-antes.jpg) | ![Parada de Bassot](ferrandis-ext-bassot-despues.jpg) |
-| ![Paseo de La Ratlla](ferrandis-ext-ratlla-antes.jpg) | ![Paseo de La Ratlla](ferrandis-ext-ratlla-despues.jpg) |
-| ![Mohino, de noche](ferrandis-ext-noche-antes.jpg) | ![Mohino, de noche](ferrandis-ext-noche-despues.jpg) |
-
 ## Medido
 
 - **Sección:** la ortofoto del PNOA, enderezada sobre el eje de la avenida y con los bordes del juego dibujados encima, en cuatro ventanas de 240 m: Z 400, 2806, 3140 y 3700. Aceras, carril y paseo se van 0,3 m como mucho, así que se conservan los anchos que ya se pisaban.

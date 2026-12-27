@@ -4,17 +4,6 @@ Cuarenta y nueve vistas de Benicàssim, la pública y la del juego desde el mism
 
 El «antes» es la versión anterior con el acabado puesto (`25543620`).
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Rotonda de Jaume I | ![](realidad-jaume-antes.jpg) | ![](realidad-jaume-despues.jpg) |
-| Castelló | ![](realidad-castello-antes.jpg) | ![](realidad-castello-despues.jpg) |
-| Plaza de la iglesia | ![](realidad-iglesia-antes.jpg) | ![](realidad-iglesia-despues.jpg) |
-| Ajuntament | ![](realidad-ajuntament-antes.jpg) | ![](realidad-ajuntament-despues.jpg) |
-| Sant Tomàs desde la Font del Senyor | ![](realidad-mossen-antes.jpg) | ![](realidad-mossen-despues.jpg) |
-| Col·legi, La Comba | ![](realidad-collegi-antes.jpg) | ![](realidad-collegi-despues.jpg) |
-| Eurosol con La Punta | ![](realidad-eurosol-antes.jpg) | ![](realidad-eurosol-despues.jpg) |
-| Santa Àgueda, 2 | ![](realidad-agueda-antes.jpg) | ![](realidad-agueda-despues.jpg) |
-
 ## Hecho
 
 | Sitio | Antes | Ahora |

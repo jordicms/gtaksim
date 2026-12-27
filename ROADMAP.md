@@ -25,7 +25,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Pendiente, a 27 de diciembre de 2026
 
-El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/ciudad.png)). Lo que queda se ordena en cuatro fases. **La 1 está en marcha. Las fases 2 a 4 son una propuesta y no han empezado.**
+El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/ciudad.png)). Lo que queda se ordena en tres fases. **La 1 está en marcha y se termina antes de empezar otra.** Las misiones actuales quedan aparcadas: se probarán otras ideas de juego sobre la base.
 
 #### Fase 1 · Cerrar la ciudad
 
@@ -41,6 +41,33 @@ El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/
 
 **Se da por cerrada cuando** cada zona ha pasado dos comparaciones con la ciudad real y no le quedan diferencias seguras, pasan `npm run check` y los ocho recorridos, y se juegan 20 minutos seguidos en un iPhone y en un Android sin reinicio.
 
+#### Fluidez: qué queda por probar
+
+Repaso del 27 de diciembre de 2026, por orden de lo que se espera ganar. Son candidatos: cada uno se mide antes de quedarse.
+
+| | Idea | Situación | Qué ayudaría |
+|---|---|---|---|
+| 1 | Trazado de calles ya calculado | **En marcha.** Se calcula al abrir el juego: 7,8 s en el Mac, medidos con carga. Entero pesaría 22 MB comprimido, así que va por zonas | Arranque |
+| 2 | Fachadas y tiendas ya montadas por zona | **En marcha.** Se construyen en el teléfono al acercarse | Tirones al llegar |
+| 3 | Ciudad sin tráfico | Hecho: los coches en marcha se han quitado y vuelven con `?trafico`. Eran el 73 % de las reglas, con la gente: unos 0,45 de 0,6 ms por cuadro en el Mac | Procesador del móvil |
+| 4 | Árboles y casas lejanos como láminas | Hay versiones ligeras: el árbol lejano lleva 494 triángulos | Ordenador y vuelo |
+| 5 | Sombra de rincones y aleros ya calculada | Hoy se calcula en cada cuadro, en ordenador y en Alta | Gráfica del ordenador |
+| 6 | Menos órdenes por dibujo | Las láminas grandes ya existen. Se estimaron 350 órdenes menos de 1.400, con riesgo | Procesador |
+
+No compensan ahora: un mapa de choques (los choques cuestan unos 0,07 ms por cuadro y ya van por casillas de 40 m), más KTX2 (el móvil ya aprieta los rótulos) ni Draco (reduce la descarga, no el trabajo por cuadro). Las sombras de lo que no se mueve ya se guardan y se reutilizan.
+
+#### Más adelante: WebGPU y varios hilos
+
+Son dos cosas distintas y se prueban por separado, con la base ya cerrada.
+
+| | Idea | Qué se sabe | Cuándo |
+|---|---|---|---|
+| 1 | Llevar el dibujo a otro hilo | No hace falta WebGPU: un trabajador puede dibujar en el lienzo también con WebGL. Los mandos, los menús y los rótulos tendrían que hablar con él por mensajes | Al separar la base del juego, porque pide la misma frontera |
+| 2 | WebGPU | Cambiar solo de motor no ayudó. En el ordenador, el procesador pasó de 4,5 a 7,0 ms por cuadro. En el iPhone la misma calle fija bajó de 5,5 a 3,8 ms, pero las dos versiones iban a 60. Hay que reescribir los sombreadores propios | Cuando haya un motivo que WebGL no cubra |
+| 3 | Que la tarjeta decida qué se ve | Es lo que sí aporta WebGPU: descartar lo tapado y lanzar los dibujos sin pasar por el procesador. Quitaría además las listas de lo que no se ve, que hoy se calculan calle a calle | Primera prueba si se retoma WebGPU, en una calle |
+
+Vulkan y Metal ya se usan con WebGL en muchos equipos: el navegador traduce por debajo. WebGPU no reparte el trabajo entre hilos por sí solo.
+
 #### Fase 2 · Convertir la ciudad en una base
 
 Hoy todo está en un solo programa. La mayor parte de la ciudad ya no sabe nada de las misiones: de 2.698 archivos, 14 leen su estado. Lo que hay que separar está sobre todo en `src/sim.js` y `src/main.js`.
@@ -51,18 +78,16 @@ Hoy todo está en un solo programa. La mayor parte de la ciudad ya no sabe nada 
 | 2 | Una entrada única para los juegos: arrancar, colocar al jugador, poner objetos y personajes, saber dónde está y qué toca, y pintar una ruta | Un paseo libre funciona usando solo esa entrada |
 | 3 | Sitios con nombre fijo («estacio», «voramar», «torre») y no por coordenadas | Mover una puerta o una acera no rompe ningún juego |
 | 4 | Versiones numeradas, lista de cambios y una prueba que cada juego pasa contra la versión nueva | Se publica la base 1.0 |
-| 5 | Sacar las fotos de comprobación del código: ocupan 1,5 GB, y la ciudad en sí unos 80 MB | Un juego nuevo se descarga solo lo que usa |
+| 5 | Llevar la base a un repositorio nuevo. Las fotos ya no están, pero el historial de este sigue pesando 1,6 GB | Un juego nuevo se descarga solo lo que usa, unos 80 MB |
 | 6 | Revisar licencias y créditos: OpenStreetMap, Catastro, modelos de coches y nombres de comercios reales | Cada juego muestra los créditos que le tocan |
 
 La base conserva un **paseo libre** sencillo. Sirve para enseñarla y para probar cada cambio.
 
-#### Fase 3 · Primer juego sobre la base
+#### Fase 3 · Probar ideas de juego
 
-Las diez misiones de ahora pasan a un proyecto aparte, que importa la base. Es la [primera versión jugable](docs/primera-version.md), con la misma lista de tareas. Sirve también para comprobar que la entrada de la fase 2 es suficiente.
+Uno o dos prototipos pequeños y distintos entre sí, cada uno en su proyecto. Si se hacen sin tocar la base, la separación está bien. De ahí sale la plantilla para empezar los siguientes.
 
-#### Fase 4 · Segundo juego y plantilla
-
-Un juego pequeño y muy distinto, por ejemplo un reparto en bici o una búsqueda por fotos. Si se hace sin tocar la base, la separación está bien. De ahí sale la plantilla para empezar los siguientes.
+Las diez misiones de ahora no pasan a la base. Se quedan en el historial, con su [plan](docs/primera-version.md), por si alguna idea sirve.
 
 ## Iteración 67 · Rellanos y patios · 17 de diciembre de 2026
 

@@ -1,6 +1,6 @@
 # Viario H5 · Montornés, franja central
 
-[Edificios y cierres](../../parcelas/h-centro/README.md) · [Antes y después](../../parcelas/h-centro/comparar.html#c-01)
+[Edificios y cierres](../../parcelas/h-centro/README.md) · Antes y después
 
 H5 cose los dos lados de Montornés: X −16, Z 13 a 19, y X −20 a −17, Z 13 a 15. Son 43 vías y 4,8 km.
 

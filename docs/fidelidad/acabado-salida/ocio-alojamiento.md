@@ -9,15 +9,6 @@ El «antes» es la versión `dd743d5a`. [Edificios públicos](edificios-publicos
 | `escola-sud` | El colegio de ladrillo de Alquerías del Niño Perdido (9388) |
 | `oasis` | El hotel de la Parreta (3511 y 3513) |
 
-| Antes | Después |
-|---|---|
-| ![Aquarama](publicos-aquarama-antes.jpg) | ![Aquarama](publicos-aquarama-despues.jpg) |
-| ![Vila-real, bajos abiertos](publicos-frares-antes.jpg) | ![Vila-real, bajos abiertos](publicos-frares-despues.jpg) |
-| ![Vila-real desde el sur](publicos-frares-sud-antes.jpg) | ![Vila-real desde el sur](publicos-frares-sud-despues.jpg) |
-| ![Colegio de Alquerías](publicos-f9388-antes.jpg) | ![Colegio de Alquerías](publicos-f9388-despues.jpg) |
-| ![Hotel de la Parreta](publicos-hotel3511-antes.jpg) | ![Hotel de la Parreta](publicos-hotel3511-despues.jpg) |
-| ![Cartel del hotel Oasis](publicos-oasis-cartell-antes.jpg) | ![Cartel del hotel Oasis](publicos-oasis-cartell-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-publicos.json`.
 
 ## Hecho

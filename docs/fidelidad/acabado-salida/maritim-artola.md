@@ -2,16 +2,6 @@
 
 Con el acabado de Sant Tomàs, de la plaza de la torre (Z −132) a la Biblioteca del Mar (Z −718).
 
-| Antes | Después |
-|---|---|
-| ![Puesto de helados](maritim-artola-gelats-antes.jpg) | ![Puesto de helados](maritim-artola-gelats-despues.jpg) |
-| ![Chalés](maritim-artola-chalets-antes.jpg) | ![Chalés](maritim-artola-chalets-despues.jpg) |
-| ![Mitad del paseo](maritim-artola-paseo-antes.jpg) | ![Mitad del paseo](maritim-artola-paseo-despues.jpg) |
-| ![Villa Sofía](maritim-artola-sofia-antes.jpg) | ![Villa Sofía](maritim-artola-sofia-despues.jpg) |
-| ![Hacia la Biblioteca del Mar](maritim-artola-nord-antes.jpg) | ![Hacia la Biblioteca del Mar](maritim-artola-nord-despues.jpg) |
-| ![Atardecer](maritim-artola-tarde-antes.jpg) | ![Atardecer](maritim-artola-tarde-despues.jpg) |
-| ![Noche](maritim-artola-noche-antes.jpg) | ![Noche](maritim-artola-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-paseo.mjs` (`artola-*`).
 
 ## Hecho

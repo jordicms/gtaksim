@@ -223,7 +223,7 @@ const escalaDe=n=>n==='vario'?trama.vario:n==='revoco'||n==='ladrillo'?trama.mur
 // Rugosidad y metal que usa cada material: nunca más de dieciséis parejas.
 const paletas={}
 export const paletaDe=n=>paletas[n]??=Object.assign(new Float32Array(32),{cuantos:0})
-function acabado(paleta,r,m){
+export function acabado(paleta,r,m){
  let mejor=0,d=1e9
  for(let i=0;i<paleta.cuantos;i++){const e=Math.abs(paleta[i*2]*255-r)+Math.abs(paleta[i*2+1]*255-m);if(e<d){d=e;mejor=i}}
  if(d>.5&&paleta.cuantos<16){mejor=paleta.cuantos++;paleta[mejor*2]=r/255;paleta[mejor*2+1]=m/255}
@@ -300,7 +300,7 @@ export function compactar(nombre,g,menudo=0,eje,cota=Infinity){
  out.setIndex(new T.BufferAttribute(ind instanceof Uint32Array?ind:new Uint32Array(ind),1))
  const matriz=new T.Matrix4().makeScale(escala,escala,escala).setPosition(...c)
  if(eje)matriz.premultiply(new T.Matrix4().set(eje.x,0,-eje.z,0,0,1,0,0,eje.z,0,eje.x,0,0,0,0,1))
- return {geometria:out,matriz}
+ return {geometria:out,matriz,centro:c,escala}
 }
 // Lámina con la huella de cada muro: luz, churretes, humedad y desconchones.
 // Cada una ocupa lo que pide su tamaño, a 5 puntos por metro; de lejos, menos.
@@ -317,6 +317,8 @@ export function enCorto(px,w,h){
  }
  return out
 }
+// Ancho y alto de la huella de un muro.
+export const tallaDe=(largo,alto,lejos)=>[Math.max(8,Math.min(48,Math.ceil(largo*(lejos?3:5)/4)*4)),lejos||alto<6?36:72]
 export class Lamina{
  // filas: cuántas tiras de 72 y de 36 puntos de alto.
  constructor(filas,corta=false){
@@ -328,7 +330,7 @@ export class Lamina{
    t.minFilter=t.magFilter=T.LinearFilter;t.name='Fachadas · huellas';t.needsUpdate=true
  }
  pedir(largo,alto,lejos){
-   const w=Math.max(8,Math.min(48,Math.ceil(largo*(lejos?3:5)/4)*4)),h=lejos||alto<6?36:72
+   const [w,h]=tallaDe(largo,alto,lejos)
    // Lo bajo también cabe en una tira alta; lo alto no se aprieta.
    for(const t of this.tiras){
      if(t.alto!==h&&!(h===36&&this.llenas))continue
@@ -340,7 +342,8 @@ export class Lamina{
  }
  pintar({x,w,h,tira},px){
    const n=this.corta?1:4
-   if(this.corta)px=enCorto(px,w,h)
+   // Las montadas al compilar ya vienen en corto.
+   if(this.corta&&px.BYTES_PER_ELEMENT===1)px=enCorto(px,w,h)
    for(let f=0;f<h;f++)this.datos.set(px.subarray(f*w*n,(f+1)*w*n),((tira.y+f)*ANCHO+x)*n)
    recortar(this.textura,x,tira.y,w,h,px)
  }

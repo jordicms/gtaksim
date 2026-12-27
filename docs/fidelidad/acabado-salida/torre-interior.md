@@ -2,17 +2,6 @@
 
 Tramuntana, Gregal, Remolins, el Pouet, Mossén Escoin, Teijeiro, Rafael Gil y Bartolo. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Tramuntana](torre-tramuntana-antes.jpg) | ![Tramuntana](torre-tramuntana-despues.jpg) |
-| ![Gregal](torre-gregal-antes.jpg) | ![Gregal](torre-gregal-despues.jpg) |
-| ![Remolins](torre-remolins-antes.jpg) | ![Remolins](torre-remolins-despues.jpg) |
-| ![El Pouet](torre-pouet-antes.jpg) | ![El Pouet](torre-pouet-despues.jpg) |
-| ![Mossén Escoin](torre-escoin-antes.jpg) | ![Mossén Escoin](torre-escoin-despues.jpg) |
-| ![Rafael Gil](torre-gil-antes.jpg) | ![Rafael Gil](torre-gil-despues.jpg) |
-| ![Remolins, al atardecer](torre-tarde-antes.jpg) | ![Remolins, al atardecer](torre-tarde-despues.jpg) |
-| ![Mossén Escoin, de noche](torre-escoin-noche-antes.jpg) | ![Mossén Escoin, de noche](torre-escoin-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-entremig.mjs`.
 
 ## Hecho

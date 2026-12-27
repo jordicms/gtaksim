@@ -1,6 +1,6 @@
 # Viario E4 · Columbretes, la Punta y las calles de villas
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 E4 cubre Z 1800 a 1980, entre [E3](../e3/README.md) y el límite sur de las casillas del encargo. Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

@@ -37,6 +37,10 @@ import {puentesVia,parreta,pilasVia} from './campo/puenteVia.js'
 import {libraNacional,barrancoVisto,enTrinchera} from './viario/n340/via.js'
 import {pieles,piel,veteado} from './campo/roca.js'
 import {curvas,panelCurva} from './campo/curvas.js'
+import {rocas as cortes,piezas} from './campo/cunetas.js'
+import {canar,enCanar} from './campo/canar.js'
+import {penya,bordillo} from './campo/cunetasView.js'
+import {weatheredStone} from './materials.js'
 import {urbanizacion} from './calleviva/tipos.js'
 import {bocas,boca,enTunel} from './campo/tunel.js'
 import {rocas,roca} from './campo/bordes.js'
@@ -95,7 +99,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],bocas:[],rocas:[],pieles:[],curvas:[],vias:false,pont:false,canas:false,cespedes:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],bocas:[],rocas:[],pieles:[],curvas:[],vias:false,pont:false,canas:false,cespedes:[],cortes:[],bordillos:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -166,6 +170,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const t of luces(map))at(t.x,t.z).luces.push(t)
  for(const t of juegos)at(t.x,t.z).juegos.push(t)
  for(const t of [...arboles,...arbolesFuera])at(t.x,t.z).arboles.push(t)
+ const piedraViva=weatheredStone(soil,0)
+ for(const t of cortes())at(t.x,t.z).cortes.push(t)
+ for(const t of piezas())at(t.x,t.z).bordillos.push(t)
  for(const p of farolas)at(...p).features.push(['street_lamp',p])
  for(const p of bancos)at(...p).bancos.push(p)
  const enPuente=puentesVia(map,height)
@@ -192,7 +199,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const shrubs=random((cx*707+cz*1147+71)>>>0)
   const foliage=new Batch(root,90)
   let ornaments=0
-  const canopy=[],medidos=arbolado(cx,cz,small),tierra=medidos?null:campo(cx,cz,small)
+  const canopy=[],medidos=arbolado(cx,cz,small),tierra=medidos?null:campo(cx,cz,small),canas=canar(cx,cz,small)
   function kindAt(x,z){
    return cell.zones.find(q=>q.x1<=x&&q.x2>=x&&q.z1<=z&&q.z2>=z&&collides(q.p,x,z,0))?.k
   }
@@ -404,6 +411,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   }
   cell.rocas.forEach((p,n)=>roca(b,formasRoca,p,apoyo,n))
   for(const p of cell.gomas)goma(b,p,apoyo)
+  for(const t of cell.cortes)penya(b,piedraViva,t,apoyo,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.9))
+  for(const t of cell.bordillos)bordillo(b,t,apoyo)
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.
   for(const [x,z,h] of cell.crowns){
@@ -414,12 +423,19 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   // Árboles medidos en la ortofoto. Los cierres y las casas ya se miraron al medirlos.
   for(let {x,z,h,r,kind,width,cerca=1} of [...medidos||[],...cell.arboles]){
     if(++vuelta%25===0)yield
+    // El cañar se midió como matas y olivos sueltos: allí van las cañas.
+    if(canas&&kind!=='pine'&&enCanar(x,z))continue
     // La copa se midió desde el aire; el tronco no puede salir de la calzada.
     if(enAsfalto(x,z))[x,z]=aLaAcera(viario,x,z)
     if(enPlataforma(x,z,Math.max(1,r))||enSenda(x,z,.3)||reserve(x,z,.36)||solid(x,z,.45)&&!cell.bancales.some(t=>t.encima(x,z))||deckAt(x,z,.3)||wallAt(x,z,.4))continue
     canopy.push([x,z,r*2.3,kind])
     // En un pinar cerrado y en Eco, el árbol completo solo se dibuja a unos 30 m.
     forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width,small?.72*cerca:cerca)
+  }
+  if(canas)for(const {x,z,h,kind,width} of canas.plantas){
+    if(++vuelta%25===0)yield
+    if(solid(x,z,.8)||roadAt(x,z,.7)||enAsfalto(x,z)||enSolera(x,z)||reserve(x,z,.6)||gardens?.reserved(x,z,.6))continue
+    forest.add(x,terrainBed(x,z,pt,height.corridor)-.05,z,h,kind,width)
   }
   if(medidos)for(const {x,z,r,h,kind,width,cerca} of orla(cx,cz,cell.orla,small)){
     if(++vuelta%25===0)yield
@@ -527,7 +543,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    m.material.onBeforeCompile=shader=>landscape(shader,soil)
    const {position,uv,color}=m.geometry.attributes
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/4,position.getZ(i)/4)
-   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length&&!cell.beds.length&&!canopy.length&&!tierra)return
+   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length&&!cell.beds.length&&!canopy.length&&!tierra&&!canas)return
    // Two metres of shared bleed around each sector preserve the edges of
    // polygons across sector borders. Draw large areas first and gardens last.
    const canvas=document.createElement('canvas')
@@ -545,6 +561,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     else{ctx.fill();labra(ctx,k,p,[cx-2,cz-2,cx+SIZE+2,cz+SIZE+2])}
    }
    tierra?.pinta(ctx,esCampo)
+   canas?.pinta(ctx)
    lotColours(ctx,cell.beds)
    // Carry hedge lines and canopy contact to the low-poly view even
    // after the individual branches, fences and posts leave the scene.

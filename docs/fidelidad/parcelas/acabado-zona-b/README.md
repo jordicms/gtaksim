@@ -7,19 +7,12 @@ Repaso de lo que las fichas daban por pendiente. Cada punto se ha mirado antes e
 | Antes | Después |
 |---|---|
 | **B4, plaza (CP 5855).** Paseo, césped, juegos, bancos, farolas y árboles. | |
-| ![](vistas/plaza-0.jpg) | ![](vistas/plaza-1.jpg) |
 | **B4, obra (CP 5854).** Tres bloques de cuatro plantas en estructura. | |
-| ![](vistas/obra-0.jpg) | ![](vistas/obra-1.jpg) |
 | **B4, Farja (CP 5688).** Villa de teja añadida. | |
-| ![](vistas/villa-0.jpg) | ![](vistas/villa-1.jpg) |
 | **B4, Romerets.** La calzada se separa de los setos y queda acera. | |
-| ![](vistas/romerets-0.jpg) | ![](vistas/romerets-1.jpg) |
 | **B4, pasarela del barranco.** Tablero de madera, largueros y pasamanos doble. | |
-| ![](vistas/puente-0.jpg) | ![](vistas/puente-1.jpg) |
 | **B1, CEIP Santa Àgueda.** Suelo y líneas de las dos pistas. | |
-| ![](vistas/pistas-0.jpg) | ![](vistas/pistas-1.jpg) |
 | **B1, Montevideo (CP 5656).** Lona blanca junto a la casa. | |
-| ![](vistas/lona-0.jpg) | ![](vistas/lona-1.jpg) |
 
 Además:
 

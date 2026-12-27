@@ -2,17 +2,6 @@
 
 Sigue a [la tercera ficha](comparar-con-la-realidad-3.md). Son 40 cámaras nuevas. El «antes» es `integracion/tercera` (`40da9cfc`), salvo en el Orange y Santa Àgueda, donde es la entrega anterior.
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Barcelona, de Sarthou Carreres a Colòmbia | ![](realidad4-barcelona-antes.jpg) | ![](realidad4-barcelona-despues.jpg) |
-| Barcelona ante el camping | ![](realidad4-camping-antes.jpg) | ![](realidad4-camping-despues.jpg) |
-| Jaume I | ![](realidad4-jaume-antes.jpg) | ![](realidad4-jaume-despues.jpg) |
-| Mossén Elíes | ![](realidad4-elies-antes.jpg) | ![](realidad4-elies-despues.jpg) |
-| Sant Antoni | ![](realidad4-sant-antoni-antes.jpg) | ![](realidad4-sant-antoni-despues.jpg) |
-| Sentinella | ![](realidad4-sentinella-antes.jpg) | ![](realidad4-sentinella-despues.jpg) |
-| Hotel Orange | ![](realidad4-orange-antes.jpg) | ![](realidad4-orange-despues.jpg) |
-| Santa Àgueda | ![](realidad4-agueda-antes.jpg) | ![](realidad4-agueda-despues.jpg) |
-
 ## Hecho
 
 | Sitio | Ahora |

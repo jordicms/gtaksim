@@ -17,10 +17,10 @@ Partida en `15c9e66`, con la misma arquitectura que en `f47793f`. Se repitieron 
 
 | Punto de control | Alta anterior | Alta nueva | Eco anterior | Eco nueva |
 |---|---|---|---|---|
-| Doble hoja, vista oblicua | [Antes](setos/43-g-doble-hoja-antes.jpg) | [Después](setos/43-g-doble-hoja-despues.jpg) | [Antes](setos/43-g-doble-hoja-eco-antes.jpg) | [Después](setos/43-g-doble-hoja-eco-despues.jpg) |
-| Muro del 79, cara superior | [Antes](setos/44-m-portillo-79-antes.jpg) | [Después](setos/44-m-portillo-79-despues.jpg) | [Antes](setos/44-m-portillo-79-eco-antes.jpg) | [Después](setos/44-m-portillo-79-eco-despues.jpg) |
-| Franjas, fuga del seto | [Antes](setos/44-g-franjas-seto-antes.jpg) | [Después](setos/44-g-franjas-seto-despues.jpg) | [Antes](setos/44-g-franjas-seto-eco-antes.jpg) | [Después](setos/44-g-franjas-seto-eco-despues.jpg) |
-| La Corte, a la altura de los ojos | [Antes](setos/43-m-corte-aparcamiento-antes.jpg) | [Después](setos/43-m-corte-aparcamiento-despues.jpg) | [Antes](setos/43-m-corte-aparcamiento-eco-antes.jpg) | [Después](setos/43-m-corte-aparcamiento-eco-despues.jpg) |
+| Doble hoja, vista oblicua | Antes | Después | Antes | Después |
+| Muro del 79, cara superior | Antes | Después | Antes | Después |
+| Franjas, fuga del seto | Antes | Después | Antes | Después |
+| La Corte, a la altura de los ojos | Antes | Después | Antes | Después |
 
 Desde la acera cambian pequeñas ondulaciones en lo alto del seto. La cara que ve el peatón, las aberturas de la verja y las hojas que rompen el borde siguen presentes. También se ensayó dejar dos copas por tramo. Ganaba más triángulos pero a la altura del cierre se distinguían bultos alargados. Se conservan tres.
 

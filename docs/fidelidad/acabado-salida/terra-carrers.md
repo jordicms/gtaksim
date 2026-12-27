@@ -2,17 +2,6 @@
 
 Trece tramos. El «antes» es la versión anterior con el acabado puesto (`cf5a4a10`). Las vistas están en `scripts/acabado/vistas-estacio.mjs` (`vi-*`, `sa-*`, `bo-*`, `qu-*`, `fa-*`, `jo-*`).
 
-| Antes | Después |
-|---|---|
-| ![Leopoldo Querol](querol-carrer-antes.jpg) | ![Leopoldo Querol](querol-carrer-despues.jpg) |
-| ![Casa Celia](querol-celia-antes.jpg) | ![Casa Celia](querol-celia-despues.jpg) |
-| ![Leopoldo Querol de noche](querol-nit-antes.jpg) | ![Leopoldo Querol de noche](querol-nit-despues.jpg) |
-| ![Carles Salvador, 33 Studio](salvador-studio-antes.jpg) | ![Carles Salvador, 33 Studio](salvador-studio-despues.jpg) |
-| ![Violant de Casalduch](violant-antes.jpg) | ![Violant de Casalduch](violant-despues.jpg) |
-| ![Boniche](boniche-antes.jpg) | ![Boniche](boniche-despues.jpg) |
-| ![Farja](farja-antes.jpg) | ![Farja](farja-despues.jpg) |
-| ![Joanot Martorell](joanot-antes.jpg) | ![Joanot Martorell](joanot-despues.jpg) |
-
 ## Hecho
 
 - **Fachadas** en volumen, con lo medido en el registro del juego.

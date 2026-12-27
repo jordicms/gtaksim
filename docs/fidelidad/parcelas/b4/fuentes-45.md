@@ -6,7 +6,7 @@
 
 Los contornos y las plantas parten de las capas [INSPIRE del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html) incluidas en el proyecto. BU y CP son índices del juego, no números de portal. Una finca a caballo se cuenta en la casilla con mayor parte de su planta.
 
-La planta se ha comparado con el PNOA MA del IGN, vuelo de julio de 2024, CC BY 4.0 scne.es, en los recortes ya guardados por viario: [querol-sur](../../viario-b4/evidencia/tira-querol-sur.jpg) · [tarrega](../../viario-b4/evidencia/tira-tarrega.jpg) · [albeniz](../../viario-b4/evidencia/tira-albeniz.jpg) · [peris-oeste-sur](../../viario-b4/evidencia/tira-peris-oeste-sur.jpg) · [peris-este-sur](../../viario-b4/evidencia/tira-peris-este-sur.jpg) · [peris-fin](../../viario-b4/evidencia/tira-peris-fin.jpg) · [ferrocarril](../../viario-b4/evidencia/tira-ferrocarril.jpg).
+La planta se ha comparado con el PNOA MA del IGN, vuelo de julio de 2024, CC BY 4.0 scne.es, en los recortes ya guardados por viario: querol-sur · tarrega · albeniz · peris-oeste-sur · peris-este-sur · peris-fin · ferrocarril.
 
 ## Vistas de calle
 

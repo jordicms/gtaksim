@@ -2,17 +2,6 @@
 
 Sant Tomàs, Castelló, la plaza, Santa Àgueda, Ferrandis, Jaume I, el paseo, la carretera de Castelló y la N-340, con una foto cada 60 u 80 m, y lo arreglado por el camino.
 
-| Antes | Después |
-|---|---|
-| ![La Vinya con Santa Àgueda](recorrido-vinya-antes.jpg) | ![La Vinya con Santa Àgueda](recorrido-vinya-despues.jpg) |
-| ![Santa Àgueda junto al cruce](recorrido-agueda-antes.jpg) | ![Santa Àgueda junto al cruce](recorrido-agueda-despues.jpg) |
-| ![Losa en el aire en Santa Àgueda](recorrido-losa-antes.jpg) | ![Sin la losa](recorrido-losa-despues.jpg) |
-| ![Torres de Ferrandis 152](recorrido-ferrandis-152-antes.jpg) | ![Torres de Ferrandis 152](recorrido-ferrandis-152-despues.jpg) |
-| ![Farola doble en Ferrandis](recorrido-farola-doble-antes.jpg) | ![Una sola farola](recorrido-farola-doble-despues.jpg) |
-| ![Farola en la calzada de Jaume I](recorrido-jaume-antes.jpg) | ![Farola en la acera](recorrido-jaume-despues.jpg) |
-| ![Tierra sobre la N-340](recorrido-n340-antes.jpg) | ![N-340 limpia](recorrido-n340-despues.jpg) |
-| ![Carretera de Castelló sin líneas](recorrido-carretera-antes.jpg) | ![Carretera de Castelló con líneas](recorrido-carretera-despues.jpg) |
-
 El «antes» es `394caf3f` con el acabado puesto.
 
 ## Hecho

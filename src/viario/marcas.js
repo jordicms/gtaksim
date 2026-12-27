@@ -1,11 +1,14 @@
 import {dist,move,yaw} from '../geo.js'
 import {edge,opening} from './curbs.js'
+import {marcasCasco} from './casco.js'
 
 // Marcas comunes de los lotes posteriores al A, con sus mismas cotas y tonos.
 const marfil='#fffdf2'
 // Gran Avinguda Jaume I: el eje es una doble línea continua que se corta en los cruces.
 const doble=new Set([467794289,467794293,597036558,545878493,597036557,467794307,467794300,343272066,866472329,169409385,169409386,1017310423,467794277,467794271,467797009,1017310418,1584703516,467797004,467797002,1584703515,1017310416,1017310417,1017018944,37524039])
-export function marcasLote({viario,strip,paint}){
+export function marcasLote(view){
+ const {viario,strip,paint}=view
+ marcasCasco(view)
  const linea=(a,b,w=.115,c=marfil,y=.036)=>strip(paint,a,b,w,0,y,c)
  for(const r of viario.runs.values()){
    const {kind,length:l,at,w}=r

@@ -2,17 +2,6 @@
 
 Sigue a [la segunda ficha](comparar-con-la-realidad-2.md). El «antes» es `integracion/tercera` con el acabado puesto (`1140adc5`).
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Plaza de la iglesia | ![](realidad3-iglesia-antes.jpg) | ![](realidad3-iglesia-despues.jpg) |
-| Pabellón | ![](realidad3-pabellon-antes.jpg) | ![](realidad3-pabellon-despues.jpg) |
-| Bodegas Carmelitano | ![](realidad3-carmelitano-antes.jpg) | ![](realidad3-carmelitano-despues.jpg) |
-| Sant Tomàs, Vacachopo | ![](realidad3-vacachopo-antes.jpg) | ![](realidad3-vacachopo-despues.jpg) |
-| Policía | ![](realidad3-policia-antes.jpg) | ![](realidad3-policia-despues.jpg) |
-| Corts Valencianes | ![](realidad3-corts-antes.jpg) | ![](realidad3-corts-despues.jpg) |
-| Ferrandis con La Corte | ![](realidad3-ferrandis-antes.jpg) | ![](realidad3-ferrandis-despues.jpg) |
-| La Ratlla | ![](realidad3-ratlla-antes.jpg) | ![](realidad3-ratlla-despues.jpg) |
-
 ## Hecho
 
 | Fila | Sitio | Ahora |

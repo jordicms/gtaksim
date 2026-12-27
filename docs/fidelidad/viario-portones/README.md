@@ -59,15 +59,6 @@ Tampoco se han tocado:
 
 Antes a la izquierda, después a la derecha.
 
-| | |
-|---|---|
-| Violant de Casalduch, CP 1251 | ![](comparativas/violant-1251.jpg) |
-| Doctor Jorge Comín, los Príncipes | ![](comparativas/comin-principes.jpg) |
-| Ràdio Castelló, CP 1559 | ![](comparativas/radio-castello-1559.jpg) |
-| García Sangüesa, acera norte | ![](comparativas/sanguesa-norte.jpg) |
-| Ángel Sánchez Gozalbo, CP 1553 y 1555 | ![](comparativas/sanchez-gozalbo.jpg) |
-| Colòmbia, junto al camping | ![](comparativas/colombia.jpg) |
-
 ## D, E4 y E5
 
 Mirado en la ortofoto del PNOA de julio de 2024.
@@ -134,11 +125,3 @@ La Òpera, CP 4811: faltaba el lado de Jaume I y el final de Matilde Salvador, d
 
 Gimeno Tomás, CP 4400: se quitan los siete primeros frentes. Los sustituye el muro de contención de la rama `claude/acabado-calles`.
 
-| | |
-|---|---|
-| Albacete, CP 4913 | ![](comparativas/albacete-4913.jpg) |
-| Lluís Vives, CP 4991 | ![](comparativas/vives-4991.jpg) |
-| Castell Sufera, CP 4991 | ![](comparativas/sufera-4991.jpg) |
-| Jaume I, CP 4811 | ![](comparativas/opera-4811.jpg) |
-| Jaume I, CP 4910 | ![](comparativas/jaume-4910.jpg) |
-| Girona, C1 | ![](comparativas/girona-c1.jpg) |

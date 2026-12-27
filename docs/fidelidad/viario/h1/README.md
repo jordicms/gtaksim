@@ -1,6 +1,6 @@
 # Viario H1 · La Parreta y les Palmes, lado este
 
-[Edificios y vallas](../../parcelas/h-este/README.md) · [Antes y después](../../parcelas/h-este/comparar.html#h-01)
+[Edificios y vallas](../../parcelas/h-este/README.md) · Antes y después
 
 H1 va de X −2700 a −1620 y de Z 2340 a 3600. Son 49 vías. La Carrerassa al este del puente la lleva la N-340 y aquí no se toca: solo sube por el terraplén.
 

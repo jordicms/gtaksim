@@ -2,17 +2,6 @@
 
 Cinco tramos: la plaza, Pérez Bayer en dos mitades y Ferrocarril de Z 295 a 650. El «antes» es la versión anterior con el acabado puesto (`cf5a4a10`). Las vistas están en `scripts/acabado/vistas-estacio.mjs` (`est-*`, `pb-*`, `fer-*` y, para las uniones, `un-*`).
 
-| Antes | Después |
-|---|---|
-| ![La plaza desde Les Creus](estacio-placa-antes.jpg) | ![La plaza desde Les Creus](estacio-placa-despues.jpg) |
-| ![Naturaldea y Casa Vicente](estacio-locals-antes.jpg) | ![Naturaldea y Casa Vicente](estacio-locals-despues.jpg) |
-| ![L’Andén](estacio-anden-antes.jpg) | ![L’Andén](estacio-anden-despues.jpg) |
-| ![Portales y garajes junto a La Pau](estacio-portal-antes.jpg) | ![Portales y garajes junto a La Pau](estacio-portal-despues.jpg) |
-| ![Pérez Bayer desde Les Creus](perez-nord-antes.jpg) | ![Pérez Bayer desde Les Creus](perez-nord-despues.jpg) |
-| ![Rebost de Roures](perez-roures-antes.jpg) | ![Rebost de Roures](perez-roures-despues.jpg) |
-| ![Avinguda del Ferrocarril](ferrocarril-antes.jpg) | ![Avinguda del Ferrocarril](ferrocarril-despues.jpg) |
-| ![La plaza de noche](estacio-nit-antes.jpg) | ![La plaza de noche](estacio-nit-despues.jpg) |
-
 ## Hecho
 
 - **Fachadas** en volumen, con lo medido en el registro del juego.

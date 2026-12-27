@@ -1,6 +1,6 @@
 # Viario G2 · Termalisme
 
-[Edificios y vallas](../../parcelas/g-termalisme/README.md) · [Antes y después](../../parcelas/g-termalisme/comparar.html#t-06)
+[Edificios y vallas](../../parcelas/g-termalisme/README.md) · Antes y después
 
 G2 va de X −1260 a −720 y de Z −1980 a −1620, sin la franja de la N-340, que es de su lote.
 

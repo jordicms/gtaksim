@@ -2,17 +2,6 @@
 
 La torre se ha rehecho entera a partir de la ortofoto de 2026 y de fotos públicas de 2018, 2021, 2022, 2023 y 2024, que se han mirado y no se guardan. El «antes» es `6ebe0f7e`.
 
-| Antes | Después |
-|---|---|
-| ![Frente](monument-front-antes.jpg) | ![Frente](monument-front-despues.jpg) |
-| ![SXVI](monument-sxvi-antes.jpg) | ![SXVI](monument-sxvi-despues.jpg) |
-| ![Puerta](monument-porta-antes.jpg) | ![Puerta](monument-porta-despues.jpg) |
-| ![Letras](monument-lletres-antes.jpg) | ![Letras](monument-lletres-despues.jpg) |
-| ![Desde el mar](monument-mar-antes.jpg) | ![Desde el mar](monument-mar-despues.jpg) |
-| ![Cara norte](monument-nord-antes.jpg) | ![Cara norte](monument-nord-despues.jpg) |
-| ![Desde el aire](monument-aire-antes.jpg) | ![Desde el aire](monument-aire-despues.jpg) |
-| ![De noche](monument-nit-antes.jpg) | ![De noche](monument-nit-despues.jpg) |
-
 Las vistas salen con `node scripts/acabado/vistas-torre.mjs monument`.
 
 ## Hecho

@@ -20,14 +20,3 @@ Filas 9, 10, 13, 34 y 35 de la comparación de la Estación. El «antes» es `d2
 
 - En el Orange siguen los separadores oscuros entre balcones, que ya estaban y no se han comprobado.
 - En el Paseo 300, las terrazas reales son huecos abiertos o acristalados de una pieza. Aquí son puertas seguidas con baranda.
-
-## Parejas
-
-| Fila | Antes | Después |
-|---|---|---|
-| 9 · Eurosol | ![Antes](torres-vista-eurosol-antes.jpg) | ![Después](torres-vista-eurosol-despues.jpg) |
-| 10 · CV-1502, las dos torres | ![Antes](torres-vista-cv1502-antes.jpg) | ![Después](torres-vista-cv1502-despues.jpg) |
-| 10 · CV-1502, la torre salmón | ![Antes](torres-vista-cv1502-rosa-antes.jpg) | ![Después](torres-vista-cv1502-rosa-despues.jpg) |
-| 13 · Balcones del Orange | ![Antes](torres-vista-orange-antes.jpg) | ![Después](torres-vista-orange-despues.jpg) |
-| 35 · Paseo, 300 | ![Antes](torres-vista-paseo300-antes.jpg) | ![Después](torres-vista-paseo300-despues.jpg) |
-| 34 · Hotel Trinimar | ![Antes](torres-vista-trinimar-antes.jpg) | ![Después](torres-vista-trinimar-despues.jpg) |

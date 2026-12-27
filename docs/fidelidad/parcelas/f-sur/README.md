@@ -1,6 +1,6 @@
 # Heliòpolis sur y la Ratlla
 
-[Comparador](comparar.html) · [Calles](../../viario/f3/README.md) · [Avance](avance.json)
+Comparador · [Calles](../../viario/f3/README.md) · [Avance](avance.json)
 
 57 casillas de 180 m: X de −7 a 4, Z de 18 a 24. Se hacen por grupos, empezando por la franja del mar.
 

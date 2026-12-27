@@ -2,11 +2,6 @@
 
 Mientras se carga el juego, la cámara llega a Benicàssim desde el mar, baja hacia el centro y acaba en los ojos de quien va en la bici, en Carrer Sant Tomàs.
 
-| | |
-| --- | --- |
-| ![El vuelo desde el mar](llegada-1-mar.jpg) | ![Llegada al centro, todavía con la ciudad ligera](llegada-2-centro.jpg) |
-| ![El juego ya cargado, desde la misma cámara](llegada-3-relevo.jpg) | ![Final de la bajada, detrás del ciclista](llegada-4-calle.jpg) |
-
 ## Qué se ve
 
 1. **La portada**, como hasta ahora.

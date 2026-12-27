@@ -1,6 +1,6 @@
 # Luz de noche en las urbanizaciones
 
-[Comparador](comparar.html). Antes: `cf5a4a10`. Vistas a las 21:50.
+Comparador. Antes: `cf5a4a10`. Vistas a las 21:50.
 
 **Hecho**
 - 1.865 apliques junto a la puerta, con su mancha de luz en la pared y en el suelo.

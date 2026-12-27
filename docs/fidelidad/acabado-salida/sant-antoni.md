@@ -2,15 +2,6 @@
 
 Con el acabado de Sant Tomàs, de la esquina de Sant Tomàs y Bayer (Z −510) hasta la N-340 (Z −621).
 
-| Antes | Después |
-|---|---|
-| ![Boca con Bayer y Sant Tomàs](antoni-boca-antes.jpg) | ![Boca con Bayer y Sant Tomàs](antoni-boca-despues.jpg) |
-| ![Cruce con Moscatell](antoni-moscatell-antes.jpg) | ![Cruce con Moscatell](antoni-moscatell-despues.jpg) |
-| ![Bajada desde el Raïm](antoni-raim-antes.jpg) | ![Bajada desde el Raïm](antoni-raim-despues.jpg) |
-| ![Parte alta](antoni-dalt-antes.jpg) | ![Parte alta](antoni-dalt-despues.jpg) |
-| ![Atardecer](antoni-tarde-antes.jpg) | ![Atardecer](antoni-tarde-despues.jpg) |
-| ![Noche](antoni-noche-antes.jpg) | ![Noche](antoni-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-calles-2.mjs` (`antoni-*`).
 
 ## Hecho

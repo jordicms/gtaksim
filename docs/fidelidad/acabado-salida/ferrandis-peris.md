@@ -2,18 +2,6 @@
 
 Los 245 m de Ferrandis que faltaban entre la rotonda del Torreón y Z 397, y Miquel Peris entera, de la plaza de la Estación a Carles Salvador (430 m). El «antes» es `cf5a4a10` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Hotel Tramontana](corte-hotel-antes.jpg) | ![Hotel Tramontana](corte-hotel-despues.jpg) |
-| ![Cruce con la Corte](corte-cruce-antes.jpg) | ![Cruce con la Corte](corte-cruce-despues.jpg) |
-| ![Unión en Z 397](corte-union-antes.jpg) | ![Unión en Z 397](corte-union-despues.jpg) |
-| ![Habanero](corte-habanero-antes.jpg) | ![Habanero](corte-habanero-despues.jpg) |
-| ![Desde la Estación](peris-estacio-antes.jpg) | ![Desde la Estación](peris-estacio-despues.jpg) |
-| ![Cruce con Colón](peris-colon-antes.jpg) | ![Cruce con Colón](peris-colon-despues.jpg) |
-| ![Miquel Peris 60](peris-tintoreria-antes.jpg) | ![Miquel Peris 60](peris-tintoreria-despues.jpg) |
-| ![Hotel Sunna, de noche](peris-noche-antes.jpg) | ![Miquel Peris 60](peris-tintoreria-antes.jpg) | ![Miquel Peris 60](peris-tintoreria-despues.jpg) |
-| ![Hotel Sunna, de noche](peris-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-peris.mjs`.
 
 ## Hecho

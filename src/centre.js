@@ -20,18 +20,22 @@ import {desertDetails} from './desertDetails.js'
 import {mestreDetails} from './mestreDetails.js'
 import {civicCentre} from './civicView.js'
 import {vivero,pesoPropio} from './acabado/piloto/zona.js'
+import {rayaColon} from './viario/casco.js'
 import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 
 // Pavements are measured from the running lane. Keep the centre of the
 // crossings flush and add the parking strip on the correct side only.
-export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
+export function centreRoad(road,kind,a,b,{asphalt,paving,gravel,strip,paint}){
  const w=road.w,z=(a[1]+b[1])*.5,l=dist(a,b)
  const tomas=kind==='tomas',bayer=kind==='bayer',shared=kind==='shared'
  const segarra=kind==='segarra'
- const tiled=bayer||shared||segarra||kind==='sequiota'&&road.surface==='paving_stones'
- const surface=tiled?paving:asphalt
+ // L'Estatut al sur del parque y la Sequiota a poniente son de hormigón; el resto
+ // de l'Estatut, de adoquín.
+ const hormigon=road.id===105892229&&z>57||road.id===23957692
+ const tiled=(bayer||shared||segarra)&&!hormigon
+ const surface=hormigon?gravel:tiled?paving:asphalt
  const point=d=>[a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l]
- strip(surface,a,b,w,0,tiled?.014:0,tiled?'#9ca5a6':kind==='sequiota'?'#d3cfc6':'#ffffff',.19)
+ strip(surface,a,b,w,0,hormigon?.016:tiled?.014:0,hormigon?'#bab7ae':tiled?'#9ca5a6':'#ffffff',.19)
  if(segarra){
    const path=road.walk?3.29:3.58
    for(const k of [-1,1]){
@@ -47,7 +51,7 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
    const warm=road.id===43941624||road.id===23957548
    for(const k of [-1,1]){
      const path=road.id===23995531?(k>0?4.65:2.99):1.94
-     strip(paving,a,b,path,k*(w*.5+path/2),-.012,warm?'#debeaa':'#d7cabe',.14)
+     strip(paving,a,b,path,k*(w*.5+path/2),-.012,road.id===23957548?'#cbbfb8':warm?'#debeaa':road.id===105892229?'#d6c1b6':'#d7cabe',.14)
      strip(paving,a,b,.124,k*(w*.5+.062),.016,'#f3e5d1',.04)
      if(road.id===23995531){
        strip(paving,a,b,.154,k*(w*.5+.72),-.004,'#9b8c83',.12)
@@ -61,14 +65,16 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
        strip(paint,point(42.4),point(47.8),.07,w*.5+1.92,.018,'#f6efe0')
      }
      if(warm||road.id===23957721)for(let t=.34;t<l-.3;t+=1.02)
-       strip(paving,point(t),point(t+.29),1.12,k*(w*.5+.73),.019,'#b09889')
+       strip(paving,point(t),point(t+.29),1.12,k*(w*.5+.73),.019,road.id===23957548?'#bcb1aa':'#b09889')
    }
    return
  }
  for(const k of [-1,1]){
    const bay=bayWidth(road,z,k),edge=w*.5+bay
    const walk=kind==='oliveres'?2.97:kind==='camins'?2.28:kind==='sanguesa'?2.54:kind==='desert'?4.72:kind==='tarrega'||kind==='cubells'?2.51:kind==='colon'?3.63:kind==='albeniz'?4.08:kind==='sequiota'?4.51:kind==='bodolz'?3.72:tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
-   if(bay)strip(asphalt,a,b,bay,k*(w+bay)/2,-.004,'#dcd8cc',.13)
+   // En la Sequiota se aparca sobre adoquín, sin rayas.
+   if(bay&&road.id===23957692)strip(paving,a,b,bay,k*(w+bay)/2,.012,'#9ca5a6',.13)
+   else if(bay)strip(asphalt,a,b,bay,k*(w+bay)/2,-.004,'#dcd8cc',.13)
    strip(paving,a,b,walk,k*(edge+walk*.5),-.014,bayer?'#dfdcd7':tomas?'#ede2ca':'#ded6ca',.22)
    strip(paving,a,b,.17,k*(edge+.084),.013,bayer?'#b8b2a1':'#dedcd0',.09)
    if(kind==='sequiota'){
@@ -80,6 +86,7 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
      strip(paving,a,b,span,k*(edge+span*.5+.32),-.005,'#b67e72',.089)
      for(let t=2.2;t<l-.48;t+=3.8)strip(paving,point(t),point(t+.41),walk-.21,k*(edge+walk*.5+.105),-.003,'#c38e81')
    }
+   if(kind==='colon'&&k<0)rayaColon({strip,paint},[a,b],k*(edge-.2))
    if(kind==='colon'||kind==='albeniz'){
      strip(paving,a,b,.49,k*(edge+1.02),-.005,'#bd8a7a',.087)
      for(let t=1.27;t<l-.23;t+=3.14)
@@ -110,7 +117,7 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
      for(const off of [.39,2.54])strip(paving,a,b,.36,k*(edge+off),.008,'#bb7c70',.07)
      for(let i=3;i<l-.3;i+=4.5)strip(paving,point(i),point(i+.26),2.02,k*(edge+1.47),.013,'#c78172')
    }
-   if(bay)for(let i=1;i<l-.5;i+=4.2)strip(paint,point(i),point(Math.min(l,i+2.35)),.09,k*(w*.5-.09),.02,'#fff7e2')
+   if(bay&&kind!=='sequiota')for(let i=1;i<l-.5;i+=4.2)if(!(kind==='colon'&&k<0&&point(i)[0]>-848&&point(i)[0]<-826))strip(paint,point(i),point(Math.min(l,i+2.35)),.09,k*(w*.5-.09),.02,'#fff7e2')
  }
  if(kind==='oliveres')oliveresMarks(road,a,point,strip,paint)
  if(!road.one&&w>=6)for(let i=2;i<l-.5;i+=7.5)strip(paint,point(i),point(Math.min(l,i+3.1)),.108,0,.022,'#fff6df')
@@ -168,8 +175,10 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
      block('#7f6d54',x,z,-.022,.88,.084,.88)
      return void batch.add(props.Olivo,0xffffff,...pt(x,z,-.04),h*.34,h*.42,h*.34,x*3)
    }
+   // Los naranjos de Els Dolors no pasan de tres metros.
+   const naranjo=kind==='albeniz'&&copa<1.8
    const talla=copa?Math.max(.62,Math.min(1.75,copa/2.3/treeScale(kind))):1
-   if(huerto&&pesoPropio(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,copa,ancho:treeScale(kind)*talla,...copa&&{alto:.62+.38*talla}});return plantar(aparte,x,z,kind,talla)}
+   if(huerto&&pesoPropio(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,copa,ancho:treeScale(kind)*talla,...copa&&{alto:naranjo?.6:.62+.38*talla}});return plantar(aparte,x,z,kind,talla)}
    plantar(batch,x,z,kind,talla)
  }
  function plantar(arbolado,x,z,kind,talla=1){
@@ -201,9 +210,11 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    }else if(type==='bench')add(props.Banco,0xffffff,x,z,.022,1,1,1,-yaw-k*PI/2)
    if(type==='post'||type==='stone'){
      const stone=type==='stone'||k<0&&z> -259&&z< -224
-     const r=stone?.157:.046,h=type==='stone'?.42:stone?.56:.78
-     add(tube,stone?'#c3b9a2':kind==='desert'||kind==='tarrega'?'#dca829':kind==='sequiota'?'#abb0b3':iron,x,z,h/2,r,h+.05,r)
-     add(tube,stone?'#938978':'#d5cfbc',x,z,h-.084,r+.004,.04,r+.004)
+     // Los de l'Estatut ante el colegio son cilindros de acero, más gruesos.
+     const acero=kind==='shared'&&z>58&&z<157&&x<-912&&x>-930
+     const r=stone?.157:acero?.085:.046,h=type==='stone'?.42:stone?.56:.78
+     add(tube,stone?'#c3b9a2':kind==='desert'||kind==='tarrega'?'#dca829':kind==='sequiota'||acero?'#abb0b3':iron,x,z,h/2,r,h+.05,r)
+     add(tube,stone?'#938978':acero?'#c3c6c6':'#d5cfbc',x,z,h-.084,r+.004,.04,r+.004)
      add(stamp,0xffffff,x,z,.042,.69,1,.69)
    }
  }

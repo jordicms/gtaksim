@@ -1,6 +1,6 @@
 # Heliòpolis norte
 
-[Comparador](comparar.html) · [Calles](../../viario/f1/README.md) · [Avance](avance.json)
+Comparador · [Calles](../../viario/f1/README.md) · [Avance](avance.json)
 
 25 casillas de 180 m: X de −7 a −1, Z de 11 a 14. Se hacen en cuatro grupos, del mar hacia dentro.
 

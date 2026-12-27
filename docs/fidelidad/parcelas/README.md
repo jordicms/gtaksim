@@ -1,10 +1,10 @@
 # Brisa · Parcelas y edificios de Benicàssim
 
-**Ronda desde `5d29e3a`** · [Estado y reservas por casilla](ab3/README.md) · [Reconocer 16 lugares sin pistas](ab3/comparar.html#prueba) · [Ver 28 puntos de A y B3](ab3/comparar.html#a1-enlacecreus/breve) · [Cierre selectivo de A](ab3/a.md) · [Pruebas](ab3/validacion.md) · [Avisos para viario](ab3/viario.md) · [Plano de accesos y pasajes](ab3/margenes.html)
+**Ronda desde `5d29e3a`** · [Estado y reservas por casilla](ab3/README.md) · Reconocer 16 lugares sin pistas · Ver 28 puntos de A y B3 · [Cierre selectivo de A](ab3/a.md) · [Pruebas](ab3/validacion.md) · [Avisos para viario](ab3/viario.md) · [Plano de accesos y pasajes](ab3/margenes.html)
 
 ## Archivo de la ronda anterior
 
-[Abrir el comparador anterior](comparar.html) · [Recorrido de A](recorrido.md) · [Referencias](fuentes.md) · [Accesos y cotas](umbrales.md) · [Integración con el viario](integracion.md) · [Juego local](../../../Brisa.html?ruta=centro-mar)
+Abrir el comparador anterior · [Recorrido de A](recorrido.md) · [Referencias](fuentes.md) · [Accesos y cotas](umbrales.md) · [Integración con el viario](integracion.md) · [Juego local](../../../Brisa.html?ruta=centro-mar)
 
 Para jugar desde esta copia, ejecutar `npm run build` en la raíz y abrir `Brisa.html`. El comparador funciona sin servidor. Al arrastrar la separación se conserva la cámara. El selector de calidad alterna Alta y Eco. La ficha desplegable incluye posición y giro de cámara, el número de sectores y la carga de dibujo. En [vistas.js](vistas.js) están las coordenadas sin redondear. Las referencias externas sí requieren conexión.
 
@@ -18,6 +18,6 @@ Se cuentan 167 claves únicas de 180 m por lado según la parte entera inferior 
 
 ## Primera comprobación tras la unificación
 
-[La Corte desde el aparcamiento](comparar.html#a6-kobra9) · [Garaje](comparar.html#a6-kpaso2) · [Galerías del edificio contiguo](comparar.html#a6-kserie2)
+La Corte desde el aparcamiento · Garaje · Galerías del edificio contiguo
 
 En A6–A7 se han comparado 106 encuadres de la Corte, cada uno en ambas calidades de gráficos mejorados a 1376 × 774. Se han desechado otros cuatro por desplazamiento de la cámara al cambiar los obstáculos. La selección incluye las dos fincas, la entrada principal, las dos pendientes y las vistas desde las piscinas. Se comprueba cada par al terminar la carga de sectores, con el mismo punto de vista, orientación, hora y campo visual. Las cifras de dibujo son muestras, no una medición de velocidad. [Medidas y límites de la primera intervención](recorrido.md#la-corte-52-y-el-jardín-de-la-torre-contigua--a6-y-borde-de-a7).

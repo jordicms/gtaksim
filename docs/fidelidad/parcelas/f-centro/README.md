@@ -1,6 +1,6 @@
 # Heliòpolis centro y El Palmerar
 
-[Comparador](comparar.html) · [Calles](../../viario/f2/README.md) · [Avance](avance.json)
+Comparador · [Calles](../../viario/f2/README.md) · [Avance](avance.json)
 
 22 casillas de 180 m: X de −7 a 4, Z de 15 a 17. Se hacen en cuatro grupos, del mar hacia dentro.
 

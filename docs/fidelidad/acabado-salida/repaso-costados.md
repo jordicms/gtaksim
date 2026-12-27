@@ -2,15 +2,6 @@
 
 Una parcela en tierra de Sant Antoni y fachadas que seguían con el aspecto anterior en calles ya acabadas. El «antes» es la versión anterior con el acabado puesto (`0ff9a3b3`).
 
-| Antes | Después |
-|---|---|
-| ![Paso de Sant Antoni](antoni-pas-antes.jpg) | ![Paso de Sant Antoni](antoni-pas-despues.jpg) |
-| ![Bayer, junto a la iglesia](cos-bayer-1-antes.jpg) | ![Bayer, junto a la iglesia](cos-bayer-1-despues.jpg) |
-| ![Bayer sur](cos-bayer-2-antes.jpg) | ![Bayer sur](cos-bayer-2-despues.jpg) |
-| ![Bayer, por el teatro](cos-bayer-3-antes.jpg) | ![Bayer, por el teatro](cos-bayer-3-despues.jpg) |
-| ![Bayer, acera de enfrente](cos-bayer-4-antes.jpg) | ![Bayer, acera de enfrente](cos-bayer-4-despues.jpg) |
-| ![Els Dolors](cos-dolors-antes.jpg) | ![Els Dolors](cos-dolors-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-calles-3.mjs` (`antoni-pas`, `cos-*`).
 
 ## Hecho

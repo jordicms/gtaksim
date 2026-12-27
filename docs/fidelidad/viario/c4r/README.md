@@ -1,6 +1,6 @@
 # C4 · segunda lectura del cruce de Jaume I, la Corte y Comín
 
-[Comparar 28 vistas](comparar.html) · [Otras 7 vistas del STOP y la reserva](../c4n/comparar.html) · [22 referencias de calle](calle.md) · [Recorridos](recorridos.md) · [Método y fuentes](../metodo.md)
+Comparar 28 vistas · Otras 7 vistas del STOP y la reserva · [22 referencias de calle](calle.md) · [Recorridos](recorridos.md) · [Método y fuentes](../metodo.md)
 
 Base local `8ed4d16`. Intervención hasta `19e4e7b`, antes de abrir C5. En las siete tomas de detalle la referencia intermedia es `b5c8d79`. La [primera ficha](../../viario-c4/README.md) sigue siendo el registro histórico. Las nuevas tablas corresponden a esta segunda lectura. El encuentro posterior con C5 reajusta el perfil compartido de Conde Bau.
 

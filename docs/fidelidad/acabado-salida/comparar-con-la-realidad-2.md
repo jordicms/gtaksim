@@ -2,16 +2,6 @@
 
 Sigue a [la primera ficha](comparar-con-la-realidad.md). El «antes» es `integracion/tercera` con el acabado puesto (`1140adc5`).
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Paseo junto a la torre | ![](realidad2-torre-antes.jpg) | ![](realidad2-torre-despues.jpg) |
-| Paseo del sur, eucaliptos | ![](realidad2-eucaliptos-antes.jpg) | ![](realidad2-eucaliptos-despues.jpg) |
-| Paseo del sur, palmeras | ![](realidad2-palmeras-antes.jpg) | ![](realidad2-palmeras-despues.jpg) |
-| Hotel Orange | ![](realidad2-orange-antes.jpg) | ![](realidad2-orange-despues.jpg) |
-| Les Barraques | ![](realidad2-barraques-antes.jpg) | ![](realidad2-barraques-despues.jpg) |
-| Vía Verde junto al Palasiet | ![](realidad2-viaverda-antes.jpg) | ![](realidad2-viaverda-despues.jpg) |
-| Santa Àgueda, 24 | ![](realidad2-agueda-antes.jpg) | ![](realidad2-agueda-despues.jpg) |
-
 ## Hecho
 
 | Sitio | Antes | Ahora |

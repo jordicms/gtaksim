@@ -17,14 +17,3 @@ El «antes» es `tercera` (40da9cfc) sin el matorral de los márgenes. Las vista
 ## Pendiente
 
 - Las paredes de las trincheras del tren se ven de cerca en facetas grandes.
-
-## Parejas
-
-| Sitio | Antes | Después |
-|---|---|---|
-| N-340, trinchera al sur de las gasolineras | ![Antes](relleu-n340-n340-06-antes.jpg) | ![Después](relleu-n340-n340-06-despues.jpg) |
-| El monte tras la gasolinera | ![Antes](relleu-n340-monte-hospital-antes.jpg) | ![Después](relleu-n340-monte-hospital-despues.jpg) |
-| Cartel de entrada y roca del hospital | ![Antes](relleu-n340-hospital-entrada-antes.jpg) | ![Después](relleu-n340-hospital-entrada-despues.jpg) |
-| Talud de la calle del hospital | ![Antes](relleu-n340-hospital-calle-antes.jpg) | ![Después](relleu-n340-hospital-calle-despues.jpg) |
-| Túnel, boca sur | ![Antes](relleu-n340-tunel-sur-antes.jpg) | ![Después](relleu-n340-tunel-sur-despues.jpg) |
-| Túnel, boca norte | ![Antes](relleu-n340-tunel-norte-antes.jpg) | ![Después](relleu-n340-tunel-norte-despues.jpg) |

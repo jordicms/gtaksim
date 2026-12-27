@@ -1,6 +1,6 @@
 # Puente de Gimeno Tomás
 
-[Antes y después](comparar.html) · [Ficha de E2](../README.md) · [Fuentes](../fuentes.md)
+Antes y después · [Ficha de E2](../README.md) · [Fuentes](../fuentes.md)
 
 La avenida sube entre dos muros y cruza por encima de la senda del antiguo ferrocarril, en X −751, casilla `−5,8`. Antes se cruzaban a nivel.
 

@@ -1,6 +1,6 @@
 # Fuentes de B3.2 · -4,-2
 
-[Ficha de la casilla](b32.md) · [Comparador](comparar.html) · [Método](README.md)
+[Ficha de la casilla](b32.md) · Comparador · [Método](README.md)
 
 ## Planta y alturas
 
@@ -8,7 +8,7 @@ Intersección con el cuadrado de 180 m incluyendo sus bordes. Hay 128 partes edi
 
 [Ortofoto del entorno](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=40.051505557,0.063439133,40.056152699,0.069485890&WIDTH=3225&HEIGHT=3225&FORMAT=image/jpeg) · PNOA MA del IGN, CC BY 4.0 scne.es. Se comparó con el vuelo de julio de 2024 a 15 cm del [expediente de viario](../../viario-b3/README.md). El mosaico en línea puede cambiar. Tiras conservadas en el proyecto
 
-[borriana-oeste](../../viario-b3/evidencia/tira-borriana-oeste.jpg) · [borriana-este](../../viario-b3/evidencia/tira-borriana-este.jpg) · [asin](../../viario-b3/evidencia/tira-asin.jpg) · [marti](../../viario-b3/evidencia/tira-marti.jpg) · [tirant](../../viario-b3/evidencia/tira-tirant.jpg) · [alacant](../../viario-b3/evidencia/tira-alacant.jpg) · [lleida-norte](../../viario-b3/evidencia/tira-lleida-norte.jpg) · [lleida-sur](../../viario-b3/evidencia/tira-lleida-sur.jpg) · [terramar](../../viario-b3/evidencia/tira-terramar.jpg)
+borriana-oeste · borriana-este · asin · marti · tirant · alacant · lleida-norte · lleida-sur · terramar
 
 ## Vistas de calle
 

@@ -50,16 +50,6 @@ Qué es cada edificio del tercer encargo, según la foto de fachada del Catastro
 
 **Estimado:** la fachada de la 868, que no tiene foto, y el desgaste de los muros en todas.
 
-| Antes | Después |
-|---|---|
-| ![Convento del Desert](sueltos-convent-lluny-antes.jpg) | ![Convento del Desert](sueltos-convent-lluny-despues.jpg) |
-| ![Anejo del convento, en la ladera](sueltos-convent-anejos-2-antes.jpg) | ![Anejo del convento, en la ladera](sueltos-convent-anejos-2-despues.jpg) |
-| ![La capilla y su edificio largo](sueltos-capella-2-antes.jpg) | ![La capilla y su edificio largo](sueltos-capella-2-despues.jpg) |
-| ![Almacenes de la 708](sueltos-sigalero-2-antes.jpg) | ![Almacenes de la 708](sueltos-sigalero-2-despues.jpg) |
-| ![Restaurante del Desert, de noche](sueltos-restaurant-nit-antes.jpg) | ![Restaurante del Desert, de noche](sueltos-restaurant-nit-despues.jpg) |
-| ![Almacén del carrer de la Vinya](sueltos-vinya-antes.jpg) | ![Almacén del carrer de la Vinya](sueltos-vinya-despues.jpg) |
-| ![Avinguda del Barranquet, por la tarde](sueltos-barranquet-tarda-antes.jpg) | ![Avinguda del Barranquet, por la tarde](sueltos-barranquet-tarda-despues.jpg) |
-
 ## El Refugi, La Bartola y Termalisme
 
 | Edificio | Finca | Qué es | Ficha |
@@ -72,15 +62,6 @@ Qué es cada edificio del tercer encargo, según la foto de fachada del Catastro
 - **Termalisme** solo tiene casas. **La 188** parece una masía particular y las demás fincas de El Refugi son villas: quedan para `calles-vivas`.
 
 En La Bartola se conservan el zócalo de rodeno y el arco del porche. **Estimado:** el desgaste de los muros, las traseras que no se ven en la foto del Catastro y la ventana ancha del cuerpo bajo, que eran dos y no cabían en su pared.
-
-| Antes | Después |
-|---|---|
-| ![La Bartola, arcos](sueltos-bartola-arcs-antes.jpg) | ![La Bartola, arcos](sueltos-bartola-arcs-despues.jpg) |
-| ![La Bartola, por detrás](sueltos-bartola-antes.jpg) | ![La Bartola, por detrás](sueltos-bartola-despues.jpg) |
-| ![La Bartola, de noche](sueltos-bartola-nit-antes.jpg) | ![La Bartola, de noche](sueltos-bartola-nit-despues.jpg) |
-| ![Restaurante Bruno](sueltos-bruno-2-antes.jpg) | ![Restaurante Bruno](sueltos-bruno-2-despues.jpg) |
-| ![Bruno, por detrás](sueltos-bruno-darrere-2-antes.jpg) | ![Bruno, por detrás](sueltos-bruno-darrere-2-despues.jpg) |
-| ![Casa de ejercicios](sueltos-exercicis-antes.jpg) | ![Casa de ejercicios](sueltos-exercicis-despues.jpg) |
 
 ## Cuarto encargo: lo grande sin repasar
 
@@ -95,8 +76,3 @@ En La Bartola se conservan el zócalo de rodeno y el arco del porche. **Estimado
 
 **Estimado:** en el cobertizo, la puerta y los dos ventanucos. La foto del Catastro solo enseña una punta; el juego le ponía nueve ventanas iguales.
 
-| Antes | Después |
-|---|---|
-| ![Hotel Oasis, la nave larga](sueltos-oasis-nau-antes.jpg) | ![Hotel Oasis, la nave larga](sueltos-oasis-nau-despues.jpg) |
-| ![Hotel Oasis, desde el jardín](sueltos-oasis-pati-antes.jpg) | ![Hotel Oasis, desde el jardín](sueltos-oasis-pati-despues.jpg) |
-| ![Cobertizo de la finca 99](sueltos-cobert-antes.jpg) | ![Cobertizo de la finca 99](sueltos-cobert-despues.jpg) |

@@ -84,7 +84,7 @@ Las [V118–125](calle.md) y la ortofoto aclaran qué llega a las naves y dónde
 | Entrada a la cancela | −1433.63, 695.66 | 38.61 | 3.20 | Firme hasta el cierre existente. |
 | Centro del cierre | −1435.60, 696.40 | 38.66 | por medir | V118–119 muestran dos hojas cerradas entre pilares. Sigue siendo infranqueable. |
 
-En la imagen de [la cancela](comparar.html#cierre-xiva) se ven el zócalo de D1 y la valla de la base. El tramo entre (−1436.92, 693.50), cota 38.62, y (−1434.13, 699.80), cota 38.72, mide 6,89 m en el juego. La malla privada pasa por los dos extremos y por el centro de la cancela. Para representar las hojas, arquitectura tendrá que coordinar el corte de ese tramo de zócalo de 29 cm de espesor. No se toca la valla ni la pista que hay detrás. Los cuatro accesos siguen fuera de la red de coches.
+En la imagen de la cancela se ven el zócalo de D1 y la valla de la base. El tramo entre (−1436.92, 693.50), cota 38.62, y (−1434.13, 699.80), cota 38.72, mide 6,89 m en el juego. La malla privada pasa por los dos extremos y por el centro de la cancela. Para representar las hojas, arquitectura tendrá que coordinar el corte de ese tramo de zócalo de 29 cm de espesor. No se toca la valla ni la pista que hay detrás. Los cuatro accesos siguen fuera de la red de coches.
 
 La ortofoto permite leer el lado por el que discurre la pista de la cantera. Las fotos V120–121 sólo muestran su extremo occidental. El visor desplaza V122 y V123 a otras calles. Falta una vista dirigida hacia poniente desde (−1493.10, 393.98) y otra hacia el norte desde (−1418, 397). La anchura libre, el revestimiento y el régimen de acceso al interior no se han medido sobre el terreno. Las distancias se han elegido para que quepa el personaje sin modificar las fincas.
 

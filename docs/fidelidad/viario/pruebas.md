@@ -1,6 +1,6 @@
 # Comprobación jugable y coste del lote A
 
-[Volver al lote A](README.md) · [Comparador](comparacion.html) · [Maniobras y tráfico](maniobras.md) · [Cámaras](camaras.md) · [Encuentros con fincas](encuentros.md)
+[Volver al lote A](README.md) · Comparador · [Maniobras y tráfico](maniobras.md) · [Cámaras](camaras.md) · [Encuentros con fincas](encuentros.md)
 
 Pruebas del 17 de diciembre de 2026 sobre la rama local `fidelidad/viario-a`. El término «base» designa el juego normal de `38723bf`, con las mejoras gráficas ya activas. La versión de prueba añade solo la intervención de calles del lote A y su acceso desde las rutas guiadas.
 
@@ -12,10 +12,10 @@ Se abre una sesión nueva por recorrido con los parámetros del [juego habitual]
 
 | Informe JSON | m | s | Desvío máx. m | FPS | p95 ms | p99 ms | > 50 ms | Peor ms | Captura |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| [Alta · coche](recorridos/Alta-corte.json) | 683 | 90,41 | 0,413 | 59,9 | 19 | 20,5 | 1 | 99,8 | [Tramuntana](recorridos/Alta-corte.jpg) |
-| [Alta · a pie](recorridos/Alta-centro.json) | 1793 | 294,21 | 0,166 | 60 | 19,5 | 21,75 | 2 | 90 | [Paseo y torre](recorridos/Alta-centro.jpg) |
-| [Eco · coche](recorridos/Eco-corte.json) | 683 | 90,42 | 0,416 | 59,9 | 19 | 20,75 | 1 | 99,5 | [Torre Sant Vicent](recorridos/Eco-corte.jpg) |
-| [Eco · a pie](recorridos/Eco-centro.json) | 1793 | 294,21 | 0,166 | 59,9 | 18,75 | 20,5 | 5 | 122,4 | [Jaume I](recorridos/Eco-centro.jpg) |
+| [Alta · coche](recorridos/Alta-corte.json) | 683 | 90,41 | 0,413 | 59,9 | 19 | 20,5 | 1 | 99,8 | Tramuntana |
+| [Alta · a pie](recorridos/Alta-centro.json) | 1793 | 294,21 | 0,166 | 60 | 19,5 | 21,75 | 2 | 90 | Paseo y torre |
+| [Eco · coche](recorridos/Eco-corte.json) | 683 | 90,42 | 0,416 | 59,9 | 19 | 20,75 | 1 | 99,5 | Torre Sant Vicent |
+| [Eco · a pie](recorridos/Eco-centro.json) | 1793 | 294,21 | 0,166 | 59,9 | 18,75 | 20,5 | 5 | 122,4 | Jaume I |
 
 **9 de los 46 057 intervalos registrados superaron los 50 ms**. El más largo duró 122,4 ms en Gran Avinguda Jaume I (Eco, a pie). La cola y el contador de fallos de sectores marcaban cero en las lecturas al final de cada tramo. En navegador se utilizó el Levante GT con el motor clásico. La prueba independiente de las cuatro carrocerías usa Rapier.
 
@@ -36,7 +36,7 @@ Los FPS, percentiles y pausas se calculan con [tourMeter](../../../src/tourMeter
 | Eco | Triángulos | 891 353 | 993 650 | +11,48 % | 1 335 426 | 1 415 331 |
 | Eco | Geometría en MiB | 133,44 | 136,84 | +2,55 % | 140,64 | 144,05 |
 
-El mayor aumento relativo de triángulos está en la cámara de control **moll**, con 361 805 adicionales en Alta (+33,15 %) y 160 129 en Eco (+23,79 %). [La vista vial](comparacion.html#vial/Alta/par) muestra la misma zona desde otra posición. A la hora de juntar las dos ramas conviene volver a medir la estación y Sant Tomàs con las nuevas fincas visibles. El incremento de la mediana de memoria de geometría ronda los 3,4 MiB por perfil.
+El mayor aumento relativo de triángulos está en la cámara de control **moll**, con 361 805 adicionales en Alta (+33,15 %) y 160 129 en Eco (+23,79 %). La vista vial muestra la misma zona desde otra posición. A la hora de juntar las dos ramas conviene volver a medir la estación y Sant Tomàs con las nuevas fincas visibles. El incremento de la mediana de memoria de geometría ronda los 3,4 MiB por perfil.
 
 **Cadencia en reposo**. Se tomaron las cámaras constitucio, dolors-plaza, vial, tirant, jaume-eje, corte, peatonal, rotonda y torre. Cada una pasó dos veces por versión y perfil, invirtiendo el orden de cámaras y versiones en la segunda ronda. Con el sector ya cargado y la simulación detenida, se dejaron 20 fotogramas de estabilización y otros 20 tras la lectura de la imagen. Se cronometraron 90 intervalos de `requestAnimationFrame` por serie con comprobación de la cámara al final.
 

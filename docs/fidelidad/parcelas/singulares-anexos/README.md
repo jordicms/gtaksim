@@ -1,6 +1,6 @@
 # Casas del casco y cuerpos traseros
 
-[Antes y después](comparar.html) · [Edificios grandes](../singulares/README.md) · [Casas sueltas](../singulares-campo/README.md)
+Antes y después · [Edificios grandes](../singulares/README.md) · [Casas sueltas](../singulares-campo/README.md)
 
 **Hecho**
 

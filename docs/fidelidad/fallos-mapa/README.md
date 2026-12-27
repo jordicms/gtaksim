@@ -4,17 +4,6 @@ Fallos apuntados en rondas anteriores. Medidas sobre la ortofoto del PNOA (vuelo
 
 ## Hecho
 
-| Sitio | Antes | Después |
-|---|---|---|
-| Lidl de la avenida de Barcelona (CP 1271): puerta y rótulos en la esquina sureste | ![](lidl-antes.jpg) | ![](lidl-despues.jpg) |
-| CP 4810: muro, setos, 37 palmeras y pinar | ![](cp4810-antes.jpg) | ![](cp4810-despues.jpg) |
-| CP 4812: entrada de coches en X −700…−696,5 | ![](cp4812-antes.jpg) | ![](cp4812-despues.jpg) |
-| Camino de X −1404, Z 1431: la valla ya no lo corta | ![](camino-1404-antes.jpg) | ![](camino-1404-despues.jpg) |
-| Glorieta de tierra junto a la Repsol | ![](repsol-antes.jpg) | ![](repsol-despues.jpg) |
-| Carrer d'Albacete, Z 890…905: asfalto y aceras seguidos | ![](albacete-antes.jpg) | ![](albacete-despues.jpg) |
-| Camino y senda de Ferrocarril al sur de Z 1980 | ![](ferrocarril-antes.jpg) | ![](ferrocarril-despues.jpg) |
-| Sant Tomàs, CP 6145, sin `?acabado`: fuera las franjas que volaban | ![](sant-tomas-antes.jpg) | ![](sant-tomas-despues.jpg) |
-
 Sin pareja:
 
 - **Rutas de B4.** FerrandisCorte, PlazaEste y MagnoliaGladiol chocaban porque la guía trazaba mal el giro (`src/viario/maniobras.js`). RamalFarja solo fallaba en el guion, que no centraba el coche en el carril como hace el juego. Hay dos rutas nuevas: GladiolMagnolia y FerrandisLejos.

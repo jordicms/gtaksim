@@ -1,6 +1,6 @@
 # Casas sueltas de más de 60 m²
 
-[Antes y después](comparar.html) · [Edificios grandes](../singulares/README.md)
+Antes y después · [Edificios grandes](../singulares/README.md)
 
 **Hecho**
 

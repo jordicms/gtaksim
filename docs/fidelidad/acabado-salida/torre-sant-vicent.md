@@ -2,17 +2,6 @@
 
 La calle entera, de la plaza de la Estación a la playa, y los 280 m de paseo que quedaban entre Bernat Artola y el puente de Farcha. Son cinco tramos, unos 1.030 m. El «antes» es `cf5a4a10` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Alameda](torre-alameda-antes.jpg) | ![Alameda](torre-alameda-despues.jpg) |
-| ![Cruce con la Corte](torre-corte-antes.jpg) | ![Cruce con la Corte](torre-corte-despues.jpg) |
-| ![Consum](torre-consum-antes.jpg) | ![Consum](torre-consum-despues.jpg) |
-| ![Pabellón](torre-pavello-antes.jpg) | ![Pabellón](torre-pavello-despues.jpg) |
-| ![Lolín y El Sol](torre-locals-antes.jpg) | ![Lolín y El Sol](torre-locals-despues.jpg) |
-| ![Plaza de la torre](placa-torre-antes.jpg) | ![Plaza de la torre](placa-torre-despues.jpg) |
-| ![Paseo de Artola](placa-artola-antes.jpg) | ![Paseo de Artola](placa-artola-despues.jpg) |
-| ![Alameda, de noche](torre-noche-antes.jpg) | ![Alameda, de noche](torre-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-torre.mjs`.
 
 ## Hecho

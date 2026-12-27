@@ -1,6 +1,6 @@
 # Viario D8 · Seixa a la Pastora, recinto de conciertos y Aquarama
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 D8 cubre Z 1080 a 1260 desde la vía del tren hasta [D6](../d6/README.md). Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

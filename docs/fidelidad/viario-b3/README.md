@@ -29,12 +29,12 @@ Tabla completa en [secciones.csv](secciones.csv), vados en [accesos.csv](accesos
 
 Observado en la ortofoto:
 
-- **Clot (71810138)**. Un carril de 3,2 m. Al este, bloques separadores y el aparcamiento del mercado, sin acera. Al oeste, acera arbolada hasta 6,6 m del eje. El sendero cartografiado 72212259 coincide con esa acera y queda bajo ella. [tira](evidencia/tira-clot.jpg)
-- **Pérez Bayer (316359130)**. Un carril de 3,2 m, cordón de 2,2 m al este junto al seto y acera arbolada al oeste hasta 6,5 m. [tira](evidencia/tira-bayer.jpg)
-- **Borriana oeste (317109207)**. Calzada de 3,8 m ± 0,5 con dos aceras. Se toman 3,9 m para que quepan los dos sentidos del mapa. En el primer tramo las casas llegan a la calzada y no hay acera. [tira](evidencia/tira-borriana-oeste.jpg)
-- **Borriana este (24003246)**. 5,9 m hasta la tapia sur, con coches en línea sin marcar. Acera solo al norte. [tira](evidencia/tira-borriana-este.jpg)
-- **José Asín Osés (23972443)**. 5,4 m. Al norte, paseo arbolado de unos 7 m hasta el fin del aparcamiento (X ≈ −722) y después acera de 1,3 m. [tira](evidencia/tira-asin.jpg)
-- **Francisco Ramón Martí (24003241)**. 6,0 m con coches en línea al sur, sin marcar. [tira](evidencia/tira-marti.jpg)
+- **Clot (71810138)**. Un carril de 3,2 m. Al este, bloques separadores y el aparcamiento del mercado, sin acera. Al oeste, acera arbolada hasta 6,6 m del eje. El sendero cartografiado 72212259 coincide con esa acera y queda bajo ella. tira
+- **Pérez Bayer (316359130)**. Un carril de 3,2 m, cordón de 2,2 m al este junto al seto y acera arbolada al oeste hasta 6,5 m. tira
+- **Borriana oeste (317109207)**. Calzada de 3,8 m ± 0,5 con dos aceras. Se toman 3,9 m para que quepan los dos sentidos del mapa. En el primer tramo las casas llegan a la calzada y no hay acera. tira
+- **Borriana este (24003246)**. 5,9 m hasta la tapia sur, con coches en línea sin marcar. Acera solo al norte. tira
+- **José Asín Osés (23972443)**. 5,4 m. Al norte, paseo arbolado de unos 7 m hasta el fin del aparcamiento (X ≈ −722) y después acera de 1,3 m. tira
+- **Francisco Ramón Martí (24003241)**. 6,0 m con coches en línea al sur, sin marcar. tira
 - **Alacant (24003245)** 5,0 m y **Àfrica (24034798)** 4,8 m, de tapia a tapia, sin aceras.
 - **Amèrica (24034796)** 5,2 m con aceras de menos de un metro. Su giro (1553629397), 4,8 m sin aceras.
 - **Europa (23995891)** 5,4 m y **Las Vegas (24034795)** 4,8 m. Fachadas a ras de calzada al norte y acera al sur de 0,7 a 1 m.
@@ -99,7 +99,7 @@ Fallos investigados, sin rebajar comprobaciones:
 
 Mismas 37 cámaras antes y después, en Alta (1382 × 1036) y Eco (870 × 652), a 1,2 m y a las 15:43: [camaras.csv](camaras.csv), [antes/](antes/), [despues/](despues/) y una comparativa por cámara en [comparativas/](comparativas/). Son vistas de sonda (jugador colocado por guion), no recorridos jugados.
 
-Cambios más visibles: [Clot](comparativas/clot-sur.jpg), [Pérez Bayer](comparativas/bayer-sur.jpg), [Asín](comparativas/asin-oeste.jpg), [Borriana](comparativas/borriana-este.jpg), [Jaume I](comparativas/jaume-norte.jpg), [Europa](comparativas/europa-oeste.jpg), [Las Vegas](comparativas/vegas-este.jpg), [Martí](comparativas/marti.jpg).
+Cambios más visibles: Clot, Pérez Bayer, Asín, Borriana, Jaume I, Europa, Las Vegas, Martí.
 
 ## Fuentes
 

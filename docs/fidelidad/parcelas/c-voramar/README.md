@@ -1,29 +1,29 @@
 # Benicàssim a pie de calle · C, Voramar
 
-[Comparador](comparar.html) · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
+Comparador · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
 
 Dieciocho casillas, de les Vil·les (Z = −1260) al Palasiet. Quince tienen edificios.
 
 | Casilla | Ficha | Empieza por | Parejas |
 |---|---|---|---:|
-| 0,−10 | [Hotel Voramar, lado del mar](0-10.md) | [El hotel desde la playa](comparar.html#hotel-playa) | 2 |
-| −1,−10 | [Hotel Voramar, Pilar Coloma alto y avenida de Barcelona](1-10.md) | [El hotel desde el paseo](comparar.html#hotel-paseo) | 8 |
-| −1,−9 | [Villa Elisa y las villas de Pilar Coloma](1-9.md) | [Villa Elisa desde el paseo](comparar.html#elisa) | 8 |
-| −1,−8 | [Torres del paseo, Villa Socorro y Conde Bau](1-8.md) | [La torre blanca y terracota](comparar.html#torre-72) | 8 |
-| 0,−11 | [Palasiet y final de la carretera](0-11.md) | [El hotel desde el norte](comparar.html#hotel-norte) | 6 |
-| −1,−11 | [La Pedrera y el Gurugú alto](1-11.md) | [El arco del camping Azahar](comparar.html#azahar) | 8 |
-| −2,−8 | [Avenida de Barcelona y la Sardana](2-8.md) | [La Sardana](comparar.html#av-1566) | 8 |
-| −3,−8 | [Dinamarca, Suècia, Korinto y Estellés](3-8.md) | [El hotel Vista Alegre](comparar.html#l-1586) | 8 |
-| −4,−8 | [Holanda, Vila-roig y el final de Estellés](4-8.md) | [Las casas crema de los porches](comparar.html#h-1601) | 8 |
-| −2,−9 | [Manuel Sanchis Guarner, lado de la avenida](2-9.md) | [El chalé de la esquina con la avenida](comparar.html#sg-1545b) | 8 |
-| −3,−9 | [Manuel Sanchis Guarner, l’Alger y Vistabella](3-9.md) | [Las pareadas de ladrillo y blanco](comparar.html#sg-1607) | 6 |
-| −4,−9 | [L’Alger, última casa de la hilera](4-9.md) | [La punta de la hilera](comparar.html#ad-1558) | 2 |
-| −2,−10 | [Traseras de Sanchis Guarner junto a la Vía Verde](2-10.md) | [La casa teja del jardín](comparar.html#n-1612) | 3 |
-| −2,−11 | [Caseta del camping](2-11.md) | [La caseta del camino](comparar.html#n-3860) | 1 |
-| −3,−11 | [Casetas altas del camping](3-11.md) | [Las dos casetas](comparar.html#n-3852) | 1 |
-| 0,−8 | Sin edificios. No se añade nada. | [La playa desde el paseo](comparar.html#n-mar-8) | vista |
-| 0,−9 | Sin edificios. No se añade nada. | [La playa desde el paseo](comparar.html#n-mar-9) | vista |
-| −3,−10 | Sin edificios. No se añade nada. | [El monte sobre la Vía Verde](comparar.html#n-vacia-3) | vista |
+| 0,−10 | [Hotel Voramar, lado del mar](0-10.md) | El hotel desde la playa | 2 |
+| −1,−10 | [Hotel Voramar, Pilar Coloma alto y avenida de Barcelona](1-10.md) | El hotel desde el paseo | 8 |
+| −1,−9 | [Villa Elisa y las villas de Pilar Coloma](1-9.md) | Villa Elisa desde el paseo | 8 |
+| −1,−8 | [Torres del paseo, Villa Socorro y Conde Bau](1-8.md) | La torre blanca y terracota | 8 |
+| 0,−11 | [Palasiet y final de la carretera](0-11.md) | El hotel desde el norte | 6 |
+| −1,−11 | [La Pedrera y el Gurugú alto](1-11.md) | El arco del camping Azahar | 8 |
+| −2,−8 | [Avenida de Barcelona y la Sardana](2-8.md) | La Sardana | 8 |
+| −3,−8 | [Dinamarca, Suècia, Korinto y Estellés](3-8.md) | El hotel Vista Alegre | 8 |
+| −4,−8 | [Holanda, Vila-roig y el final de Estellés](4-8.md) | Las casas crema de los porches | 8 |
+| −2,−9 | [Manuel Sanchis Guarner, lado de la avenida](2-9.md) | El chalé de la esquina con la avenida | 8 |
+| −3,−9 | [Manuel Sanchis Guarner, l’Alger y Vistabella](3-9.md) | Las pareadas de ladrillo y blanco | 6 |
+| −4,−9 | [L’Alger, última casa de la hilera](4-9.md) | La punta de la hilera | 2 |
+| −2,−10 | [Traseras de Sanchis Guarner junto a la Vía Verde](2-10.md) | La casa teja del jardín | 3 |
+| −2,−11 | [Caseta del camping](2-11.md) | La caseta del camino | 1 |
+| −3,−11 | [Casetas altas del camping](3-11.md) | Las dos casetas | 1 |
+| 0,−8 | Sin edificios. No se añade nada. | La playa desde el paseo | vista |
+| 0,−9 | Sin edificios. No se añade nada. | La playa desde el paseo | vista |
+| −3,−10 | Sin edificios. No se añade nada. | El monte sobre la Vía Verde | vista |
 
 ## Cómo se ha hecho
 

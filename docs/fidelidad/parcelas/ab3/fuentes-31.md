@@ -1,6 +1,6 @@
 # Fuentes de B3.1 · -5,-2
 
-[Ficha de la casilla](b31.md) · [Comparador](comparar.html) · [Método](README.md)
+[Ficha de la casilla](b31.md) · Comparador · [Método](README.md)
 
 ## Planta y alturas
 
@@ -8,7 +8,7 @@ Intersección con el cuadrado de 180 m incluyendo sus bordes. Hay 150 partes edi
 
 [Ortofoto del entorno](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=40.051505557,0.063439133,40.056152699,0.069485890&WIDTH=3225&HEIGHT=3225&FORMAT=image/jpeg) · PNOA MA del IGN, CC BY 4.0 scne.es. Se comparó con el vuelo de julio de 2024 a 15 cm del [expediente de viario](../../viario-b3/README.md). El mosaico en línea puede cambiar. Tiras conservadas en el proyecto
 
-[clot](../../viario-b3/evidencia/tira-clot.jpg) · [bayer](../../viario-b3/evidencia/tira-bayer.jpg) · [creus](../../viario-b3/evidencia/tira-creus.jpg) · [correus](../../viario-b3/evidencia/tira-correus.jpg) · [estacio-este](../../viario-b3/evidencia/tira-estacio-este.jpg) · [estacio-norte](../../viario-b3/evidencia/tira-estacio-norte.jpg) · [estacio-oeste](../../viario-b3/evidencia/tira-estacio-oeste.jpg) · [poli-vial](../../viario-b3/evidencia/tira-poli-vial.jpg) · [poli-norte](../../viario-b3/evidencia/tira-poli-norte.jpg) · [asin](../../viario-b3/evidencia/tira-asin.jpg) · [borriana-oeste](../../viario-b3/evidencia/tira-borriana-oeste.jpg)
+clot · bayer · creus · correus · estacio-este · estacio-norte · estacio-oeste · poli-vial · poli-norte · asin · borriana-oeste
 
 ## Vistas de calle
 

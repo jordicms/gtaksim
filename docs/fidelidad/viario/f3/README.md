@@ -1,6 +1,6 @@
 # Viario F3 · Heliòpolis sur y la Ratlla
 
-[Edificios y vallas](../../parcelas/f-sur/README.md) · [Antes y después](../../parcelas/f-sur/comparar.html#g1-01)
+[Edificios y vallas](../../parcelas/f-sur/README.md) · Antes y después
 
 F3 empieza en Z 3240, donde acaba F2. El paseo de Ferrandis Salvador no entra: ya está hecho en `heliopolis.js`, `bassot.js` y `ratlla.js`.
 

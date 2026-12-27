@@ -1,6 +1,6 @@
 # Viario C7 · Vila-roig, Estellés, las pistas y la salida de Baladres
 
-[Comparar en el juego](comparar.html) · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · [Mapa de las 167 casillas](../../alcance.png)
+Comparar en el juego · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · Mapa de las 167 casillas
 
 La referencia anterior corresponde a `617c242`, con las secciones de C6. Hay 26 ejes con sección propia en C7, unos 2084 m dentro de la selección, 4 pasos, 102 plazas estimadas con 56 coches y 164 elementos colocados. [Secciones](secciones.csv) y [posiciones](mobiliario.csv).
 

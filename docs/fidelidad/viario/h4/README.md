@@ -1,6 +1,6 @@
 # Viario H4 · La Bartola
 
-[Edificios y cierres](../../parcelas/h-bartola/README.md) · [Antes y después](../../parcelas/h-bartola/comparar.html#l-01)
+[Edificios y cierres](../../parcelas/h-bartola/README.md) · Antes y después
 
 Son veinte caminos de acceso, sin acera ni bordillo, que salen de la carretera del Desert.
 

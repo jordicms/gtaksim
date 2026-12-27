@@ -2,17 +2,6 @@
 
 La avenida en tres tramos, Molinàs, Gerardo Vallejo Ramón y la Granja de Marinus Rich. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![La avenida, desde la carretera del Desert](monte-dalt-antes.jpg) | ![La avenida, desde la carretera del Desert](monte-dalt-despues.jpg) |
-| ![La avenida, primera curva](monte-dalt-2-antes.jpg) | ![La avenida, primera curva](monte-dalt-2-despues.jpg) |
-| ![La bajada](monte-mig-antes.jpg) | ![La bajada](monte-mig-despues.jpg) |
-| ![El tramo de abajo](monte-baix-2-antes.jpg) | ![El tramo de abajo](monte-baix-2-despues.jpg) |
-| ![Molinàs](monte-molinas-antes.jpg) | ![Molinàs](monte-molinas-despues.jpg) |
-| ![Gerardo Vallejo Ramón](monte-vallejo-antes.jpg) | ![Gerardo Vallejo Ramón](monte-vallejo-despues.jpg) |
-| ![La avenida, al atardecer](monte-tarde-antes.jpg) | ![La avenida, al atardecer](monte-tarde-despues.jpg) |
-| ![La avenida, de noche](monte-noche-antes.jpg) | ![La avenida, de noche](monte-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-oeste.mjs`.
 
 ## Hecho

@@ -1,6 +1,6 @@
 # B2 · Las cuatro casillas pegadas al casco
 
-[Parejas](casco.html) · [Fuentes](fuentes-casco.md) · [Umbrales](umbrales-casco.csv) · [Accesos para viario](viario.md)
+Parejas · [Fuentes](fuentes-casco.md) · [Umbrales](umbrales-casco.csv) · [Accesos para viario](viario.md)
 
 `-6,0`, `-7,0`, `-6,1` y `-7,1`. BU es el índice de una parte edificada y CP el de una parcela. La base es `b5140c63`. Las fotos de fachada de Catastro no llevan fecha.
 

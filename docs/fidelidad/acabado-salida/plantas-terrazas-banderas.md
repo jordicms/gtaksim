@@ -26,13 +26,3 @@ El acabado ponía una pared estimada en las caras sin registro de fachada y se l
 
 En las plantas y las terrazas, antes es el acabado anterior. En los rótulos, es el dibujo de siempre.
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Plaza de la Torre | ![](plantas-torre-placa-antes.jpg) | ![](plantas-torre-placa-despues.jpg) |
-| Tintorería Les Torres | ![](plantas-tintoreria-antes.jpg) | ![](plantas-tintoreria-despues.jpg) |
-| Dinamic y Miriam Arbas | ![](plantas-dinamic-antes.jpg) | ![](plantas-dinamic-despues.jpg) |
-| Hilera de Comín | ![](plantas-comin-antes.jpg) | ![](plantas-comin-despues.jpg) |
-| Ferrandis 170 | ![](terrazas-ferrandis-170-antes.jpg) | ![](terrazas-ferrandis-170-despues.jpg) |
-| Hotel de Jaume I | ![](terrazas-jaume-11-antes.jpg) | ![](terrazas-jaume-11-despues.jpg) |
-| Hotel Bulevard | ![](bandera-hotel-bulevard-antes.jpg) | ![](bandera-hotel-bulevard-despues.jpg) |
-| Santa Pola | ![](bandera-santa-pola-antes.jpg) | ![](bandera-santa-pola-despues.jpg) |

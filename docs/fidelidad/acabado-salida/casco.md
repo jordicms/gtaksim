@@ -2,17 +2,6 @@
 
 Al nivel de Sant Tomàs, con `?acabado` (tecla U): **Carrer Bayer entera**, **Carrer dels Dolors con su placeta** y **Carrer Metge Segarra**, de la plaça de la Font al Ajuntament. Sant Antoni, la iglesia y el Ajuntament tienen ficha propia: [sant-antoni.md](sant-antoni.md) y [esglesia-ajuntament.md](esglesia-ajuntament.md).
 
-| Antes | Después |
-|---|---|
-| ![Bayer desde Les Creus](casco-bayer-les-creus-antes.jpg) | ![Bayer desde Les Creus](casco-bayer-les-creus-despues.jpg) |
-| ![Bayer a la altura de Correos](casco-bayer-correus-antes.jpg) | ![Bayer a la altura de Correos](casco-bayer-correus-despues.jpg) |
-| ![Esquina de Bayer con Sant Tomàs](casco-bayer-esquina-antes.jpg) | ![Esquina de Bayer con Sant Tomàs](casco-bayer-esquina-despues.jpg) |
-| ![Bayer de noche](casco-bayer-noche-antes.jpg) | ![Bayer de noche](casco-bayer-noche-despues.jpg) |
-| ![Paso de Sant Tomàs a Els Dolors](casco-dolors-boca-antes.jpg) | ![Paso de Sant Tomàs a Els Dolors](casco-dolors-boca-despues.jpg) |
-| ![Placeta dels Dolors](casco-dolors-placeta-antes.jpg) | ![Placeta dels Dolors](casco-dolors-placeta-despues.jpg) |
-| ![Piropo, en la placeta](casco-dolors-piropo-antes.jpg) | ![Piropo, en la placeta](casco-dolors-piropo-despues.jpg) |
-| ![Metge Segarra desde el Ajuntament](casco-segarra-vuelta-antes.jpg) | ![Metge Segarra desde el Ajuntament](casco-segarra-vuelta-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-casco.mjs`, también las de atardecer.
 
 ## Hecho

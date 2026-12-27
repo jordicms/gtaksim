@@ -1,6 +1,6 @@
 # Benicàssim a pie de calle · D, sur
 
-[Comparador](comparar.html) · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
+Comparador · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
 
 Dieciocho casillas: X de −7 a 0 en Z 5 y toda la fila Z 6. Siete concentran los edificios.
 
@@ -13,17 +13,17 @@ Dieciocho casillas: X de −7 a 0 en Z 5 y toda la fila Z 6. Siete concentran lo
 | −3,5 | [Jaume I, Frares, Albacete y Sant Pasqual](c35.md) | 8 |
 | −3,6 | [Jaume I, Albacete, els Terrers y Vallet Chornet](c36.md) | 8 |
 | −4,5 | [Frares y Quatre Vents](c45.md) | 6 |
-| −4,6 | El polideportivo (CP 4809) lleva color, huecos y teja nuevos. El resto son pistas y campo, sin cambios. | [vista](comparar.html#46-ferrocarril) |
-| −5,5 | Sin edificios: camino y campo. No se añade nada. | [vista](comparar.html#55-frares) |
-| −6,5 | La sala Buddha ya estaba hecha a mano, con interior. Se conserva. | [vista](comparar.html#65-buddha-frente) |
-| −7,5 | La gasolinera ya estaba hecha a mano. Se conserva. | [vista](comparar.html#75-gasolinera) |
-| 0,5 | Sin edificios: arena y mar. No se añade nada. | [vista](comparar.html#05-orilla) |
-| −5,6 | Sin edificios: olivos y campo. No se añade nada. | [vista](comparar.html#56-campo) |
-| −6,6 | Aquarama ya estaba hecho a mano. Se conserva. | [vista](comparar.html#66-aquarama) |
-| −7,6 | Sin edificios: campo y Nacional. No se añade nada. | [vista](comparar.html#76-campo) |
-| −8,6 | Cuatro casetas del Tossalet (CP 868), estimadas con la ortofoto. | [vista](comparar.html#86-tossalet) |
-| −9,6 | Sin edificios: campo. No se añade nada. | [vista](comparar.html#96-seixa) |
-| 0,6 | Sin edificios: arena y mar. No se añade nada. | [vista](comparar.html#06-orilla) |
+| −4,6 | El polideportivo (CP 4809) lleva color, huecos y teja nuevos. El resto son pistas y campo, sin cambios. | vista |
+| −5,5 | Sin edificios: camino y campo. No se añade nada. | vista |
+| −6,5 | La sala Buddha ya estaba hecha a mano, con interior. Se conserva. | vista |
+| −7,5 | La gasolinera ya estaba hecha a mano. Se conserva. | vista |
+| 0,5 | Sin edificios: arena y mar. No se añade nada. | vista |
+| −5,6 | Sin edificios: olivos y campo. No se añade nada. | vista |
+| −6,6 | Aquarama ya estaba hecho a mano. Se conserva. | vista |
+| −7,6 | Sin edificios: campo y Nacional. No se añade nada. | vista |
+| −8,6 | Cuatro casetas del Tossalet (CP 868), estimadas con la ortofoto. | vista |
+| −9,6 | Sin edificios: campo. No se añade nada. | vista |
+| 0,6 | Sin edificios: arena y mar. No se añade nada. | vista |
 
 ## Cómo se ha hecho
 

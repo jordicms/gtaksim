@@ -1,6 +1,6 @@
 # Edificios grandes con dibujo general
 
-[Antes y después](comparar.html) · [Casas sueltas del campo](../singulares-campo/README.md)
+Antes y después · [Casas sueltas del campo](../singulares-campo/README.md)
 
 **Hecho**
 

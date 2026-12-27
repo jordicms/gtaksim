@@ -1,6 +1,6 @@
 # El Refugi y La Bartola: laderas y pinar
 
-[Comparador](comparar.html). Antes: `bdc66b44`. Casillas X −27 a −24, Z 9 a 14, y X −26 y −25, Z 3 a 6.
+Comparador. Antes: `bdc66b44`. Casillas X −27 a −24, Z 9 a 14, y X −26 y −25, Z 3 a 6.
 
 **Hecho**
 - El pinar que las rodea, medido copa a copa: 15.963 árboles y matas.

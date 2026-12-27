@@ -2,17 +2,6 @@
 
 Josep García, Mas Castell, Miravet, Cremaller, Gladiol, Magnòlia, 9 d'Octubre, Riu Anna, Martos, Albacete, Júcar y les Santes. El «antes» es `630ea52d` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Mas Castell](castell-mas-antes.jpg) | ![Mas Castell](castell-mas-despues.jpg) |
-| ![Josep García](castell-garcia-antes.jpg) | ![Josep García](castell-garcia-despues.jpg) |
-| ![Miravet](castell-miravet-antes.jpg) | ![Miravet](castell-miravet-despues.jpg) |
-| ![Cremaller](castell-cremaller-antes.jpg) | ![Cremaller](castell-cremaller-despues.jpg) |
-| ![9 d'Octubre](castell-octubre-antes.jpg) | ![9 d'Octubre](castell-octubre-despues.jpg) |
-| ![Albacete](castell-albacete-antes.jpg) | ![Albacete](castell-albacete-despues.jpg) |
-| ![Cremaller, al atardecer](castell-tarde-antes.jpg) | ![Cremaller, al atardecer](castell-tarde-despues.jpg) |
-| ![Mas Castell, de noche](castell-noche-antes.jpg) | ![Mas Castell, de noche](castell-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-entremig.mjs`.
 
 ## Hecho

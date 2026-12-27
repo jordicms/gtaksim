@@ -1,6 +1,6 @@
 # D1 · Cómo se ha probado la versión jugable
 
-[Informe por casilla](README.md) · [Trayectos y puestos](recorridos.md) · [Comparador](comparar.html) · [Encuentros con arquitectura](revision-accesos.md) · [Integración](integracion.md)
+[Informe por casilla](README.md) · [Trayectos y puestos](recorridos.md) · Comparador · [Encuentros con arquitectura](revision-accesos.md) · [Integración](integracion.md)
 
 ## Versión y alcance
 
@@ -57,14 +57,14 @@ La selección sirve para repetir los puntos delicados. Una misma ruta puede atra
 
 | Casilla | Coche | A pie y en los límites | Qué se puede comprobar en la comparación |
 |---|---|---|---|
-| −9,2 | Mediterrania, HaciaElDesert | Cantera hasta el borde de Mediterrània | [Ensanche y STOP](comparar.html#comba-arranque), [cruce del Desert](comparar.html#desert-cruce), [paso junto a la nave](comparar.html#retorno-cantera) y [extremo de la trinchera](comparar.html#via-oeste) |
-| −9,3 | PuenteDelTren, HaciaElDesert y las cuatro maniobras del anexo | Ferroviario, subida y bajada de la escalera y cruce de Z 595 | [Vías](comparar.html#sobre-vias), [entrada al puente](comparar.html#pretil-molino) y [espera en el giro](comparar.html#curva-molino) |
-| −8,2 | BajadaAPeral, PeralACurva, Galileo | Rodeo de la nave 3579, fondo de Peral, Galileo y portones | [Acera de las naves](comparar.html#peral-curva), [llegada al taller](comparar.html#acceso-galileo) y [pista](comparar.html#cruce-cantera) |
-| −8,3 | MasDeXiva, LasNaves | AndenXiva, acceso a 3690 y prueba de la cancela | [Borde del camino](comparar.html#xiva), [caseta](comparar.html#caseta-xiva) y [límite cerrado](comparar.html#cierre-xiva) |
-| −7,2 | Bodolz, DesdeLaPlaza, JutgeGual, HaciaLaFeria e Incorporacion | Bodega, Bodolz, Pista y Cierva | [Curva ante la bodega](comparar.html#bodega), [carril bici](comparar.html#bici-norte) y [cruce de Gual](comparar.html#giro-gual) |
-| −7,3 | ACastello, ATarragona, BajoLaVariante, VueltaDelPoligono, SalidaSur y DelRecinto | Bajar y volver al coche en el tablero y en los tres carriles inferiores | [Paso inferior](comparar.html#paso-inferior), [nivel superior](comparar.html#tablero) y [ramal](comparar.html#ramal-barcelona) |
-| −6,2 | SobreFarja, Querol, JutgeGual, Bodolz y GiroAlEnlace | Camp, Plaza, Curva, Estadi, Castello, Querol, Palmeras y paso junto a la reserva del BUS | [Curvas de Camp](cruce.md), [paso ciclista](comparar.html#farja-desde-sur), [ambulatorio](comparar.html#ambulatorio) y [reserva](comparar.html#reserva-bus) |
-| −6,3 | Polideportivo, HaciaElOvalo y EntradaSur | Lateral, portones de Morales y acceso a la feria | [Taller](comparar.html#portones), [isleta](comparar.html#isleta-recinto) y [pabellón](comparar.html#pabellon) |
+| −9,2 | Mediterrania, HaciaElDesert | Cantera hasta el borde de Mediterrània | Ensanche y STOP, cruce del Desert, paso junto a la nave y extremo de la trinchera |
+| −9,3 | PuenteDelTren, HaciaElDesert y las cuatro maniobras del anexo | Ferroviario, subida y bajada de la escalera y cruce de Z 595 | Vías, entrada al puente y espera en el giro |
+| −8,2 | BajadaAPeral, PeralACurva, Galileo | Rodeo de la nave 3579, fondo de Peral, Galileo y portones | Acera de las naves, llegada al taller y pista |
+| −8,3 | MasDeXiva, LasNaves | AndenXiva, acceso a 3690 y prueba de la cancela | Borde del camino, caseta y límite cerrado |
+| −7,2 | Bodolz, DesdeLaPlaza, JutgeGual, HaciaLaFeria e Incorporacion | Bodega, Bodolz, Pista y Cierva | Curva ante la bodega, carril bici y cruce de Gual |
+| −7,3 | ACastello, ATarragona, BajoLaVariante, VueltaDelPoligono, SalidaSur y DelRecinto | Bajar y volver al coche en el tablero y en los tres carriles inferiores | Paso inferior, nivel superior y ramal |
+| −6,2 | SobreFarja, Querol, JutgeGual, Bodolz y GiroAlEnlace | Camp, Plaza, Curva, Estadi, Castello, Querol, Palmeras y paso junto a la reserva del BUS | [Curvas de Camp](cruce.md), paso ciclista, ambulatorio y reserva |
+| −6,3 | Polideportivo, HaciaElOvalo y EntradaSur | Lateral, portones de Morales y acceso a la feria | Taller, isleta y pabellón |
 
 El guion `AndenXiva` sigue la pista 694118968 por el lado occidental. Se mide el paso del personaje sobre esa traza. La prueba no acredita un derecho de paso por el recinto ni autoriza a atravesar la cancela de la pista transversal. Para esta última se comprueba que la llegada se detenga en el cerramiento.
 
@@ -115,17 +115,17 @@ Las lecturas de ambos perfiles coinciden. El tráfico ensayado al salir del STOP
 
 | Punto de control | Modelo | Alta | Eco |
 |---|---|---|---|
-| Puente del tren, hacia las naves | Levante GT | [Ver Alta](rodadura/Alta-PuenteDelTren-gt.webp) | [Ver Eco](rodadura/Eco-PuenteDelTren-gt.webp) |
-| Puente del tren, hacia el Desert | Serra | [Ver Alta](rodadura/Alta-HaciaElDesert-serra.webp) | [Ver Eco](rodadura/Eco-HaciaElDesert-serra.webp) |
-| N‑340 hacia Castelló | Pinar | [Ver Alta](rodadura/Alta-ACastello-pinar.webp) | [Ver Eco](rodadura/Eco-ACastello-pinar.webp) |
-| N‑340 hacia Tarragona | Cala | [Ver Alta](rodadura/Alta-ATarragona-cala.webp) | [Ver Eco](rodadura/Eco-ATarragona-cala.webp) |
-| Paso inferior, entrada | Levante GT | [Ver Alta](rodadura/Alta-BajoLaVariante-gt.webp) | [Ver Eco](rodadura/Eco-BajoLaVariante-gt.webp) |
-| Paso inferior, salida | Serra | [Ver Alta](rodadura/Alta-VueltaDelPoligono-serra.webp) | [Ver Eco](rodadura/Eco-VueltaDelPoligono-serra.webp) |
-| Castelló sobre Farja | Cala | [Ver Alta](rodadura/Alta-SobreFarja-cala.webp) | [Ver Eco](rodadura/Eco-SobreFarja-cala.webp) |
+| Puente del tren, hacia las naves | Levante GT | Ver Alta | Ver Eco |
+| Puente del tren, hacia el Desert | Serra | Ver Alta | Ver Eco |
+| N‑340 hacia Castelló | Pinar | Ver Alta | Ver Eco |
+| N‑340 hacia Tarragona | Cala | Ver Alta | Ver Eco |
+| Paso inferior, entrada | Levante GT | Ver Alta | Ver Eco |
+| Paso inferior, salida | Serra | Ver Alta | Ver Eco |
+| Castelló sobre Farja | Cala | Ver Alta | Ver Eco |
 
 ## Comparación gráfica y cadencia
 
-[Comparar 112 vistas](comparar.html) · [Mediciones por emplazamiento](mediciones.csv) · [Poses y distribución de intervalos](comparabilidad.json) · [Control de Galileo](eco-galileo.json)
+Comparar 112 vistas · [Mediciones por emplazamiento](mediciones.csv) · [Poses y distribución de intervalos](comparabilidad.json) · [Control de Galileo](eco-galileo.json)
 
 Hay 224 pares antes y después, 112 en cada calidad. Se mantuvieron el minutero, el ojo, el rumbo, la inclinación y la proyección. La mayor diferencia absoluta de los 32 coeficientes de las dos matrices fue 1.42e-15. Al repetir las 224 capturas de la candidata, los 224 PNG fueron idénticos byte a byte. Cada vista tiene 31 intervalos de presentación. La siguiente tabla reúne los 3.472 valores de cada condición. P95 indica el tiempo bajo el que se situó el 95 % de los intervalos. La tabla del [informe](README.md) calcula las medianas de cada vista por separado.
 
@@ -172,7 +172,7 @@ En la segunda pasada consecutiva apareció un intervalo de 83,3 ms en la vista `
 
 ## Entradas de la versión jugable
 
-Las [doce salidas para conducir](jugar.html) abren el juego autónomo en partida libre. Los doce enlaces se pasaron por el sistema de viaje del juego, con espacio de 1,35 m al aparecer, aceleración durante 65 pasos, frenada durante 55 y comprobación de contacto en cada paso. Se comprobó a pie la posición de las otras cuatro entradas. En [arranques.csv](arranques.csv) se registran el punto pedido, el identificador de vía resuelto, el rumbo de la salida y el desplazamiento del coche en los dos primeros segundos.
+Las doce salidas para conducir abren el juego autónomo en partida libre. Los doce enlaces se pasaron por el sistema de viaje del juego, con espacio de 1,35 m al aparecer, aceleración durante 65 pasos, frenada durante 55 y comprobación de contacto en cada paso. Se comprobó a pie la posición de las otras cuatro entradas. En [arranques.csv](arranques.csv) se registran el punto pedido, el identificador de vía resuelto, el rumbo de la salida y el desplazamiento del coche en los dos primeros segundos.
 
 En Galileo, la salida provisional en X = −1299 m exigía girar de inmediato. Al ensayar dos segundos sin maniobrar el coche llegó a tocar el borde. Para la entrada de juego libre se eligió X = −1295 m, ya superado el quiebro. Se mantuvieron el giro en el recorrido de prueba, las coordenadas del callejero y la llegada al taller.
 

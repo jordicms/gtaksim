@@ -1,23 +1,23 @@
 # Benicàssim a pie de calle · D, centro y Frares
 
-[Comparador](comparar.html) · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
+Comparador · [Fuentes](fuentes.md) · [Notas para viario](viario.md)
 
 Doce casillas: X de −5 a 0 en Z 3, X de −9 a −6 en Z 4, y X −9 y −8 en Z 5.
 
 | Casilla | Ficha | Empieza por | Parejas |
 |---|---|---|---:|
-| −1,3 | [Ferrandis Salvador, primera línea](d13.md) | [Ferrandis 53](comparar.html#13-ferrandis-53) | 6 |
-| −2,3 | [Argentina, Castell de Miravet y Ferrandis](d23.md) | [Argentina 13](comparar.html#23-argentina-13) | 8 |
-| −3,3 | [Jaume I, Joanot Martorell y Romerets](d33.md) | [Torres de Jaume I](comparar.html#33-torres-jaume) | 8 |
-| −4,3 | [Romerets, Alcalà del Júcar y Nou d’Octubre](d43.md) | [Nou d’Octubre 17](comparar.html#43-octubre-17) | 8 |
-| −5,3 | [Martos y Ferrocarril](d53.md) | [Joanot Martorell con Martos](comparar.html#53-joanot-5111) | 3 |
-| −6,4 | La nave de Caravanes Tauro. El frente ya estaba hecho. Se rehacen las otras caras, que tenían ventanas de vivienda. | [Desde el campo](comparar.html#64-nacional) | 1 y vista |
-| −7,4 | Los karts del Mas dels Frares ya estaban hechos a mano y se conservan. | [Karts](comparar.html#74-karts) | vista |
-| −8,4 | Campo y pista de karts. Sin edificios por hacer. | [Frares y Tossalet](comparar.html#84-frares-tossalet) | vista |
-| −9,4 | Campo junto al camino. Sin edificios. | [Campo](comparar.html#94-camp) | vista |
-| −8,5 | Una caseta de hormigón de 8 m². Pasa de casa con ventanas a cubo ciego. La pintada real no se copia. | [Caseta](comparar.html#85-tossalet) | 1 |
-| −9,5 | Campo. Sin edificios. | [Campo](comparar.html#95-camp) | vista |
-| 0,3 | Playa y mar. Sin edificios. | [Orilla](comparar.html#03-mar) | vista |
+| −1,3 | [Ferrandis Salvador, primera línea](d13.md) | Ferrandis 53 | 6 |
+| −2,3 | [Argentina, Castell de Miravet y Ferrandis](d23.md) | Argentina 13 | 8 |
+| −3,3 | [Jaume I, Joanot Martorell y Romerets](d33.md) | Torres de Jaume I | 8 |
+| −4,3 | [Romerets, Alcalà del Júcar y Nou d’Octubre](d43.md) | Nou d’Octubre 17 | 8 |
+| −5,3 | [Martos y Ferrocarril](d53.md) | Joanot Martorell con Martos | 3 |
+| −6,4 | La nave de Caravanes Tauro. El frente ya estaba hecho. Se rehacen las otras caras, que tenían ventanas de vivienda. | Desde el campo | 1 y vista |
+| −7,4 | Los karts del Mas dels Frares ya estaban hechos a mano y se conservan. | Karts | vista |
+| −8,4 | Campo y pista de karts. Sin edificios por hacer. | Frares y Tossalet | vista |
+| −9,4 | Campo junto al camino. Sin edificios. | Campo | vista |
+| −8,5 | Una caseta de hormigón de 8 m². Pasa de casa con ventanas a cubo ciego. La pintada real no se copia. | Caseta | 1 |
+| −9,5 | Campo. Sin edificios. | Campo | vista |
+| 0,3 | Playa y mar. Sin edificios. | Orilla | vista |
 
 ## Cómo se ha hecho
 

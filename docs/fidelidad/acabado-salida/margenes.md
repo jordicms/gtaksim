@@ -36,13 +36,3 @@ La altura y la especie de cada planta, y el sitio exacto de las matas sueltas de
 - La vía del tren entre Z −850 y −390 sube la ladera; en la realidad va en túnel.
 - Cerca de la AP-7 (−1500, −1005) el relieve de base tiene un escalón de unos 35 m, que se ve como una pared marrón. Ya estaba antes.
 
-| Antes | Después |
-|---|---|
-| ![N-340 norte, naranjos y pinar](margenes-n340-norte-antes.jpg) | ![N-340 norte, naranjos y pinar](margenes-n340-norte-despues.jpg) |
-| ![N-340 junto al hospital](margenes-n340-hospital-antes.jpg) | ![N-340 junto al hospital](margenes-n340-hospital-despues.jpg) |
-| ![N-340 sur, matorral y naranjos](margenes-n340-sur-antes.jpg) | ![N-340 sur, matorral y naranjos](margenes-n340-sur-despues.jpg) |
-| ![Naranjos en filas junto a la N-340](margenes-naranjos-antes.jpg) | ![Naranjos en filas junto a la N-340](margenes-naranjos-despues.jpg) |
-| ![Setos de ciprés entre los campos](margenes-cipreses-antes.jpg) | ![Setos de ciprés entre los campos](margenes-cipreses-despues.jpg) |
-| ![AP-7, talud con pinos](margenes-ap7-talud-antes.jpg) | ![AP-7, talud con pinos](margenes-ap7-talud-despues.jpg) |
-| ![AP-7 norte](margenes-ap7-norte-antes.jpg) | ![AP-7 norte](margenes-ap7-norte-despues.jpg) |
-| ![Desert, camino del convento](margenes-convent-antes.jpg) | ![Desert, camino del convento](margenes-convent-despues.jpg) |

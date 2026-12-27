@@ -2,16 +2,6 @@
 
 L'Estatut, les Oliveres, Santa Àgueda, Oliver, el sur de Els Dolors, el Trinquet, la Pau, Barberà, Chornet, Quatre Camins, Bad Salz y las bocacalles de Castelló hacia poniente y hacia Querol: 26 tramos. Vistas en `scripts/acabado/vistas-casco-2.mjs`. El «antes» es el dibujo de siempre (`?acabado=no`), en esta misma versión.
 
-| Antes | Después |
-|---|---|
-| ![L'Estatut](casco2-estatut-mig-1-antes.jpg) | ![L'Estatut](casco2-estatut-mig-1-despues.jpg) |
-| ![Colom](casco2-colon-est-1-antes.jpg) | ![Colom](casco2-colon-est-1-despues.jpg) |
-| ![Oliver](casco2-oliver-1-antes.jpg) | ![Oliver](casco2-oliver-1-despues.jpg) |
-| ![Santa Àgueda](casco2-agueda-sud-1-antes.jpg) | ![Santa Àgueda](casco2-agueda-sud-1-despues.jpg) |
-| ![Barberà, al atardecer](casco2-barbera-2-tarda-antes.jpg) | ![Barberà, al atardecer](casco2-barbera-2-tarda-despues.jpg) |
-| ![La Pau, de noche](casco2-pau-1-nit-antes.jpg) | ![La Pau, de noche](casco2-pau-1-nit-despues.jpg) |
-| ![El Trinquet, de noche](casco2-trinquet-1-nit-antes.jpg) | ![El Trinquet, de noche](casco2-trinquet-1-nit-despues.jpg) |
-
 ## Hecho
 
 - **Fachadas** en volumen con los huecos, colores y remates del registro medido de cada casa.

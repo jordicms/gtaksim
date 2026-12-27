@@ -39,8 +39,6 @@ Se compensa con bombillas lejanas más sencillas (de 80 a 20 caras).
 
 34 fachadas de las dos aceras, de Z −118 a −262. `src/acabado/fachada/` levanta en volumen el mismo registro medido que antes se pintaba como láminas. Solo se ve con `?acabado`. Hasta 34 m se dibuja la versión completa, hasta 135 m una ligera y más lejos la de siempre.
 
-![Izquierda](tramo-izquierda.jpg) ![Derecha](tramo-derecha.jpg) ![Casas](tramo-casas.jpg) ![Balcones](tramo-balcones.jpg) ![Manduca](tramo-manduca.jpg) ![Noche](tramo-noche.jpg) ![Puerta](tramo-puerta.jpg) ![Balcon](tramo-balcon.jpg)
-
 - **Hecho:** huecos abiertos, carpintería por tipo de ventana, persianas de lamas, balcones rectos y curvos, barandillas de hierro y de cristal, miradores, sillares, impostas, cornisas y tejas. Siete materiales compartidos por todas las casas. Luz en sombra según lo que cada punto tiene delante y reflejo de la calle, que aprovecha el que ya se calcula para los escaparates.
 - **Medido:** ancho, alturas, sitio y tamaño de los huecos, balcones, miradores, zócalos, bajantes y colores.
 - **Estimado:** molduras, despiece de la piedra, dibujo del hierro, cuarterones, cortinas, qué ventanas se encienden, cables, aire acondicionado, porteros y suciedad.

@@ -1,6 +1,6 @@
 # Coches aparcados en las urbanizaciones
 
-[Comparador](comparar.html). Antes: `cf5a4a10`. Heliòpolis, Montornés, Les Palmes, La Parreta, El Refugi y Montemolino.
+Comparador. Antes: `cf5a4a10`. Heliòpolis, Montornés, Les Palmes, La Parreta, El Refugi y Montemolino.
 
 **Hecho**
 - 987 coches aparcados más, cada uno donde lo enseña la ortofoto (PNOA 2024), con los modelos que ya había.

@@ -360,7 +360,8 @@ export function townPlan(map,obstacles,parked,height){
        continue
      }
      if(kind==='shared'){
-       if(r.id!==43941624&&r.id!==23957548){
+       // L'Estatut al sur de la Sequiota solo los lleva junto al colegio, a poniente.
+       if(r.id!==43941624&&r.id!==23957548&&!(r.id===105892229&&k>0&&a[1]>58.3)){
          for(let t=4.5;t<l-4;t+=3.54)add('post',t,.16,.17)
        }
        if(r.id!==43941624){

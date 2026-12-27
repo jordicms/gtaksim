@@ -59,7 +59,7 @@ esa anchura y no de la sección.
 
 ## 2. Font Tallada, casilla `-8,1`
 
-Comprobado antes de cambiar nada. **No se cambia nada.** Evidencia: [pnoa-ft.jpg](evidencia/pnoa-ft.jpg) y [pnoa-ft2.jpg](evidencia/pnoa-ft2.jpg).
+Comprobado antes de cambiar nada. **No se cambia nada.** Evidencia: pnoa-ft.jpg y pnoa-ft2.jpg.
 
 | Dato | Valor | Tipo |
 |---|---|---|
@@ -77,7 +77,7 @@ cosas es del viario de B1. La casilla queda **revisada sin sección propia**.
 
 ## 3. Cuarter central (75746296)
 
-Evidencia: [pnoa-cuarter.jpg](evidencia/pnoa-cuarter.jpg).
+Evidencia: pnoa-cuarter.jpg.
 
 - Carril de ≈3,3 m al este del eje y banda roja de 2,3 m al oeste entre Z = −195 y −150. Plataforma clara al noroeste. Edificio este a 3,8 m. Sin acera este.
 - Añadida la banda roja a nivel de calzada (Z = −196 a −141, 2,3 m). Su uso (carril bici o
@@ -86,7 +86,7 @@ Evidencia: [pnoa-cuarter.jpg](evidencia/pnoa-cuarter.jpg).
 
 ## 4. Mediterrània
 
-Evidencia: [pnoa-med.jpg](evidencia/pnoa-med.jpg) y [pnoa-med-tira.jpg](evidencia/pnoa-med-tira.jpg).
+Evidencia: pnoa-med.jpg y pnoa-med-tira.jpg.
 
 - Banda de aparcamiento en línea al oeste, 2,5 m, con línea discontinua, en Z = −120 a −45 y 12 a 85. Calzada 6,2–6,4 m.
 - Añadida la banda en esos dos tramos. Se interrumpe ante el edificio de viajeros, cuya huella ocupa esa línea (Z = 6,7 a −41,8). La acera oeste conserva 1,8 m detrás de la banda.

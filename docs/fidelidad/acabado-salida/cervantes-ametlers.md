@@ -2,15 +2,6 @@
 
 Primera mitad de las calles entre Jaume I y Ferrandis Salvador. Vistas en `scripts/acabado/vistas-casco-2.mjs`. El «antes» es el dibujo de siempre (`?acabado=no`), en esta misma versión.
 
-| Antes | Después |
-|---|---|
-| ![Cervantes, tramo este](cervantes-cervantes-est-1-antes.jpg) | ![Cervantes, tramo este](cervantes-cervantes-est-1-despues.jpg) |
-| ![Cervantes, tramo oeste](cervantes-cervantes-oest-1-antes.jpg) | ![Cervantes, tramo oeste](cervantes-cervantes-oest-1-despues.jpg) |
-| ![Ametlers](cervantes-ametlers-1-antes.jpg) | ![Ametlers](cervantes-ametlers-1-despues.jpg) |
-| ![Ametlers, al atardecer](cervantes-ametlers-2-tarda-antes.jpg) | ![Ametlers, al atardecer](cervantes-ametlers-2-tarda-despues.jpg) |
-| ![Quatre Vents](cervantes-quatre-vents-1-antes.jpg) | ![Quatre Vents](cervantes-quatre-vents-1-despues.jpg) |
-| ![Quatre Vents, de noche](cervantes-quatre-vents-2-nit-antes.jpg) | ![Quatre Vents, de noche](cervantes-quatre-vents-2-nit-despues.jpg) |
-
 ## Hecho
 
 - **Fachadas** en volumen, con las torres y traseras que asoman por encima de las parcelas.

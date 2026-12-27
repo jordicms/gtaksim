@@ -1,6 +1,6 @@
 # Escaleras y rampas de acceso
 
-[Comparador](comparar.html). Antes: `cf5a4a10`. Montornés, La Parreta, El Refugi, La Bartola, Montemolino, Termalisme y Heliòpolis.
+Comparador. Antes: `cf5a4a10`. Montornés, La Parreta, El Refugi, La Bartola, Montemolino, Termalisme y Heliòpolis.
 
 **Hecho**
 - De 504 puertas que quedaban en alto, 432 tienen ya acceso: 401 con peldaños y 31 garajes con rampa.

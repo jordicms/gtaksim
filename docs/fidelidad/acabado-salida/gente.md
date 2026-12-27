@@ -2,17 +2,6 @@
 
 Ciclista, peatones y terrazas nuevos. Se ven solo con `?acabado`; la tecla U alterna antes y después. Código en `src/acabado/gente/`.
 
-| | Antes | Después |
-|---|---|---|
-| Ciclista en marcha | ![antes](gente-ciclista-antes.jpg) | ![despues](gente-ciclista-despues.jpg) |
-| Parado, con un pie en el suelo | ![antes](gente-parada-antes.jpg) | ![despues](gente-parada-despues.jpg) |
-| Primera persona | ![antes](gente-manos-antes.jpg) | ![despues](gente-manos-despues.jpg) |
-| Peatón por la mañana | ![antes](gente-paseo-antes.jpg) | ![despues](gente-paseo-despues.jpg) |
-| Peatón con bolsa | ![antes](gente-bolsa-antes.jpg) | ![despues](gente-bolsa-despues.jpg) |
-| Terraza a mediodía | ![antes](gente-terraza-antes.jpg) | ![despues](gente-terraza-despues.jpg) |
-| Terraza con sombrilla | ![antes](gente-sombrilla-antes.jpg) | ![despues](gente-sombrilla-despues.jpg) |
-| Terraza de noche | ![antes](gente-noche-antes.jpg) | ![despues](gente-noche-despues.jpg) |
-
 ## Hecho
 
 - **Ciclista:** cuerpo entero con ropa y mochila. Las manos agarran los puños y siguen el manillar, las piernas pedalean, el cuerpo se inclina en las curvas y al parar apoya un pie. En primera persona conserva los guantes sin dedos que ya tenía, ahora con ribete y refuerzo, y se ven dedos, muñecas, antebrazos con piel natural y el borde de la manga. Va montado en las cuatro cámaras. A pie, el jugador es la misma persona. Se ve así en toda la ciudad.

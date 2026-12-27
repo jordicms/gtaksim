@@ -14,13 +14,3 @@ El «antes» es `25543620`. Las vistas están en `scripts/acabado/vistas-parques
 
 La altura de las palmeras, el dibujo de la pérgola y el canto y los pretiles del tablero.
 
-| Antes | Después |
-|---|---|
-| ![Goma y pérgola en Jaume I](parques-remates-jaume-antes.jpg) | ![Goma y pérgola en Jaume I](parques-remates-jaume-despues.jpg) |
-| ![La pérgola desde la calle](parques-remates-pergola-antes.jpg) | ![La pérgola desde la calle](parques-remates-pergola-despues.jpg) |
-| ![Zona de juegos de la Perla](parques-remates-perla-antes.jpg) | ![Zona de juegos de la Perla](parques-remates-perla-despues.jpg) |
-| ![Zona de juegos junto a la torre](parques-remates-torre-antes.jpg) | ![Zona de juegos junto a la torre](parques-remates-torre-despues.jpg) |
-| ![Palmeras del parque de Heliòpolis](parques-remates-palmera-antes.jpg) | ![Palmeras del parque de Heliòpolis](parques-remates-palmera-despues.jpg) |
-| ![La vía sobre el camino de la Parreta](parques-remates-parreta-antes.jpg) | ![La vía sobre el camino de la Parreta](parques-remates-parreta-despues.jpg) |
-| ![El mismo paso, desde arriba](parques-remates-parreta-dalt-antes.jpg) | ![El mismo paso, desde arriba](parques-remates-parreta-dalt-despues.jpg) |
-| ![Ladera junto al Pas del riu](parques-remates-riu-antes.jpg) | ![Ladera junto al Pas del riu](parques-remates-riu-despues.jpg) |

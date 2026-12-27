@@ -1,6 +1,6 @@
 # Viario F1 · Heliòpolis norte
 
-[Edificios y vallas](../../parcelas/f-norte/README.md) · [Antes y después](../../parcelas/f-norte/comparar.html#n1-ribalta)
+[Edificios y vallas](../../parcelas/f-norte/README.md) · Antes y después
 
 F1 va de Z 1980 a 2700 y de X −1196 a 60. Al norte empalma con E4 y al sur, con F2, con la misma sección a cada lado de la raya. La Avinguda de Ferrandis Salvador y la N-340 son de otros lotes.
 

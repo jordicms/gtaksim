@@ -116,7 +116,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
          walk(0,1,tile)
          const lip=Math.min(.59,.157/(outside-d))
          walk(0,lip,'#f3f0de',.008)
-         if(r.tiles?.band&&outside-d>1.1)walk(.45,.61,r.tiles.band,.009)
+         if(r.tiles?.band&&outside-d>(r.tiles.desde??1.1)&&(!r.tiles.lado||r.tiles.lado===k))walk(.45,.61,r.tiles.band,.009)
          if(kind==='corte')walk(.45,.65,'#bf7667',.009)
          if(old){
            walk(.12,.2,'#ac6b5c',.01)
@@ -131,11 +131,12 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
      }
    }
    if(r.tiles?.step){
-     const {step,ink}=r.tiles
+     // `tramo`, lo que mide a lo largo cada paño de otro color.
+   const {step,ink,tramo=.22}=r.tiles
      for(let s=step/2;s<length-.28;s+=step)for(const k of [-1,1]){
        const d=edge(r,s,k),back=outer(r,s,k)
-       if(!back||opening(r,s,k)||rise(r,s,k)<.11||rise(r,s+.22,k)<.11||Math.abs(edge(r,s+.22,k)-d)>.02)continue
-       band(paving,s,s+.22,k*(d+.16),k*back,rise(r,s,k)+.012,ink)
+       if(!back||s+tramo>length||opening(r,s,k)||opening(r,s+tramo,k)||rise(r,s,k)<.11||rise(r,s+tramo,k)<.11||Math.abs(edge(r,s+tramo,k)-d)>.02)continue
+       band(paving,s,s+tramo,k*(d+.16),k*back,rise(r,s,k)+.012,ink)
      }
    }
    if(old||shared){

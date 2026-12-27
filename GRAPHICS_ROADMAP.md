@@ -10,8 +10,6 @@ La revisión `7ac870f` une el trabajo gráfico de `afb5750` con `mejora/rellanos
 - El [informe de cierre](docs/graphics/integracion.json) recoge las comprobaciones del código combinado y separa los ensayos previos. La [referencia](docs/graphics/city-base.json) identifica la compilación limpia del último mapa.
 - Consulta la [arquitectura](GRAPHICS_ARCHITECTURE.md) para reproducir los controles. La sección 27 detalla las cifras del cierre. Las secciones 1 a 26 son históricas.
 
-![Casas de Pintor Ribera en la compilación integrada](docs/graphics/views/integracion-ribera.jpg)
-
 ## 1 · Referencia inicial
 
 - La compilación de partida genera 440 paquetes de detalles, 7 728 450 bytes de HTML web y 15 423 945 bytes de HTML autónomo. Los hashes se guardan en la medición. La cartografía de entrada tiene SHA-256 `1c508f4377d401f4c9194c0904eed80491341a5fba755088aa565e13c43e0d42`.
@@ -212,7 +210,7 @@ En la tabla, cada par indica semirrealista y low-poly, en ese orden. Las llamada
 
 En el [ensayo de modelos](docs/graphics/models.json) de `d5b6e24` se hicieron 34 tomas de 120 intervalos a 1280 × 720, con sombras de 2048 y cuatro muestras en Chrome. Para el banco, el prototipo propio necesitó 9 llamadas de la escena completa, frente a las 7 del adaptado. Para la papelera se pasó de 11 a 5 y para la palmera se conservaron 9, con 29 138 y 5538 triángulos respectivamente, contando sombras y suelo. La mediana GPU del banco seleccionado fue 2,29 ms, la de la papelera 2,21 ms y la de la palmera 1,41 ms. Una toma aislada a 60 Hz no predice la velocidad en la ciudad.
 
-[Comparar bancos](docs/graphics/views/banco_paseo-comparativa.jpg) · [Comparar papeleras](docs/graphics/views/papelera-comparativa.jpg) · [Comparar palmeras](docs/graphics/views/palmera-comparativa.jpg) · [Comparar pinos](docs/graphics/views/pino-comparativa.jpg) · [Comparar olivos](docs/graphics/views/olivo-comparativa.jpg). Los cuatro encuadres de cada hoja usan la escala del autor. La versión ajustada al mapa se comprueba sobre las instancias de la ciudad.
+Comparar bancos · Comparar papeleras · Comparar palmeras · Comparar pinos · Comparar olivos. Los cuatro encuadres de cada hoja usan la escala del autor. La versión ajustada al mapa se comprueba sobre las instancias de la ciudad.
 
 ## 19 · Conducción en la primera candidata
 
@@ -236,7 +234,7 @@ La combinación de prueba incorpora el relieve de 798 cubiertas y la cámara alt
 
 En `9c2e3c6` se veían puntos entre los listones del banco de la derecha en Els Terrers en Eco. La mezcla de los dos modelos se quedaba fija al parar. Una prueba unitaria reprodujo un 18,26 % de cobertura residual. Se aplicó la misma duración de fundido que en las ramas. En [la repetición de las 56 vistas](docs/graphics/city-furniture.json) las ocho mezclas abiertas en siete encuadres pasaron a cero. Las otras 47 imágenes terrestres coinciden byte a byte con la primera candidata. En las dos vistas de vuelo las cifras coinciden con la ciudad base de cada ejecución, aunque el conteo del vuelo en Eco varió una llamada entre ejecuciones.
 
-Se [comprobaron los 56 pares](docs/graphics/city-viewer.json) del [visor](docs/graphics/views/ciudad-visor.jpg) en Chrome sin red, incluidos sus recuentos, tamaños y enlaces. Se abrió la partida en el espigón desde el visor. Una primera apertura agotó el tiempo de espera y otra comprobación detectó que el archivo anterior seguía en disco mientras se generaba el nuevo. Se repitió la comprobación completa tras cerrar la generación.
+Se [comprobaron los 56 pares](docs/graphics/city-viewer.json) del visor en Chrome sin red, incluidos sus recuentos, tamaños y enlaces. Se abrió la partida en el espigón desde el visor. Una primera apertura agotó el tiempo de espera y otra comprobación detectó que el archivo anterior seguía en disco mientras se generaba el nuevo. Se repitió la comprobación completa tras cerrar la generación.
 
 Los [112 fotogramas de control](docs/graphics/city-pixels.json) se capturaron en el propio motor. Cada pareja tiene la misma pose, matrices de cámara y proyección, hora y tamaño de dibujo. La versión original se reconstruyó y se verificó mediante el SHA-256 de su HTML autónomo. Los recuentos incluyen todas las pasadas del fotograma.
 
@@ -283,17 +281,15 @@ Los 47 estados de `scripts/medir.mjs` coinciden con la ciudad de referencia al e
 
 En las vías cerradas de `scripts/conduccion.mjs`, con edificios, barreras y vehículos aparcados, los cuatro coches de Brisa completaron 35 recorridos cada uno. Sumaron 151,39 km y 778 744 comprobaciones de apoyo de ruedas. El mayor error vertical fue de 1,644 mm. Estos recorridos se simulan sin tráfico aleatorio ni peatones. Se probaron por separado la circulación, las prioridades, desvíos, impactos, rescate, cambio de motor y reintento tras un fallo de descarga. En la prueba de circulación Rapier se descargó una vez en web y ninguna al abrir el archivo autónomo sin red.
 
-Con los [ajustes táctiles](docs/graphics/views/ciudad-ajustes.png) se comprobó también la vista elevada de Vicent, el giro de pantalla y el regreso al paseo. Se verificaron la nitidez, la textura de reserva con datos dañados y los [retrovisores desde la cabina](docs/graphics/views/ciudad-cabina.jpg) durante 750 intervalos por calidad. La vuelta de Mohino al Desert y de nuevo a Mohino pasó de 219,96 a 220,86 MiB de heap en Alta y de 210,44 a 211,30 MiB en Eco.
+Con los ajustes táctiles se comprobó también la vista elevada de Vicent, el giro de pantalla y el regreso al paseo. Se verificaron la nitidez, la textura de reserva con datos dañados y los retrovisores desde la cabina durante 750 intervalos por calidad. La vuelta de Mohino al Desert y de nuevo a Mohino pasó de 219,96 a 220,86 MiB de heap en Alta y de 210,44 a 211,30 MiB en Eco.
 
-Se completaron los 16 puntos del [vuelo guiado en Alta](docs/graphics/views/ciudad-vuelo.jpg) hasta La Ratlla y se probaron los [mandos de vuelo en Eco](docs/graphics/views/ciudad-vuelo-eco.jpg) con alturas, velocidad, regreso y toma. La edición web, la autónoma táctil y el modo cenital terminaron en el coche sin errores. Estos ensayos adelantan el reloj y sirven para validar los controles.
+Se completaron los 16 puntos del vuelo guiado en Alta hasta La Ratlla y se probaron los mandos de vuelo en Eco con alturas, velocidad, regreso y toma. La edición web, la autónoma táctil y el modo cenital terminaron en el coche sin errores. Estos ensayos adelantan el reloj y sirven para validar los controles.
 
 En los [vuelos a tiempo real sobre las cubiertas](docs/graphics/city-flight-tests.json), la ciudad original registró 46,6 y 49,8 FPS y la repetición de la candidata, 59,1. El primer vuelo de la candidata duró 1571 s de reloj para 609 s registrados por el navegador. Otra apertura de la referencia agotó el tiempo de espera al cargar. Se conservan ambas incidencias. La variabilidad del equipo impide atribuir una ganancia a los cambios gráficos.
 
 ## 22 · Candidata `7754953` sobre la ciudad de los patios `fc8920e`
 
 El cruce de prueba `816c8d5` conserva los acabados de suelo de 2694 parcelas y las 584 terrazas elevadas del mapa, incluidas las tumbonas y sombrillas de la ciudad. Las cuatro nuevas vistas son Remolins, les Agulles, Fleming y Sant Roc. La prueba de Remolins se incluye también en las vueltas de rendimiento.
-
-![Comparación en el espigón de Els Terrers](docs/graphics/views/rc-visor.jpg)
 
 El [visor sin conexión](docs/graphics/rc-viewer.json) abrió las 64 parejas, comprobó sus dimensiones, contadores y destinos, y cargó el juego en Els Terrers. Se probaron el deslizador con teclado y los botones de los extremos y el centro. A 844, 390 y 320 píxeles de ancho se comprobó que la página cabe en la pantalla. Para evaluar el movimiento hay que abrir la partida.
 
@@ -319,7 +315,7 @@ En las [capturas fijas del motor](docs/graphics/rc-pixels.json) coinciden las ma
 
 En Eco coinciden los recuentos en las cuatro fotos de patios. Los pinos cercanos de Alta siguen siendo la primera pieza que revisaría antes de aumentar la distancia de detalle. En vuelo se omiten las sustituciones de primer plano. Siguen activos los cambios de luz y color de la propuesta.
 
-En el [ensayo de Remolins](docs/graphics/rc-remolins.json) se situó al jugador junto a la piscina 5 de la prueba de solados y se avanzó con W. Se contrastaron la ciudad limpia y la candidata en ambas calidades. Al alternar la cámara con V, los ojos quedan a 1,66 m del pavimento y la sombra a 1,5 cm. Coinciden los obstáculos y los puntos de apoyo de ambas tumbonas con un error inferior a 0,01 mm. En la [vista desde el borde](docs/graphics/views/rc-remolins.jpg) se ve al personaje. Al girar junto al muro, la cámara puede acercarse tanto que el personaje sale del encuadre. Sucede también en la ciudad de referencia. Se conserva el comportamiento del mapa.
+En el [ensayo de Remolins](docs/graphics/rc-remolins.json) se situó al jugador junto a la piscina 5 de la prueba de solados y se avanzó con W. Se contrastaron la ciudad limpia y la candidata en ambas calidades. Al alternar la cámara con V, los ojos quedan a 1,66 m del pavimento y la sombra a 1,5 cm. Coinciden los obstáculos y los puntos de apoyo de ambas tumbonas con un error inferior a 0,01 mm. En la vista desde el borde se ve al personaje. Al girar junto al muro, la cámara puede acercarse tanto que el personaje sale del encuadre. Sucede también en la ciudad de referencia. Se conserva el comportamiento del mapa.
 
 La candidata autónoma ocupa 16 254 922 bytes y la web 8 559 431. Cada una añade 105 908 bytes a su referencia, el 0,66 % y el 1,25 % respectivamente. La compilación normal de esta rama añade 497 bytes por edición. Entre los modelos de la biblioteca v2, solo se empaquetan las dos variantes optimizadas del banco del paseo en la candidata. El visor, la escena de exposición y los originales quedan fuera del juego.
 
@@ -346,16 +342,16 @@ La comparación de `medir` coincide en los 47 estados al excluir los tiempos de 
 
 Se repitieron los 140 recorridos de los cuatro coches de Brisa en esta ciudad. En vías cerradas sumaron 151,39 km y 778 744 comprobaciones de apoyo de ruedas. El mayor error fue de 1,644 mm. Se verificaron también 16 combinaciones de ruta guiada, los accesos del aeroclub y la vuelta al coche. Estas son simulaciones. Las mediciones de fotogramas de la partida se recogen por separado.
 
-Los mandos táctiles permiten conducir por La Comba, entrar y salir del coche, hablar con Júlia y subir la cámara por encima de las cubiertas. Se probó el giro entre apaisado y vertical. Los [retrovisores](docs/graphics/views/rc-cabina.jpg) de los cuatro modelos y el Pinar en marcha completaron 750 intervalos por calidad. La circulación completó las maniobras de prioridad, desvío, taller, cambio de motor, impacto y rescate. Rapier se descargó una vez por web y ninguna en Eco autónomo. También pasaron el reintento tras un fallo de red y la sustitución de una textura dañada.
+Los mandos táctiles permiten conducir por La Comba, entrar y salir del coche, hablar con Júlia y subir la cámara por encima de las cubiertas. Se probó el giro entre apaisado y vertical. Los retrovisores de los cuatro modelos y el Pinar en marcha completaron 750 intervalos por calidad. La circulación completó las maniobras de prioridad, desvío, taller, cambio de motor, impacto y rescate. Rapier se descargó una vez por web y ninguna en Eco autónomo. También pasaron el reintento tras un fallo de red y la sustitución de una textura dañada.
 
 | Mohino → Desert → Mohino | Heap JS en MiB | Búferes de Chrome en MiB |
 |---|---:|---:|
 | Alta | 222,49 → 233,13 → 224,02 | 181,30 → 175,59 → 181,59 |
 | Eco | 212,86 → 219,80 → 213,08 | 162,27 → 161,18 → 162,35 |
 
-En las capturas del [vuelo guiado en Alta](docs/graphics/views/rc-vuelo.jpg) coinciden los 16 puntos, rumbos y distancias registrados en la ciudad y la candidata. Una captura de la referencia agotó el tiempo de espera al llegar a La Ratlla. Se repitió el vuelo desde el principio. En el giro sobre Voramar se aprecia un cambio brusco de tono entre el terreno claro y la zona arbolada, visible en [la ciudad](docs/graphics/views/rc-voramar-base.jpg) y [la candidata](docs/graphics/views/rc-voramar.jpg). Es un punto a revisar en el dibujo lejano. No se modificó el terreno.
+En las capturas del vuelo guiado en Alta coinciden los 16 puntos, rumbos y distancias registrados en la ciudad y la candidata. Una captura de la referencia agotó el tiempo de espera al llegar a La Ratlla. Se repitió el vuelo desde el principio. En el giro sobre Voramar se aprecia un cambio brusco de tono entre el terreno claro y la zona arbolada, visible en la ciudad y la candidata. Es un punto a revisar en el dibujo lejano. No se modificó el terreno.
 
-La candidata completó el regreso al coche en Alta web, [Eco con mandos táctiles](docs/graphics/views/rc-vuelo-eco.jpg) y vista cenital sin red. Estas pruebas adelantan el reloj para validar el control, la velocidad, el ascenso y el aterrizaje. Se toman las fotos en esta modalidad para evitar que las capturas alteren las medidas de fluidez.
+La candidata completó el regreso al coche en Alta web, Eco con mandos táctiles y vista cenital sin red. Estas pruebas adelantan el reloj para validar el control, la velocidad, el ascenso y el aterrizaje. Se toman las fotos en esta modalidad para evitar que las capturas alteren las medidas de fluidez.
 
 ### Carga y memoria en tres vueltas sobre `fc8920e`
 
@@ -387,13 +383,11 @@ En Alta las sesiones de la propia ciudad oscilaron entre 33,55 y 45,85 FPS. La p
 
 En Heliòpolis los FPS de Alta pasaron de 30,83 a 33,60 al combinar los dos órdenes, pero el p99 pasó de 64,60 a 88,10 ms. También hubo un máximo de 129,6 ms en Eco. La horquilla del Desert bajó de 54,92 a 50,53 FPS en Alta. Conviene revisar especialmente estas dos escenas.
 
-Se hicieron [ocho salidas con la tecla W](docs/graphics/rc-drive.json) sobre el HTML autónomo, sin modificar las entradas ni la velocidad de la simulación. Se mantuvo la tecla durante 4400 ms tras calentar el dibujo. En [Sant Tomàs de noche](docs/graphics/views/rc-noche.jpg) y en Heliòpolis todas las salidas alcanzaron 151 km/h. Ningún intervalo superó 50 ms. El peor fue de 33,4 ms en la candidata y de 16,8 ms en la ciudad. El navegador enlazó 13 programas en las salidas nocturnas de la propuesta frente a 6 en la original, y 4 o 5 frente a 1 junto a la playa. El equipo tenía menos carga que en las series largas. Esta comprobación corta no descarta que vuelva a aparecer un tirón.
+Se hicieron [ocho salidas con la tecla W](docs/graphics/rc-drive.json) sobre el HTML autónomo, sin modificar las entradas ni la velocidad de la simulación. Se mantuvo la tecla durante 4400 ms tras calentar el dibujo. En Sant Tomàs de noche y en Heliòpolis todas las salidas alcanzaron 151 km/h. Ningún intervalo superó 50 ms. El peor fue de 33,4 ms en la candidata y de 16,8 ms en la ciudad. El navegador enlazó 13 programas en las salidas nocturnas de la propuesta frente a 6 en la original, y 4 o 5 frente a 1 junto a la playa. El equipo tenía menos carga que en las series largas. Esta comprobación corta no descarta que vuelva a aparecer un tirón.
 
 ## 25 · Versión de revisión con Sant Roc
 
 Se fija la candidata `15884a6` sobre el mapa `6b81a99`. El cruce local `6770756` incorporó las medianeras de 2468 parcelas, con 1804 tramos de seto y cinco jardines junto a Sant Roc. Los cambios desde la candidata de los patios son los del mapa, la referencia de compilación y cuatro destinos para las fotos. No se modificaron las posiciones de estos destinos.
-
-![Visor de la candidata de Sant Roc](docs/graphics/views/santroc-visor.jpg)
 
 El [visor autónomo](docs/graphics/santroc-viewer.json) permite revisar 36 vistas en cada calidad. Se decodificaron las 144 fotos sin pedir recursos por red. Se comprobaron los controles, el destino de cada enlace, la apertura de la partida en Els Terrers y la presentación a 320, 390 y 844 píxeles de ancho. Las imágenes del visor se codifican en WebP. Los [recuentos y diferencias](docs/graphics/santroc-pixels.json) se tomaron sobre los fotogramas de origen. Se esperó a que terminaran las transiciones de detalle y se comprobó que la cámara, la posición, el reloj y la resolución coincidían en cada par.
 
@@ -419,9 +413,7 @@ El [visor autónomo](docs/graphics/santroc-viewer.json) permite revisar 36 vista
 
 Se abrió el destino del juego **El paso de Sant Roc**. Durante 32 pasos de reloj de 100 ms se mantuvo W en Alta y la palanca izquierda hacia delante en Eco. La única instrumentación de la partida fue una lectura del estado en memoria. En los cuatro [recorridos del portón](docs/graphics/santroc-gate.json), las 32 posiciones coinciden exactamente, el coche permanece en el mismo sitio y se avanzan 12,8 m hacia el porche. Al inicio Alta sustituye 14 setos, 10 olivos, 4 pinos y 4 cipreses. Eco solo cambia dos olivos. En ambos casos se conservan los huecos de la celosía, la piscina y los portones.
 
-![Al cruzar el portón con teclado](docs/graphics/views/santroc-gate.jpg)
-
-También se volvió a probar [el acceso al porche en Eco](docs/graphics/views/santroc-gate-eco.jpg) y la [terraza de Remolins](docs/graphics/views/santroc-remolins.jpg). En [Remolins](docs/graphics/santroc-remolins.json) se conservaron la altura de los ojos, la sombra de los pies y el límite del agua. El paso junto a la sombrilla y las dos tumbonas se comprobó en ambas calidades.
+También se volvió a probar el acceso al porche en Eco y la terraza de Remolins. En [Remolins](docs/graphics/santroc-remolins.json) se conservaron la altura de los ojos, la sombra de los pies y el límite del agua. El paso junto a la sombrilla y las dos tumbonas se comprobó en ambas calidades.
 
 ### Compatibilidad y tamaño
 
@@ -451,15 +443,15 @@ Una apertura agotó el tiempo de espera al cargar durante una interrupción del 
 
 ## 26 · Resultados de la última partida de prueba
 
-Se conserva el juego de la revisión `15884a6`. La [ficha de verificación](docs/graphics/santroc-checks.json) identifica la ciudad limpia, las compilaciones de la rama y el visor mediante SHA-256. El ZIP de entrega `Brisa-revision-6b81a99-rc.zip` ocupa 41 731 680 bytes. Se comprobaron los CRC y el contenido de los dos HTML frente al juego y al visor locales. Para jugar sin red, extraer ambos en la misma carpeta. El [botón de Ajustes](docs/graphics/views/santroc-ajustes.png) permite volver a la imagen anterior sin reiniciar.
+Se conserva el juego de la revisión `15884a6`. La [ficha de verificación](docs/graphics/santroc-checks.json) identifica la ciudad limpia, las compilaciones de la rama y el visor mediante SHA-256. El ZIP de entrega `Brisa-revision-6b81a99-rc.zip` ocupa 41 731 680 bytes. Se comprobaron los CRC y el contenido de los dos HTML frente al juego y al visor locales. Para jugar sin red, extraer ambos en la misma carpeta. El botón de Ajustes permite volver a la imagen anterior sin reiniciar.
 
 | Comprobación | Resultado en Sant Roc |
 |---|---|
 | Conducción simulada | Los cuatro coches del juego completaron 35 recorridos cada uno, con 151,39 km y 778 744 apoyos de rueda comprobados. El mayor error fue de 1,644 mm. Estos recorridos se hacen en vías cerradas. |
 | Navegación y tráfico | Terminaron 16 combinaciones de ruta guiada y las pruebas de aeroclub y GPS. En web y sin conexión se comprobaron prioridad, desvío, taller, cambio de motor, impacto y rescate. Rapier se descargó una vez en web y ninguna sin red. |
-| [Retrovisores en cabina](docs/graphics/views/santroc-cabina.jpg) | 750 intervalos por calidad en el Mac. En cada caso la mediana fue de 16,7 ms y el p95 de 16,7 a 16,8 ms. En Alta hubo siete intervalos por encima de 25 ms con el Levante GT y su p99 llegó a 33,4 ms. En Eco ninguno superó los 25 ms. |
-| [Vuelo guiado en Alta](docs/graphics/views/santroc-vuelo.jpg) | La avioneta pasó por los 16 puntos hasta La Ratlla, con 16,1 km en el indicador. Se completaron aterrizaje y regreso al coche. |
-| [Pilotaje táctil en Eco](docs/graphics/views/santroc-vuelo-eco.jpg) | Se probaron dirección, altura, aceleración, regreso y toma. Eco sin red y la vista cenital terminaron en el coche sin errores. |
+| Retrovisores en cabina | 750 intervalos por calidad en el Mac. En cada caso la mediana fue de 16,7 ms y el p95 de 16,7 a 16,8 ms. En Alta hubo siete intervalos por encima de 25 ms con el Levante GT y su p99 llegó a 33,4 ms. En Eco ninguno superó los 25 ms. |
+| Vuelo guiado en Alta | La avioneta pasó por los 16 puntos hasta La Ratlla, con 16,1 km en el indicador. Se completaron aterrizaje y regreso al coche. |
+| Pilotaje táctil en Eco | Se probaron dirección, altura, aceleración, regreso y toma. Eco sin red y la vista cenital terminaron en el coche sin errores. |
 | Materiales y exposición | Pasaron la carga diferida de texturas, el recurso de reserva ante datos dañados, las sombras del banco, el paseo y Heliòpolis y el regreso a la escena inicial en web y táctil. |
 
 En la ida y vuelta Mohino → Desert → Mohino, el heap JS de Alta pasó de 225,58 a 235,94 y volvió a 226,33 MiB. Los búferes pasaron de 181,41 a 175,55 y volvieron a 181,70 MiB. En Eco las cifras fueron 215,29 → 222,94 → 216,39 MiB y 162,58 → 161,30 → 162,66 MiB.
@@ -472,7 +464,7 @@ En la ida y vuelta Mohino → Desert → Mohino, el heap JS de Alta pasó de 225
 
 ### Resultado combinado de los gráficos y los rellanos
 
-Pasaron 35 pruebas específicas de balconadas, rellanos, viajes, sectores, vegetación y empaquetado. La geometría base coincide con `d7d1e45` en cuatro vistas por perfil. En Chrome 159 se abrieron las [casas de Ribera](docs/graphics/views/integracion-ribera.jpg), las celosías de Ribera, las [escaleras de Murillo](docs/graphics/views/integracion-murillo.jpg) y los [balcones de Sant Roc](docs/graphics/views/integracion-sant-roc.jpg). Se comprobó el destino, la calidad y el estado inicial en cada caso. En Heliòpolis se verificó la alternancia en marcha, el menú táctil, la inversión de calidad, el arranque en Originales por URL y el funcionamiento autónomo sin red.
+Pasaron 35 pruebas específicas de balconadas, rellanos, viajes, sectores, vegetación y empaquetado. La geometría base coincide con `d7d1e45` en cuatro vistas por perfil. En Chrome 159 se abrieron las casas de Ribera, las celosías de Ribera, las escaleras de Murillo y los balcones de Sant Roc. Se comprobó el destino, la calidad y el estado inicial en cada caso. En Heliòpolis se verificó la alternancia en marcha, el menú táctil, la inversión de calidad, el arranque en Originales por URL y el funcionamiento autónomo sin red.
 
 | HTML | Mapa d7d1e45 | Integrado | Incremento |
 | --- | ---: | ---: | ---: |

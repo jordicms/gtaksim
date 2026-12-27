@@ -1,6 +1,6 @@
 # Casas sueltas fuera de urbanización
 
-[Comparador](comparar.html) · [Caminos y autopista](../../viario/ap7/README.md)
+Comparador · [Caminos y autopista](../../viario/ap7/README.md)
 
 Casillas de 180 m: X −23 a −8, Z −4 a 3 (la sierra) y Z 20 a 27 (el campo), más las nueve casas que quedaban sin cierre junto a la Carrerassa.
 

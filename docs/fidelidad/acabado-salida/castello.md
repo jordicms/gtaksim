@@ -9,28 +9,7 @@ La avenida entera, de la salida de Sant Tomàs (Z 8) hasta el final de las casas
 | Corts | 286 a 410 | `src/acabado/calles/castello-corts/` |
 | Sur | 410 a 572 | `src/acabado/calles/castello-sud/` |
 
-| Antes | Después |
-|---|---|
-| ![Norte](castello-norte-antes.jpg) | ![Norte](castello-norte-despues.jpg) |
-| ![Soul & Feet](castello-locales-antes.jpg) | ![Soul & Feet](castello-locales-despues.jpg) |
-| ![Medio](castello-medio-antes.jpg) | ![Medio](castello-medio-despues.jpg) |
-| ![Esquina de Neutral](castello-esquina-antes.jpg) | ![Esquina de Neutral](castello-esquina-despues.jpg) |
-| ![Corts](castello-corts-antes.jpg) | ![Corts](castello-corts-despues.jpg) |
-| ![Sur](castello-sur-antes.jpg) | ![Sur](castello-sur-despues.jpg) |
-| ![Atardecer](castello-tarde-antes.jpg) | ![Atardecer](castello-tarde-despues.jpg) |
-| ![Noche](castello-noche-antes.jpg) | ![Noche](castello-noche-despues.jpg) |
-
 El final sur y Claudio, añadidos después. En Claudio el «antes» es sin acabado: con él, el poste no salía. (Vistas `sud-*` y `claudio` de `scripts/acabado/vistas-calles-2.mjs`.)
-
-| Antes | Después |
-|---|---|
-| ![Desde Z 478](castello-sud-492-antes.jpg) | ![Desde Z 478](castello-sud-492-despues.jpg) |
-| ![Hacia la rotonda](castello-sud-final-antes.jpg) | ![Hacia la rotonda](castello-sud-final-despues.jpg) |
-| ![De vuelta](castello-sud-vuelta-antes.jpg) | ![De vuelta](castello-sud-vuelta-despues.jpg) |
-| ![Atardecer](castello-sud-tarde-antes.jpg) | ![Atardecer](castello-sud-tarde-despues.jpg) |
-| ![Noche](castello-sud-noche-antes.jpg) | ![Noche](castello-sud-noche-despues.jpg) |
-| ![Noche, de vuelta](castello-sud-noche-2-antes.jpg) | ![Noche, de vuelta](castello-sud-noche-2-despues.jpg) |
-| ![Claudio](castello-claudio-antes.jpg) | ![Claudio](castello-claudio-despues.jpg) |
 
 ## Hecho
 

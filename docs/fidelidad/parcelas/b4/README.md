@@ -1,19 +1,19 @@
 # Benicàssim a pie de calle · B4
 
-[Comparador](comparar.html#41-vuelta4) · [Solo desde la calle](comparar.html#41-vuelta4/calle) · [Interiores](comparar.html#42-trinchera/interior) · Accesos para viario: [B4.1 y B4.2](viario.md), [este](viario-este.md), [oeste](viario-oeste.md), [sur](viario-sur.md) · [Punto de partida](base.md)
+Comparador · Solo desde la calle · Interiores · Accesos para viario: [B4.1 y B4.2](viario.md), [este](viario-este.md), [oeste](viario-oeste.md), [sur](viario-sur.md) · [Punto de partida](base.md)
 
 B4 son ocho casillas al sur de A. Las ocho están ya en el juego.
 
 | Casilla | Primera comparación sugerida | Vistas | Fichas |
 |---|---|---:|---|
-| B4.1 · −5,0 | [Querol con Colón](comparar.html#41-vuelta4) y [la villa del torreón](comparar.html#41-torreta) | 15 | [Frentes](b41.md) · [Fuentes](fuentes-41.md) |
-| B4.2 · −4,0 | [El pórtico de Tramuntana 20](comparar.html#42-atrio) y [los lunetos del 14](comparar.html#42-catorce) | 18 | [Frentes](b42.md) · [Fuentes](fuentes-42.md) |
-| B4.3 · −3,0 | [Tramuntana 13 y 15](comparar.html#43-tram-15) y [Jaume I 104](comparar.html#43-jaume-104) | 45 | [Frentes](b43.md) · [Fuentes](fuentes-43.md) |
-| B4.4 · −2,0 | [Las torres de la Corte 68](comparar.html#44-corte-torres) y [Gregal 12 y 14](comparar.html#44-gregal-pareja) | 22 | [Frentes](b44.md) · [Fuentes](fuentes-44.md) |
-| B4.5 · −5,1 | [La esquina de Querol y Tárrega](comparar.html#45-terracota) y [Querol 44](comparar.html#45-querol44) | 33 | [Frentes](b45.md) · [Fuentes](fuentes-45.md) |
-| B4.6 · −4,1 | [Farja 30](comparar.html#46-farja-ocre) y [Magnòlia 15](comparar.html#46-magnolia-15) | 29 | [Frentes](b46.md) · [Fuentes](fuentes-46.md) |
-| B4.7 · −3,1 | [Gladiol](comparar.html#47-gladiol-ocre) y [Jaume I 130](comparar.html#47-jaume-130) | 45 | [Frentes](b47.md) · [Fuentes](fuentes-47.md) |
-| B4.8 · −2,1 | [Las torres de la Corte](comparar.html#48-corte-torre) y [los pinos de Ferrandis](comparar.html#48-ferrandis-pinos) | 38 | [Frentes](b48.md) · [Fuentes](fuentes-48.md) |
+| B4.1 · −5,0 | Querol con Colón y la villa del torreón | 15 | [Frentes](b41.md) · [Fuentes](fuentes-41.md) |
+| B4.2 · −4,0 | El pórtico de Tramuntana 20 y los lunetos del 14 | 18 | [Frentes](b42.md) · [Fuentes](fuentes-42.md) |
+| B4.3 · −3,0 | Tramuntana 13 y 15 y Jaume I 104 | 45 | [Frentes](b43.md) · [Fuentes](fuentes-43.md) |
+| B4.4 · −2,0 | Las torres de la Corte 68 y Gregal 12 y 14 | 22 | [Frentes](b44.md) · [Fuentes](fuentes-44.md) |
+| B4.5 · −5,1 | La esquina de Querol y Tárrega y Querol 44 | 33 | [Frentes](b45.md) · [Fuentes](fuentes-45.md) |
+| B4.6 · −4,1 | Farja 30 y Magnòlia 15 | 29 | [Frentes](b46.md) · [Fuentes](fuentes-46.md) |
+| B4.7 · −3,1 | Gladiol y Jaume I 130 | 45 | [Frentes](b47.md) · [Fuentes](fuentes-47.md) |
+| B4.8 · −2,1 | Las torres de la Corte y los pinos de Ferrandis | 38 | [Frentes](b48.md) · [Fuentes](fuentes-48.md) |
 
 ## Cómo mirar las parejas
 
@@ -53,7 +53,7 @@ Mediana del cambio por vista entre las dos versiones de cada entrega. Un valor n
 | B4.7 | 45 | −6,63 % | +0,95 % | −6,08 % | +3,39 % |
 | B4.8 | 38 | −11,96 % | −3,94 % | −9,26 % | −3,08 % |
 
-En B4.1 y B4.2, la vista donde más suben las llamadas en Eco es [Querol 24 · El patio cerrado](comparar.html#41-ausencia-eco), de 239 a 245. Son recuentos del fotograma completo en estos encuadres. Al repetir tres vistas con las mismas cámaras, los triángulos variaron hasta un 2 % y las llamadas hasta un 4,4 %, según los sectores que quedaban cargados. Las medianas dentro de ese margen se consideran iguales. B4.6 sube, sobre todo por la hilera de cipreses de Farja, y B4.7 y B4.8 bajan con claridad. B4.4 en Eco queda en el límite. No miden fluidez ni memoria en un teléfono.
+En B4.1 y B4.2, la vista donde más suben las llamadas en Eco es Querol 24 · El patio cerrado, de 239 a 245. Son recuentos del fotograma completo en estos encuadres. Al repetir tres vistas con las mismas cámaras, los triángulos variaron hasta un 2 % y las llamadas hasta un 4,4 %, según los sectores que quedaban cargados. Las medianas dentro de ese margen se consideran iguales. B4.6 sube, sobre todo por la hilera de cipreses de Farja, y B4.7 y B4.8 bajan con claridad. B4.4 en Eco queda en el límite. No miden fluidez ni memoria en un teléfono.
 
 ## Qué queda abierto
 

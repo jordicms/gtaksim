@@ -1,6 +1,6 @@
 # Viario E5 · La N-340, el recinto de conciertos y el camino de la Pastora
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 E5 cubre Z 1260 a 1620 desde la vía del tren hasta [E2](../e2/README.md), al sur de [D8](../d8/README.md). Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

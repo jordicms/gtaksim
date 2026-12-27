@@ -19,12 +19,3 @@ El dibujo del encofrado y las manchas. Las fotos públicas solo enseñan las boc
 
 El puente de la Carretera del Desert ya tenía pretil, barandilla y farolas, y se queda como estaba. Los caminos de Termalisme y la Carrerassa cruzan los carriles a su altura; no se han tocado.
 
-| Antes | Después |
-|---|---|
-| ![La N-340 bajo la autopista](puentes-n340-antes.jpg) | ![La N-340 bajo la autopista](puentes-n340-despues.jpg) |
-| ![Camí de Juvellús](puentes-juvellus-antes.jpg) | ![Camí de Juvellús](puentes-juvellus-despues.jpg) |
-| ![Pas del riu](puentes-riu-antes.jpg) | ![Pas del riu](puentes-riu-despues.jpg) |
-| ![Pas del Camí Vell](puentes-cami-vell-antes.jpg) | ![Pas del Camí Vell](puentes-cami-vell-despues.jpg) |
-| ![Pas del Camí del Forat](puentes-forat-antes.jpg) | ![Pas del Camí del Forat](puentes-forat-despues.jpg) |
-| ![Pas del Camí de Montornés](puentes-montornes-antes.jpg) | ![Pas del Camí de Montornés](puentes-montornes-despues.jpg) |
-| ![Puente de la Carrerassa de la Parreta](puentes-parreta-antes.jpg) | ![Puente de la Carrerassa de la Parreta](puentes-parreta-despues.jpg) |

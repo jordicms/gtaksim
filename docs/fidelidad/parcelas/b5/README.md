@@ -1,16 +1,16 @@
 # Benicàssim a pie de calle · B5
 
-[Comparador](comparar.html#51-corte55) · [Fuentes](fuentes.md) · [Umbrales](umbrales.csv) · [Notas para viario](viario.md)
+Comparador · [Fuentes](fuentes.md) · [Umbrales](umbrales.csv) · [Notas para viario](viario.md)
 
 B5 son cinco casillas entre A y el mar. Dos tienen edificios y tres son playa.
 
 | Casilla | Código | Primera comparación sugerida | Vistas | Ficha |
 |---|---|---|---:|---|
-| −1,−2 | 51 | [La torre blanca del 55](comparar.html#51-corte55) y [la verja de Venecia](comparar.html#51-artola28-verja) | 37 | [La Corte y Bernat Artola](b51.md) |
-| −1,1 | 58 | [La torre redonda del 21](comparar.html#58-ferrandis21) y [la puerta del 27](comparar.html#58-ferrandis27) | 19 | [Ferrandis Salvador](b58.md) |
-| 0,−1 | 52 | [Hacia la Torre](comparar.html#52-litoral-oeste) | 3 | [No aplicable](b52.md) |
-| 0,−2 | 59 | [Hacia tierra](comparar.html#59-orilla-norte-tierra) | 3 | [No aplicable](b59.md) |
-| 0,1 | 50 | [Hacia tierra](comparar.html#50-orilla-sur-tierra) | 3 | [No aplicable](b50.md) |
+| −1,−2 | 51 | La torre blanca del 55 y la verja de Venecia | 37 | [La Corte y Bernat Artola](b51.md) |
+| −1,1 | 58 | La torre redonda del 21 y la puerta del 27 | 19 | [Ferrandis Salvador](b58.md) |
+| 0,−1 | 52 | Hacia la Torre | 3 | [No aplicable](b52.md) |
+| 0,−2 | 59 | Hacia tierra | 3 | [No aplicable](b59.md) |
+| 0,1 | 50 | Hacia tierra | 3 | [No aplicable](b50.md) |
 
 El código es el prefijo de las vistas y de las fuentes. No es el orden de trabajo.
 

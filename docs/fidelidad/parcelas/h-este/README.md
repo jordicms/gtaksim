@@ -1,6 +1,6 @@
 # La Parreta y les Palmes, lado este
 
-[Comparador](comparar.html) · [Calles](../../viario/h1/README.md)
+Comparador · [Calles](../../viario/h1/README.md)
 
 Casillas de 180 m: X −15 a −10, Z 13 a 19. Se entrega por grupos.
 

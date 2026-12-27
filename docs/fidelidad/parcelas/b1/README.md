@@ -1,6 +1,6 @@
 # B1 · Santa Àgueda, la Font Tallada y el Molinàs
 
-[Parejas](comparar.html) · [Fuentes](fuentes.md) · [Umbrales](umbrales.csv) · [Accesos para viario](viario.md)
+Parejas · [Fuentes](fuentes.md) · [Umbrales](umbrales.csv) · [Accesos para viario](viario.md)
 
 Ocho casillas al oeste del casco. BU es el índice de una parte edificada y CP el de una parcela. La base es `b5140c63`. Las fotos de fachada de Catastro no llevan fecha. La ortofoto es PNOA (CC BY 4.0 scne.es).
 

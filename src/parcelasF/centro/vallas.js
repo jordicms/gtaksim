@@ -23,7 +23,7 @@ const {tapia,celosia,balaustre,barras,lamas,zocalo}=tipos,seta=tipos.verde,con=(
 // ── GRUPO 1 · del paseo a Ribalta.
 pon(4238,'F','Ribalta|Apòstol',barras(cal,cal,['#9b3f36','barras',1.613]),'p p G')
 pon(4247,'F','Ribalta',zocalo('laja',piedra),'p G')
-pon(4076,'F','Apòstol|Morella',tapia('#dfa184',1.413),'p G')
+pon(4076,'F','Apòstol|Morella',celosia(cal,cal,[cal,'lamasBlancas',1.613]),'p G')
 pon(4077,'F','Ribalta|Apòstol',con(tapia(cal,1.213)),'p p G')
 // Delante de Benlliure la finca deja una fila de coches en batería.
 pon(4078,'F','Ribalta|Benlliure',celosia(),'p p G',{mete:{Benlliure:6.2}})
@@ -48,7 +48,9 @@ pon(4042,'F','Apòstol',lamas(),'p G')
 pon(4045,'E','Apòstol|Mohino',seta(),'p')
 pon(4165,'F','Xert|Apòstol',lamas(cal,gris),'p G')
 pon(4161,'F','Apòstol|Delicias',barras(crema,'#8a5f48'),'p p G')
-pon([4166,4168,4169,4159],'E','Delicias|Apòstol|Ferrandis',barras(),'p')
+pon([4166,4169,4159],'E','Delicias|Apòstol|Ferrandis',barras(),'p')
+// La pista de tenis: murete gris y malla verde.
+pon(4168,'E','Delicias|Apòstol|Ferrandis',{muro:[.413,.213,'#b9b8b2'],reja:[2.213,'alambre','#4f6b57',2.613],hoja:['#4f6b57','alambre',2.013]},'p')
 pon(4167,'F','Delicias|Apòstol|Ferrandis',lamas(cal,'#33507c'),'p p G',{abierto:[[0,.45,.98]]})
 pon(4160,'F','Ferrandis',balaustre(crema))
 pon(4163,'F','Delicias',celosia(cal,cal,['#5c7f66','lisa',1.813]),'')
@@ -119,7 +121,7 @@ pon(3980,'F',T,tapia('#ecebe6',1.813,['#2b2e31','lamas',1.813]))
 pon(3989,'F',T,lamas('#8d9193','#3f4a55'))
 pon(3990,'F',T,lamas('#8d9193','#3f4a55'),'p C',{mete:{'':.3}})
 pon(4008,'F',T,{muro:[.213,.213,cal],reja:[1.013,'barras',gris,1.213],hoja:[gris,'barras',1.113]},'p')
-pon(4081,'F',T,tapia(cal,1.413,['#5f8a70','barras',1.613]),'p p G G')
+pon(4081,'F',T,con(celosia(cal,'#6f9a80',['#5f8a70','barras',1.613])),'p p G G')
 pon([4082,4083,4084],'F',T,con(tapia(crema,1.413)))
 pon([4085,4086,4088],'F',T,seta())
 pon(4087,'F',T,barras(cal,negro))
@@ -140,7 +142,7 @@ pon(4263,'F',T,seta('#d9a83c'))
 pon(3860,'F',T,{muro:[.213,.213,cal],reja:[1.013,'barras','#3f6f9a',1.213],hoja:['#3f6f9a','barras',1.113]},'p')
 pon(3982,'F',T,tapia(cal,1.413,[negro,'barras',1.613]))
 pon(3983,'F',T,{...lamas('#efe4d2'),reja:[.613,'lamasBlancas',cal,1.613]},'p p p p')
-pon(3984,'F',T,seta('#cf9068',1.913,[cal,'lamasBlancas',1.713]),'p p p G',{mete:{'':.3}})
+pon(3984,'F',T,seta('#cbab97',1.913,[cal,'lamasBlancas',1.713]),'p p p G',{mete:{'':.3}})
 pon(3987,'F',T,tapia(cal,1.413))
 pon(3988,'F',T,con(celosia()))
 pon(3991,'F',T,lamas(cal,'#3f4a55'))
@@ -298,3 +300,5 @@ pon(3433,'F',T,{...lamas(piedra,'#7d8386',['#7d8386','lamas',1.813]),muro:[.813,
 pon(3586,'F',T,barras('#b9b9b4',gris))
 pon(3587,'F',T,{...malla('#b9ab8d',.213)},'p')
 export const fincas=[...vallas.keys()]
+// A Ribalta, piedra clara baja con lamas blancas; al otro lado, la tapia lisa.
+vallas.get(3977).frentes={0:{...lamas(),muro:[.913,.213,piedra,'mamposteria']}}

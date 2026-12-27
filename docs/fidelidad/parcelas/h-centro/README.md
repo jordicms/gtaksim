@@ -1,6 +1,6 @@
 # Montornés, franja central
 
-[Comparador](comparar.html#n-01) · [Calles](../../viario/h5/README.md)
+Comparador · [Calles](../../viario/h5/README.md)
 
 Casillas X −16, Z 13 a 19, y X −20 a −17, Z 13 a 15: 200 fincas y 942 cuerpos en catorce casillas.
 
@@ -15,11 +15,11 @@ Casillas X −16, Z 13 a 19, y X −20 a −17, Z 13 a 15: 200 fincas y 942 cuer
 
 ## El pinar: −16,13 a −16,15 · −17 y −18, Z 14 y 15 · −18,13 · −19,14 · −19,15
 
-135 fincas: Carrasca, Geranis, Pins, Margallons, Bosc, Esparreguera y Riu Jabalón. [Parejas n-01 a n-08](comparar.html#n-01).
+135 fincas: Carrasca, Geranis, Pins, Margallons, Bosc, Esparreguera y Riu Jabalón. Parejas n-01 a n-08.
 
 ## Entre las avenidas: −16,16 a −16,19
 
-65 fincas: la Pobla, Riu Tajo, Riu Miño, Riu Duero, Mimosas y Melodia. [Parejas s-01 y s-03 a s-08](comparar.html#s-01).
+65 fincas: la Pobla, Riu Tajo, Riu Miño, Riu Duero, Mimosas y Melodia. Parejas s-01 y s-03 a s-08.
 
 ## Estimado
 

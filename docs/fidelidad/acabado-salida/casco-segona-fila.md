@@ -2,16 +2,6 @@
 
 De los 1.550 cuerpos sin acabado entre X −1700 y −400 y Z −450 y 1700, desde las calles terminadas asoman 363 paredes. Se han hecho casi todas; las demás conservan su dibujo. El resto de cuerpos da a patios que nadie ve. El «antes» es el dibujo de siempre, en esta misma versión.
 
-| Lugar | Antes | Después |
-|---|---|---|
-| Miravet | ![](segona-miravet-antes.jpg) | ![](segona-miravet-despues.jpg) |
-| Frares | ![](segona-frares-antes.jpg) | ![](segona-frares-despues.jpg) |
-| Gregal | ![](segona-gregal-antes.jpg) | ![](segona-gregal-despues.jpg) |
-| Muntaner | ![](segona-muntaner-antes.jpg) | ![](segona-muntaner-despues.jpg) |
-| Magnòlia | ![](segona-magnolia-antes.jpg) | ![](segona-magnolia-despues.jpg) |
-| Bodolz | ![](segona-bodolz-antes.jpg) | ![](segona-bodolz-despues.jpg) |
-| Els Remolins | ![](segona-remolins-antes.jpg) | ![](segona-remolins-despues.jpg) |
-
 ## Hecho
 
 - **Paredes que asoman:** repartidas entre las calles que las ven (`caras-torres.js`), casi todas con su registro medido.

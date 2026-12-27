@@ -2,17 +2,6 @@
 
 Quince fichas: Sanchis Guarner, Vila-roig, Andrés Estellés, Ràdio Castelló, Holanda, Dinamarca, Suècia, Alger, Vistabella, Albufera, Pedrera, Pontazgo, Colòmbia y dos tramos de Joan Carles I. El «antes» es `a199531c` con el acabado puesto.
 
-| Antes | Después |
-|---|---|
-| ![Sanchis Guarner](sanchis-antes.jpg) | ![Sanchis Guarner](sanchis-despues.jpg) |
-| ![Sanchis Guarner, al atardecer](sanchis-tarde-antes.jpg) | ![Sanchis Guarner, al atardecer](sanchis-tarde-despues.jpg) |
-| ![Vila-roig](vila-roig-antes.jpg) | ![Vila-roig](vila-roig-despues.jpg) |
-| ![Andrés Estellés](estelles-antes.jpg) | ![Andrés Estellés](estelles-despues.jpg) |
-| ![Ràdio Castelló](radio-antes.jpg) | ![Ràdio Castelló](radio-despues.jpg) |
-| ![Suècia](suecia-antes.jpg) | ![Suècia](suecia-despues.jpg) |
-| ![Colòmbia](colombia-antes.jpg) | ![Colòmbia](colombia-despues.jpg) |
-| ![Vila-roig, de noche](vila-roig-noche-antes.jpg) | ![Vila-roig, de noche](vila-roig-noche-despues.jpg) |
-
 Las vistas están en `scripts/acabado/vistas-voramar.mjs`.
 
 ## Hecho

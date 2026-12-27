@@ -1,6 +1,6 @@
 # Termalisme
 
-[Comparador](comparar.html) · [Calles](../../viario/g2/README.md)
+Comparador · [Calles](../../viario/g2/README.md)
 
 Seis casillas de 180 m: X de −7 a −5, Z −11 y −10. Son casas sueltas entre huertos y pinar.
 

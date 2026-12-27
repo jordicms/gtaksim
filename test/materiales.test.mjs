@@ -138,6 +138,8 @@ test('El paquete local lleva las texturas y las dos vistas aéreas, la web las p
    const uri='data:image/webp;base64,'+bytes.toString('base64')
    assert.ok(file.includes(uri)&&!web.includes(uri))
    assert.ok(web.includes('./'+name+'.webp'))
+   assert.ok(read('web/'+name+'-movil.webp').equals(read('assets/'+name+'-movil.webp')))
+   assert.ok(web.includes('./'+name+'-movil.webp'))
  }
  for(const game of [web,file])assert.ok(game.includes('Obra derivada de')&&game.includes('scne.es')&&game.includes('polyhaven.com/license'))
 })

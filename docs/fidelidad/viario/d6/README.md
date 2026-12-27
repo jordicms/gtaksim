@@ -1,6 +1,6 @@
 # Viario D6 · Els Terrers, Vallet Chornet y el Faro
 
-[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+Antes y después · [Fuentes](fuentes.md)
 
 D6 cubre Z 1080 a 1260 entre [D2](../d2/README.md), [D5](../d5/README.md) y el mar. El Faro cruza Z 1260 y se resuelve entero. Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
 

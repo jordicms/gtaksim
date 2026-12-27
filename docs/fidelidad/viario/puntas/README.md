@@ -1,6 +1,6 @@
 # Puntas de calle y vallas de Ferrandis
 
-[Antes y después](comparar.html)
+Antes y después
 
 Tramos que quedaban con el ancho del mapa entre zonas ya medidas. Lecturas sobre la ortofoto del PNOA.
 
