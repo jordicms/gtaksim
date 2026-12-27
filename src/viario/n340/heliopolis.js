@@ -4,7 +4,7 @@ import {linea,paralela,cebreado,flecha,ceda} from '../carretera/marcas.js'
 import {bionda,barandilla,solidoLineal} from '../carretera/barreras.js'
 import {muro} from '../carretera/muros.js'
 import {tablero} from '../carretera/tablero.js'
-import {banderola,cartel,baliza} from '../carretera/senales.js'
+import {baliza} from '../carretera/senales.js'
 import {farola,pieFarola} from '../carretera/farola.js'
 import {trazado} from '../carretera/trazado.js'
 import {dibujaIsletas,cuerpos} from '../glorieta.js'
@@ -120,13 +120,6 @@ export function dibujaEnlace(base){
  for(const p of [[-1335.6,2982],[-1335.4,2988],[-1335.3,2994],[-1335.2,3000],[-1348.2,3017],[-1348.9,3023],[-1349.6,3029],[-1387.3,3099.9],[-1379.8,3108.4],[-1399.6,3129],[-1387.2,3122.9],
    [-1361.9,3180],[-1362.4,3174],[-1361.4,3166],[-1352.4,3176],[-1350.7,3169],[-1350.3,3162],[-1318.6,3066.6],[-1309,3071.4],[-1301.4,3076.4]])baliza(n,p)
 
- // Señales. Los textos son los del mapa; su reparto en el panel es estimado.
- banderola(n,{p:[-1346.3,2940.9],a:PI,brazo:-5.4,paneles:[{d:-3.6,ancho:3.4,lineas:['Heliòpolis','la Parreta ↘'],renglon:.62}]})
- cartel(n,{p:[-1352.4,3268],a:-.08,ancho:3,lineas:['Heliòpolis','la Parreta ↗'],renglon:.55})
- cartel(n,{p:[-1354.4,3012.4],a:PI-.3,ancho:1.9,libre:1.5,lineas:['Benicàssim ↘'],renglon:.5})
- cartel(v,{p:[-1389.6,3107],a:PI+.42,ancho:2.2,libre:1.2,lineas:['← Heliòpolis','la Parreta →'],renglon:.42,tipo:'blanca'})
- cartel(v,{p:[-1316,3070.4],a:-1.09,ancho:2.2,libre:1.2,lineas:['València →','N-340'],renglon:.42,tipo:'blanca'})
- cartel(v,{p:[-1304.2,3085.4],a:.12,ancho:2.2,libre:1.2,lineas:['← la Parreta','Heliòpolis →'],renglon:.42,tipo:'blanca'})
  cierraObra(base,v.obra)
 }
 

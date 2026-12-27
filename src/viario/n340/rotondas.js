@@ -6,7 +6,7 @@ import {linea,paralela,cebreado,flecha,ceda} from '../carretera/marcas.js'
 import {calzadas} from '../carretera/tronco.js'
 import {trazado} from '../carretera/trazado.js'
 import {farola,pieFarola} from '../carretera/farola.js'
-import {cartel,baliza} from '../carretera/senales.js'
+import {baliza} from '../carretera/senales.js'
 import {bordillo,dibujaGlorietas,dibujaIsletas,cuerpos} from '../glorieta.js'
 import * as s from './secciones.js'
 
@@ -46,9 +46,6 @@ export function dibujaRotondas(base){
  for(const [g,l] of [[H,[2.2,3.9,5.4,.75]],[P,[.9,2.5,4.1,5.6]]])for(const a of l)flecha(v,move(g.c,a,(g.isla+g.fuera)/2),a-Math.PI/2,0,1.1)
  for(const [p,a,l] of [...farolasR,...mediana])farola(v,{p,a,lados:l,alto:9,brazo:1.6})
  bici(v)
- cartel(v,{p:[-1191.6,3008],a:1.15,ancho:2.6,libre:1.9,lineas:['↑ Heliòpolis','→ Castelló'],renglon:.46,tipo:'blanca'})
- cartel(v,{p:[-1132.6,3066],a:.24,ancho:2.6,libre:1.9,lineas:['← N-340','↑ Benicàssim'],renglon:.46})
- cartel(v,{p:[-1303.4,3532],a:Math.PI+.25,ancho:2.6,libre:1.9,lineas:['↑ Castelló','← Platges'],renglon:.46})
  cierraObra(base,v.obra)
 }
 

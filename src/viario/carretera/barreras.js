@@ -29,9 +29,9 @@ export function bionda(v,eje,{desde=0,hasta=eje.length,d=0,mira=-1,terminal='aba
 }
 
 // Barrera de hormigón de perfil New Jersey o pretil recto (`recto`), en módulos.
-export function barrera(v,eje,{desde=0,hasta=eje.length,d=0,alto=.81,recto=false,modulo=6,color='#c3c0b6'}={}){
+export function barrera(v,eje,{desde=0,hasta=eje.length,d=0,alto=.81,recto=false,modulo=6,paso=2,color='#c3c0b6'}={}){
  const g=f(d),p=recto?[[-.17,0],[-.17,alto],[.17,alto],[.17,0]]:[[-.3,0],[-.3,.08],[-.17,.32],[-.1,alto],[.1,alto],[.17,.32],[.3,.08],[.3,0]]
- const e=cortes(desde,hasta,2)
+ const e=cortes(desde,hasta,paso)
  const q=(s,[o,y])=>v.en(eje.at(s,g(s)+o),y-(y?0:.12))
  for(let i=1;i<e.length;i++)for(let j=1;j<p.length;j++)
    v.obra.quad(q(e[i-1],p[j-1]),q(e[i],p[j-1]),q(e[i],p[j]),q(e[i-1],p[j]),color)

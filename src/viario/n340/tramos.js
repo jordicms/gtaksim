@@ -4,10 +4,12 @@ import {linea,paralela,cebreado,flecha,ceda} from '../carretera/marcas.js'
 import {bionda,barrera,barandilla,solidoLineal} from '../carretera/barreras.js'
 import {encadena,calzadas,troncoCorriente} from '../carretera/tronco.js'
 import {trazado} from '../carretera/trazado.js'
-import {cartel} from '../carretera/senales.js'
 import {dibujaIsletas,cuerpos} from '../glorieta.js'
 import * as s from './secciones.js'
 import {calleHospital} from './hospital.js'
+import {ejeNorte} from './trazas.js'
+import {dibujaSenales} from './senales.js'
+import {fustes} from './carteles.js'
 import {alturaTramos,dibujaHospital,solidosHospital} from './hospitalView.js'
 
 // Tronco entre enlaces y ramales menores: hospital (Z −994…−847), gasolineras
@@ -29,10 +31,20 @@ const arboles=[
 // Biondas: Z inicial y final, y lado (−1 levante, 1 poniente). Vistas en las fotos de calle; dónde
 // empieza y acaba cada una es estimado, siempre fuera de los cruces y de las entradas a fincas.
 const defensas={
- troncoNorte:[[-2290,-2204,1],[-1676,-1500,-1],[-1300,-1157,-1],[-1300,-1040,1]],
+ troncoNorte:[[-2290,-2204,1],[-1676,-1500,-1],[-1300,-1012,-1],[-1300,-1040,1]],
  troncoSur:[[2126,2236,-1],[2126,2236,1],[1689,1744,-1],[1760,1880,-1],[1689,1810,1],[1828,1945,1]],
- troncoFinal:[[3700,3862,-1],[4080,4200,-1],[4208,4390,1],[4576,4684,1],[4580,4710,-1],[4825,4900,1]]
+ troncoFinal:[[3500,3700,-1],[3700,3862,-1],[3500,3880,1],[3945,4075,-1],[3945,4075,1],[4080,4200,-1],[4208,4390,1],[4215,4270,-1],[4298,4400,-1],[4576,4684,1],[4580,4710,-1],[4825,4900,1]]
 }
+// Barrera de hormigón, vista en las fotos: la curva del corte de roca, el paso bajo la autopista
+// y la entrada al enlace del centro. Los extremos son estimados.
+const hormigon={
+ troncoNorte:[[-2690,-2536,-1],[-2520,-2368,-1],[-2520,-2380,1],[-1958,-1878,-1],[-1864,-1792,-1],[-1958,-1882,1],[-1868,-1792,1],[-1480,-1322,-1]],
+ medio:[[240,395,-1],[245,498,1]]
+}
+// La nacional entre los dos troncos es de otro lote: aquí va su eje, para las barreras.
+const ejeMedio=trazado([[-1213.3,239.9],[-1214.7,271],[-1207.2,386.8],[-1199.2,438.5],[-1194.2,463.2],[-1183.5,513.8]])
+// Murete de bloque con barandilla al pie del corte de roca (src/campo/roca.js), en metros del eje norte.
+const murete=[136,282,7.45]
 // Pretiles del puente sobre el barranco (Z 3915): bloques de hormigón y pasamanos azul.
 const pretiles=[[3892,3940,-1],[3892,3940,1]]
 const cadena=(ids,run)=>encadena(ids.map(run).filter(Boolean))
@@ -42,8 +54,9 @@ const biondas=run=>{
 }
 const tramo=(e,[a,b,k],q)=>{const [d,h]=[enZ(e,a),enZ(e,b)].sort((x,y)=>x-y);return [e,d,h,k*q,-k]}
 const enPuente=run=>{const e=cadena(s.troncoFinal,run);return pretiles.map(t=>tramo(e,t,6.5))}
-export const solidosTramos=plan=>[...cuerpos(isletas),...solidosHospital(),
- ...[...biondas(id=>plan.runs.get(id)),...enPuente(id=>plan.runs.get(id))].flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
+const barreras=run=>Object.entries(hormigon).flatMap(([n,l])=>{const e=n==='medio'?ejeMedio:cadena(s[n],run);return l.map(t=>tramo(e,t,n==='medio'?5.75:5.95))})
+export const solidosTramos=plan=>[...fustes(),...cuerpos(isletas),...solidosHospital(),
+ ...[...biondas(id=>plan.runs.get(id)),...enPuente(id=>plan.runs.get(id)),...barreras(id=>plan.runs.get(id)),[ejeNorte,...murete]].flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
 
 export function dibujaTramos(base){
  const v=vista(base,alturaTramos(base.height)),run=id=>v.viario.runs.get(id)
@@ -58,6 +71,13 @@ export function dibujaTramos(base){
  troncoCorriente(v,sur,{semi:6,carril:3.6,berma:2,pisa,hasta:sur.length,continua:solida(sur,[[1600,1760],[2760,2900],[1930,1975]])})
  troncoCorriente(v,fin,{semi:6,carril:3.6,berma:2,pisa,continua:solida(fin,[[3390,3480],[4080,4260],[4640,4920]])})
  for(const [e,desde,hasta,d,mira] of biondas(run))bionda(v,e,{desde,hasta,d,mira,paso:6})
+ for(const [e,desde,hasta,d] of barreras(run))barrera(v,e,{desde,hasta,d,paso:5,modulo:6})
+ {
+   const [desde,hasta,d]=murete
+   barrera(v,ejeNorte,{desde,hasta,d,alto:.85,recto:true,paso:3,modulo:4,color:'#a59d8d'})
+   barandilla(v,ejeNorte,{desde,hasta,d,color:'#d9d6cb',alto:.85,tubos:[.4,.8],base:.85,paso:2.6})
+ }
+ dibujaSenales(v)
  for(const [e,desde,hasta,d] of enPuente(run)){
    barrera(v,e,{desde,hasta,d,alto:.62,recto:true,color:'#bdb9ae'})
    barandilla(v,e,{desde,hasta,d,color:'#3d6fa8',alto:.42,tubos:[.42],base:.6,paso:4})
@@ -86,14 +106,5 @@ export function dibujaTramos(base){
 
  for(const p of arboles)v.planta(...p)
  dibujaIsletas(isletas,v)
- // Preseñalización: destinos del mapa, posición y reparto estimados.
- const poste=(e,z,k,lineas,o={})=>{
-   const t=enZ(e,z),sube=e.at(t+1)[1]>e.at(t)[1],haciaSur=k<0
-   cartel(v,{p:e.at(t,(sube?1:-1)*(haciaSur?1:-1)*7.7),a:e.angle(t)+(sube===haciaSur?PI:0)+PI*(haciaSur?0:0),ancho:2.9,lineas,renglon:.5,...o})
- }
- poste(norte,-1075,-1,['Benicàssim','Hospital →'])
- poste(sur,2700,-1,['Heliòpolis','300 m'])
- poste(fin,3470,1,['Heliòpolis','300 m'])
- poste(fin,4640,1,['Polígon','→'])
  cierraObra(base,v.obra)
 }
