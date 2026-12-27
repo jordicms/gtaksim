@@ -6,7 +6,7 @@ import {linea,paralela,cebreado,flecha,ceda} from '../carretera/marcas.js'
 import {calzadas} from '../carretera/tronco.js'
 import {trazado} from '../carretera/trazado.js'
 import {farola,pieFarola} from '../carretera/farola.js'
-import {cartel,baliza} from '../carretera/senales.js'
+import {baliza} from '../carretera/senales.js'
 import {bordillo,dibujaGlorietas,dibujaIsletas,cuerpos} from '../glorieta.js'
 import * as s from './secciones.js'
 
@@ -46,9 +46,6 @@ export function dibujaRotondas(base){
  for(const [g,l] of [[H,[2.2,3.9,5.4,.75]],[P,[.9,2.5,4.1,5.6]]])for(const a of l)flecha(v,move(g.c,a,(g.isla+g.fuera)/2),a-Math.PI/2,0,1.1)
  for(const [p,a,l] of [...farolasR,...mediana])farola(v,{p,a,lados:l,alto:9,brazo:1.6})
  bici(v)
- cartel(v,{p:[-1191.6,3008],a:1.15,ancho:2.6,libre:1.9,lineas:['↑ Heliòpolis','→ Castelló'],renglon:.46,tipo:'blanca'})
- cartel(v,{p:[-1132.6,3066],a:.24,ancho:2.6,libre:1.9,lineas:['← N-340','↑ Benicàssim'],renglon:.46})
- cartel(v,{p:[-1303.4,3532],a:Math.PI+.25,ancho:2.6,libre:1.9,lineas:['↑ Castelló','← Platges'],renglon:.46})
  cierraObra(base,v.obra)
 }
 
@@ -97,6 +94,8 @@ function castello(v,run){
    linea(v,paralela(r,0,a,b,8),{ancho:.12,trazo:2,hueco:3.5})
    for(const j of [-1,1])franja(v,v.gravel,r,{desde:a,hasta:b,de:j*(r.w/2)-.05,a:j*(r.w/2+.9),y:-.03,color:'#bfae92'})
    for(let t=30;t<b-14;t+=120)for(const j of [-1,1])flecha(v,r.at(t,j*r.w/4),r.angle(t),0,1.2)
+   // Y otras dos delante de la rotonda, donde acaba la que llega (Z 3513).
+   if(id===s.haciaPaella)for(const j of [-1,1])flecha(v,r.at(r.length-6,j*r.w/4),r.angle(r.length-6),0,1.2)
    // Matas en hilera junto a la calzada, como en la ortofoto.
    for(let t=a+8;t<b-10;t+=6.5){
      const q=Math.sin(t*1.7+id%7),[x,z]=r.at(t,-(r.w/2+2+.3*q))

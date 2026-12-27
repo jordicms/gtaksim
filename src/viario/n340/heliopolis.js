@@ -4,7 +4,7 @@ import {linea,paralela,cebreado,flecha,ceda} from '../carretera/marcas.js'
 import {bionda,barandilla,solidoLineal} from '../carretera/barreras.js'
 import {muro} from '../carretera/muros.js'
 import {tablero} from '../carretera/tablero.js'
-import {banderola,cartel,baliza} from '../carretera/senales.js'
+import {baliza} from '../carretera/senales.js'
 import {farola,pieFarola} from '../carretera/farola.js'
 import {trazado} from '../carretera/trazado.js'
 import {dibujaIsletas,cuerpos} from '../glorieta.js'
@@ -50,7 +50,7 @@ const O=.42
 const defensas=[
  [ejeTronco,enZ(2890),enZ(2996),s=>monte(z(ejeTronco,s))-O,-1],[ejeTronco,enZ(3044),enZ(3152),semi-O,-1],
  [ejeTronco,enZ(2890),enZ(2984),s=>-mar(z(ejeTronco,s))+O,1],[ejeTronco,enZ(3024),enZ(3150),-semi+O,1],
- [ejeTronco,enZ(3192),enZ(3385),s=>monte(z(ejeTronco,s))-O,-1],[ejeTronco,enZ(3196),enZ(3232),s=>-mar(z(ejeTronco,s))+O,1],
+ [ejeTronco,enZ(3192),enZ(3224),s=>monte(z(ejeTronco,s))-O,-1],[ejeTronco,enZ(3300),enZ(3385),s=>monte(z(ejeTronco,s))-O,-1],[ejeTronco,enZ(3196),enZ(3232),s=>-mar(z(ejeTronco,s))+O,1],
  [salidaO,34,112,2.85,-1],[entraO,42,70,-2.85,1]
 ]
 const junto=(x,z)=>Math.abs(paso.s(x,z))<paso.l/2-.2&&Math.abs(paso.d(x,z))<semi+1
@@ -63,7 +63,7 @@ export const solidos=()=>[
 const enX=n=>{let a=0,b=ejeParreta.length;for(let i=0;i<30;i++){const m=(a+b)/2;ejeParreta.at(m)[0]>n?a=m:b=m}return a}
 // [eje, desde, hasta, distancia]. Se interrumpen en las bocas de los ramales.
 const muros=[
- ...muretes.map(([k,a,b])=>[ejeParreta,enX(a),enX(b),k*4.92]),
+ ...muretes.map(([k,a,b])=>[ejeParreta,enX(a),enX(b),k*4.92,a< -1400]),
  [salidaE,salidaE.project(-1313,3126).s,salidaE.length-3.5,3.12]
 ]
 
@@ -99,8 +99,18 @@ export function dibujaEnlace(base){
        pie:(x,z)=>{const [u,w]=paso.at(paso.s(x,z),k*(semi+.35));return base.height(u,w)}})
  }
  // Muros de piedra al pie de los taludes: suben hasta la tierra que sujetan.
- for(const [e,desde,hasta,d] of muros){
+ // Al oeste del enlace no hay muro: el talud, de tierra rojiza, baja hasta la bionda.
+ for(const [e,desde,hasta,d,talud] of muros){
    const k=Math.sign(d),tras=(x,z)=>{const h=e.project(x,z);return e.at(h.s,d+k*.35)}
+   if(talud){
+     const n=Math.max(1,Math.round(Math.abs(hasta-desde)/2.5)),punto=(i,j)=>{
+       const s=desde+(hasta-desde)*i/n,onda=.09*Math.sin(s*1.7)+.06*Math.sin(s*3.1),[x,z]=e.at(s,d+k*[-.3,.1+onda,.75][j])
+       const bajo=base.height(...e.at(s,d-k*.4)),alto=base.height(...e.at(s,d+k*.8))
+       return [x,[bajo-.03,bajo+(alto-bajo)*.55,alto+.02][j],z]
+     }
+     for(let i=1;i<=n;i++)for(const j of [1,2])v.gravel.quad(punto(i-1,j-1),punto(i,j-1),punto(i,j),punto(i-1,j),['#a58f7c','#ab9684','#9e8875'][(i+j)%3])
+     bionda(v,e,{desde:Math.min(desde,hasta)+1,hasta:Math.max(desde,hasta)-1,d:d-k*.42,mira:-k});continue
+   }
    muro(v,e,{desde,hasta,d,mira:-k,alto:(x,z)=>base.height(...tras(x,z)),pie:(x,z)=>base.height(...e.at(e.project(x,z).s,d-k*.4))})
  }
  // Barandilla metálica sobre el muro de la Parreta, junto a la rotonda.
@@ -120,13 +130,6 @@ export function dibujaEnlace(base){
  for(const p of [[-1335.6,2982],[-1335.4,2988],[-1335.3,2994],[-1335.2,3000],[-1348.2,3017],[-1348.9,3023],[-1349.6,3029],[-1387.3,3099.9],[-1379.8,3108.4],[-1399.6,3129],[-1387.2,3122.9],
    [-1361.9,3180],[-1362.4,3174],[-1361.4,3166],[-1352.4,3176],[-1350.7,3169],[-1350.3,3162],[-1318.6,3066.6],[-1309,3071.4],[-1301.4,3076.4]])baliza(n,p)
 
- // Señales. Los textos son los del mapa; su reparto en el panel es estimado.
- banderola(n,{p:[-1346.3,2940.9],a:PI,brazo:-5.4,paneles:[{d:-3.6,ancho:3.4,lineas:['Heliòpolis','la Parreta ↘'],renglon:.62}]})
- cartel(n,{p:[-1352.4,3268],a:-.08,ancho:3,lineas:['Heliòpolis','la Parreta ↗'],renglon:.55})
- cartel(n,{p:[-1354.4,3012.4],a:PI-.3,ancho:1.9,libre:1.5,lineas:['Benicàssim ↘'],renglon:.5})
- cartel(v,{p:[-1389.6,3107],a:PI+.42,ancho:2.2,libre:1.2,lineas:['← Heliòpolis','la Parreta →'],renglon:.42,tipo:'blanca'})
- cartel(v,{p:[-1316,3070.4],a:-1.09,ancho:2.2,libre:1.2,lineas:['València →','N-340'],renglon:.42,tipo:'blanca'})
- cartel(v,{p:[-1304.2,3085.4],a:.12,ancho:2.2,libre:1.2,lineas:['← la Parreta','Heliòpolis →'],renglon:.42,tipo:'blanca'})
  cierraObra(base,v.obra)
 }
 

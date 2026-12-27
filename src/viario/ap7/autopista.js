@@ -7,7 +7,7 @@ import {bionda,barrera} from '../carretera/barreras.js'
 import {tablero} from '../carretera/tablero.js'
 import {marco,enPaso,pisoDe,aletas} from '../carretera/marco.js'
 import {pasoSuperior} from '../carretera/pasoSuperior.js'
-import {hito,cartel} from '../carretera/senales.js'
+import {hito} from '../carretera/senales.js'
 import {tramo} from '../d1/rasante.js'
 import {eje,cota,seccion as c} from './trazas.js'
 import {cotaAP,pasos,superiores,obraAP,vano} from './nivel.js'
@@ -59,13 +59,9 @@ function puenteDoble(v,abajo,p){
  }
  aletas(abajo,q,{bajo:p.bajo,pie:p.aleta,suelo:(x,z)=>p.piso(p.bajo.project(x,z).s)})
 }
-function senales(v,menudo){
- // Hitos de arista cada 50 m. Velocidad y destino: texto estimado, sin distancias.
+function hitos(menudo){
+ // Hitos de arista cada 50 m. En los puntos vistos no hay paneles de destino.
  for(let s=25;s<L;s+=50)for(const k of [-1,1])if(!pasos.some(p=>Math.abs(p.s-s)<p.ancho/2+2))hito(menudo,eje.at(s,k*13.95),eje.angle(s)+(k<0?Math.PI:0))
- for(const [s,k,lineas] of [[1000,1,['AP-7','Castelló']],[7700,-1,['AP-7','Orpesa']],[4850,1,['AP-7','Castelló']],[5000,-1,['AP-7','Orpesa']]]){
-   const p=eje.at(s,k*17.6)
-   cartel({...v,en:([x,z],y=0)=>[x,v.suelo(x,z)+y,z]},{p,a:eje.angle(s)+(k<0?Math.PI:0),ancho:3,libre:3.2-Math.min(0,v.suelo(...p)-cota(s)),lineas})
- }
 }
 export function dibuja(base){
  if(!base.viario.runs.size)return
@@ -95,6 +91,6 @@ export function dibuja(base){
    if(r)pasoSuperior(base,larga,{paso:p.paso,cota:p.cota,plataforma:plataforma(p),portal:p.portal,semi:p.semi,vano,pilas:[-16.4,0,16.4]})
  }
  dibujaVallas(suelto)
- senales({...arriba,suelo:base.height},fino)
+ hitos(fino)
  menudo.flush();larga.cierra(base)
 }

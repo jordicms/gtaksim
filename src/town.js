@@ -1,3 +1,4 @@
+import {costera} from './viario/n340/costeraIds.js'
 import {arbolado} from './arboladoCasco.js'
 import {chocanCasco} from './cascoPiezas.js'
 import {bulevard} from './parcelasB4/accesoBulevard.js'
@@ -60,7 +61,7 @@ function rotated(x,z,yaw,w,d){
 export const localPoint=({a,b,l})=>(t,d)=>[a[0]+((b[0]-a[0])*t-(b[1]-a[1])*d)/l,a[1]+((b[1]-a[1])*t+(b[0]-a[0])*d)/l]
 // Shared by the renderer and the choice of a clear camera position.
 export function* lampSites(r,a,b,l){
- if(r.walk||r.w<6||l<8||a[0]<-2180||/trunk|motorway/.test(r.kind))return
+ if(r.walk||r.w<6||l<8||a[0]<-2180||costera.has(r.id)||/trunk|motorway/.test(r.kind))return
  const point=localPoint({a,b,l})
  for(let j=7;j<l;j+=41)yield point(j,r.w*.5+1)
 }

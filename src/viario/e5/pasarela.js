@@ -61,22 +61,30 @@ export function pasarela(s,base,terreno){
 }
 
 export function dibujaPasarela({batch,paving,height}){
- const gris='#a9aca8',claro='#c9cbc6',baranda='#7d8a8c'
+ // Roja, con dos vigas de chapa que hacen de pretil (vista pública de julio de 2025).
+ const gris='#c5432a',claro='#8a7d74',baranda='#b83c25',canto='#9c3421'
  const pieza=(r,s,d,y,largo,b,alto,c,g=0)=>{
    const [x,z]=r.at(s,d)
    batch.add(box,c,x,y,z,b,alto,largo,-Math.atan2(r.u,-r.v),g)
  }
  pieza(tablero,tablero.l/2,0,cotaPasarela-.13,tablero.l+2*ancho,2*ancho,.26,claro)
- for(const k of [-1,1])pieza(tablero,tablero.l/2,k*(ancho-.12),cotaPasarela-.5,tablero.l,.2,.55,gris)
- // Barandas: abiertas donde llega cada escalera.
+ // Vigas y barandas: abiertas donde llega cada escalera.
  const reja=(r,a,b,d,y0,y1)=>{
    const l=b-a,g=Math.atan2(y1-y0,l),n=Math.max(1,Math.round(l/1.5)),m=(a+b)/2,y=(y0+y1)/2,c=Math.cos(g)
    for(const h of [.18,.62,1.06])pieza(r,m,d,y+h,l/c,.05,.05,baranda,g)
    for(let i=0;i<=n;i++)pieza(r,a+l*i/n,d,y0+(y1-y0)*i/n+.53,.05,.05,1.06,baranda)
  }
  // Lado norte (d<0) y sur (d>0). La escalera oeste baja al sur y la este al norte.
- reja(tablero,ancho,tablero.l+ancho,ancho-.05,cotaPasarela,cotaPasarela)
- reja(tablero,-ancho,tablero.l-ancho,.05-ancho,cotaPasarela,cotaPasarela)
+ for(const [a,b,d] of [[ancho,tablero.l+ancho,ancho-.06],[-ancho,tablero.l-ancho,.06-ancho]]){
+   const m=(a+b)/2,l=b-a,n=Math.round(l/2.4)
+   pieza(tablero,m,d,cotaPasarela+.2,l,.1,1.3,gris)
+   for(const y of [-.45,.85])pieza(tablero,m,d,cotaPasarela+y,l,.26,.07,canto)
+   pieza(tablero,m,d,cotaPasarela+1.12,l,.05,.05,baranda)
+   for(let i=0;i<=n;i++){
+     const s=a+.05+(l-.1)*i/n
+     pieza(tablero,s,d,cotaPasarela+.2,.07,.2,1.3,canto);pieza(tablero,s,d,cotaPasarela+1,.04,.04,.28,baranda)
+   }
+ }
  for(const [r,i,k] of [[oeste,0,1],[este,1,-1]]){
    const pie=height(...planta[i?3:0]),alto=cotaPasarela-pie,n=Math.round(alto/.18),L=largo[i]
    const desde=i?ancho:0,y=s=>pie+alto*(i?(r.l-s)/L:s/L)
