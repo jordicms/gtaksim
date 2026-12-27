@@ -10,6 +10,7 @@ export const modelo={
  // zócalo está pintado antes que la persiana, que lo tapa.
  'elies-portal':rejas('#fbfaf3',barrotes(12,54,36,45,9,201),[65,110,210,232].map(y=>[51,y,404,5])),
  'elies-persiana'(m){m.muro.length=1;m.planos=m.planos.filter(q=>q.i>=72||q.x+q.w/2<34||q.x+q.w/2>484)},
+ 'asador-pollos':rejas('#17171b',[27,42,57,70,82,96].map(x=>[x,73,4,172]),[114,172,226].map(y=>[17,y,94,5])),
  'asador-portal':rejas('#17171b',barrotes(11,64,38,50,6,193),[101,194].map(y=>[56,y,399,4])),
  'l-anden':puerta(254,45),
  'villa-angelita':puerta(186,37),
