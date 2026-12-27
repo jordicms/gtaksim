@@ -44,6 +44,11 @@ export const limites48=[
  {id:'sur-5673-0a',plot:5673,source:'48z',a:[-303.1,434.8],b:[-289.71,433.28],wall:[.85,.22,'#d9957a'],plainHedge:true,clipped:[[0,13.476,.26,1.65,.6,.7]]},
  {id:'sur-5673-0b',plot:5673,source:'48z',a:[-212.06,424.48],b:[-208.7,424.1],wall:[.85,.22,'#d9957a'],plainHedge:true,clipped:[[0,3.381,.26,1.65,.6,.7]]},
  {id:'sur-5673-1',plot:5673,source:'48z',a:[-208.7,424.1],b:[-205.8,422.2],wall:[.85,.22,'#d9957a'],plainHedge:true,clipped:[[0,3.467,.26,1.65,.6,.7]]},
+ // Boniche a la parada, por Ferrandis: murete salmón con seto y, al norte, mampostería con cipreses.
+ // Vista pública de noviembre de 2024; la entrada junto a la parada, ±1,5 m.
+ {id:'ferrandis-5670-a',plot:5670,source:'48p',a:[-187.5,524.4],b:[-191.18,501.49],wall:[.5,.22,'#d9957a'],plainHedge:true,clipped:[[0,23.184,.26,1.6,.6,.6]]},
+ {id:'ferrandis-5670-b',plot:5670,source:'48p',a:[-191.66,498.53],b:[-196.23,470.09],wall:[.5,.22,'#d9957a'],plainHedge:true,clipped:[[0,28.785,.26,1.7,.6,.6]]},
+ {id:'ferrandis-5670-c',plot:5670,source:'48p',a:[-196.23,470.09],b:[-200.7,442.32],wall:[.75,.3,'#c9ab84','mamposteria'],plainHedge:true,clipped:[[0,6.4,.3,1.7,.7,.8],[7.6,9.1,.3,1.7,.7,.8],[10.4,28.107,.3,1.7,.7,.8]]},
  {id:'josep-tenis',plot:5674,source:'48k',a:[-292.8,348.9],b:[-325.2,353.7],wall:[.8,.2,'#d9957a'],top:[1.7,'tenis','#4d7a55',2],stiles:[3,'#4d7a55',.06],noRim:true,entries:[leaf(16.377,1.2,1.9,'#4d7a55','alambre',{recess:.09})]},
  {id:'sur-5674',plot:5674,source:'48z',a:[-339.9,439],b:[-303.1,434.8],wall:[.25,.2,'#c9c2b2'],top:[1.7,'tenis','#4d7a55',2],stiles:[3,'#4d7a55',.06],noRim:true,entries:[leaf(19.028,1.2,1.9,'#4d7a55','alambre',{recess:.09})]},
  {id:'josep-5675',plot:5675,source:'48l',a:[-325.2,353.7],b:[-375,361.1],wall:[.75,.24,'#f0ebe0'],top:[.7,'barras','#7c3a40',1.8],piers:[[26.217,.36,1.7,'#f0ebe0'],[27.977,.36,1.7,'#f0ebe0'],[40.685,.36,1.7,'#f0ebe0'],[45.045,.36,1.7,'#f0ebe0']],entries:[leaf(27.097,1.4,1.5,'#7c3a40','barras',{recess:.09}),leaf(42.865,4,1.5,'#7c3a40','barras',{recess:.09,sections:2})]},
