@@ -91,4 +91,9 @@ export const pasos=[
  [23977351,-549]
 ]
 
-export const bocas=abreBocas(perfiles,enC3)
+const abre=abreBocas(perfiles,enC3)
+export function bocas(runs,...resto){
+ abre(runs,...resto)
+ // La acera este llegaba un metro y medio dentro de la calle que sale en −554.
+ runs.get(46581987)?.openings.push({k:1,lo:161.9,hi:165})
+}

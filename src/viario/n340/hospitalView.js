@@ -27,6 +27,8 @@ export function dibujaHospital(base,n){
  // que quedan en los quiebros y al borde de la nacional.
  franja(v,v.asphalt,calle,{desde:0,hasta:calle.length,de:-3.15,a:3.15,y:-.002})
  for(const k of [-1,1])franja(n,v.gravel,ejeNacional,{desde:3,hasta:ejeNacional.length-3,de:k*5.2,a:s=>k*(Math.abs(portal(...ejeNacional.at(s,k*6.5)))<17?6.8:7.2),y:-.045,color:'#bfb094',tope:6.5})
+ // Donde se unen dos tramos de la nacional se abría una raya de lado a lado.
+ for(const z of [-636,-610.8,-567])franja(n,v.asphalt,ejeNacional,{desde:enZ(z)-1.5,hasta:enZ(z)+1.5,de:-5.2,a:5.2,y:-.012})
  // Bermas, que siguen entre los estribos, donde no llega la malla del terreno.
  for(const k of [-1,1]){
    franja(v,v.gravel,calle,{desde:0,hasta:calle.length,de:k*2.9,a:k*4.5,y:-.04,color:'#c2b69f',tope:4.2})

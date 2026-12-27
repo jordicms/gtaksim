@@ -39,6 +39,7 @@ import {streetType,pavedLane} from './streets.js'
 import {eveningView} from './eveningView.js'
 import {buildPass} from './oliveresPassView.js'
 import {centre,centreRoad} from './centre.js'
+import {calzadas,cortando} from './cruces.js'
 import {townMap} from './townMap.js'
 import {station,lampSites} from './town.js'
 import {landscape,soilMap} from './terrain.js'
@@ -207,6 +208,7 @@ export function buildWorld(scene,map,height,props,options={}){
   // Un seto de la avenida no cierra la calle que desemboca en ella.
   const bocas=map.roads.filter(r=>!r.walk&&!main.includes(r)&&r.p.some(p=>main.some(m=>m.p.some(q=>dist(p,q)<9)))).flatMap(r=>r.p.slice(1).map((q,i)=>[r.p[i],q,r.w/2+.55]))
   const tapaBoca=(x,z,u,v)=>[-4.5,-3,-1.5,0,1.5,3,4.5].some(t=>bocas.some(([a,b,m])=>segment(x+u*t,z+v*t,a,b).d<m))
+  const cruzan=calzadas(map.roads)
   for(const road of map.roads){
     if(road.coastal||corridor?.route.has(road)||town?.kart&&road.kind==='raceway')continue
     const {w,p,walk}=road
@@ -220,7 +222,7 @@ export function buildWorld(scene,map,height,props,options={}){
       if(!l)continue
       if(pass?.covers(road,i))continue
       if(kind){
-        centreRoad(road,kind,a,b,{asphalt,paving,strip,paint})
+        centreRoad(road,kind,a,b,{asphalt,paving,strip:cortando(strip,road,cruzan(road,a,b)),paint})
         continue
       }
       if(isPromenade(road.id,a,b)||onAvenue(road.id,a,b)||onCorte(road.id,a,b)){

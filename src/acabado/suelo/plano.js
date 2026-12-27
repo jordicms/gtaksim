@@ -314,6 +314,33 @@ export function franja(e,d){
  const n=Math.max(1,Math.ceil(e.largo/2)),lado=k=>Array.from({length:n+1},(_,i)=>e.en(e.largo*i/n,k*(e.borde(e.largo*i/n,k)+d)))
  return [...lado(-1),...lado(1).reverse()]
 }
+// Las calles que cortan a otra en su calzada, y la calzada de cada una. Se miden
+// una vez: la lámina se rehace por losas al andar.
+const pistas=new WeakMap(),cruces=new WeakMap()
+const pista=e=>pistas.get(e)??pistas.set(e,franja(e,.1)).get(e)
+export function cruzados(e,proximos){
+ let suyos=cruces.get(e);if(!suyos)cruces.set(e,suyos=new Map())
+ return proximos.filter(f=>{
+   if(f===e||f.id===e.id||lotes(f)<=lotes(e))return false
+   if(!suyos.has(f))suyos.set(f,pisa(e,f)||pisa(f,e))
+   return suyos.get(f)
+ })
+}
+const orden=new WeakMap();let cuenta=0
+const lotes=e=>orden.get(e)??orden.set(e,++cuenta).get(e)
+// ¿Entra el eje de `f` en la calzada de `e` cruzándola, y no a su lado?
+function pisa(e,f){
+ for(let i=1;i<f.p.length;i++){
+   const a=f.p[i-1],b=f.p[i],l=dist(a,b),n=Math.max(1,Math.ceil(l/1.5))
+   for(let j=0;j<=n;j++){
+     const x=a[0]+(b[0]-a[0])*j/n,z=a[1]+(b[1]-a[1])*j/n,h=e.proyectar(x,z)
+     if(h.d>e.borde(h.s,h.offset<0?-1:1)-.3)continue
+     const p=e.en(Math.max(0,h.s-.3),0),q=e.en(Math.min(e.largo,h.s+.3),0),m=dist(p,q)||1
+     if(Math.abs((b[0]-a[0])*(q[1]-p[1])-(b[1]-a[1])*(q[0]-p[0]))/(l*m)>.4)return true
+   }
+ }
+ return false
+}
 export function lamina(map,ejes,small){
  // El borde de una calle sale igual para todas sus losas: se guarda el de las últimas.
  const hechos=new Map(),guarda=(f,n)=>(e,d)=>{
@@ -389,6 +416,9 @@ export function lamina(map,ejes,small){
      b.fillStyle='#b80000';for(const p of limpiar?.areas??[]){trazo(b,p,true);b.fill()}
      // Con .92 se quitan además las marcas viales: rayas de borde que cruzaban una boca.
      b.fillStyle='#eb0000';for(const p of limpiar?.pintura??[]){trazo(b,p,true);b.fill()}
+     // La rigola de una calle no cruza la calzada de otra: se quita donde se pisan.
+     b.fillStyle='#cc0000'
+     for(const e of proximos)for(const f of cruzados(e,proximos)){b.save();trazo(b,pista(e),true);b.clip();trazo(b,pista(f),true);b.fill();b.restore()}
      b.lineCap='butt';for(const {p,ancho} of limpiar?.lineas??[]){b.lineWidth=ancho;trazo(b,p);b.stroke()}
      // Entre .76 y .82 solo se quita la rigola; la acera no se entera.
      b.strokeStyle='#cc0000';b.lineWidth=1.5;for(const p of limpiar?.rigolas??[]){trazo(b,p);b.stroke()}
