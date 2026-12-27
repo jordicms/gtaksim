@@ -16,6 +16,8 @@ export function configura(plan,map){
  for(const t of runs.values()){
    t.lit=true
    t.tiles={color:'#cfc9bc'}
+   // Castell de Polpís: losa rojiza, vista en la calle.
+   if(t.id===v.polpis)t.tiles={color:'#cfa391'}
    if(!t.left||!t.right)t.walkSide=t.left?-1:t.right?1:0
    // Donde el eje sale del ámbito el bordillo baja hasta la calle general.
    for(const s of [0,t.length]){

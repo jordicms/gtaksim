@@ -35,7 +35,7 @@ pon(4039,'F','Apòstol|Bassot',lamas(crema,'#7a4a34'),'p G')
 pon(3604,'F','Tasio|Fleming|Bassot|Apòstol',celosia(crema,cal,[negro,'lamas',1.713]),'p p p G')
 pon(3951,'F','Fleming|Apòstol|Bassot',{...con(tapia(crema,1.213)),pilar:pilar('#b98672')},'p p G',{abierto:[[1,.86,1]]})
 pon(3804,'F','Apòstol|Tasio|Bassot',con(balaustre(crema)),'p p G')
-pon(3805,'F','Apòstol|Bassot|Tasio',con(celosia(cal,'#c98a6a')),'p p G')
+pon(3805,'F','Apòstol|Bassot|Tasio',con(barras(cal,'#5b3a30')),'p p G')
 pon(3810,'F','Tasio|Apòstol',barras(cal,cal),'p p G')
 pon(4040,'F','Apòstol|Tasio|Bassot',con(tapia('#e9c3a2',1.213)),'p p G')
 pon(3808,'F','Fleming|Balaguer|Apòstol',barras(crema,cal),'p p G')
@@ -105,7 +105,7 @@ pon(3736,'E','Millars|Serradal',seta(cal))
 pon(3737,'F','Millars',celosia())
 pon(3738,'E','Millars',seta(crema))
 pon(3739,'E','Millars',seta(cal))
-pon(3740,'F','Millars',lamas())
+pon(3740,'F','Millars',con({muro:[.913,.213,piedra,'mamposteria'],pilar:[.413,1.713,piedra,tapa,'mamposteria',4.8],hoja:[negro,'barras',1.713]},2.013))
 // La hilera del Jardí: mampostería y lamas pardas.
 const adosada={muro:[1.013,.213,roca,'mamposteria'],reja:[.613,'lamas','#5a4a3e',1.713],jamba:[.513,1.813,roca,tapa],hoja:['#5a4a3e','lamas',1.713]},alli='Jard|Arrossars|Mohino|Serradal'
 pon([3813,3814,3815,3816,3817,3818,3823],'F',alli,adosada,'p G')
@@ -137,7 +137,7 @@ pon(3754,'E','Marjal',seta(crema))
 pon([3755,3756],'E','Marjal',{...tapia(crema,1.413,[pardo,'barras',1.613])})
 pon(3758,'E','Marjal',seta(cal,2.013))
 pon(3619,'E','Jard',tapia(cal,1.513))
-pon(3620,'F','Jard',{...balaustre(cal)})
+pon(3620,'F','Jard',{muro:[1.713,.213,piedra,'mamposteria'],jamba:[.413,1.913,piedra,tapa,'mamposteria'],hoja:[cal,'lisa',1.813]})
 pon(3621,'F','Jard',{...tapia('#8d9193',1.713,[negro,'lamas',1.713])})
 pon(3622,'E','Jard',seta(cal))
 pon(3623,'F','Jard',{muro:[1.213,.213,'#c9c0b2','mamposteria'],reja:[.513,'celosia','#b9bcbc',1.813],jamba:[.513,1.913,'#c9c0b2',tapa],hoja:['#b9bcbc','lamas',1.813]},'p p G')
@@ -147,7 +147,7 @@ pon(3625,'F','Jard|Castellfort',{...con(tapia('#cf9f8a',1.013))})
 pon(3722,'E','Jard',celosia(cal))
 pon(3724,'F','Jard',celosia('#d2a48c',cal),'G')
 pon(3726,'E','Jard',seta(crema),'p p G')
-pon(3727,'E','Jard',celosia(piedra),'p G')
+pon(3727,'E','Jard',con({...barras(piedra),muro:[.813,.213,piedra,'mamposteria']}),'p G')
 pon(3728,'E','Jard',seta('#e9dfb2'),'G',{mete:{Jard:.85}})
 pon(3730,'F','Jard',celosia('#e9dfb2',cal,[negro,'barras',1.713]),'p G')
 
@@ -176,8 +176,8 @@ pon(3721,'F','Jard|Castellfort',{...balaustre(piedra),muro:[1.013,.213,roca,'mam
 pon(3723,'E','Jard',tapia(crema,1.613),'G')
 pon(3742,'E','Millars|Villahermosa',seta(cal))
 pon(3743,'E','Millars|Villahermosa',seta(crema))
-pon(3745,'E','Villahermosa',seta(cal))
-pon(3746,'E','Villahermosa|Castellfort',{...barras(crema,'#8d9193')},'p p G')
+pon(3745,'E','Villahermosa',barras('#e3cba0','#6b4636'))
+pon(3746,'E','Villahermosa|Castellfort',lamas('#e3cba0',cal),'p p G')
 pon([3747,3748],'E','Villahermosa',seta(cal,2.013))
 pon(3749,'F','Villahermosa|Moró|Castellfort',{...lamas('#e8d3a4'),pilar:pilar(ladrillo,3.4,1.813)},'p p G')
 pon(3605,'E','Moró|Marjal',tapia(cal,1.513),'p p G',{abierto:[[0,0,1],[1,.62,1]]})
@@ -202,13 +202,15 @@ pon(3627,'F','Jard|Moró',lamas(cal,'#3f4a55'),'p p G')
 // Manuel de Falla, lado norte: celosía blanca con remate de teja y cancela de lamas.
 const falla=(c,hoja)=>({...celosia(c,cal,[hoja,hoja===cal?'lamasBlancas':'lamas',1.713]),muro:[.913,.213,c]})
 const rojo='#8f3b34',madera='#a9784f',cana='#8a5f48'
-pon(3210,'F','Falla',{...balaustre('#dfb482'),hoja:[negro,'barras',1.613]},'p p G')
+pon(3210,'F','Falla',{...lamas(cal,cal),hoja:[negro,'barras',1.613]},'p p G')
 for(const [cp,c,h]of [[3211,cal,rojo],[3212,cal,rojo],[3213,cal,cal],[3214,cal,negro],[3215,cal,cal],[3216,crema,pardo],[3217,crema,pardo],[3218,cal,cal],[3219,crema,gris],[3220,cal,pardo],
  [3222,cal,rojo],[3223,cal,pardo],[3224,cal,rojo],[3225,cal,rojo]])pon(cp,'F','Falla',falla(c,h),cp>3214&&cp<3219?'p C':'C')
 pon(3221,'F','Falla',{...falla('#cf8f7c',pardo),muro:[.913,.213,roca,'mamposteria']},'C')
 // Lado sur, sin foto: como la 3243, lamas blancas y portón gris.
 pon([3229,3230,3231,3232,3233,3234,3235,3236,3237],'E','Falla',celosia(cal,cal,[pardo,'barras',1.613]),'p')
-pon([3238,3239,3240,3241,3242,3244,3245,3246],'E','Falla',{...lamas(crema,cal),hoja:[gris,'lamas',1.713]})
+pon([3241,3242,3244,3245,3246],'E','Falla',{...lamas(crema,cal),hoja:[gris,'lamas',1.713]})
+// Estas tres sí se ven: piedra baja, pilares de ladrillo y portón blanco.
+pon([3238,3239,3240],'E','Falla',{muro:[1.113,.213,piedra,'mamposteria'],jamba:[.387,1.513,ladrillo,tapa,'ladrillo'],pilar:[.387,1.413,ladrillo,tapa,'ladrillo',4.8],hoja:[cal,'lamasBlancas',1.613]})
 pon(3243,'F','Falla',{...lamas(),hoja:[gris,'lamas',1.713]})
 // Turina, 3306 a 3321, y Sarasate, 3323 a 3338, ya tienen su tapia y su portón
 // en rowGardens.js y patioRows.js.
@@ -234,7 +236,7 @@ pon([3193,3194],'F','Benavente',balaustre())
 pon(3195,'F','Benavente|Blaumar',{...balaustre(piedra),muro:[.813,.213,'#cdb48e','ladrillo']},'p p G')
 pon(3196,'F','Blaumar',tapia(crema,1.513,bl))
 pon(3197,'F','Blaumar',{...tapia(piedra,1.613,['#5b86b8','lisa',1.813]),muro:[1.613,.213,roca,'mamposteria']})
-pon(3198,'F','Blaumar|Mir',celosia(),'p p G')
+pon(3198,'F','Blaumar|Mir',con(celosia()),'p p G')
 pon(3199,'F','Mir',seta(cal))
 pon(3200,'F','Mir',{...barras(cal),pilar:pilar(ladrillo,4.2)})
 pon(3136,'F','Mir',{...tapia(piedra,1.413),muro:[1.413,.213,roca,'mamposteria']})
@@ -315,3 +317,6 @@ pon(3002,'F','Pem',tapia(crema,1.113,[negro,'barras',1.413]),'p C',{abierto:[[4,
 pon(3963,'F','Mohino|Xert',celosia(),'p p G')
 
 export const fincas=[...vallas.keys()]
+// A la avenida de Mohíno, piedra con pilares; a las otras calles, la celosía.
+const aMohino={muro:[1.413,.213,piedra,'mamposteria'],pilar:[.413,1.613,piedra,tapa,'mamposteria',4.8],hoja:[pardo,'barras',1.613]}
+vallas.get(3961).frentes=Object.fromEntries([5,6,7,8,9].map(j=>[j,aMohino]))

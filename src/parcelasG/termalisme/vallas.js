@@ -24,5 +24,6 @@ pon(1450,'F',T,con(malla(bloque,.387,negro)))
 pon(1513,'F',T,{muro:[.613,.213,cal],reja:[1.013,'barras',negro,1.613],hoja:[negro,'barras',1.713]})
 pon(1618,'F',T,{muro:[.613,.213,'#e3cb84'],reja:[.413,'celosia','#f1e3b4',1.013],hoja:[negro,'barras',1.013]},'p')
 pon(1620,'F',T,{muro:[.513,.213,cal],reja:[.813,'barras',negro,1.313],pilar:[.387,1.413,cal,tapa,undefined,4.8],hoja:[negro,'barras',1.313]},'p')
-pon(1657,'F',T,malla(cal,.413,negro),'C')
+// Brezo de suelo a techo y el ciprés recortado por encima.
+pon(1657,'F',T,{muro:[.213,.213,bloque],reja:[1.413,'brezo','#9a8468',1.713],seto:[2.813,.813,verde],hoja:[negro,'barras',1.713]},'C')
 export const fincas=[...vallas.keys()]

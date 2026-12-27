@@ -6,7 +6,9 @@ import {lindes,cortesLindes} from './lindes.js'
 const redondo=v=>+v.toFixed(3)
 // Hojas a ras de terreno por abajo y a nivel por arriba.
 const puerta=([,u,w,abierta],[c,leaf,h])=>abierta?{u,w}:({u,w,h,c,leaf:leaf==='barras'?'calada':leaf,recess:.113,scribed:true,...(leaf==='barras'&&{iron:'varillas'})})
-export function fila(cp,{source,st},[a,b],j,gates,yard,zona='casco'){
+// `frentes`: {línea: estilo}, para la finca que cierra distinto a cada calle.
+export function fila(cp,{source,st:comun,frentes},[a,b],j,gates,yard,zona='casco'){
+ const st=frentes?.[j]??comun
  const L=Math.hypot(b[0]-a[0],b[1]-a[1]),{muro,reja,pilar,seto,jamba}=st
  const entries=gates.filter(g=>g[0]===j).sort((p,q)=>p[1]-q[1]).map(g=>puerta(g,st.hoja))
  const row={id:`${zona}-${cp}-${j}`,plot:cp,source:'F'+cp+(source==='E'?' · E':''),a,b,wall:muro,b4:true,pierLip:.014}
