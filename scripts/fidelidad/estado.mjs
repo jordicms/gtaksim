@@ -4,6 +4,7 @@
 //   acabado: alguna cara suya está en las fichas de una calle con acabado
 //   ramas:   lo mismo, o fachada medida, pero solo en las otras ramas
 //   ligero:  casa de urbanización con el acabado ligero, aquí o en otra rama
+//   ligeroPublicado: las de esas que ya están en la versión publicada
 //   medido:  tiene fachada tomada de fotos
 import {readFileSync,readdirSync,existsSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -42,5 +43,6 @@ for(const o of otras.map(o=>resolve(o))){
 }
 const ligero=new Set()
 for(const o of [aqui,...otras])for(const i of await ligeras(resolve(o)))if(!acabado.has(i)&&!ramas.has(i))ligero.add(i)
-writeFileSync(salida,JSON.stringify({publicado,acabado:[...acabado],ramas:[...ramas],ligero:[...ligero],medido:[...medido]}))
-console.log({publicado:publicado.length,acabado:acabado.size,ramas:ramas.size,ligero:ligero.size,medido:medido.size,total:casas.length})
+const ligeroPublicado=web?[...await ligeras(resolve(web))].filter(i=>ligero.has(i)):[...ligero]
+writeFileSync(salida,JSON.stringify({publicado,ligeroPublicado,acabado:[...acabado],ramas:[...ramas],ligero:[...ligero],medido:[...medido]}))
+console.log({publicado:publicado.length,ligeroPublicado:ligeroPublicado.length,acabado:acabado.size,ramas:ramas.size,ligero:ligero.size,medido:medido.size,total:casas.length})

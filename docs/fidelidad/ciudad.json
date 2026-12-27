@@ -1,21 +1,21 @@
 {
- "fecha": "27 de diciembre de 2026, 9 h",
- "nota": "En la versión publicada solo se ve con acabado lo amarillo. Lo unido está junto en una sola versión, pero aún le faltan las pruebas para publicarse.",
+ "fecha": "27 de diciembre de 2026, 14 h",
+ "nota": "Publicado: ya se ve en la web. Unido: está en la versión siguiente, a falta de pruebas. Ligero: el acabado de las urbanizaciones, más sencillo.",
  "suelo": [19364, 19365, 19369, 13368, 9, 15220],
  "propios": {"acabado": [21385, 21489, 21490, 21491, 21492, 21493], "publicado": [21385, 21489, 21490, 21491, 21492, 21493]},
  "rotulos": [
   ["Casco antiguo", "25 calles y plazas", -1000, -330, -60, -150, "publicado"],
-  ["Torre Sant Vicent y la Corte", "unido", -300, 0, 190, 60, "acabado"],
+  ["Torre Sant Vicent y la Corte", "publicado", -300, 0, 190, 60, "publicado"],
   ["Paseo y Ferrandis Salvador", "de Voramar a la Ratlla", -130, 1700, 60, 40, "publicado"],
-  ["Estación, Ferrocarril y casco oeste", "unido", -840, -125, -330, 40, "acabado"],
-  ["Gran Avinguda Jaume I", "unida", -848, 2886, -250, 40, "acabado"],
-  ["De la Torre a Voramar", "unido", -250, -1150, 120, -40, "acabado"],
-  ["Colegio, pabellón y polígono", "unido", -1426, -217, -230, -130, "acabado"],
-  ["Heliòpolis", "acabado ligero, unido", -150, 3000, 60, 60, "ligero"],
-  ["La Parreta y Montornés", "acabado ligero, unido", -2900, 3000, -60, -140, "ligero"],
-  ["El Refugi", "acabado ligero, unido", -4500, 2100, 30, -90, "ligero"],
-  ["La Bartola", "acabado ligero, unido", -4550, 800, 40, 60, "ligero"],
-  ["Montemolino", "unido", -1850, 350, -250, -10, "acabado"],
-  ["Termalisme", "acabado ligero, unido", -1000, -1880, 100, 10, "ligero"]
+  ["Estación, Ferrocarril y casco oeste", "publicado", -840, -125, -330, 40, "publicado"],
+  ["Gran Avinguda Jaume I", "publicada", -848, 2886, -250, 40, "publicado"],
+  ["De la Torre a Voramar", "casi todo publicado", -250, -1150, 120, -40, "publicado"],
+  ["Colegio, pabellón y polígono", "publicado", -1426, -217, -230, -130, "publicado"],
+  ["Heliòpolis", "acabado ligero, publicado", -150, 3000, 60, 60, "ligeroPublicado"],
+  ["La Parreta y Montornés", "acabado ligero, publicado", -2900, 3000, -60, -140, "ligeroPublicado"],
+  ["El Refugi", "acabado ligero, publicado", -4500, 2100, 30, -90, "ligeroPublicado"],
+  ["La Bartola", "acabado ligero, publicado", -4550, 800, 40, 60, "ligeroPublicado"],
+  ["Montemolino", "publicado", -1850, 350, -250, -10, "publicado"],
+  ["Termalisme", "acabado ligero, publicado", -1000, -1880, 100, 10, "ligeroPublicado"]
  ]
 }
