@@ -166,6 +166,7 @@ import barranquet from './barranquet/calle.js'
 import bruno from './bruno/calle.js'
 import casaExercicis from './casa-exercicis/calle.js'
 import laBartola from './la-bartola/calle.js'
+import cobertParreta from './cobert-parreta/calle.js'
 import estatutNord from './estatut-nord/calle.js'
 import estatutMig from './estatut-mig/calle.js'
 import estatutSud from './estatut-sud/calle.js'
@@ -321,6 +322,7 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  conventDesert,desertRestaurant,capella,sigalero,camiCementeri,montecasim,camp868,desertNau,gurugu,nauTorreta,diposit,barranquet,
  // La Bartola y El Refugi, lo que no son viviendas.
  bruno,casaExercicis,laBartola,
+ cobertParreta,
  // Lo que quedaba del casco.
  estatutNord,estatutMig,estatutSud,oliveresNord,oliveresSud,aguedaSud,aguedaNord,oliver,
  dolorsSud,trinquet,pau,barbera,chornet,
