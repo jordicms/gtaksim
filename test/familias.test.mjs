@@ -19,6 +19,16 @@ const height=elevation(map)
 const ratio=(a,b)=>Math.min(a,b)/Math.max(a,b)
 const addressed=series.flatMap(t=>t.row)
 const measured=(b,i=0)=>recipe([b],i,-i,height,()=>0,fronts)
+// Una casa con la trasera medida lleva los huecos de esa trasera, y los índices se corren.
+// Se comprueba que el frente se dibuja igual de lejos y se mira el diseño de la familia solo.
+const caras=t=>new Set(Array.from({length:t.position.length/18},(_,k)=>[...Array.from(t.position.slice(k*18,k*18+18),v=>v.toFixed(2)),...Array.from(t.uv.slice(k*12,k*12+12),v=>v.toFixed(2))].join()))
+function soloFrente(b,spec){
+ const suyas=fronts.elevations.get(b),frentes=Object.keys(spec.group[0].fronts).filter(i=>!suyas?.[i])
+ if(!suyas||!frentes.length)return spec
+ const solo=recipe([b],0,0,height,()=>0,new Map([[b,fronts.get(b)]])),real=caras(skyline(spec).tops),far=[...caras(skyline(solo).tops)]
+ for(const i of frentes)assert.ok(real.has(far[i]),'El frente cambia de lejos en '+buildings.indexOf(b))
+ return solo
+}
 const checked=plans.rows.filter(r=>r[5])
 
 test('Las familias se regeneran sin perder viviendas al cambiar de sector o de calle',()=>{
@@ -205,7 +215,7 @@ test('Las hileras de Cremaller, Sarasate y Delibes conservan sus suelos, perfile
      assert.equal(block.base,original.group[0].base)
      assert.equal(block.h,b.h)
      assert.equal(block.p,b.p)
-     const near=shell(spec),far=skyline(spec).tops
+     const visto=soloFrente(b,spec),near=shell(visto),far=skyline(visto).tops
      assert.ok(near.town.uv.every(u=>u>=0&&u<=1))
      assert.ok(near.tops.position.every(Number.isFinite)&&far.position.every(Number.isFinite))
      for(const [edge,face] of Object.entries(block.fronts)){
@@ -367,7 +377,7 @@ test('La primera fila mantiene el color y el mismo número de plantas cerca y le
      const b=buildings[i],drawn=measured(b)
      const painted=fronts.elevations.get(b)?.[0]?.domestic
      if(painted)familyModules(b,drawn.group[0])
-     const spec=painted?unpainted(b):drawn,outer=skyline(spec).tops,near=shell(spec)
+     const spec=painted?unpainted(b):soloFrente(b,drawn),outer=skyline(spec).tops,near=shell(spec)
      assert.ok(near.town)
      assert.equal(outer.position.length,skyline(recipe([b],0,0,height,()=>0)).tops.position.length)
      const uv=outer.uv.slice(j*12,j*12+12)
