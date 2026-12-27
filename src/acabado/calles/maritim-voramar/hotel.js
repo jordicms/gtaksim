@@ -2,6 +2,7 @@ import * as T from 'three'
 import {Cuerpo} from '../esglesia/materia.js'
 import {levantar} from '../esglesia/montar.js'
 import {offset} from '../../../ratlla.js'
+import {formaDe} from '../../forma.js'
 import {nordSites} from '../../../nord.js'
 import {edificio} from './hotel/edificio.js'
 import {porche} from './hotel/porche.js'
@@ -27,7 +28,7 @@ function* obra({map,small}){
    verde:verde.map(({en:[x,y,z],...m})=>{const [a,b]=alMundo(x,z);return {...m,x:a,y:y0+y,z:b,giro:A}})}
 }
 const forma=/Box|Cylinder|Icosa|Cone|Seto|Matojo/
-const quita=(o,x,y,z)=>{const [u,v]=dentro(x,z);return u>-17.3&&u<(y>6?-3:v>11&&v<13?-4.9:-5.5)&&v>-25&&v<19.3&&y>.45&&forma.test(o.geometry.type+o.geometry.name)}
+const quita=(o,x,y,z)=>{const [u,v]=dentro(x,z);return u>-17.3&&u<(y>6?-3:v>11&&v<13?-4.9:-5.5)&&v>-25&&v<19.3&&y>.45&&forma.test(formaDe(o).type+o.geometry.name)}
 // Los rótulos planos de antes. Se apagan por capas: su visibilidad la lleva el juego.
 const viejo=({position:p})=>{const [u,v]=dentro(p.x,p.z);return u>-13&&u<6&&v>-26&&v<16&&p.y>1.5}
 // Los dos pinos grandes que cubren el aparcamiento en la ortofoto: sitio en el

@@ -1,4 +1,5 @@
 import {levantar} from './montar.js'
+import {formaDe} from '../../forma.js'
 import {templo} from './temple.js'
 import {plaza,lucesPlaza,alMundo} from './plaza.js'
 import vista from './vista.js'
@@ -18,7 +19,7 @@ function* obra({map,small}){
 // Sobran la pérgola antigua (lo que en su sitio pasa de un metro de alto) y las
 // placas sueltas del suelo de la plaza, que quedaban a escalones.
 const quita=(o,x,y,z,e,k)=>{
- const u=(x+941)*.969+(z+247)*.247,v=-(x+941)*.247+(z+247)*.969,forma=o.geometry.type+o.geometry.name
+ const u=(x+941)*.969+(z+247)*.247,v=-(x+941)*.247+(z+247)*.969,forma=formaDe(o).type+o.geometry.name
  if(u>17.2&&u<22.8&&v> -2.2&&v<9.8&&y>20&&/Box|Seto/.test(forma))return true
  return /Box/.test(forma)&&y<19.6&&Math.abs(Math.hypot(e[k+4],e[k+5],e[k+6])-.22)<.004&&Math.abs(Math.hypot(e[k],e[k+1],e[k+2])-1.1)<.02
 }
