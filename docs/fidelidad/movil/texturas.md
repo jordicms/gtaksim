@@ -1,52 +1,43 @@
 # Relieve, cubiertas y huerta en el móvil
 
-Estudio del 27 de diciembre de 2026. No cambia nada del juego. Los tamaños salen
-de los archivos y de las medidas que usa el código; no se han leído en un teléfono.
+El móvil bajaba estas tres imágenes enteras y luego las reducía. Ahora baja unas ya
+reducidas (`assets/*-movil.webp`, WebP 88), y la copia sin conexión guarda solo las
+de su tamaño. En ordenador y en el archivo suelto no cambia nada.
 
-Las tres imágenes se bajan enteras también en el móvil, que luego las reduce:
+## Descarga
 
-| Imagen | Se baja | Tamaño que se baja | Tamaño que usa el móvil | Cuándo se usa |
+| Imagen | Antes | Ahora | Tamaño | Cuándo se usa |
 |---|---|---|---|---|
-| Relieve | 902 KB | 2048 × 3072 | 1024 × 1536 | Desde el arranque |
-| Cubiertas | 941 KB | 2048 × 2048 | 1024 × 1024 | Solo al volar |
-| Huerta | 1.264 KB | 2048 × 4096 | 768 × 1536 | Solo al volar |
+| Relieve | 902 KB | 254 KB | 1024 × 1536 | Desde el arranque |
+| Cubiertas | 941 KB | 270 KB | 1024 × 1024 | Solo al volar |
+| Huerta | 1.264 KB | 277 KB | 768 × 1536 | Solo al volar |
+| **Total** | **3.107 KB** | **801 KB** | | |
 
-Aunque no se vuele, la copia sin conexión (`src/sw.js`) baja las tres.
+Al abrirlas, cada una ocupaba un momento 24, 16 y 32 MB sin comprimir. Ahora, 6, 4 y
+4,7 MB. Son cuentas por el tamaño, no medidas en un teléfono.
 
-## Bajar una versión del tamaño del móvil
+## Memoria en la tarjeta gráfica
 
-| Imagen | Ahora | A su tamaño, WebP 88 |
-|---|---|---|
-| Relieve | 902 KB | 255 KB |
-| Cubiertas | 941 KB | 267 KB |
-| Huerta | 1.264 KB | 272 KB |
-| **Total** | **3.108 KB** | **794 KB** |
+Lo que se sube a la gráfica mide lo mismo que antes. Se podría apretar a un byte por
+punto (ASTC), que es lo que daría KTX2:
 
-Son 2,3 MB menos de descarga. Al abrirlas se pasa además de 24, 16 y 32 MB
-sueltos en memoria a 6, 4 y 4,5. Es el cambio que más ahorra.
-
-## Apretarlas en la gráfica
-
-El juego ya aprieta los rótulos en el teléfono a un byte por punto (`src/prensa.js`
-y `src/astc.js`). Con ese mismo código, sin instalar nada:
-
-| Imagen | En la gráfica ahora | Apretada | Parecido (PSNR) |
+| Imagen | Ahora | Apretada | Parecido (PSNR) |
 |---|---|---|---|
 | Relieve | 2 MB | 0,5 MB | De 31 a 36 dB |
 | Cubiertas | 5,3 MB | 1,3 MB | 43 dB |
 | Huerta, ya puesta en el plano lejano | 6 MB | 1,5 MB | De 39 a 40 dB |
 
-- Cubiertas y huerta salen bien, pero solo ahorran mientras se vuela: 8,5 MB.
-- El relieve no compensa: guarda direcciones, no colores, y con ese parecido los
-  muros perderían dibujo para ahorrar 1,5 MB.
+Con las imágenes pequeñas, KTX2 ya no compensa:
 
-Mandarlas ya apretadas, en KTX2, pesaría más que en WebP: 507 KB las cubiertas y
-656 KB la huerta, contra 267 y 272. Tampoco sirve en los teléfonos sin ASTC.
+- **Cubiertas y huerta:** 8,5 MB menos en la gráfica, pero solo mientras se vuela, a
+  cambio de unos 0,6 MB más de descarga (507 y 656 KB contra 270 y 277). Si hacen
+  falta esos 8,5 MB, los da el código que ya aprieta los rótulos en el teléfono
+  (`src/prensa.js`), sin bajar nada más.
+- **Huerta:** además se pinta sobre el plano que dibuja el juego. Para mandarla
+  apretada habría que mandar también el plano.
+- **Relieve:** guarda direcciones y no colores. Con ese parecido los muros pierden
+  dibujo, y solo se ganan 1,5 MB.
 
-## Qué conviene hacer
+Falta comprobarlo en un iPhone.
 
-1. Que la compilación saque las tres en pequeño y el móvil pida esas. Ahorra 2,3 MB.
-2. Si hace falta memoria al volar, apretar cubiertas y huerta con lo que ya hay.
-3. Dejar el relieve como está y no usar KTX2 para estas tres.
-
-Falta comprobarlo en un teléfono y con fotos: aquí solo se han comparado las imágenes.
+Si cambia alguna de las grandes, hay que repetir `node scripts/imagenes-movil.mjs`.

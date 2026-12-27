@@ -1,5 +1,6 @@
 // Stage only files referenced by this build, excluding obsolete zone hashes.
 import {artwork} from './loading.mjs'
+import {imagenes} from './imagenes.mjs'
 const app=['sw.js','manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png']
 import {createHash} from 'node:crypto'
 import {readFile,mkdir,writeFile,copyFile,readdir,unlink} from 'node:fs/promises'
@@ -19,7 +20,7 @@ for(const hash of hashes){
  await writeFile(join(zones,hash+'.gz'),bytes)
 }
 for(const name of artwork)await copyFile(join('web',name),join(out,name))
-for(const name of ['relieve','cubiertas','huerta'])await copyFile('web/'+name+'.webp',join(out,name+'.webp'))
+for(const name of imagenes)await copyFile('web/'+name,join(out,name))
 await copyFile('web/rapier.gz',join(out,'rapier.gz'))
 await copyFile('web/llegada.gz',join(out,'llegada.gz'))
 await copyFile('web/detalle.ktx2',join(out,'detalle.ktx2'))

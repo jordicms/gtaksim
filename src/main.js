@@ -924,7 +924,7 @@ async function boot(){
  if(!benchmarking)lifecycle($('view'))
  if(gl){
    diagnostic?.observe(gl)
-   const surfaces=prepareSurfaces($('view'),coarse,window.reliefPack||'./relieve.webp')
+   const surfaces=prepareSurfaces($('view'),coarse,window.reliefPack||(coarse?'./relieve-movil.webp':'./relieve.webp'))
    window.reliefPack=null
    const [car,models,source,grain]=await Promise.all([
      unpack('levante').then(r=>r.arrayBuffer()).then(levante),
@@ -1031,7 +1031,7 @@ function keepOnDevice(){
  if(!sectors||!navigator.serviceWorker||!/^https?:$/.test(location.protocol)||diagnosticParams.has('sincache'))return
  const sw=navigator.serviceWorker,button=$('cacheSectors')
  sw.addEventListener('controllerchange',()=>diagnostic?.event('controllerchange'))
- sw.register('./sw.js').then(async registered=>{
+ sw.register(coarse?'./sw.js?movil':'./sw.js').then(async registered=>{
    const registration=await sw.ready
    if(registration.scope!==registered.scope)return
    button.hidden=false
