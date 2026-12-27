@@ -8,7 +8,6 @@ export function aerialSurvey(map,small,canvas){
  const valid=installSurvey(map.buildings,survey)
  const roofs={value:null},amount={value:0},layer={value:0}
  let started=false,fields,terrain
- const de=small?'-movil.webp':'.webp'
  function load(src,w,h,chica,assign){
    const image=new Image()
    image.decoding='async'
@@ -31,7 +30,7 @@ export function aerialSurvey(map,small,canvas){
  function start(){
    if(started||!valid)return
    started=true
-   load(window.roofPack||'./cubiertas'+de,roofSheet,roofSheet,[roofSheet/2,roofSheet/2],image=>{
+   load(window.roofPack||(small?'./cubiertas-movil.webp':'./cubiertas.webp'),roofSheet,roofSheet,[roofSheet/2,roofSheet/2],image=>{
      const side=small?roofSheet/2:roofSheet
      const c=document.createElement('canvas')
      c.width=c.height=side
@@ -42,7 +41,7 @@ export function aerialSurvey(map,small,canvas){
      roofs.value=photo;amount.value=1
      if(canvas)canvas.dataset.roofs=String(side)
    })
-   load(window.fieldPack||'./huerta'+de,2048,4096,[768,1536],image=>{fields=image;apply()})
+   load(window.fieldPack||(small?'./huerta-movil.webp':'./huerta.webp'),2048,4096,[768,1536],image=>{fields=image;apply()})
    window.fieldPack=window.roofPack=null
  }
  return {roofs,amount,layer,start,trees:valid?survey.trees:[],attach(chart){terrain=chart;apply()}}
