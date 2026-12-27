@@ -123,6 +123,27 @@ La primera pasada de Castelló salió con el ordenador cargado en las dos versio
 
 Se probó a pintar una sola vez en el mapa del suelo la calzada que comparten varias calles: 3,21 → 3,11 ms por losa y miles de valores distintos. No compensa.
 
+## Al llegar de un viaje
+
+El velo tenía un tope de 2,5 s y, con el ordenador cargado o el móvil frenado, se levantaba con casas sin acabar: antes de montar la primera se apuntaban y se buscaban todas las que hay a 240 m. Ahora el orden es otro:
+
+1. Las casas y tiendas que están al lado, mire donde mire la cámara.
+2. Lo que entra en la pantalla. Con eso se levanta el velo.
+3. Lo demás, ya jugando y deprisa, empezando por donde se mira.
+
+Si falta algo de lo primero, el velo espera hasta 4 s en vez de 2,5. Casas sin acabar que entran en la pantalla al dar media vuelta nada más levantarse, la peor pasada de cada sitio. No se descuentan las que tapan otras casas:
+
+| | A menos de 60 m | Más lejos | Duración del velo |
+|---|---|---|---|
+| Ordenador, Castelló | 44 → 0 | 200 → 1 | 2,5 y 2,6 → 2,4 y 2,3 s |
+| Ordenador, Sant Tomàs | 9 → 0 | 219 → 9 | 2,6 y 1,4 → 2,5 y 2,0 s |
+| Ordenador, Heliòpolis | 0 → 0 | 0 → 0 | 1,6 y 1,6 → 1,6 y 1,8 s |
+| Móvil ×4, Castelló | 59 → 0 | 13 → 0 | 2,6, 2,6 y 2,6 → 3,0, 3,0 y 3,7 s |
+| Móvil ×4, Sant Tomàs | 46 → 0 | 4 → 3 | 2,6, 2,5 y 2,6 → 3,2, 2,8 y 4,1 s |
+| Móvil ×4, Heliòpolis | 10 → 0 | 0 → 0 | 2,6, 2,5 y 2,6 → 2,8, 2,7 y 2,6 s |
+
+Medido con otros trabajos en el ordenador, de 5 a 12 de carga, alternando las dos versiones. Las últimas pasadas de Sant Tomàs y todas las de Heliòpolis en ordenador salieron con menos carga: ahí la versión anterior también llegaba a tiempo y el velo no se acorta.
+
 ## Árboles lejanos en ordenador
 
 Cada calle terminada pasa sus árboles al modelo bueno: de 278 a 918, y en Castelló 166 de los que entran en el cuadro están a más de 250 m. A más de 120 m llevan ahora 494 triángulos en vez de 1.324: sin ramitas y con menos hojas, más grandes. En 15 vistas del mismo instante cambia como mucho el 0,06 % de los puntos.

@@ -7,7 +7,7 @@ import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,claveDe,cantosDe,deEspaldas,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
+import {fachadasDe,claveDe,cantosDe,deEspaldas,alLado,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
 import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -115,4 +115,16 @@ test('de espaldas se suelta lejos, se pide antes de verse y en medio no cambia',
  assert.equal(deEspaldas(-17,true),true)
  assert.equal(deEspaldas(-17,false),false)
  assert.equal(deEspaldas(-21,false),true)
+})
+test('al llegar de un viaje se espera a lo que se vería al girarse, y no a lo demás',()=>{
+ // Fachadas de 10 m. La cámara va 8 m detrás del coche, que está en el centro.
+ const casa=(x,z,vx,vz)=>({o:{x,z},u:{x:vz,z:-vx},v:{x:vx,z:vz},marco:{mitad:5}})
+ const mira=(c,a)=>alLado(c,{x:-8*Math.cos(a),z:-8*Math.sin(a)},{x:Math.cos(a),z:Math.sin(a)})
+ for(const a of [0,1,Math.PI/2,Math.PI,4]){
+   assert.ok(mira(casa(50,0,-1,0),a),'delante o detrás, da igual hacia dónde se mire')
+   assert.ok(mira(casa(0,-6,0,1),a))
+   assert.ok(!mira(casa(50,0,1,0),a),'de espaldas no se ve')
+   assert.ok(!mira(casa(90,0,-1,0),a),'lejos')
+   assert.ok(mira(casa(6,0,1,0),a),'de espaldas al coche, pero la cámara la rodea')
+ }
 })

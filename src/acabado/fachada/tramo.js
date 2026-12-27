@@ -27,6 +27,13 @@ const callesDe=k=>calleDe.get(k)??ligeras.filter(c=>c.fachadas.desde(k)!==undefi
 // cara que da la espalda, y la de una calle en la que no se está, piden sitio
 // como si quedase a más del doble. Se está en la calle a la que pertenecen casi
 // todas las caras a menos de AQUI metros; en una esquina, en las dos.
+// Lo que puede quedar cerca y de cara al girarse en el sitio. Se mide desde quien
+// va DELANTE de la cámara, porque al girar la cámara lo rodea.
+export const AL_LADO=60,DELANTE=8
+export function alLado({o,u,v,marco,corto=1},ojo,frente){
+ const l=DELANTE/(Math.hypot(frente.x,frente.z)||1),x=ojo.x+frente.x*l-o.x,z=ojo.z+frente.z*l-o.z,fuera=x*v.x+z*v.z
+ return fuera>-1.5-DELANTE&&Math.hypot(Math.max(0,Math.abs(x*u.x+z*u.z)-marco.mitad),fuera)*corto<AL_LADO+DELANTE
+}
 export const relego=d=>10+2.2*d,AQUI=12
 export function presentes(cerca){
  const n=new Map();let max=0
@@ -187,9 +194,13 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    esperan.set(grupo,q)
  }
  const llama=grupo=>{esperan.delete(grupo);altas.push(alta(grupo))}
+ // Detrás del velo de un viaje se acaba primero lo que está al lado, mire donde mire
+ // la cámara; luego, lo que puede verse. Lo demás, al levantar el velo.
+ let ronda=0
+ const pideHasta=()=>!ritmo.prisa?PIDE:ronda?lejos+10:AL_LADO+2*DELANTE
  function acercarse(){
    const van=[]
-   for(const [grupo,q] of esperan){const d=aCaja(ojo.x,ojo.z,q);if(d<PIDE)van.push([d,grupo])}
+   for(const [grupo,q] of esperan){const d=aCaja(ojo.x,ojo.z,q);if(d<pideHasta())van.push([d,grupo])}
    for(const [,grupo] of van.sort((a,b)=>a[0]-b[0]))llama(grupo)
  }
  function apuntar(grupo){
@@ -331,20 +342,29 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      c.hecho[n]=1;c.falla[n]=0;c.donde[n]=null
    }
  }
+ const junto=c=>c.d<=AL_LADO+2*DELANTE&&alLado(c,ojo,frente)
+ // Está al lado, o da la cara y cae en la pantalla o cerca de sus costados.
+ const seVe=c=>junto(c)||!c.fuera&&!c.lado
+ // De la llegada de un viaje hasta que no falta nada, y diez segundos como mucho:
+ // se va deprisa y antes lo que se ve.
+ let llega=0
  let descansa=0
  function trabajar(hasta){
    if(!obra&&cuadro<descansa&&!ritmo.prisa)return
+   // Lo que hace falta, en orden: se mira una vez por cuadro y no con cada casa.
+   const toca=(c,n)=>!(c.hecho[n]||c.lista[n]||vetada(c,n)||c.q>tope[n]+HOLGURA.levanta[n]||n===2&&!c.hecho[1]&&!c.lista[1]||!n&&(c.hecho[1]||c.q<media&&!vetada(c,1)))
+   let fila
    while(performance.now()<hasta){
      if(!obra){
-       let mejor=null,nota=1e9
-       for(const c of alrededor())for(const n of niveles){
-         if(c.hecho[n]||c.lista[n]||vetada(c,n)||c.q>tope[n]+HOLGURA.levanta[n]||n===2&&!c.hecho[1]&&!c.lista[1]||!n&&(c.hecho[1]||c.q<media&&!vetada(c,1)))continue
-         const v=c.q+(n===2?28:0)
-         if(v<nota){nota=v;mejor=[c,n]}
+       if(!fila){
+         fila=[]
+         for(const c of alrededor())for(const n of niveles)if(toca(c,n))fila.push([c,n,c.q+(n===2?28:0)+(!llega||junto(c)&&n<2?0:seVe(c)?1e3:2e3)])
+         // Si no hay nada que hacer, se vuelve a mirar dentro de unos cuadros.
+         if(!fila.length){descansa=cuadro+8;return}
+         fila.sort((a,b)=>b[2]-a[2])
        }
-       // Si no hay nada que hacer, se vuelve a mirar dentro de unos cuadros.
-       if(!mejor){descansa=cuadro+8;return}
-       const [c,n]=mejor
+       let c,n;do{if(!fila.length)break;[c,n]=fila.pop()}while(!toca(c,n))
+       if(!c||!toca(c,n)){fila=null;continue}
        obra={c,n,pasos:construir(c,n)}
      }
      const mia=obra
@@ -436,7 +456,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      if(b){
        const {center:{x,z},radius:r}=b
        if(!enMarco(x,z,r)){vistos.add(o);continue}
-       if(Math.hypot(x-ojo.x,z-ojo.z)-r>PIDE)continue
+       if(Math.hypot(x-ojo.x,z-ojo.z)-r>pideHasta())continue
        // Una casa suya sigue esperando: primero se apunta, y la malla se mira después.
        let falta=false
        for(const [grupo,q] of esperan)if(aCaja(x,z,q)<r+8){llama(grupo);falta=true}
@@ -534,10 +554,17 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    if(c.hecho[1]&&(!c.hecho[0]||c.d<media+(c.nivel===1?8:0)))return 1
    return c.hecho[0]?0:c.hecho[1]?1:-1
  }
+ const faltan=(vale,hasta=lejos)=>alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)&&vale(c)).length+[...esperan.values()].filter(q=>aCaja(ojo.x,ojo.z,q)<hasta).length
+ const enCola=()=>cola.length+(busca?1:0)+listas.length+altas.length
  return {levantar,raiz,casas,lotes,lamina,
    // Para medir el coste de esta parte sola.
    activar(v){this.apagada=!v},
-   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length+altas.length+[...esperan.values()].filter(q=>aCaja(ojo.x,ojo.z,q)<lejos).length},
+   get pendientes(){return faltan(()=>true)+enCola()},
+   // Lo que hace falta para levantar el velo de un viaje. Lo que queda lejos
+   // y detrás de la cámara o a un lado se acaba enseguida, ya jugando.
+   get aLaVista(){return faltan(seVe)+enCola()},
+   // Y esto no puede faltar: se vería al girarse nada más llegar.
+   get alLado(){return faltan(junto,AL_LADO+DELANTE)+(ronda?0:enCola())},
    get bytes(){return cuenta.usado},
    actualizar(camera,activa,rhythm){
      if(!casas.length&&!altas.length&&!esperan.size)return
@@ -550,7 +577,9 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      const lista=alrededor()
      if(!lista.length&&!cola.length&&!altas.length)return
      if((!(cuadro++%20)||ritmo.prisa)&&!altas.length)repasar()
-     let faltan=false
+     if(ritmo.prisa){llega=cuadro+600;if(!ronda&&!this.alLado){ronda=1;acercarse()}}
+     else{ronda=0;if(llega&&(cuadro>llega||cuadro%20===1&&!this.pendientes))llega=0}
+     let faltan=!!llega&&!small
      if(cuadro%4===1||gira||activa!==activas){
        activas=activa;mirado.copy(frente);mirador.copy(ojo)
        for(const c of lista)lejania(c)
@@ -575,7 +604,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      if(activa){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
        if(altas.length||busca||cola.length||obra||cuadro>=descansa)turnos.trabaja('fachadas',this.faltan||cola.length+altas.length>8?small?6:9:small?.8:1.2,ms=>{
-         const fin=performance.now()+ms
+         const fin=performance.now()+(ritmo.prisa?ronda?3:4:1)*ms
          while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
          while((busca||cola.length)&&performance.now()<fin){
            busca??=buscar(cola.shift(),vistos)
