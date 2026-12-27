@@ -65,7 +65,7 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,gravel,strip,paint}){
        strip(paint,point(42.4),point(47.8),.07,w*.5+1.92,.018,'#f6efe0')
      }
      if(warm||road.id===23957721)for(let t=.34;t<l-.3;t+=1.02)
-       strip(paving,point(t),point(t+.29),1.12,k*(w*.5+.73),.019,'#b09889')
+       strip(paving,point(t),point(t+.29),1.12,k*(w*.5+.73),.019,road.id===23957548?'#bcb1aa':'#b09889')
    }
    return
  }
