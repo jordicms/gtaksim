@@ -54,6 +54,49 @@ Con el ordenador tranquilo, parado, se pintan 645×1162 puntos en vez de 859×15
 - **Memoria.** Lo que lleva 45 s sin verse sale de la gráfica. La lámina de escaparates lejanos es más pequeña.
 - **Listas de lo que no se ve.** Dieciséis calles nuevas, y rehechas las quince de antes. En ordenador, las llamadas de dibujo de las nuevas bajan a menos de la mitad en casi todas. Il·lustració ya está por debajo de 1 ms (0,7–0,8).
 
+## Listas de lo que no se ve, por tandas
+
+`oculto.mjs calle,calle…` (también `faltan` y `todas`) hace varias en el mismo navegador: primero en ordenador y luego en móvil. Antes, un navegador por calle y por vuelta.
+
+| | Antes | Ahora |
+|---|---|---|
+| Dos vueltas de la misma calle en ordenador | varían de 0,3 a 2,5 %, según la carga | de 0,02 a 0,6 % |
+| Calle corta (unas 60 casillas), con las dos vueltas | sin medir con poca carga | 1,5 a 2,5 min |
+| Por casilla, con las dos vueltas | sin medir | 1,75 s |
+
+En móvil mira cada casilla también con los locales nuevos quitados. Un local que no cabe conserva su dibujo antiguo, y una lista hecha solo con los nuevos lo escondía: faltaban dos escaparates en Església. Sin faltas en Església, Sarthou baix, Ajuntament y Segarra.
+
+### Cuándo caducan
+
+Al dar acabado a una calle cambian los árboles, las tapas y las aceras de alrededor, y las listas de sus vecinas dejan de reconocerlos: se dibujan aunque queden detrás de las casas. En Sant Tomàs eran 129 dibujos más por cuadro en móvil. `caducas.mjs` dice qué parte de lo montado no conoce cada lista: del 6 al 9 % recién hecha, y del 20 al 78 % en las 107 anteriores al 26 de diciembre por la tarde.
+
+### En un solo archivo
+
+La compilación (`scripts/listas.mjs`) saca las listas del programa y las junta en un archivo aparte. El juego lo pide con el primer cuadro; hasta que llega, o si no llega, lo dibuja todo. Los `vista.js` siguen en cada calle y las fichas no cambian.
+
+| Con 136 calles | Dentro del programa | Aparte |
+|---|---|---|
+| Listas, comprimidas | 1.490 KB | 540 KB |
+| Página web, comprimida | 7,0 MB | 5,4 MB |
+| Leerlas en móvil, a freno 4 | unos 200 ms, al arrancar | 20 ms, ya en marcha |
+
+Dicen lo mismo casilla por casilla (`test/listas.test.mjs`). Donde se pisan dos calles manda la primera, igual que antes. `faltas.mjs` se para con un error si la lista no ha llegado.
+
+## Probado y descartado: agrupar los datos de los sombreadores
+
+Cámara, niebla y luces iban una sola vez por cuadro en un bloque común, y no se repetían las listas iguales. La imagen salía igual y bajaban las órdenes, pero no el gasto. Milisegundos de procesador por cuadro, sin freno, mediana de 12 parejas:
+
+| | Órdenes por cuadro | Juego | Proceso de la gráfica |
+|---|---|---|---|
+| Móvil, Sant Tomàs | 1508 → 1180 | −1,16 | +0,65 |
+| Móvil, Torre | 1618 → 1323 | −0,24 | +1,31 |
+| Móvil, Ferrandis | 1172 → 907 | +0,13 | +1,14 |
+| Ordenador, Sant Tomàs | 2643 → 2186 | +0,52 | +3,87 |
+| Ordenador, Torre | sin medir | −0,71 | +4,69 |
+| Ordenador, Ferrandis | sin medir | −0,69 | +4,67 |
+
+Hacía falta ahorrar 0,5 ms en móvil. Medido con `gasto.mjs` y el ordenador cargado (entre 56 y 78); en un iPhone no se ha probado.
+
 ## Estimado
 
 - El freno del procesador imita a un teléfono: no es un teléfono. El informe del iPhone es de una versión sin estos cambios y no separa procesador y gráfica.
@@ -71,4 +114,4 @@ Sin recorte (antes) y con él (después), en el mismo instante y en Alta: `creus
 
 ## Cómo se mide
 
-`scripts/acabado/movil.mjs [freno]`, `alterna.mjs`, `relevo.mjs`, `memoria.mjs movil`, `oculto.mjs` y `faltas.mjs`.
+`scripts/acabado/movil.mjs [freno]`, `alterna.mjs`, `relevo.mjs`, `gasto.mjs`, `memoria.mjs movil`, `oculto.mjs` y `faltas.mjs`.

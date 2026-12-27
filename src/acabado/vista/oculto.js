@@ -1,9 +1,14 @@
 import {calles} from '../calles/indice.js'
 import {abre} from './lista.js'
+import {abreJunta} from './junta.js'
+import {pieza} from '../pieza.js'
 import {vale,firma,estado} from './firma.js'
 
 // Deja de dibujar las piezas fijas que no se ven desde el trozo de calle donde
 // está la cámara. Lo dice una lista hecha antes con scripts/acabado/oculto.mjs.
+// En el juego las fichas llegan sin lista: la compilación las junta todas en un
+// archivo aparte (scripts/listas.mjs), que se pide con el primer cuadro. Hasta que
+// llega, o si no llega, se dibuja todo.
 // Lo que no sale en ella, o ha cambiado, se dibuja. Las tapadas pasan de la capa
 // 0 a esta: su sombra se sigue calculando.
 export const TAPADA=7
@@ -17,6 +22,8 @@ export function recorte(scene,altura,renderer){
    try{sombrear.call(mapa,luces,escena,camera)}finally{camera.layers.mask=capas}
  }
  const listas=calles.filter(c=>c.vista).map(c=>abre(c.vista)),fichas=new WeakMap(),tapadas=new Set()
+ let falta=!listas.length,pedida=false
+ const pide=()=>{pedida=true;pieza('listas').then(b=>{listas.push(abreJunta(b))}).catch(()=>{}).finally(()=>{falta=false})}
  let cual=null,espera=0,cola=[],trozo=0,reparte=new URLSearchParams(globalThis.location?.search).get('reparto')!=='no'
  function nombre(o){
    const e=estado(o),f=fichas.get(o)
@@ -47,7 +54,11 @@ export function recorte(scene,altura,renderer){
  }
  return {
    get tapadas(){return tapadas.size},
+   // Para quien mide o hace fotos: si aún se espera la lista, y si la hay.
+   get pendiente(){return falta},
+   get lista(){return listas.length>0},
    actualizar(camera,activo){
+     if(falta&&!pedida)pide()
      const {x,y,z}=camera.position
      let hay=null
      if(activo)for(const l of listas){

@@ -23,7 +23,21 @@ export function abecedario(small){
  const fichas=new Map(),alto=24
  const lienzo=document.createElement('canvas'),c=lienzo.getContext('2d',{willReadFrequently:true})
  const H=2048,px=new Uint8Array(ANCHO*H)
- let x=0,y=0,fila=0,sucio=null
+ // El mapa se reparte en estantes de lado a lado. En la ciudad hay más textos
+ // de los que caben: cada estante sabe cuántos locales lo usan, y el que se
+ // queda sin ninguno se vacía para los siguientes.
+ const estantes=[],sucios=new Set()
+ let y=0
+ function sitio(w,h){
+   const alto=Math.ceil(h/8)*8,cabe=e=>e.h>=h&&e.x+w<=ANCHO
+   let e=estantes.find(e=>cabe(e)&&e.h<=alto+8)
+   if(!e&&y+alto<=H){estantes.push(e={y,h:alto,x:0,usos:0,claves:[]});y+=alto}
+   if(!e){
+     e=estantes.filter(e=>!e.usos&&e.h>=h).sort((a,b)=>a.h-b.h)[0]
+     if(e){for(const k of e.claves)fichas.delete(k);e.claves=[];e.x=0;px.fill(0,e.y*ANCHO,(e.y+e.h)*ANCHO)}
+   }
+   return e??estantes.find(cabe)
+ }
  const textura=new T.DataTexture(px,ANCHO,H,T.RedFormat)
  Object.assign(textura,{minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,anisotropy:8,unpackAlignment:1})
  // Devuelve su sitio en el mapa y sus medidas en unidades de cuerpo de letra.
@@ -35,10 +49,10 @@ export function abecedario(small){
    c.font=font
    const m=c.measureText(s),sube=Math.ceil(m.actualBoundingBoxAscent),baja=Math.ceil(m.actualBoundingBoxDescent),iz=Math.ceil(m.actualBoundingBoxLeft)
    const w=Math.min(ANCHO-2,Math.ceil(m.actualBoundingBoxRight)+iz+2*RADIO+2),h=sube+baja+2*RADIO+2
-   if(x+w>ANCHO){x=0;y+=fila;fila=0}
-   // El mapa tiene sitio de sobra para la calle; si se llenara, el texto se
-   // queda sin dibujar en vez de pisar a otro.
-   if(y+h>H)return {x:0,y:0,w:0,h:0,z,ancho:1,alto:1,margen:0,centro:0}
+   // Si no quedara sitio, el texto no se dibuja en vez de pisar a otro.
+   const estante=sitio(w,h)
+   if(!estante)return {x:0,y:0,w:0,h:0,z,ancho:1,alto:1,margen:0,centro:0}
+   const x=estante.x,y=estante.y
    lienzo.width=w;lienzo.height=h
    c.font=font;c.fillStyle='#fff';c.fillText(s,RADIO+1+iz,RADIO+1+sube)
    const im=c.getImageData(0,0,w,h).data,n=w*h,fuera=new Float64Array(n),dentro=new Float64Array(n)
@@ -54,21 +68,33 @@ export function abecedario(small){
      const d=Math.sqrt(fuera[j*w+i])-Math.sqrt(dentro[j*w+i])
      px[(y+j)*ANCHO+x+i]=Math.max(0,Math.min(255,Math.round(127.5-d/RADIO*127.5)))
    }
-   f={x,y,w,h,z,ancho:(w-2*RADIO-2)/z,alto:(h-2*RADIO-2)/z,margen:(RADIO+1)/z,
+   f={x,y,w,h,z,estante,ancho:(w-2*RADIO-2)/z,alto:(h-2*RADIO-2)/z,margen:(RADIO+1)/z,
      // Centro de la caja respecto a la línea media con la que escribe el lienzo.
      centro:0}
    c.font=font;c.textBaseline='middle'
    const q=c.measureText(s);f.centro=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2/z;c.textBaseline='alphabetic'
-   fichas.set(clave,f);x+=w;fila=Math.max(fila,h)
-   sucio=sucio?[Math.min(sucio[0],f.y),Math.max(sucio[1],f.y+h)]:[f.y,f.y+h]
+   fichas.set(clave,f);estante.x+=w;estante.claves.push(clave);sucios.add(estante)
    return f
  }
  // Sube solo las filas nuevas: el mapa entero son cuatro megas por rótulo.
  function subir(){
-   if(!sucio)return
-   const [a,b]=sucio;sucio=null
-   recortar(textura,0,a,ANCHO,b-a,px.subarray(a*ANCHO,b*ANCHO))
+   if(!sucios.size)return
+   // Los estantes seguidos se suben juntos.
+   const l=[...sucios].sort((a,b)=>a.y-b.y);sucios.clear()
+   for(let i=0;i<l.length;){
+     const a=l[i].y;let b=a
+     while(l[i]?.y===b)b+=l[i++].h
+     recortar(textura,0,a,ANCHO,b-a,px.subarray(a*ANCHO,b*ANCHO))
+   }
  }
- return {pide,subir,textura,get alto(){return y+fila},get cuantos(){return fichas.size},
-   uv:f=>[f.x/ANCHO,f.y/H,(f.x+f.w)/ANCHO,(f.y+f.h)/H]}
+ // Lo que ve un local: pide como siempre y queda apuntado qué estantes usa.
+ // Al irse el local, `suelta` los libera.
+ function cuaderno(){
+   const usa=new Set()
+   return {uv,
+     pide(...q){const f=pide(...q),e=f.estante;if(e&&!usa.has(e)){usa.add(e);e.usos++}return f},
+     suelta(){for(const e of usa)e.usos--;usa.clear()}}
+ }
+ const uv=f=>[f.x/ANCHO,f.y/H,(f.x+f.w)/ANCHO,(f.y+f.h)/H]
+ return {pide,cuaderno,subir,textura,get alto(){return y},get cuantos(){return fichas.size},uv}
 }

@@ -5,6 +5,7 @@ import {axes} from '../../parcelasA/relieve.js'
 import {profileTrim} from '../../profileTrim.js'
 import {platePosition,plateMount} from '../../fronts.js'
 import {levantar,levantando,horario,abierto,azarDe} from './bajo.js'
+import {banderaDe} from './bandera.js'
 import {oficios} from './oficios.js'
 import {abecedario} from './letras.js'
 import {calles} from '../calles/indice.js'
@@ -67,7 +68,7 @@ export function localesDe(bloque){
    if(!enMarco(store.id,o))continue
    const vuelos=[]
    profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,alto,false)
-   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal,placa:placaDe(bloque,front,a.length,x,bottom),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
+   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal,placa:placaDe(bloque,front,a.length,x,bottom),volada:banderaDe(store,W),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
  }
  return out
 }
@@ -115,7 +116,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const c=camera.position
    for(const l of locales){
      const d=Math.hypot(l.O.x-c.x,l.O.z-c.z)
-     if(!l.pedido&&d<(l.portal?DE_PORTAL.entra:ENTRA)&&!(l.espera>cuadro)){l.pedido=true;cola.push(l.k)}
+     if(!l.pedido&&d<(l.portal?DE_PORTAL.entra:ENTRA)&&!(l.espera>cuadro&&d>l.desde-25)){l.pedido=true;cola.push(l.k)}
      else if(l.pedido&&d>(l.portal?DE_PORTAL.sale:SALE))despedir(l)
    }
  }
@@ -126,12 +127,36 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    if(l.ranura){for(const n in l.ranura.ids)mallas[n].setVisibleAt(l.ranura.ids[n],false);l.ranura.l=null;l.ranura=null;l.ids[1]={}}
    for(const [n,id] of Object.entries(l.ids[0]))mallas[n].quitar(id)
    if(l.cierre!==undefined){mallas.obra.quitar(l.cierre);l.cierre=undefined}
+   l.letra?.suelta()
    l.ids[0]={};l.pedido=false;cola=cola.filter(k=>k!==l.k)
  }
  function meter(nombre,g,l){
    const f=mallas[nombre],id=f.poner(g,l.matriz)
    if(id>=0)f.setColorAt(id,l.ficha)
    return id
+ }
+ // Pone la versión ligera entera o no pone nada.
+ function entra(l,r){
+   const puestas=[]
+   for(const [n,g] of [...Object.entries(r.geometrias),...r.cierre?[['cierre',r.cierre]]:[]]){
+     const malla=n==='cierre'?'obra':n,id=meter(malla,g,l)
+     if(id<0){for(const [m,i] of puestas)mallas[m].quitar(i);l.ids[0]={};l.cierre=undefined;return false}
+     puestas.push([malla,id])
+     if(n==='cierre')l.cierre=id;else l.ids[0][n]=id
+   }
+   return true
+ }
+ // Se vuelve a probar en unos segundos, o antes si uno se acerca 25 m.
+ function aplazar(l){
+   despedir(l);l.espera=cuadro+600;l.desde=Math.hypot(l.O.x-camera.position.x,l.O.z-camera.position.z)
+ }
+ // Con 8 m de margen, para que dos locales no se turnen sin parar. El que está
+ // tan lejos que aún no se ve no le quita el sitio a nadie.
+ function lejano(l){
+   const c=camera.position;let peor=null,d=l.O.distanceTo(c)+8
+   if(d-8>(l.portal?DE_PORTAL.lejos:LEJOS))return null
+   for(const v of locales)if(v!==l&&v.ids[0].obra!==undefined){const x=v.O.distanceTo(c);if(x>d){d=x;peor=v}}
+   return peor
  }
  // El que está a medio levantar sigue en la cola hasta que se pone.
  let medio=null
@@ -142,15 +167,15 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const c=camera.position,t=performance.now()
    cola.sort((a,b)=>locales[a].O.distanceToSquared(c)-locales[b].O.distanceToSquared(c))
    do{
-     medio??={l:locales[cola[0]],pasos:levantando(locales[cola[0]],letra,false,{lejos:!small})}
+     medio??={l:locales[cola[0]],pasos:levantando(locales[cola[0]],locales[cola[0]].letra??=letra.cuaderno(),false,{lejos:!small})}
      const {l,pasos}=medio,paso=pasos.next()
      if(!paso.done)continue
      medio=null;cola=cola.filter(k=>k!==l.k)
-     const r=paso.value;let lleno=false
-     for(const [n,g] of Object.entries(r.geometrias)){const id=meter(n,g,l);if(id<0){lleno=true;break}l.ids[0][n]=id}
-     if(r.cierre&&!lleno){const id=meter('obra',r.cierre,l);if(id<0)lleno=true;else l.cierre=id}
-     // Si no cabe, se queda como antes y se vuelve a probar más adelante.
-     if(lleno){despedir(l);l.espera=cuadro+240;continue}
+     const r=paso.value;let cabe=entra(l,r)
+     // Si no cabe, deja su sitio el más lejano: lo que se tiene delante va primero.
+     for(let v;!cabe&&(v=lejano(l));cabe=entra(l,r))aplazar(v)
+     // Si todos están más cerca, se queda como antes y se vuelve a probar más adelante.
+     if(!cabe){aplazar(l);continue}
      l.cierra=r.cierra;l.enciende=r.enciende;l.estado=null
      if(l.nivel>=0){const n=l.nivel;l.nivel=-2;mostrar(l,n)}
    }while(cola.length&&performance.now()-t<limite)
@@ -183,7 +208,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
        if(d<cerca&&l.pedido&&!l.ranura&&!(l.talla&&!ranura(l))){cerca=d;mejor=l}
      }
      if(!mejor)return false
-     obra={l:mejor,r:levantar(mejor,letra,true,{aparte:true})}
+     obra={l:mejor,r:levantar(mejor,mejor.letra??=letra.cuaderno(),true,{aparte:true})}
      if(!seguido)return true
    }
    const {l,r}=obra
@@ -217,7 +242,9 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  // las macetas de la acera y lo que cuelga por encima se quedan.
  function dentro(l,x,suelta){
    p.copy(x).sub(l.O)
-   const u=p.dot(l.U),v=p.dot(l.V),y=p.y
+   const u=p.dot(l.U),v=p.dot(l.V),y=p.y,b=l.volada
+   // El rótulo en bandera de antes puede quedar más alto que el local.
+   if(b&&!suelta&&Math.abs(u-b.u)<.06&&Math.abs(y-b.y)<b.alto/2+.03&&v>.08&&v<b.v1+.03)return true
    if(Math.abs(u)>l.W/2+(suelta?-.01:.03)||y<-.35||y>l.H+(suelta?.02:.035)||v<PLANO_VIEJO*(suelta?-1:1))return false
    if(l.placa&&!suelta&&v>.06&&Math.abs(u-l.placa[0])<.7&&y>l.placa[1]-.47&&y<l.placa[1]+.03)return false
    return v<.47||y>1.9&&v<1.75

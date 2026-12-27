@@ -22,5 +22,9 @@ const vistas=[
 {"id": "b-camino", "cell": "La Bartola", "title": "Camino de La Bartola", "solo": false},
 {"id": "o-alfons", "cell": "Montemolino", "title": "Alfons XIII", "solo": false},
 {"id": "o-avinguda", "cell": "Montemolino", "title": "Avinguda de Montemolino", "solo": false},
-{"id": "t-vilaroig", "cell": "Termalisme", "title": "Camí de Vila-roig", "solo": false}
+{"id": "t-vilaroig", "cell": "Termalisme", "title": "Camí de Vila-roig", "solo": false},
+{"id": "k-7560", "cell": "Casas de campo", "title": "Casa en la ladera de Montemolino", "solo": false},
+{"id": "k-3711", "cell": "Casas de campo", "title": "Casa con recercos azules", "solo": false},
+{"id": "k-3762", "cell": "Casas de campo", "title": "Caseta junto a La Parreta", "solo": false},
+{"id": "k-3537", "cell": "Casas de campo", "title": "Casa del monte", "solo": false}
 ]

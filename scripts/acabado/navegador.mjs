@@ -8,6 +8,7 @@ import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
+import {sinListas} from '../listas.mjs'
 
 process.chdir(fileURLToPath(new URL('../..',import.meta.url)))
 export const salida=process.env.BRISA_CAPTURAS||join(tmpdir(),'brisa-acabado')
@@ -16,13 +17,16 @@ export const exe=process.env.BRISA_CHROME||(existsSync(raiz)?readdirSync(raiz):[
  .map(n=>join(raiz,n,'chrome-headless-shell-mac-arm64/chrome-headless-shell')).find(existsSync)
 const base={bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline',logLevel:'error'}
 const guion=async o=>(await build({...base,...o})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
+// Como en la compilación, sin las listas de lo visible, que van aparte. Una
+// versión de antes del cambio las lleva dentro.
+const aparte=dir=>existsSync(join(dir,'scripts/listas.mjs'))?[sinListas]:[]
 // `cambios` retoca archivos solo en la página de medida: [[/ruta$/,texto=>texto]].
 const retoque=cambios=>({name:'retoque',setup(b){for(const [filter,f] of cambios)b.onLoad({filter},async a=>({loader:'js',contents:f(await readFile(a.path,'utf8'))}))}})
 const gancho={name:'camara',setup(b){b.onLoad({filter:/piloto\/salida\.js$/},async a=>({loader:'js',contents:(await readFile(a.path,'utf8'))
  .replace('luz(rhythm,s){','luz(rhythm,s){window.__ctx=ctx;if(window.__vista){const v=__vista,c=ctx.camera;c.position.set(v[0],v[1],v[2]);c.lookAt(v[3],v[4],v[5]);if(v[7]){c.fov=v[7];c.updateProjectionMatrix()}c.updateMatrixWorld()}')}))}}
 // La página de otra versión del juego, en su carpeta, sin ganchos: solo deja `ensayo` a mano.
 export async function pagina(dir,nombre,legible=false){
- const html=await readFile(join(dir,'Brisa.html'),'utf8'),en=o=>guion({absWorkingDir:dir,...o}),actual=await en({entryPoints:['src/main.js']})
+ const html=await readFile(join(dir,'Brisa.html'),'utf8'),en=o=>guion({absWorkingDir:dir,plugins:aparte(dir),...o}),actual=await en({entryPoints:['src/main.js']})
  if(!html.includes(actual))throw Error('Pasa antes npm run build en '+dir)
  const nuevo=await en({minify:!legible,stdin:{contents:await readFile(join(dir,'src/main.js'),'utf8')+"\nObject.defineProperty(window,'ensayo',{get:()=>({s,view,ready})})\n",resolveDir:join(dir,'src'),loader:'js'}})
  await mkdir(salida,{recursive:true})
@@ -30,10 +34,10 @@ export async function pagina(dir,nombre,legible=false){
  await writeFile(file,html.replace(actual,()=>nuevo));return file
 }
 export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra='',legible=false,cambios=[],mas='',antes=null}={}){
- const html=await readFile('Brisa.html','utf8'),actual=await guion({entryPoints:['src/main.js']})
+ const html=await readFile('Brisa.html','utf8'),actual=await guion({plugins:[sinListas],entryPoints:['src/main.js']})
  if(!html.includes(actual))throw Error('Pasa antes npm run build: Brisa.html no corresponde al código')
  const fuente=await readFile('src/main.js','utf8')+"\nObject.defineProperty(window,'ensayo',{get:()=>({s,view,ready})})\n"+extra
- const nuevo=await guion({minify:!legible,plugins:[gancho,retoque(cambios)],stdin:{contents:fuente,resolveDir:'src',loader:'js'}})
+ const nuevo=await guion({minify:!legible,plugins:[sinListas,gancho,retoque(cambios)],stdin:{contents:fuente,resolveDir:'src',loader:'js'}})
  await mkdir(salida,{recursive:true})
  const file=join(salida,'pagina-'+process.pid+'.html')
  await writeFile(file,html.replace(actual,()=>nuevo))

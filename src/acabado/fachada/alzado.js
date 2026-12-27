@@ -42,7 +42,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0,calles}={}){
  // Un hueco de bajo que cae sobre un local sobra: ahí manda el dibujo del local.
  const suelo=(spec.ground||[]).filter(([t,w])=>!shop?.stores?.some(s=>t*length+w/2>s.left+.1&&t*length-w/2<s.right-.1))
  const tienda=!spec.ground&&!!shop
- const cuesta=pies[ladoDe(block,i)],bajo=tienda?level:block.overhang?0:cuesta?-cuesta/10:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
+ const cuesta=pies[ladoDe(block,i)];let bajo=tienda?level:block.overhang?0:cuesta?-cuesta/10:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
  // En cuesta el muro sigue hasta el cimiento, como en el dibujo de siempre.
  const pie=tienda||block.overhang?bajo:Math.min(bajo,(block.foot??block.base-3)-a.bottom)
  // En el campo, un muro que baja por la ladera va sin faja ni salpicadura: lo cubrirían entero.
@@ -53,6 +53,9 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0,calles}={}){
    if(o.w<.12||o.h<.12||o.name==='luneta')continue
    huecos.push({...o,n,l:Math.max(-mitad+.02,o.x-o.w/2),r:Math.min(mitad-.02,o.x+o.w/2),b:o.y,t:o.y+o.h,puerta:o.sill<.32})
  }
+ // En la ladera cada hueco del bajo sigue su terreno: el muro empieza por debajo del
+ // más hondo, para que el relleno del cimiento no lo tape.
+ if(!tienda&&!block.overhang)bajo=Math.max(pie,Math.min(bajo,...huecos.filter(h=>!h.n).map(h=>h.b-.1)))
  for(const g of spec.loggias||[])for(let n=g.from??1;n<=(g.to??levels-1);n++){
    if(tienda&&!n)continue
    const y=n*level,x=at(g.t),fin=n===levels-1?height:y+level,l=Math.max(-mitad+.03,x-g.w/2),r=Math.min(mitad-.03,x+g.w/2)
@@ -180,7 +183,11 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  yield
  if(zocalo)basamento(k,{spec,piedra:vida.piedra,zocalo,mitad,huecos,r,cal,bajo:pie,esq,teñido})
  // Sin zócalo medido, casi todas llevan una faja de mortero en el arranque.
- else if(bajo<.3&&!m.limpio&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo:pie,c:mezcla(tono,.7),h:.2+r()*.22})
+ // Si el terreno baja a lo largo de la casa no hay faja: saldría alta y partida.
+ else if(bajo<.3&&!m.limpio&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72){
+   const c=mezcla(tono,.7),h=.2+r()*.22
+   if(!huecos.some(g=>!g.n&&g.b<(g.puerta?-.3:h)))rodapie(k,{mitad,huecos,logias,bajo:pie,c,h})
+ }
  // Aplacados y franjas del registro, partidos donde hay hueco.
  for(const [t,w,y,h,claro,name] of spec.patches||[]){
    const c=spec.reales?.[claro]??(name==='mamposteria'?teñido(name,claro):claro)
@@ -319,7 +326,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
  if(!n&&puerta)k.caja(PIEDRA,{u:x,y:b-.13,w:w+.2,h:.13,v0:v,v1:.1,b:.014,o:{c:'#b9b2a4'}})
  else if(!puerta||!balcon)k.caja(PIEDRA,{u:x,y:b-.055,w:w+.17,h:.055,v0:v,v1:.1,b:.01,o:{c:borde||cal}})
  // La habitación: paredes en penumbra detrás del cristal.
- const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||vida.chalet&&(name==='lamas'||name==='arco'&&w>1.7)||tipos[name]?.baja>=.99
+ const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||name==='lamas'||vida.chalet&&name==='arco'&&w>1.7||tipos[name]?.baja>=.99
  if(!ciego&&k.fino){
    const f=Math.max(v-(n?1.3:1.1),spec.screen?.06-spec.screen[1]:-9),o={c:encendida?'#8a7a66':'#4b4843',de:encendida?'encendido':'yeso',a:.2},q=ps=>k.cara(VARIO,ps,o)
    // Junto a una esquina el fondo se recoge: si no, asoma por la fachada de al lado.
@@ -338,7 +345,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'},sin:s<0?'ati':'atd'})
  }else if(name==='seccional'||name==='liston')hojaLisa(k,q)
  else if(name==='barras')reja(k,h)
- else if(name==='mallorquina'||vida.chalet&&name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet?.74:1.25,fondo:vida.chalet})
+ else if(name==='mallorquina'||name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet||name==='lamas'?.74:1.25,fondo:vida.chalet||name==='lamas'})
  else if(metal&&puerta)cancela(k,h,v,r)
  else{
    ventana(k,q)
@@ -346,7 +353,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    if(tipos[name]?.estera)alicantina(k,h,balcon,r)
  }
  // En las urbanizaciones casi toda reja medida está delante de una persiana echada.
- if(vida.chalet&&metal&&!puerta&&['persiana','mallorquina','lamas'].includes(name))reja(k,h,metal[0]==='#'?metal:undefined,metal==='tijera'?'tijera':'reja',0,true)
+ if((vida.chalet||name==='lamas')&&metal&&!puerta&&['persiana','mallorquina','lamas'].includes(name))reja(k,h,metal[0]==='#'?metal:undefined,metal==='tijera'?'tijera':'reja',0,true)
 }
 
 function bajante(k,u,height,bajo){

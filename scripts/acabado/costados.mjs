@@ -1,8 +1,8 @@
 // Paredes sin acabado que se ven desde las calles terminadas, de más a menos vistas.
 //   node scripts/acabado/costados.mjs [calle…]     (sin nombres, todas)
 // Con GUARDA=2.2 escribe además las que pesan eso o más en caras-torres.js de
-// cada calle, con la altura desde la que asoman. Mismo formato que caras.js.
-import {readFileSync,writeFileSync} from 'node:fs'
+// cada calle, detrás de las que ya tuviera, con la altura desde la que asoman. Mismo formato que caras.js.
+import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {simulation} from '../../src/sim.js'
 import {survey} from '../../src/survey.js'
 import {recipe} from '../../src/blocks.js'
@@ -10,9 +10,13 @@ import {inspection} from '../parcelas-a/fincas.mjs'
 import {axes} from '../../src/parcelasA/relieve.js'
 import {calles} from '../../src/acabado/calles/indice.js'
 import {claveDe} from '../../src/acabado/fachada/tramo.js'
+import * as deSiempre from '../../src/acabado/calles/terra/aparte.js'
+import {colores} from '../../src/acabado/calles/ferrandis-corte/colores.js'
+import {quiosco} from '../../src/acabado/calles/torre-placa/quiosco.js'
 
 const LEJOS=85,pide=process.argv.slice(2),data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
-const hechas=new Set(calles.flatMap(c=>Object.keys(c.fachadas?.caras??{}))),total={}
+// Las que se quedan con el dibujo de siempre y las modeladas a mano no faltan.
+const hechas=new Set([...calles.flatMap(c=>Object.keys(c.fachadas?.caras??{})),...Object.values(deSiempre).flat(),...colores,...quiosco]),total={}
 for(const calle of calles){
  if(pide.length&&!pide.includes(calle.id)||!calle.fachadas)continue
  const {x0,x1,z0,z1}=calle.marco,{nombre}=calle.fachadas.mirar,ojos=[]
@@ -50,7 +54,10 @@ const l=Object.entries(total).sort((a,b)=>b[1].peso-a[1].peso)
 console.log(l.length+' paredes');const por={};for(const [,t] of l)por[t.calle]=(por[t.calle]??0)+1;console.log(por)
 for(const [k,t] of l.slice(0,+(process.env.CUANTAS??60)))console.log(t.peso.toFixed(1),t.calle,t.donde,'largo',t.L,'alto',t.h,t.medida?'medida':'',k)
 if(process.env.GUARDA)for(const id of new Set(l.map(([,t])=>t.calle))){
- const suyas=l.filter(([,t])=>t.calle===id&&t.peso>=+process.env.GUARDA).map(([k,t])=>JSON.stringify(k)+':'+Math.max(0,Math.floor(t.asoma*10-3)))
- writeFileSync(`src/acabado/calles/${id}/caras-torres.js`,'// Torres y traseras que asoman por encima de lo de delante. Sale de costados.mjs.\nexport const torres={'+suyas.join(',\n')+'}\n')
+ const suyas=l.filter(([,t])=>t.calle===id&&t.peso>=+process.env.GUARDA).map(([k,t])=>[k,Math.max(0,Math.floor(t.asoma*10-3))]),lista=`src/acabado/calles/${id}/caras-torres.js`
+ if(!suyas.length)continue
+ // Se añaden a las que ya tuviera la calle.
+ if(existsSync(lista))suyas.unshift(...Object.entries((await import('../../'+lista)).torres))
+ writeFileSync(lista,'// Torres y traseras que asoman por encima de lo de delante. Sale de costados.mjs.\nexport const torres={'+suyas.map(([k,v])=>JSON.stringify(k)+':'+v).join(',\n')+'}\n')
  console.log(id,suyas.length)
 }

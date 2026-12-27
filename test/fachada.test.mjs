@@ -7,7 +7,7 @@ import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,claveDe,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
+import {fachadasDe,claveDe,cantosDe,deEspaldas,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
 import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -30,8 +30,9 @@ test('La lista de caras está al día y cubre toda la calle, en las dos aceras',
    for(const lado of [-1,1])assert.ok(trozo.some(f=>{const [x,q]=f.block.p[f.i];return (x+991+q*.08)*lado>0}),'Z '+z)
  }
  assert.ok(todas.filter(f=>f.block.p[f.i][1]<-390&&!f.spec.estimado).length>60)
- // Lo que se tiene a la vez cabe en unos 15 MB, haya las calles que haya.
- assert.ok(RESERVA.ordenador.tope<=15e6&&RESERVA.movil.tope<6e6)
+ // Lo que se tiene a la vez tiene tope, haya las calles que haya. En el ordenador
+ // un sitio corriente gasta unos 10 MB; solo Ferrandis sur y Heliòpolis pasan de 15.
+ assert.ok(RESERVA.ordenador.tope<=205e5&&RESERVA.movil.tope<6e6)
  // Con una hoja por material ya cabe la casa más cargada, y queda para abrir más.
  for(const r of Object.values(RESERVA)){
    const una=Object.entries(r).reduce((t,[k,v])=>t+(k==='huellas'?pesoLamina(v,r===RESERVA.movil):Array.isArray(v)?v[0]*anchoDe(k)+v[1]*2:0),0)
@@ -80,4 +81,38 @@ test('La geometría es válida, cabe en su parcela y no se pasa de triángulos',
    }
  }
  assert.ok(total/casas.length<1000&&ligera<total*.42,`triángulos ${total} y ${ligera} en ${casas.length}`)
+})
+test('el marco antiguo de una ventana de esquina se esconde, y nada más',()=>{
+ const h=(x,w)=>({x,w,b:1,t:2.4})
+ assert.deepEqual(cantosDe({mitad:3,huecos:[h(0,1)]}),[])
+ const [[lado,asoma,b,t],...mas]=cantosDe({mitad:3,huecos:[h(2.4,1.16)]})
+ assert.equal(mas.length,0)
+ assert.equal(lado,1)
+ // La placa medía 0,27 m más que el hueco: 13,5 cm por cada lado.
+ assert.ok(Math.abs(asoma-.115)<1e-9)
+ assert.ok(b<1&&t>2.4)
+})
+test('las lamas medidas salen cerradas, sin cristal ni habitación detrás',()=>{
+ const f=casas.find(f=>f.spec.upper?.length&&!f.spec.estimado),con=name=>{
+   const spec={...f.spec,upper:f.spec.upper.map(q=>q.with(2,name))}
+   return alzado(f.block,f.i,spec,{hoja},true,medidas(f.block,f.i,spec,f)).geometrias
+ }
+ const lamas=con('lamas'),vidrio=con('vidrio'),n=g=>g?.attributes.position.count??0
+ assert.ok(n(vidrio.vidrio)>n(lamas.vidrio),Object.keys(vidrio).join())
+})
+test('en una ladera el muro no tapa las ventanas que bajan con el terreno',()=>{
+ const block={p:[[0,0],[12,0],[12,6],[0,6]],base:0,foot:-5,h:3.5,levels:1}
+ const spec={tone:'#f6f5f1',cimiento:true,ground:[[.25,.8,'media',1.3,2,'#f8f6ee'],[.75,.8,'media',1.3,2,'#f8f6ee']],floors:[-1.2,-2.6]}
+ const {huecos,bajo,pie}=medidas(block,0,spec)
+ assert.equal(pie,-5)
+ for(const h of huecos)assert.ok(h.b>bajo,'hueco a '+h.b+' y muro desde '+bajo)
+ // En llano todo sigue igual.
+ assert.equal(medidas({...block,foot:-3},0,{...spec,floors:undefined}).bajo,-.75)
+})
+test('de espaldas se suelta lejos, se pide antes de verse y en medio no cambia',()=>{
+ assert.equal(deEspaldas(5,true),false)
+ assert.equal(deEspaldas(-10,true),false)
+ assert.equal(deEspaldas(-17,true),true)
+ assert.equal(deEspaldas(-17,false),false)
+ assert.equal(deEspaldas(-21,false),true)
 })

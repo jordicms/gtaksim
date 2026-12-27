@@ -110,6 +110,12 @@ import perezBayerNord from './perez-bayer-nord/calle.js'
 import perezBayerSud from './perez-bayer-sud/calle.js'
 import ferrocarrilZ295 from './ferrocarril-z295/calle.js'
 import ferrocarrilZ490 from './ferrocarril-z490/calle.js'
+import ferrocarrilZ650 from './ferrocarril-z650/calle.js'
+import ferrocarrilZ960 from './ferrocarril-z960/calle.js'
+import ferrocarrilZ1200 from './ferrocarril-z1200/calle.js'
+import gimenoNaus from './gimeno-naus/calle.js'
+import institut from './institut/calle.js'
+import kristal from './kristal/calle.js'
 import jaume01 from './jaume-01/calle.js'
 import jaume02 from './jaume-02/calle.js'
 import jaume03 from './jaume-03/calle.js'
@@ -315,6 +321,8 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  estacio,perezBayerNord,perezBayerSud,ferrocarrilZ295,ferrocarrilZ490,
  jaume01,jaume02,jaume03,jaume04,jaume05,jaume06,jaume07,jaume08,jaume09,jaume10,jaume11,jaume12,jaume13,jaume14,jaume15,
  violantOest,violantMig,violantEst,salvadorOest,salvadorEst,bonicheOest,bonicheEst,querolNord,querolSud,farjaOest,farjaEst,joanotOest,joanotEst,
+ // El resto de Ferrocarril y los edificios sueltos de ese lado.
+ ferrocarrilZ650,ferrocarrilZ960,ferrocarrilZ1200,gimenoNaus,institut,kristal,
  // Edificios públicos, ocio y alojamiento.
  escola,poligon,pavello,lidl,argentina,fabrica,cementeri,
  aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,

@@ -5,6 +5,8 @@ import {recortar} from '../piloto/recorte.js'
 // o columnas de la lámina de huellas. Los huecos vecinos se vuelven a juntar.
 export class Tramos{
  constructor(n){this.total=n;this.libres=[[0,n]]}
+ // Otro igual, para probar si algo cabe sin tocar este.
+ copia(){const t=new Tramos(this.total);t.libres=this.libres.map(h=>[...h]);return t}
  pedir(n){
    let mejor=-1
    for(let i=0;i<this.libres.length;i++){const l=this.libres[i][1];if(l>=n&&(mejor<0||l<this.libres[mejor][1]))mejor=i}
@@ -31,8 +33,9 @@ export class MallaViva extends T.BatchedMesh{
  // todas las hojas. Con ellos no hace falta guardar los de cada pieza.
  constructor(piezas,vertices,indices,material,comun){
    super(piezas,vertices,comun?vertices*1.5:indices,material)
-   this.comun=comun;this.sitioV=new Tramos(vertices);this.sitioI=comun?null:new Tramos(indices);this.fichas=new Map()
+   this.comun=comun;this.sitioV=new Tramos(vertices);this.sitioI=comun?null:new Tramos(indices);this.fichas=new Map();this.aLaVista=0
  }
+ setVisibleAt(id,si){if(this.getVisibleAt(id)!==si)this.aLaVista+=si?1:-1;return super.setVisibleAt(id,si)}
  _initializeGeometry(g){
    const nueva=!this._geometryInitialized
    super._initializeGeometry(g)
@@ -66,14 +69,27 @@ export class MallaViva extends T.BatchedMesh{
    if(i<0){this.sitioV.soltar(v,nv);return -1}
    this._nextVertexStart=v;this._nextIndexStart=i
    const forma=this.addGeometry(g,nv,ni),id=this.addInstance(forma)
+   this.aLaVista++
    this.setMatrixAt(id,matriz);this.setVisibleAt(id,false)
    this.fichas.set(id,[forma,v,nv,i,ni])
    return id
  }
  quitar(id){
    const [forma,v,nv,i,ni]=this.fichas.get(id)
+   if(this.getVisibleAt(id))this.aLaVista--
    this.fichas.delete(id);this.deleteGeometry(forma)
    this.sitioV.soltar(v,nv);this.sitioI?.soltar(i,ni)
+ }
+ // La misma pieza que trajo `poner`, leída de esta hoja, para pasarla a otra.
+ sacar(id){
+   const [,v,nv,i,ni]=this.fichas.get(id),g=new T.BufferGeometry(),ya=new Map()
+   for(const [k,a] of Object.entries(this.geometry.attributes)){
+     if(!ya.has(a))ya.set(a,new T.BufferAttribute(a.array.subarray(v*a.itemSize,(v+nv)*a.itemSize),a.itemSize,a.normalized))
+     g.setAttribute(k,ya.get(a))
+   }
+   const ind=this.geometry.index.array
+   g.setIndex(new T.BufferAttribute(this.comun?ind.subarray(0,ni):ind.slice(i,i+ni).map(x=>x-v),1))
+   return g
  }
  // Los índices comunes son de todas: al cerrar una hoja no se tiran.
  cerrar(){if(this.comun)this.geometry.index=null;this.removeFromParent();this.dispose()}
@@ -112,6 +128,8 @@ export function trocear(g,tope=Infinity){
  }
  return out
 }
+// Quien guarda la pieza se entera si cambia de hoja: es la misma pareja.
+const apunta=(m,id)=>{const par=[m,id];m.fichas.get(id)[5]=par;return par}
 export class Hojas{
  // `ancho`: bytes por vértice; `comun`: si los índices son los de todos.
  constructor(piezas,[vertices,indices],cuenta,nueva,ancho=20,comun=false){
@@ -129,10 +147,39 @@ export class Hojas{
  cabe(){return this.cuenta.usado+this.peso<=this.cuenta.tope}
  // Devuelve [hoja, pieza], o null si no hay sitio ni se puede abrir otra.
  poner(g,matriz){
-   for(const m of this.hojas){const id=m.poner(g,matriz);if(id>=0){m.vacia=0;return [m,id]}}
+   for(const m of this.hojas){const id=m.poner(g,matriz);if(id>=0){m.vacia=0;return apunta(m,id)}}
    if(!this.cabe()||g.attributes.position.count>this.vertices||g.index.count>this.indices)return null
    const m=this.abrir(),id=m.poner(g,matriz)
-   return id<0?null:[m,id]
+   return id<0?null:apunta(m,id)
+ }
+ // Cada hoja se dibuja aparte, y al andar quedan varias a medias. Si todo cabe en
+ // una menos, la más vacía pasa sus piezas a las demás y se cierra. Tiene que
+ // sobrar algo de sitio, para no volver a abrirla enseguida.
+ juntar(){
+   if(this.hojas.length<2)return false
+   const de=this.hojas.slice(1).reduce((a,b)=>b.sitioV.ocupado<a.sitioV.ocupado?b:a),otras=this.hojas.filter(m=>m!==de)
+   if(de.sitioV.ocupado>otras.reduce((t,m)=>t+m.sitioV.total-m.sitioV.ocupado,0)-this.vertices*.12)return false
+   const prueba=otras.map(m=>({m,v:m.sitioV.copia(),i:m.sitioI?.copia(),n:m.maxInstanceCount-m.fichas.size})),van=[]
+   for(const [id,f] of [...de.fichas].sort((a,b)=>b[1][2]-a[1][2])){
+     const [,,nv,,ni]=f,q=prueba.find(q=>{
+       if(!q.n)return false
+       const v=q.v.pedir(nv);if(v<0)return false
+       if(q.i&&q.i.pedir(ni)<0){q.v.soltar(v,nv);return false}
+       q.n--;return true
+     })
+     if(!q)return false
+     van.push([id,q.m,f[5]])
+   }
+   const matriz=new T.Matrix4()
+   for(const [id,m,par] of van){
+     de.getMatrixAt(id,matriz)
+     const n=m.poner(de.sacar(id),matriz)
+     m.setVisibleAt(n,de.getVisibleAt(id));m.vacia=0
+     par[0]=m;par[1]=n;m.fichas.get(n)[5]=par
+     m.visible||=de.visible
+   }
+   this.hojas.splice(this.hojas.indexOf(de),1);this.cuenta.usado-=this.peso;de.cerrar()
+   return true
  }
  // Se cierran las que llevan un rato vacías; con `ya`, todas las vacías.
  repasar(cuadro,ya=false){

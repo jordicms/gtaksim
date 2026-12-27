@@ -7,7 +7,7 @@ import {abre,escribe} from '../src/acabado/vista/lista.js'
 import {recorte,TAPADA} from '../src/acabado/vista/oculto.js'
 import {dosCaras} from '../src/art.js'
 import {marca} from '../src/acabado/vista/sombras.js'
-import tomas from '../src/acabado/calles/sant-tomas/calle.js'
+import nord from '../src/acabado/calles/castello-nord/calle.js'
 import {calles} from '../src/acabado/calles/indice.js'
 
 const caja=(x,z=0)=>{const m=new T.Mesh(new T.BoxGeometry(2,2,2));m.position.set(x,0,z);m.updateMatrixWorld();return m}
@@ -49,11 +49,11 @@ test('cada calle con recorte lleva su lista entera y cubre su calzada',()=>{
 })
 
 test('lo tapado deja de verse pero sigue dando sombra, y vuelve al salir',()=>{
- const scene=new T.Scene(),z=-190,x=[-985,-977,-969].find(x=>abre(tomas.vista).en(x,z)),una=caja(x),capas=[]
+ const scene=new T.Scene(),z=84,x=[-1004,-996,-988].find(x=>abre(nord.vista).en(x,z)),una=caja(x),capas=[]
  scene.add(una)
  // Se le presta a la pieza un nombre de la lista cambiando la lista, no la pieza.
- const {nombres,casillas}=tomas.vista
- tomas.vista.nombres=firma(una);tomas.vista.casillas={[Math.floor(x/8)+','+Math.floor(z/8)]:escribe([1])}
+ const {nombres,casillas}=nord.vista
+ nord.vista.nombres=firma(una);nord.vista.casillas={[Math.floor(x/8)+','+Math.floor(z/8)]:escribe([1])}
  try{
    const renderer={shadowMap:{render:(l,e,c)=>capas.push(c.layers.isEnabled(TAPADA))}},r=recorte(scene,()=>0,renderer),camera=new T.PerspectiveCamera()
    camera.position.set(x,2,z);r.actualizar(camera,true)
@@ -64,7 +64,7 @@ test('lo tapado deja de verse pero sigue dando sombra, y vuelve al salir',()=>{
    assert.equal(una.layers.test(camera.layers),true)
    camera.position.y=2;r.actualizar(camera,true);r.actualizar(camera,false)
    assert.equal(una.layers.test(camera.layers),true)
- }finally{Object.assign(tomas.vista,{nombres,casillas})}
+ }finally{Object.assign(nord.vista,{nombres,casillas})}
 })
 
 test('una pieza que se mueve, gira o cambia de forma deja de contar como fija',()=>{

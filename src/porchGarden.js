@@ -340,7 +340,7 @@ function turn({t,b,detail,props,height,stonework}){
 
 // Pavement is built from the same gate centre as the physical wall.
 // A shoulder of lawn between two wheel tracks keeps the hedge clear.
-function paving({t,height,surface}){
+export function paving({t,height,surface,pool}){
  const {home:{site,order,mirror},point,gate,width,depth,ramp}=t
  const walk=gate-mirror*(width+portillo(site))/2
  const tiled=site==='ferro'||site==='machado'&&order%2===1
@@ -355,6 +355,8 @@ function paving({t,height,surface}){
    }
    for(let j=0;j<n;j++){
      const a=j/n,c=(j+1)/n
+     // Con una piscina en medio, las losas paran en su borde y siguen detrás.
+     if(pool&&[a,(a+c)/2,c].some(v=>[-1,0,1].some(s=>{const [x,,z]=at(s,v);return pool(x,z,.3)})))continue
      const tone=clay?seams[(order+j)%4]:j%2?'#d1c5ae':'#c6b8a2'
      surface.quad(at(-1,a),at(1,a),at(1,c),at(-1,c),tone)
      surface.quad(at(-1,a,.017),at(1,a,.017),
