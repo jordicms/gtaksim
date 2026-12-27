@@ -60,6 +60,9 @@ function mapa(calle){
 const mapas=new Map(elegidas.map(c=>[c.id,mapa(c)])),usos=new Map()
 for(const c of elegidas)for(const k of mapas.get(c.id).casillas)usos.set(k.join(),(usos.get(k.join())??0)+1)
 const extra="import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport {terreno} from './acabado/piloto/terreno.js'\nimport {ritmo} from './acabado/piloto/obra.js'\nObject.assign(window,{T3,F3,terreno,ritmo})\n"
+// Dónde estaba cada cosa de un reparto al ponerlo en la escena: después las calles
+// con ficha quitan las suyas y las fachadas nuevas, las de la casa.
+ +"const poner=T3.Object3D.prototype.add;window.sitios=new WeakMap()\nT3.Object3D.prototype.add=function(...a){for(const g of a)g?.traverse?.(o=>{if(!o.isInstancedMesh||sitios.has(o))return;const m=o.instanceMatrix.array,l=[];for(let i=0;i<o.count;i++){const k=i*16;if(m[k]||m[k+1]||m[k+2])l.push(m[k+12],m[k+13],m[k+14])}if(l.length)sitios.set(o,l)});return poner.apply(this,a)}\n"
 const preparar=p=>p.evaluate(()=>{
  const T=T3,{renderer,scene}=__ctx,gl=renderer.getContext(),L=512
  acabadoPiloto.recorte.poner(false);ensayo.view.antelar.poner(false);ensayo.s.time=708
@@ -72,12 +75,21 @@ const preparar=p=>p.evaluate(()=>{
  const pinta=renderer.render;let mirando=false
  // Si el lienzo no cambia, el navegador baja a 60 cuadros por segundo: se borra.
  renderer.render=function(...a){if(mirando)return pinta.apply(this,a);if(!this.getRenderTarget())this.clear()}
- // Las piezas fijas que hay, y la huella de las que están a menos de `cerca` metros.
- // De un reparto por instancias no cuenta el nombre: lleva la primera y la última, que
- // se quitan y se ponen según qué calles estén encendidas al llegar.
+ // Las piezas fijas que hay, y la huella de lo que está a menos de `cerca` metros.
+ // Muebles, árboles y demás repartos cuentan uno a uno por su sitio, estén en la
+ // pieza que estén. Las fachadas nuevas no: van con cupo y no siempre están las mismas.
  window.__huella=(x,z,cerca)=>{
-   const e=new T.Sphere(),hay=[],l=new Set();scene.updateMatrixWorld()
-   scene.traverseVisible(o=>{if(!F3.vale(o)||!o.layers.isEnabled(0))return;const n=F3.firma(o);hay.push(n);e.copy(o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(Math.hypot(e.center.x-x,e.center.z-z)-e.radius<cerca)l.add(o.isInstancedMesh?[e.center.x,e.center.y,e.center.z,e.radius].map(v=>v.toFixed(1))+' '+o.count+' '+(o.geometry.index?.count??o.geometry.attributes.position.count):n)})
+   const e=new T.Sphere(),v=new T.Vector3(),hay=[],l=new Set();scene.updateMatrixWorld()
+   const apunta=(o,a,b,c)=>{v.set(a,b,c).applyMatrix4(o.matrixWorld);if(Math.hypot(v.x-x,v.z-z)<cerca)l.add(v.x.toFixed(1)+' '+v.z.toFixed(1))}
+   scene.traverseVisible(o=>{
+     // La gente y los coches también van en lotes, pero no llevan esta tabla.
+     if(o.isBatchedMesh&&o._instanceInfo&&o.parent.name!=='Fachadas en volumen'){const m=o._matricesTexture.image.data;o._instanceInfo.forEach((q,i)=>{if(q.active)apunta(o,m[i*16+12],m[i*16+13],m[i*16+14])})}
+     if(!F3.vale(o)||!o.layers.isEnabled(0))return
+     const n=F3.firma(o);hay.push(n)
+     if(o.isInstancedMesh){const m=sitios.get(o)??[];for(let i=0;i<m.length;i+=3)apunta(o,m[i],m[i+1],m[i+2]);return}
+     // Lo que mide menos de un metro es del vehículo o no tapa nada.
+     e.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(e.radius>1&&Math.hypot(e.center.x-x,e.center.z-z)-e.radius<cerca)l.add(n)
+   })
    let h=0x811c9dc5;for(const n of [...l].sort())for(let i=0;i<=n.length;i++){h^=n.charCodeAt(i)|0;h=Math.imul(h,0x01000193)}
    return {hay,huella:(h>>>0).toString(36)}
  }
