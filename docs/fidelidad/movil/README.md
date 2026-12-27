@@ -144,6 +144,12 @@ Si falta algo de lo primero, el velo espera hasta 4 s en vez de 2,5. Casas sin a
 
 Medido con otros trabajos en el ordenador, de 5 a 12 de carga, alternando las dos versiones. Las últimas pasadas de Sant Tomàs y todas las de Heliòpolis en ordenador salieron con menos carga: ahí la versión anterior también llegaba a tiempo y el velo no se acorta.
 
+### Los primeros segundos en ordenador
+
+La vista de la calle que reflejan coches y escaparates se rehace cada pocos metros. Cada sector nuevo trae materiales que ahí no se habían dibujado, y el juego se paraba a preparar su sombreador. Ahora se piden antes y, mientras llegan, los cristales siguen con la última vista completa. En cuatro sitios, 25 s en cada uno: de 9 paradas (149 ms en total, la peor de 28) a 2 (18 ms). Contado con el ordenador cargado y a batería: el número vale; los milisegundos son orientativos.
+
+Quedan las de la sombra (unas 25 en esos cuatro sitios, de 3 a 26 ms cada una): se estrenan al salir por primera vez un árbol, un seto o una fachada que da sombra.
+
 ## Árboles lejanos en ordenador
 
 Cada calle terminada pasa sus árboles al modelo bueno: de 278 a 918, y en Castelló 166 de los que entran en el cuadro están a más de 250 m. A más de 120 m llevan ahora 494 triángulos en vez de 1.324: sin ramitas y con menos hojas, más grandes. En 15 vistas del mismo instante cambia como mucho el 0,06 % de los puntos.
