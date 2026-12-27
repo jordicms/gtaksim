@@ -16,11 +16,12 @@ export const aquaticPanels={
 }
 
 const claywork=['#e4caa2','#dfbd8f','#e3c296','#e7cda5','#dab889','#ead1a8']
-function brick({wall,r},dx=11){
- wall('#eddabb')
+const bloque=['#f3f1ea','#eceae2','#f6f4ee','#e8e6de','#f0eee7','#f5f3ec']
+function brick({wall,r},dx=11,tonos=claywork){
+ wall(tonos===bloque?'#f0eee8':'#eddabb')
  for(let j=0;j<40;j++)for(let k=0;(k-.5)*dx<512;k++){
    const x=(k-j%2*.5)*dx
-   r(claywork[(k*7+j*3+k*j)%6],x,j*6.4,dx-.71,5.63)
+   r(tonos[(k*7+j*3+k*j)%6],x,j*6.4,dx-.71,5.63)
  }
  r('#a79e86',0,235,512,21)
  r('#bcb7ab',0,2,512,8)
@@ -172,7 +173,7 @@ function hall(t){
 }
 function court(t,id){
  const {pane,r}=t
- brick(t,id==='pabellon-testero'?8.1:5)
+ brick(t,id==='pabellon-testero'?8.1:5,bloque)
  const n=id==='pabellon-testero'?6:11
  for(let j=0;j<n;j++){
    const x=(j+.26)*512/n,w=512/n*.52

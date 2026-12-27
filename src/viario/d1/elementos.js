@@ -101,8 +101,6 @@ export function elementos({run,row,add,place,sign}){
  row(run(camp),1,.45,'tree',[-987.92,-974.22,-947.56,-936.61,-922.65],'small')
  row(run(camp),-1,.55,'lamp',[-992.72,-959.97,-928.44])
  place(run(camp),-949.24,4.48,'litter')
- place(run(camp),-1002.17,2.86,'container','blue')
- place(run(camp),-999.93,2.86,'container','yellow')
  // V47–50. Bancos y arbolado al otro lado de la acera ciclista.
  for(const [id,puntos,bancos,farolas] of [
    [carles,[-1105.8,-1114.51,-1123.17,-1134.76,-1146.43,-1157.11],[-1110.11,-1128.94,-1141.18],[-1117.55,-1151.3]],

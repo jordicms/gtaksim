@@ -1,15 +1,18 @@
 import {Cuerpo,M} from './materia.js'
 
-// Lo que rodea al templo: el atrio de la puerta y, detrás, la pérgola con
-// buganvilla y las farolas de pantalla. En coordenadas del templo, menos la
-// altura, que sigue al suelo. La pérgola está donde la tenía el juego; la forma
-// (columnas de hormigón, vigas de acero y macizos redondos) es la de las fotos.
+// Lo que rodea al templo: el atrio de la puerta y, detrás, las dos pérgolas de
+// troncos retorcidos y las farolas de pantalla. En coordenadas del templo, menos la
+// altura, que sigue al suelo. La de Pérez Bayer está medida en la foto de la calle;
+// la de Les Creus, en la vista aérea, con unos dos metros de margen.
 const {PI,sin,cos,hypot,round}=Math
 const giro=-PI/2-.25,centro=[-941,-247]
 export const alMundo=(x,z)=>[centro[0]+x*cos(giro)+z*sin(giro),centro[1]-x*sin(giro)+z*cos(giro)]
-export const columnas=[-.65,2.38,5.41,8.44].flatMap(x=>[[x,-18.3],[x,-21.57]])
+// [x, z, giro, sentido de la segunda fila, corrimiento de esa fila]
+export const pergolas=[[-8.82,-24.4,-1.41,-1,1.3],[11,-22,-PI/2,1,0]]
+const enPergola=([x,z,a],u,d)=>[x+cos(a)*u+sin(a)*d,z-sin(a)*u+cos(a)*d]
+export const columnas=pergolas.flatMap(p=>[0,4.45,8.9].flatMap(u=>[enPergola(p,p[3]>0?u*.88:u,0),enPergola(p,p[3]>0?u*.88:u+p[4],p[3]*(p[3]>0?3.4:4.3))]))
 // [x,z,rumbo de la pantalla]
-export const velas=[[-2.2,-17.2,0],[10.1,-18.4,PI/2],[4,-23.2,PI],[-7.2,-15.6,-PI/2],
+export const velas=[[-2.2,-17.2,0],[9.3,-25.2,PI/2],[4,-23.2,PI],[-13.7,-26.2,-PI/2],
  // Dos más, estimadas, pegadas al costado: ese paso quedaba a oscuras.
  [8.95,6.5,PI/2],[8.95,-6,PI/2]]
 export function plaza(height,small){
@@ -26,18 +29,35 @@ export function plaza(height,small){
  orla(x0,z1,x1,z1,.42,0,-1);orla(x1,z1,x1,z0,.42,-1,0);orla(x0,z0,x0,z1,.42,1,0)
  // Aros de piedra al pie de las dos palmeras del atrio.
  for(const s of [-1,1]){const x=s*4.27,z=14,y=h(x,z);o.torno([[.98,y-.05],[.98,y+.2],[.8,y+.21],[.78,y+.12]],x,z,L,M.sillar,'#bdb8ad');disco(x,z,.8,y+.13,M.liso,'#6b5442')}
- // Pérgola.
- for(const [x,z] of columnas){
-   const y=h(x,z)
-   o.torno([[.62,y-.1],[.62,y+.16],[.5,y+.17],[.48,y+.1]],x,z,L,M.sillar,'#cbbd9f');disco(x,z,.5,y+.11,M.liso,'#5d4836')
-   o.torno([[.15,y],[.14,y+3.15],[.2,y+3.2],[.2,y+3.27]],x,z,small?8:14,M.liso,'#c4bfb2')
+ // Franjas de piedra clara sobre el adoquín gris.
+ for(const w of [-9.6,-6.4,2.2,5.2])for(let u=-6;u<24;u+=1.5){
+   const q=(s,d)=>enPergola(pergolas[0],s,d),v=[q(u,w),q(u+1.5,w),q(u+1.5,w+.3),q(u,w+.3)]
+   if(v.every(([x,z])=>x> -12.8&&x<12&&z> -25.8&&z< -12.9))o.cara(v.map(([x,z])=>P(x,z,.052)),M.sillar,'#d5cfc3',v)
  }
- const techo=Math.max(...columnas.map(([x,z])=>h(x,z)))+3.27,acero='#59626a',F=o.pano(0,0,0)
- for(const z of [-18.3,-21.57])o.bulto(F,-1.6,9.4,techo,techo+.2,z-.06,z+.06,M.liso,acero)
- for(const x of [-.65,2.38,5.41,8.44])o.bulto(F,x-.05,x+.05,techo+.02,techo+.18,-22.5,-17.4,M.liso,acero)
- for(let i=0;i<(small?9:17);i++){const z=-22.3+i*(small?.6:.3);o.bulto(F,-1.6,9.4,techo+.2,techo+.27,z-.03,z+.03,M.liso,'#6b747b')}
- // Bajos los machones que cierran el lado del templo, con albardilla.
- for(const [a,b] of [[-1.3,2],[5.8,9]]){const y=h((a+b)/2,-15.4);o.bulto(F,a,b,y-.2,y+.42,-15.62,-15.2,M.ladrillo,'#ae9379');o.bulto(F,a-.05,b+.05,y+.42,y+.5,-15.67,-15.15,M.sillar,'#cfc4ac')}
+ // Pérgolas: columna de acero, lianas retorcidas alrededor y techo de lamas oscuras.
+ const techos=[]
+ columnas.forEach(([x,z],i)=>{
+   const y=h(x,z),ramas=small?3:6,pasos=small?5:9,alto=4.05
+   o.torno([[.62,y-.1],[.62,y+.16],[.5,y+.17],[.48,y+.1]],x,z,L,M.sillar,'#cbbd9f');disco(x,z,.5,y+.11,M.liso,'#5d4836')
+   o.torno([[.07,y],[.07,y+alto]],x,z,small?6:8,M.liso,'#4d5052')
+   for(let k=0;k<ramas;k++){
+     const giro=k*2*PI/ramas+i,f=t=>{const a=giro+(k%2?1:-1)*t*2.6,r=.16+.1*sin(t*7+k*2)+.16*t*t;return [x+r*cos(a),y+.08+(alto-.1)*t,z+r*sin(a)]}
+     for(let j=0;j<pasos;j++){
+       const [a,b,c]=f(j/pasos),[d,e,g]=f((j+1)/pasos),q=.045-.015*j/pasos
+       o.cara([[a-q,b,c],[a+q,b,c],[d+q,e,g],[d-q,e,g]],M.liso,k%2?'#a99b89':'#8f8272')
+       o.cara([[a,b,c-q],[a,b,c+q],[d,e,g+q],[d,e,g-q]],M.liso,'#9a8c7a')
+     }
+   }
+ })
+ for(const [i,p] of pergolas.entries()){
+   const cols=columnas.slice(i*6,i*6+6),techo=Math.max(...cols.map(([x,z])=>h(x,z)))+4.05,F=o.pano(p[0],p[1],p[2]),fondo=p[3]*(p[3]>0?3.4:4.3),largo=p[3]>0?7.83:8.9+p[4]
+   const [d0,d1]=[Math.min(0,fondo),Math.max(0,fondo)]
+   techos.push(techo)
+   for(const d of [d0,d1])o.bulto(F,-.9,largo+.9,techo,techo+.2,d-.06,d+.06,M.liso,'#4b4f51')
+   for(let j=0;j<=6;j++){const u=-.7+(largo+1.4)*j/6;o.bulto(F,u-.05,u+.05,techo+.02,techo+.18,d0-.8,d1+.8,M.liso,'#55585a')}
+   const lamas=small?10:22
+   for(let j=0;j<lamas;j++){const d=d0-.75+(d1-d0+1.5)*(j+.5)/lamas;o.bulto(F,-1,largo+1,techo+.2,techo+.25,d-.07,d+.07,M.liso,j%2?'#5f5a54':'#514d49')}
+ }
  // Farola de poste gris con pantalla blanca curva y proyector.
  const luces=[]
  for(const [x,z,a] of velas){
@@ -48,10 +68,9 @@ export function plaza(height,small){
    o.bulto(Q,-.17,.17,y+3.98,y+4.24,.02,.26,M.liso,'#5f686c');o.cara([Q(-.14,y+4.245,.05),Q(.14,y+4.245,.05),Q(.14,y+4.245,.23),Q(-.14,y+4.245,.23)],M.bombilla,'#f3ead4')
    const [X,Z]=alMundo(x,z);luces.push([X,y+4.3,Z,'plaza'])
  }
- // Trepadoras: tronco hojoso por la columna y manto con flor encima.
+ // Trepadoras: la hoja sale arriba, alrededor de cada columna, y cuelga un poco.
  const matas=[]
- columnas.forEach(([x,z],i)=>{const [X,Z]=alMundo(x,z),y=h(x,z);for(let k=0;k<(small?3:5);k++)matas.push({x:X+sin(k*2.4)*.07,z:Z+cos(k*2.4)*.07,y:y+.1+k*(small?1:.62),ancho:.3+.05*((i+k)%3),alto:small?1.15:.8})})
- for(let i=0;i<(small?16:34);i++){const u=(i*.618)%1,v=(i*.382+.2)%1,[X,Z]=alMundo(-1.4+10.6*u,-22.3+4.7*v),flor=i%4===0;matas.push({x:X,z:Z,y:techo+.12,ancho:.75,alto:.42+.2*((i*7)%3)/2,tono:flor?'#ff5fb0':undefined})}
+ columnas.forEach(([x,z],i)=>{for(let k=0;k<(small?3:6);k++){const a=k*2.4+i,r=k?.75:0,[X,Z]=alMundo(x+r*cos(a),z+r*sin(a));matas.push({x:X,z:Z,y:techos[i<6?0:1]-.45+.3*(k%3),ancho:small?1.25:.95,alto:.75,tono:'#7f9160'})}})
  // Seto bajo recortado a lo largo del bordillo de Sant Tomàs, a los dos lados del
  // paso. Largo y alto, estimados sobre la foto. Se puede atravesar.
  for(const [[ax,az],[bx,bz]] of [[[-965.35,-279],[-965.45,-271.2]],[[-966.2,-259.6],[-967.2,-250.2]]]){

@@ -31,7 +31,7 @@ export function gualPlan(map,obstacles,parked){
    add(bodega,'araucaria',s*7.283,7.719,.99,.961)
    add(bodega,'yucca',s*15.3,4.729,.748,.78)
    add(bodega,'lamp',s*5.126,14.289,.16,.16,Math.PI)
-   for(let j=0;j<3;j++)add(bodega,'olive',s*(4.025+j*6.919),13.619,.626,.626)
+   for(let j=0;j<3;j++)add(bodega,'olive',s*(4.025+j*6.919),13.619,.626,.626,0,{redondo:true})
  }
  for(let j=0;j<3;j++)add(bodega,'rack',-4.856+j*1.012,15.366,.089,1.166)
  for(const s of [-1,1]){
