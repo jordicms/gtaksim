@@ -56,6 +56,18 @@ Repaso del 27 de diciembre de 2026, por orden de lo que se espera ganar. Son can
 
 No compensan ahora: un mapa de choques (los choques cuestan unos 0,07 ms por cuadro y ya van por casillas de 40 m), más KTX2 (el móvil ya aprieta los rótulos) ni Draco (reduce la descarga, no el trabajo por cuadro). Las sombras de lo que no se mueve ya se guardan y se reutilizan.
 
+#### Más adelante: WebGPU y varios hilos
+
+Son dos cosas distintas y se prueban por separado, con la base ya cerrada.
+
+| | Idea | Qué se sabe | Cuándo |
+|---|---|---|---|
+| 1 | Llevar el dibujo a otro hilo | No hace falta WebGPU: un trabajador puede dibujar en el lienzo también con WebGL. Los mandos, los menús y los rótulos tendrían que hablar con él por mensajes | Al separar la base del juego, porque pide la misma frontera |
+| 2 | WebGPU | Cambiar solo de motor no ayudó. En el ordenador, el procesador pasó de 4,5 a 7,0 ms por cuadro. En el iPhone la misma calle fija bajó de 5,5 a 3,8 ms, pero las dos versiones iban a 60. Hay que reescribir los sombreadores propios | Cuando haya un motivo que WebGL no cubra |
+| 3 | Que la tarjeta decida qué se ve | Es lo que sí aporta WebGPU: descartar lo tapado y lanzar los dibujos sin pasar por el procesador. Quitaría además las listas de lo que no se ve, que hoy se calculan calle a calle | Primera prueba si se retoma WebGPU, en una calle |
+
+Vulkan y Metal ya se usan con WebGL en muchos equipos: el navegador traduce por debajo. WebGPU no reparte el trabajo entre hilos por sí solo.
+
 #### Fase 2 · Convertir la ciudad en una base
 
 Hoy todo está en un solo programa. La mayor parte de la ciudad ya no sabe nada de las misiones: de 2.698 archivos, 14 leen su estado. Lo que hay que separar está sobre todo en `src/sim.js` y `src/main.js`.
