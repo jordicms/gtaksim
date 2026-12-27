@@ -11,6 +11,9 @@ const {edge,outer,opening}=await import('../../src/viario/curbs.js')
 const {runningLane}=await import('../../src/viario/traffic.js')
 const {simulation}=await import('../../src/sim.js')
 const {buildingIndex,dist,move,yaw,roza}=await import('../../src/geo.js')
+const {paso:parreta}=await import('../../src/viario/h1/nivel.js'),{superiores}=await import('../../src/viario/ap7/nivel.js')
+// En el tablero de un puente no caben: no hay arcén y taparían el carril.
+const enPuente=p=>[parreta,...superiores.map(q=>q.paso)].some(q=>Math.abs(q.s(...p))<q.l/2+8&&Math.abs(q.d(...p))<q.semi+2)
 
 // Sin acera, el fondo es el propio borde de la calzada.
 const fondo=(r,s,k)=>Math.max(edge(r,s,k),outer(r,s,k))
@@ -63,7 +66,7 @@ for(const {l,r}of todas){
    const ps=[-2.58,-.86,.86,2.58].map(t=>r.at(s+t,k*d))
    // Junto a una esquina, la calzada de esta calle puede ser ya la acera de la otra.
    if([-2.58,-.86,.86,2.58].some(t=>[-.7,.7].some(e=>[-.56,.56].some(f=>map.street.pavement(r.at(s+t+e,k*(d+f)))>0))))continue
-   if(ps.some(p=>fijo(...p,.75)||aLlegada(...p)<4||aCoche(...p)<3.4)||Math.min(...ps.map(p=>alPaso(p)))<2||ps.some(p=>!cabe(l,p,.71)))continue
+   if(ps.some(enPuente)||ps.some(p=>fijo(...p,.75)||aLlegada(...p)<4||aCoche(...p)<3.4)||Math.min(...ps.map(p=>alPaso(p)))<2||ps.some(p=>!cabe(l,p,.71)))continue
    baterias.push({l,r,s,a,ps,c:r.at(s,k*d),coste:Math.min(s,r.length-s)+(avenida(r)?0:12)})
  }
 }

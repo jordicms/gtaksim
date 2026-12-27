@@ -10,6 +10,9 @@ import {accesos} from './accesos.js'
 const suave=(a,b)=>t=>{const f=Math.max(0,Math.min(1,(t-a)/(b-a)));return f*f*(3-2*f)}
 const largo=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 
+// El Camí de Juvellús es más ancho que los demás, y donde acababa su rampa la tierra del
+// terraplén caía sobre los carriles. Sigue unos metros más, hasta el suelo que ya hay.
+const alarga={juvellus:{1:{p:[[-1357.9,-1421.7]],cota:[[16,48.1]]},'-1':{p:[[-1294.8,-1382.4]],cota:[[19,45.8],[26.9,45.42]]}}}
 // Camino de cada paso inferior: la rampa del monte, el cajón y la rampa del mar.
 function camino(p){
  const {bocas,fondo,ramas}=accesos[p.id],[A,B]=bocas
@@ -18,6 +21,7 @@ function camino(p){
    const r=ramas.filter(q=>q.boca===k),t=[...r[0].p],c=[...r[0].cota]
    const sigue=!r[0].muere&&r.find((q,i)=>i&&largo(q.p[0],t.at(-1))<.3)
    if(sigue){const l=c.at(-1)[0];t.push(...sigue.p.slice(1));c.push(...sigue.cota.slice(1).map(([s,y])=>[s+l,y]))}
+   const mas=alarga[p.id]?.[k];if(mas){t.push(...mas.p);c.push(...mas.cota)}
    return {p:t.slice(1),cota:c,otras:r.filter((q,i)=>i&&q!==sigue)}
  }
  const monte=lado(1),mar=lado(-1),bajo=trazado([...[...monte.p].reverse(),A,B,...mar.p])
@@ -100,8 +104,16 @@ export const niveles=[
    bandas:luz?[[-14.6,-3.4],[3.4,14.6]]:[[-fondo,-14.33],[-14.07,-2.83],[-2.57,2.57],[2.83,14.07],[14.33,fondo]]})),
  ...superiores.map(({paso,id,cota,nombre,rampas})=>({...paso,ids:new Set([id]),id,cota,pretil:.36,rampas:new Set(rampas),inferiores:vias,nombre,caja:caja(paso)}))
 ]
-// Fondo de la sierra lejana: no asoma dentro de una trinchera.
-export const bajoSierra=(x,z,h)=>{if(!cercaAP(x,z,24))return h;const q=eje.project(x,z);return q.d<76?Math.min(h,cota(q.s)):h}
+// Fondo de la sierra lejana: no asoma dentro de una trinchera ni de un paso inferior. Sus
+// triángulos son de cincuenta metros: se bajan los vértices que rodean cada cajón.
+const suelos=pasos.map(p=>({centro:p.centro,r:(p.fondo+72)**2,y:Math.min(p.piso(p.sa??0),p.piso(p.sb??p.bajo.length))}))
+export const bajoSierra=(x,z,h)=>{
+ if(!cercaAP(x,z,24))return h
+ const q=eje.project(x,z)
+ if(q.d<76)h=Math.min(h,cota(q.s))
+ for(const {centro:c,r,y} of suelos)if((x-c[0])**2+(z-c[1])**2<r)h=Math.min(h,y+4)
+ return h
+}
 // Malla del terreno. Fina junto a los pasos y en las rampas de los puentes; a doble
 // paso, el borde de la autopista. Más allá basta la rejilla general de seis metros.
 const recta=(x,z)=>{for(const {centro:c,radio:r} of redondeles)if((x-c[0])**2+(z-c[1])**2<r)return false;return true}

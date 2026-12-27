@@ -224,10 +224,6 @@ export const mobiliario={
   ["poste",-862.9,-1832.25,2.236]
  ],
  h1:[
-  ["container",-2160.04,3257.49,-1.849,"gray"],
-  ["container",-2161.69,3257.96,-1.849,"gray"],
-  ["container",-2163.35,3258.43,-1.849,"yellow"],
-  ["container",-2165,3258.9,-1.849,"blue"],
   ["container",-2689.67,2825.11,0.448,"gray"],
   ["container",-2688.92,2823.56,0.448,"gray"],
   ["container",-2688.18,2822.01,0.448,"yellow"],
