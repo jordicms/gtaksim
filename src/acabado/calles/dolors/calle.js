@@ -5,6 +5,7 @@ import {terraza} from '../casco/terrazas.js'
 import {lotsOf} from '../../../viario/lots.js'
 import {quitando} from '../bocas/boca.js'
 import {dibujadas} from '../terra/aparte.js'
+import vista from './vista.js'
 
 // Carrer dels Dolors con su placeta, de Sant Tomàs a Quatre Camins: calzada de
 // adoquín gris, cinta clara y aceras de losa rojiza con bandas. Los muebles son
@@ -35,7 +36,7 @@ export const muebles={
  }
 }
 export default {
- id:'dolors',nombre:'Carrer dels Dolors y su placeta',
+ id:'dolors',vista,nombre:'Carrer dels Dolors y su placeta',
  marco:{x0:-1092,x1:-975,z0:-234,z1:4},
  fachadas:{caras:quitando({...caras,...torres},dibujadas),marco:{x0:-1108,x1:-965,z0:-245,z1:16},mirar:{nombre:'Carrer dels Dolors',z0:-232,z1:-1,
    // Pisos altos que asoman de lejos y el guion no alcanza a ver.

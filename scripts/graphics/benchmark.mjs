@@ -1,4 +1,5 @@
 import {build} from 'esbuild'
+import {sinListas} from '../listas.mjs'
 import {cpus,release,platform,loadavg} from 'node:os'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
@@ -17,7 +18,7 @@ function replace(s,match,value){
  if(s.split(match).length!==2)throw Error('Punto de medición ausente o ambiguo: '+match.slice(0,90))
  return s.replace(match,()=>value)
 }
-const options={entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
+const options={plugins:[sinListas],entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
 const script=async opt=>(await build(opt)).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 const snapshots=process.argv.includes('--pixels')
 const repeat=snapshots&&process.argv.includes('--repeat-base')
@@ -37,7 +38,7 @@ function readOriginal(path){
  return execFileSync('git',['show',reference+':'+relative(process.cwd(),path).replaceAll('\\','/')],{encoding:'utf8'})
 }
 const original=await script(options)
-const instrument=old=>script({...options,plugins:[{name:'diagnostico',setup(b){
+const instrument=old=>script({...options,plugins:[sinListas,{name:'diagnostico',setup(b){
  b.onLoad({filter:/\/src\/(main|stream)\.js$/},async({path})=>{
    let contents=old?readOriginal(path):await readFile(path,'utf8')
    if(path.endsWith('/stream.js')){
@@ -103,7 +104,7 @@ try{
    const restored=await readFile(process.env.BRISA_ORIGINAL||'Brisa-Original.html','utf8')
    const hash=releaseInfo[reference]=fingerprint(restored)
    if(hash.sha256!==baseline.releaseInfo[local].sha256)throw Error('BRISA_ORIGINAL no coincide con la referencia '+reference+' ('+baseline.node+').')
-   const baseScript=await script({...options,plugins:[overlay(true)]})
+   const baseScript=await script({...options,plugins:[sinListas,overlay(true)]})
    await writeFile(oldFile,replace(restored,baseScript,await instrument(true)))
    report.reference=reference
  }

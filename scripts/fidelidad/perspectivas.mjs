@@ -3,6 +3,7 @@
 import {mkdir} from 'node:fs/promises'
 import os from 'node:os'
 import {build} from 'esbuild'
+import {sinListas} from '../listas.mjs'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
@@ -17,11 +18,11 @@ function replace(s,match,value){
  if(s.split(match).length!==2)throw Error('Punto de medición ausente o ambiguo: '+match.slice(0,90))
  return s.replace(match,()=>value)
 }
-const options={entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
+const options={plugins:[sinListas],entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
 const script=async opt=>(await build(opt)).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 
 const original=await script(options)
-const instrument=()=>script({...options,plugins:[{name:'diagnostico',setup(b){
+const instrument=()=>script({...options,plugins:[sinListas,{name:'diagnostico',setup(b){
  b.onLoad({filter:/\/src\/(render|main|stream|graphics\/diagnostics\/scenes)\.js$/},async({path})=>{
    let contents=await readFile(path,'utf8')
    if(path.endsWith('/render.js')){

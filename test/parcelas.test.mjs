@@ -3,12 +3,13 @@ import assert from 'node:assert/strict'
 import {fenceDetails} from '../src/fenceDetails.js'
 import {BoxGeometry,Group} from 'three'
 import {collides,buildingIndex,dist,segment,move} from '../src/geo.js'
-import {poolIndex} from '../src/pools.js'
+import {poolIndex,poolsSinValla} from '../src/pools.js'
 import {laneWidth} from '../src/streets.js'
 import {survey,inlandPlan} from '../src/survey.js'
 import {lotPlan,measuredYard} from '../src/parcelasA/parcelas.js'
 import {frontGardens} from '../src/rowGardens.js'
 import {setbackView} from '../src/setbackView.js'
+import {paving} from '../src/porchGarden.js'
 import {gardenScreen} from '../src/patioView.js'
 import {species} from '../src/forest.js'
 import {storefrontView} from '../src/shopPaths.js'
@@ -24,6 +25,9 @@ const street=survey(data)
 const {setbacks:{plots,fields},obstacles}=street
 const roads=new Map(data.roads.map(r=>[r.id,r]))
 const walls=buildingIndex(data.buildings),pool=poolIndex(data)
+// Una piscina de la ortofoto puede estar dentro de un jardín deducido: las plantas y
+// las losas la esquivan. Lo que no puede es tocar la valla ni los laterales.
+const dentro=poolsSinValla(data)
 const fixed=buildingIndex(obstacles.filter(t=>!t.setback&&!t.party))
 const hit=buildingIndex(obstacles)
 const name=t=>roads.get(t.road).name
@@ -86,18 +90,30 @@ test('Los cierres encajan en la parcela y las viviendas contiguas comparten su m
 })
 
 // Donde la acera medida junto a los coches no llega a 65 cm, se exige el paso
-// de una persona entre el coche y la tapia, no el metro y medio general.
+// de una persona entre el coche y la tapia, no el metro y medio general. De ahí a
+// un metro, el paso tiene que ser seguido a lo largo de toda la casa.
 const parkedCars=buildingIndex(obstacles.filter(t=>t.parked)),others=buildingIndex(obstacles.filter(t=>!t.parked))
-const estrecha=(id,p)=>lotsOf(street.viario).some(l=>{
+const estrecha=(id,p,tope=.65)=>lotsOf(street.viario).some(l=>{
  const r=l.runs.get(id)
  if(!r||!l.inside(...p))return false
  const {s,offset}=r.project(...p),k=Math.sign(offset)
- return outer(r,s,k)-edge(r,s,k)<.65&&r.bays.some(b=>b.k===k&&s>b.lo-3&&s<b.hi+3)
+ return outer(r,s,k)-edge(r,s,k)<tope&&r.bays.some(b=>b.k===k&&s>b.lo-3&&s<b.hi+3)
+})
+const seguido=({w,point})=>[.48,.5,.55,.6].some(d=>{for(let u=-w/2;u<=w/2;u+=.2)if(hit(...point(u,d),.32))return false;return true})
+
+test('El paso de losas de un jardín no cruza la piscina que lleva dentro',()=>{
+ const con=plots.filter(t=>t.home&&Array.from({length:40},(_,i)=>t.point(0,-t.depth*i/40)).some(p=>pool(...p,.5)))
+ assert.ok(con.length)
+ for(const t of con){
+   let losas=0
+   paving({t,height:()=>0,pool,surface:{quad:(...q)=>{losas++;for(const [x,,z] of q.slice(0,4))assert.ok(!pool(x,z,.2),t.index)}}})
+   assert.ok(losas>10,t.index)
+ }
 })
 
 test('Un lindero se construye una vez y la acera, las placas y los comercios siguen libres',()=>{
- const ends=new Set(),clear=(p,i,r)=>{
-   assert.ok(!walls(...p,r)&&!pool(...p,r)&&!fixed(...p,r),i)
+ const ends=new Set(),clear=(p,i,r,agua=pool)=>{
+   assert.ok(!walls(...p,r)&&!agua(...p,r)&&!fixed(...p,r),i)
  }
  for(const t of plots){
    const {w,index,point,sides}=t
@@ -108,11 +124,11 @@ test('Un lindero se construye una vez y la acera, las placas y los comercios sig
      clear(p,index,.307)
      assert.ok(!others(...point(u,.914),.428),index)
      if(parkedCars(...point(u,.914),.428))
-       assert.ok(estrecha(t.road,p)&&[.34,.36,.38,.4,.42,.44,.46,.48].some(d=>!hit(...point(u,d),.32)),index)
+       assert.ok(estrecha(t.road,p)?[.34,.36,.38,.4,.42,.44,.46,.48].some(d=>!hit(...point(u,d),.32)):estrecha(t.road,p,1)&&seguido(t),index)
      assert.ok(!storefrontView(...p,.58),index)
      for(let k=1;k<road.p.length;k++)
        assert.ok(segment(...p,road.p[k-1],road.p[k]).d>curb+1.36,index)
-     for(let d=.54;d<t.depth;d+=.51)clear(point(u,-d),index,.116)
+     for(let d=.54;d<t.depth;d+=.51)clear(point(u,-d),index,.116,dentro)
    }
    for(const {u,length,s} of sides){
      const key=point(s*w/2).map(x=>x.toFixed(1)).join('/')

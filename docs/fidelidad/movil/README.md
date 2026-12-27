@@ -66,6 +66,10 @@ Con el ordenador tranquilo, parado, se pintan 645×1162 puntos en vez de 859×15
 
 En móvil mira cada casilla también con los locales nuevos quitados. Un local que no cabe conserva su dibujo antiguo, y una lista hecha solo con los nuevos lo escondía: faltaban dos escaparates en Església. Sin faltas en Església, Sarthou baix, Ajuntament y Segarra.
 
+### Cuándo caducan
+
+Al dar acabado a una calle cambian los árboles, las tapas y las aceras de alrededor, y las listas de sus vecinas dejan de reconocerlos: se dibujan aunque queden detrás de las casas. En Sant Tomàs eran 129 dibujos más por cuadro en móvil. `caducas.mjs` dice qué parte de lo montado no conoce cada lista: del 6 al 9 % recién hecha, y del 20 al 78 % en las 107 anteriores al 26 de diciembre por la tarde.
+
 ### En un solo archivo
 
 La compilación (`scripts/listas.mjs`) saca las listas del programa y las junta en un archivo aparte. El juego lo pide con el primer cuadro; hasta que llega, o si no llega, lo dibuja todo. Los `vista.js` siguen en cada calle y las fichas no cambian.

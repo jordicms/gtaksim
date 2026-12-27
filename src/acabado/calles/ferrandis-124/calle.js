@@ -5,11 +5,12 @@ import {medir} from '../ferrandis/fachadas.js'
 import {avenida} from '../ferrandis/montar.js'
 import {quitando} from '../bocas/boca.js'
 import {dibujadas} from '../terra/aparte.js'
+import vista from './vista.js'
 
 // Ferrandis Salvador al norte de Eurosol: la galería hundida del 124, los
 // bloques de vacaciones y las villas del lado del mar.
 export default {
- id:'ferrandis-124',nombre:'Avinguda de Ferrandis Salvador, el 124',
+ id:'ferrandis-124',vista,nombre:'Avinguda de Ferrandis Salvador, el 124',
  marco:{x0:-262,x1:-140,z0:1600,z1:1822},
  fachadas:{caras:quitando({...caras,...mar,...torres},dibujadas),medir,marco:{x0:-285,x1:-120,z0:1578,z1:1822},mirar:{nombre:'Ferrandis Salvador',z0:1604,z1:1822}},
  locales:{direccion:/Ferrandis Salvador, 124\b/},

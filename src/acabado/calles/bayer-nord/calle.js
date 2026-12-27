@@ -4,10 +4,11 @@ import {firme,muebles} from '../casco/bayer.js'
 import {terraza} from '../casco/terrazas.js'
 import {quitando} from '../bocas/boca.js'
 import {dibujadas} from '../terra/aparte.js'
+import vista from './vista.js'
 
 // Carrer Bayer, de la Pau a Correus, con la plaza de la iglesia y el teatro.
 export default {
- id:'bayer-nord',nombre:'Carrer Bayer, de la Pau a Correus',
+ id:'bayer-nord',vista,nombre:'Carrer Bayer, de la Pau a Correus',
  marco:{x0:-922,x1:-893,z0:-359,z1:-124},
  fachadas:{caras:quitando({...caras,...torres},dibujadas),marco:{x0:-935,x1:-882,z0:-370,z1:-112},mirar:{nombre:'Carrer Bayer',z0:-345,z1:-124,
    // Pisos altos que asoman de lejos y el guion no alcanza a ver.
