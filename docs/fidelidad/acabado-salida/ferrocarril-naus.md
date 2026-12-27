@@ -25,6 +25,6 @@ Seis tramos: Ferrocarril en tres trozos, el camino de la explanada de Gimeno Tom
 
 ## Pendiente
 
-- **15220:** el Catastro lo da por construido, pero en la ortofoto es una solera con escombro. No se le pone fachada. Conviene quitar su volumen de los datos de la ciudad.
-- **Contraventanas blancas:** se ven como ventanas con la persiana detrás del cristal. Es la regla común de las calles (`alzado.js`); solo las zonas de chalets las llevan por fuera.
+- **15220:** resuelto. El Catastro lo da por construido, pero es una losa con escombro y así se ve: [casco-locales-solar.md](casco-locales-solar.md).
+- **Contraventanas blancas:** resuelto en una versión posterior: salen cerradas y por fuera.
 - El frente de la bolera conserva su dibujo de siempre.
