@@ -4,7 +4,9 @@ import {venues} from '../venues.js'
 import {approachTomas,tomasDoors} from '../santTomas.js'
 import {footprint} from '../ratlla.js'
 import {quedaLibre} from '../calleviva/libres.js'
+import {arrimado,cierraElPaso} from '../calleviva/estrechos.js'
 import {trafficModel} from '../vehicles.js'
+import {edge} from './curbs.js'
 import {inA,lotPoint,lotAngle} from './sections.js'
 
 // Protect the prescribed arrivals, entrances and the full pedestrian sweep,
@@ -68,14 +70,18 @@ export function park(plan,map,parked,obstacles,reserved){
      if(r.id===24011190&&Math.abs(s-r.chain(-41.3))<3.49)continue
      if(r.id===169409381&&s>89&&s<96)continue // recycling, north of the bus stop
      if(r.id===467794289&&k<0&&s>52)continue
-     const d=k*(r.w/2+inset+width/2),p=r.at(s,d),axis=r.angle(s)
+     const linea=r.w/2+inset+width,fila=r.at(s,k*(linea-width/2))
+     // La fila va recta por el punto más estrecho. Donde así no cabe otro coche, este se
+     // arrima a su bordillo.
+     const orilla=visto&&arrimado(fila)?Math.min(linea+.6,Math.max(linea,Math.min(...[-2.4,-1.2,0,1.2,2.4].map(t=>edge(r,Math.min(r.length,Math.max(0,s+t)),k))))):linea
+     const d=k*(orilla-width/2),p=r.at(s,d),axis=r.angle(s)
      const reverse=!map.roads.find(o=>o.id===r.id).one&&k<0
      const angle=oblique?(reverse?1:k)*.977:across?(reverse?-k:k)*Math.PI/2:0
      const a=axis+(reverse?Math.PI:0)+angle
      if(map.crossings.some(q=>Math.abs(p[0]-q[0])<4.5&&dist(p,q)<4.5))continue
      const along=oblique?1.52:2.17
      if([p,move(p,a,along),move(p,a,-along)].some(q=>reserved(q,.98)))continue
-     if(visto&&quedaLibre(r.id,k,s))continue
+     if(visto&&(quedaLibre(r.id,k,s)||cierraElPaso(fila)))continue
      if(visto&&llegadas.some(q=>dist(p,q)<5&&roza(...q,move(p,a,2.1),move(p,a,-2.1),2.35)))continue
      const hueco=oblique?2.89:across?2.3:5.31
      if(parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))continue
