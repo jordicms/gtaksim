@@ -56,12 +56,16 @@ export const cantosDe=({huecos,mitad})=>huecos.flatMap(h=>[-1,1].map(s=>[s,Math.
 export const alcance=small=>small?{lejos:70,media:70,cerca:0}:{lejos:240,media:110,cerca:32}
 // De lejos, lo que mide menos de esto no llega a un punto de la pantalla.
 export const MENUDO=.18
+// En el móvil, metros sobre la calle desde los que sobran las caras que solo se ven desde arriba.
+export const COTA=12
 // Metros de más con que se levanta y con que se suelta cada versión.
 export const HOLGURA={levanta:[18,14,9],suelta:[34,26,18]}
 // Y los que hay que andar para volver a pedir sitio si no lo hubo.
 export const ANDADO=9
 // Cuánto se abre de más lo que ve la cámara, en radianes, y lo que asoma un balcón.
 const GIRO=.2,VUELO=3
+// Hasta dónde llega el retrovisor (src/mirrors.js).
+const ESPEJO=140
 // Triángulos a la vista como mucho; con su sombra se dibujan dos veces. Cuando
 // hay muchas casas delante, el detalle completo se queda en las más próximas.
 const TOPE=72000
@@ -81,7 +85,7 @@ export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
  ordenador:{tope:205e5,piezas:500,revoco:[56e3,87e3],piedra:[4e4,621e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[605e2,939e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
- movil:{tope:595e4,piezas:250,revoco:[95e2,148e2],vario:[158e2,2465e1],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
+ movil:{tope:595e4,piezas:250,revoco:[92e2,144e2],vario:[16e3,25e3],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
 }
 // Bytes por vértice, y los de la lámina de huellas. `compacta=no` en la dirección
 // vuelve a los vértices de 20 bytes, los índices sueltos y la lámina entera. En el
@@ -134,7 +138,7 @@ export function fachadasDe(grupo){
 }
 
 export function tramo({scene,renderer,world,camera:camara},maps,small){
- const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no',lados=pide.get('lados')!=='no'
+ const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no',lados=pide.get('lados')!=='no',enteras=!corta||pide.get('altas')==='no'
  const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
@@ -160,7 +164,8 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      // Lo opaco va delante de todo: así no se pinta lo que luego tapa.
      malla.renderOrder={vario:-9,piedra:-8,madera:-7,revoco:-6,ladrillo:-5,vidrio:2,mate:3,hierro:4}[nombre]
      if(nombre==='hierro')malla.customDepthMaterial=mat.sombra
-     malla.principal=camara
+     // La capa 2 es la que enseña el retrovisor.
+     malla.principal=camara;malla.layers.enable(2)
      raiz.add(malla);return malla
    },anchoDe(nombre,compacta),comun)
  }
@@ -265,7 +270,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    const piezas=[],hoja=nivel<2&&c.hojas[base]
    for(const [nombre,entera] of Object.entries(r.value.geometrias)){
      yield
-     const g=compactar(nombre,entera,nivel?0:MENUDO,compacta?c.u:null)
+     const g=compactar(nombre,entera,nivel?0:MENUDO,compacta?c.u:null,enteras?undefined:c.o.y+COTA)
      if(g)for(const geometria of trocear(g.geometria,lotes[nombre]?.trozo))piezas.push([lotes[nombre],{geometria,matriz:g.matriz}])
    }
    yield
@@ -476,10 +481,11 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    c.d=Math.hypot(du,v)*c.corto
    c.espalda=espaldas&&deEspaldas(v,c.espalda)
    c.q=c.espalda?1e9:relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
-   // De espaldas no se ve la cara; detrás de la cámara, tampoco nada.
-   c.fuera=v<-1.5||c.d>40&&p.dot(frente)>c.marco.mitad+6
+   const detras=c.d>40&&p.dot(frente)>c.marco.mitad+6
+   // De espaldas no se ve la cara; detrás de la cámara, solo en el espejo y hasta donde llega.
+   c.fuera=v<-1.5||detras&&c.d>ESPEJO
    // Las que caen a un lado de la pantalla siguen puestas: dan sombra y salen en el espejo.
-   c.lado=aUnLado(c)
+   c.lado=detras?2:aUnLado(c)?1:0
  }
  const base=c=>c.hecho[1]?1:0
  function completas(lista){

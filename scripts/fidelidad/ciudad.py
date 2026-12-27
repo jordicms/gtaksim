@@ -16,7 +16,10 @@ COLOR={'publicado':('#ffc233','Completo, publicado'),'acabado':('#ff7a3d','Compl
  'ligero':('#5b9dff','Ligero, unido'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
 area=lambda p:abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1])))/2
 B=[];suma=Counter();num=Counter()
+# Contornos del catastro que son suelo: pistas, patios y solares. No cuentan.
+suelo=set(L.get('suelo',()))
 for n,b in enumerate(m['buildings']):
+    if n in suelo:continue
     p=b['p'];x=sum(q[0] for q in p)/len(p);z=sum(q[1] for q in p)/len(p)
     if n in est['publicado']:e='publicado'
     elif n in est['acabado']:e='acabado'

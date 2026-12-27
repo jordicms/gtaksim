@@ -1,9 +1,10 @@
-// Reuse the plaster, stone coping, hedge model and rail colours from
+import {seto} from './art.js'
+// Reuse the plaster, stone coping, clipped hedge and rail colours from
 // the small front gardens. All pieces join the sector's existing batches.
 const leaves=['#70914c','#5c833e','#789856','#6c9141']
 const plaster=['#fbf6e8','#e6d8c3','#ecdcc6','#dbc5aa']
 const slats=['#79563f','#527160','#464e50','#69372b']
-export function gardenDivider({kind,yaw,point,seed},i,n,step,b,near,height,props){
+export function gardenDivider({kind,yaw,point,seed},i,n,step,b,near,height){
  const hedge=kind==='hedge',bars=kind==='iron'||kind==='rail',blind=kind==='slats'
  const wall=kind==='clay'?'#bf825d':kind==='white'?plaster[0]:plaster[1+(seed%3)]
  const cover=kind==='white'?'#dfd3bd':'#f6edd9'
@@ -19,12 +20,7 @@ export function gardenDivider({kind,yaw,point,seed},i,n,step,b,near,height,props
  band(b,cover,apron+.018,.062,.235)
  if(hedge){
    const h=high-apron
-   band(b,leaves[seed%4],high-h*.5,h,.449)
-   const m=Math.ceil(step/1.53)
-   for(let j=0;j<m;j++){
-     const v=step*(i+(j+.5)/m),p=point(v)
-     near.add(props.Seto,leaves[(seed+i+j)%4],p[0],slope(v)+high-.055,p[1],step/m+.088,.447,.64,yaw,0,a)
-   }
+   b.add(seto,leaves[seed%4],x,ground+high-h*.5,z,span+.009,h,.449,yaw,0,a)
  }else{
    if(bars||blind){
      band(b,paint,high,.063,.078)

@@ -21,18 +21,20 @@ for(const [id,[x,z,a]] of Object.entries(sitios)){
    const cam=__ctx.camera,ojo=new cam.constructor(33,lona.width/lona.height*1,.25,138),dx=-Math.sin(a),dz=Math.cos(a),y=cam.position.y
    ojo.position.set(x+dx*2.5,y+.15,z+dz*2.5);ojo.lookAt(x+dx*17.5,y-1.45,z+dz*17.5);ojo.updateMatrixWorld()
    if(movil)ojo.layers.set(0);else{ojo.layers.set(1);ojo.layers.enable(2)}
-   const foto=()=>{const auto=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(null);renderer.render(scene,ojo);renderer.shadowMap.autoUpdate=auto;return lona.toDataURL('image/jpeg',.88)}
-   const A=foto(),C=P.casas,ocultas=C.casas.filter(c=>c.oculta),v=ojo.position.clone()
+   let dib;const foto=()=>{const auto=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(null);renderer.render(scene,ojo);dib=renderer.info.render.calls+' dibujos, '+Math.round(renderer.info.render.triangles/1000)+' mil triángulos';renderer.shadowMap.autoUpdate=auto;return lona.toDataURL('image/jpeg',.88)}
+   const A=foto(),conHojas=dib,C=P.casas,ocultas=C.casas.filter(c=>c.oculta),v=ojo.position.clone()
    const hojas=Object.values(C.lotes).flatMap(l=>l.hojas),enCapa=hojas.filter(m=>m.layers.test(ojo.layers)).length
    // Las que tiene de cara el espejo y se quedaron con la antigua por ir de espaldas.
    const mal=C.casas.filter(c=>c.espalda&&v.clone().sub(c.o).dot(c.v)>0).length
    for(const c of ocultas)for(const [m,i] of c.ids[c.nivel]??[]){m.setVisibleAt(i,true);m.visible=true}
    const B=foto()
+   // Lo que costaba el espejo sin las fachadas nuevas.
+   for(const m of hojas)m.layers.disable(movil?0:2);foto();const sinHojas=dib;for(const m of hojas)m.layers.enable(movil?0:2)
    for(const c of ocultas)for(const [m,i] of c.ids[c.nivel]??[])m.setVisibleAt(i,false)
    // Y como se vería con todas las capas.
    ojo.layers.enable(0);for(const c of ocultas)for(const [m,i] of c.ids[c.nivel]??[])m.setVisibleAt(i,true)
    const D=foto();for(const c of ocultas)for(const [m,i] of c.ids[c.nivel]??[])m.setVisibleAt(i,false)
-   return {A,B,D,datos:{ocultas:ocultas.length,espaldas:C.casas.filter(c=>c.espalda).length,malDeEspaldas:mal,hojas:hojas.length,enCapa}}
+   return {A,B,D,datos:{ocultas:ocultas.length,espaldas:C.casas.filter(c=>c.espalda).length,malDeEspaldas:mal,hojas:hojas.length,enCapa,conHojas,sinHojas}}
  },[x,z,a,movil])
  for(const k of 'ABD')writeFileSync(join(carpeta,`${id}-${tipo}-${k}.jpg`),Buffer.from(r[k].split(',')[1],'base64'))
  console.log(id,tipo,JSON.stringify(r.datos))

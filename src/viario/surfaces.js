@@ -1,4 +1,4 @@
-import {clamp,move} from '../geo.js'
+import {move} from '../geo.js'
 import {bike,edge,extra,opening,outer,rise,tiled} from './curbs.js'
 import {stationSquare} from './station.js'
 import {cornerSurfaces} from './junctions.js'
@@ -159,10 +159,10 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
  const west=viario.runs.get(24806992),east=viario.runs.get(223025593)
  if(west&&east){
    const centre=(z,r,k)=>r.at(r.chain(z),k)
-   for(let z=-68;z<0;z+=1){
-     const u=clamp((-z-61)/7,0,1),v=clamp((-z-60)/7,0,1)
-     const left=centre(z,west,-3.62*(1-u)),right=centre(z,east,-3.62*(1-u))
-     const before=centre(z+1,west,-3.62*(1-v)),after=centre(z+1,east,-3.62*(1-v))
+   // Acaba en el paso de cebra: más allá no hay mediana y tapaba los dos carriles.
+   for(let z=-61;z<0;z+=1){
+     const left=centre(z,west,-3.62),right=centre(z,east,-3.62)
+     const before=centre(z+1,west,-3.62),after=centre(z+1,east,-3.62)
      paving.quad(...[left,right,after,before].map(p=>ground(p,.016)),'#abaea3')
    }
    for(const m of west.marks){

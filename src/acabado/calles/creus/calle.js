@@ -22,6 +22,8 @@ export default {
      {id:170564756,w:4.4,p:[[-905.4,-221.6],[-889.4,-222.1]]},
      {id:105892226,w:4.4,p:[[-889.4,-222.1],[-863.9,-223],[-858.5,-219.5],[-848.6,-210.1]]}
    ],
+   // La rigola del sur cruzaba la calzada de la Plaça de l’Estació.
+   limpiar:{rigolas:[[[-846.3,-210.7],[-850,-214.5]]]},
    // Franja de tierra entre la acera y la valla del parque.
    explanadas:[{p:[[-861,-216.9],[-851.1,-207.5],[-852.7,-205.8],[-862.6,-215.2]],alto:.012}]},
  mobiliario:{propias:muebles,tapas:true,senales:true},

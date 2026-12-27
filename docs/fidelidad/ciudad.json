@@ -1,6 +1,7 @@
 {
- "fecha": "26 de diciembre de 2026",
+ "fecha": "27 de diciembre de 2026, 9 h",
  "nota": "En la versión publicada solo se ve con acabado lo amarillo. Lo unido está junto en una sola versión, pero aún le faltan las pruebas para publicarse.",
+ "suelo": [19364, 19365, 19369, 13368, 9, 15220],
  "propios": {"acabado": [21385, 21489, 21490, 21491, 21492, 21493], "publicado": [21385, 21489, 21490, 21491, 21492, 21493]},
  "rotulos": [
   ["Casco antiguo", "25 calles y plazas", -1000, -330, -60, -150, "publicado"],

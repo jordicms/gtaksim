@@ -181,13 +181,13 @@ test('Las separaciones siguen la pendiente y conservan la forma en la malla leja
    assert.ok(c&&dimensions.every(Number.isFinite))
    assert.ok(dimensions.slice(3,6).every(t=>t>0))
  }
- const near={block:check,add:(shape,...args)=>{assert.ok(shape);check(...args);bushes++}}
- const b={block:(...args)=>{check(...args);bars++}}
+ const near={block:check}
+ const b={block:(...args)=>{check(...args);bars++},add:(shape,...args)=>{assert.ok(shape);check(...args);bushes++}}
  for(const q of runs){
    const n=wallPieces(q,height),before=bars
    assert.ok(n>0&&n<=Math.ceil(q.length/4.61))
    assert.equal(q.pieces,n)
-   for(let j=0;j<n;j++)gardenDivider(q,j,n,q.length/n,b,near,height,{Seto:{}})
+   for(let j=0;j<n;j++)gardenDivider(q,j,n,q.length/n,b,near,height)
    assert.ok(bars-before>=2*n)
  }
  assert.ok(bushes>0)
