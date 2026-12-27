@@ -62,7 +62,7 @@ export function montar(ctx){
    actualizar(rhythm,dentro){
      if(!dentro)return
      if(!(cuadro++%30)||ritmo.prisa)sectoresCerca()
-     usos.seguir(camera.position.x,camera.position.z,cuadro===1?1e3:ritmo.prisa||1)
+     usos.seguir(camera.position.x,camera.position.z,cuadro===1?1e3:ritmo.prisa||1,cuadro===1?null:'suelo')
      for(const c of puestas.values())c.muebles?.actualizar(rhythm,camera)
    }
  }
