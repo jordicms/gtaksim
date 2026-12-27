@@ -41,9 +41,9 @@ resto(5413,T,{tone:'#efe6cf',trim:'#f7f3e8',alto:3.2,baranda:'mate',hierro:'#a9c
 resto(1318,T,{tone:'#d6cfc0',trim:'#e4dfd2',alto:2.98,baranda:'mate',hierro:'#a9c8c4',hoja:'vidrio',v:'plomo',
  b:'~H2',bb:'~H2',a:'~T4.6',aa:'~T4.6',vol:{1126:{tone:'#b9b5ab',b:'',bb:''}}})
 // Hotel Trinimar: terrazas corridas en las dos caras largas y testeros claros.
-resto(4236,'Catastro, foto de fachada, y ortofoto PNOA. Reparto de terrazas estimado',{tone:'#ebe1c6',trim:'#f8f3e4',losa:'#f8f3e4',b:'~H2.6',bb:'~H2.4',a:'~T3.2',aa:'~T3.2',bp:'~H2',ap:'~T3',hueco:.8,aire:.5,
- dentro:'#e6d3a6',v:'#d8b979',baranda:'barras',hierro:'#f4efe0',remate:['ático',.6,5],
- vol:{13383:{tone:'#ded8cb',b:'',bb:'',bp:''},13379:{tone:'#f3efe4',b:'P1 V1.2',bb:'V1.2'},13380:{b:'',bb:'',bp:''},13391:{b:'',bb:''},13392:{b:'',bb:'~H2.4'}}})
+resto(4236,'Catastro, foto de fachada, y ortofoto PNOA. Reparto de terrazas estimado',{tone:'#f3f1ea',trim:'#faf8f2',losa:'#faf8f2',b:'~H2.6',bb:'~H2.4',a:'~T3.2',aa:'~T3.2',bp:'~H2',ap:'~T3',hueco:.8,aire:.5,
+ dentro:'#ece8dc',v:'#e9e5da',baranda:'barras',hierro:'#f6f4ec',remate:['ático',.6,5],
+ vol:{13383:{tone:'#ece9e1',b:'',bb:'',bp:''},13379:{tone:'#f3efe4',b:'P1 V1.2',bb:'V1.2'},13380:{b:'',bb:'',bp:''},13391:{b:'',bb:''},13392:{b:'',bb:'~H2.4'}}})
 // Bloque de la esquina de Ferran el Catòlic: locales abajo y cuatro plantas de viviendas.
 resto(5586,F,{tone:'#d2c8b5',trim:'#f1ebde',a:'~V1.4 V1.1',aa:'~V1.4 V1.1',hoja:'vidrio',v:'#2f5557',franja:'#f1ebde',baranda:'balaustre',hierro:'blanco',teja:'alero',vueloAlero:.5,
  bp:'~V1.2 P1',vol:{19929:{teja:undefined}}})

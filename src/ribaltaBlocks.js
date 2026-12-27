@@ -28,16 +28,17 @@ function top(view,p,x,z,y,w,d){
 
 // Each span follows an edge of the bent hotel block. The radius at the
 // turn is represented by a short third span between the two main runs.
+// Blanco con barandas blancas, como en la vista pública de mayo de 2017.
 function trinimar(view){
  const p=ribaltaSites.trinimar,{b,q,sign}=kit(view,p)
  function rooms(x0,z0,x1,z1,n,depth,end=false){
    const dx=x1-x0,dz=z1-z0,len=Math.hypot(dx,dz),step=len/n
    const r=q((x0+x1)/2,(z0+z1)/2,-Math.atan2(dz,dx))
    const {b}=kit(view,r)
-   b('#daa05e',0,.103,11.203,len,15.803,.286)
+   b('#f1eee6',0,.103,11.203,len,15.803,.286)
    for(let j=0;j<5;j++){
      const y=3.357+j*3.125
-     b('#e9d8b8',0,depth/2,y,len+.17,.164,depth+.344)
+     b('#f2efe7',0,depth/2,y,len+.17,.164,depth+.344)
      b(white,0,depth+.109,y+.025,len+.163,.186,.096)
      for(let i=0;i<n;i++){
        const x=step*(i+.5-n/2),tag=(j*7+i*19)%31
@@ -51,7 +52,7 @@ function trinimar(view){
        b(panes[(tag+2)%6],t,.359,y+1.564,.236*step,1.357,.05)
        if(tag<11)b('#dfd4ba',u+.075*step,.384,y+1.185,.161*step,2.081,.059)
        else if(tag>25)b('#e9dfc4',t,.401,y+1.878,.24*step,.716,.044)
-       if(i!==0)b('#e5d6b7',x-step/2,depth*.586,y+1.22,.075,2.227,depth*.879)
+       if(i!==0)b('#ece9e0',x-step/2,depth*.586,y+1.22,.075,2.227,depth*.879)
        b(ink,x,depth*.69,y+2.982,.328,.068,.186)
        b('#ffe7ae',x,depth*.69,y+2.953,.241,.052,.134)
        if(tag%3!==0){
@@ -59,10 +60,10 @@ function trinimar(view){
          b(white,t,depth*.447,y+.679,.433,.471,.064)
        }
      }
-     balustrade(b,0,depth+.078,y,len,dark,.182)
+     balustrade(b,0,depth+.078,y,len,white,.182)
    }
    b(white,0,depth*.5,19.038,len+.371,.323,depth+.587)
-   b('#dcc7a8',0,depth+.086,19.294,len+.288,.268,.147)
+   b('#e8e4d9',0,depth+.086,19.294,len+.288,.268,.147)
    if(!end){
      b('#294752',0,.043,1.625,len,3.257,.174)
      for(let j=0;j<2*n;j++)b(j%2?white:chrome,step*(j-n)*.5,.15,1.62,j%2?.269:.063,3.26,.224)
@@ -89,7 +90,7 @@ function trinimar(view){
    b(ivory,x,.324,10.81,.273,16.774,.982)
    b(white,x,1.358,1.672,.34,3.343,.334)
  }
- b(buff,-8.302,-.336,11.224,1.454,15.764,1.158)
+ b('#f1eee6',-8.302,-.336,11.224,1.454,15.764,1.158)
  top(view,p,-.78,-10.117,19.123,13.468,15.162)
  const r=q(-6.19,-47.149,.34)
  top(view,r,0,0,22.367,5.208,20.022)

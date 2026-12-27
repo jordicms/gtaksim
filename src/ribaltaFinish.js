@@ -12,7 +12,7 @@ const records={
 const paint={
  montemar:['#e8c894','#c8ae8a',1],azulmar:['#fff1c8','#d0b694',0],
  lucuma:['#f4dbc3','#d29a75',0],tele:['#f8f2dd','#c2ad92',1],
- trinimar:['#e7b572','#c99c72',1],autoservicio:['#f3e7d6','#c47551',0],
+ trinimar:['#f1eee6','#c99c72',1],autoservicio:['#f3e7d6','#c47551',0],
  florida:['#eee8d7','#bb6147',0]
 }
 const finishes=new Map()
