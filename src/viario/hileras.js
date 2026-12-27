@@ -36,9 +36,11 @@ export function hileras({scene,batch,props,plants,height}){
    if(cambia)huerto.puestos.push({p:[x,y,z],kind,copa,ancho:t,alto:.6+.13*copa})
    b.add(tube,'#74685c',x,y+h/2,z,.12,h+.14,.12)
    batch.add(box,'#7f6d54',x,y+.05,z,1,.09,1)
+   // Las ramas nacen del tronco, por grande que sea la copa.
+   const l=1.5*Math.sqrt(t),fuera=l*.257
    for(let i=0;i<5;i++){
      const a=i*2.39+z,u=Math.sin(a)*t,v=Math.cos(a)*t
-     b.add(tube,'#736558',x+u*.32,y+h-.24,z+v*.32,.06,1.5,.06,a,.54)
+     b.add(tube,'#736558',x+Math.sin(a)*fuera,y+h-.35+l*.43,z+Math.cos(a)*fuera,.06,l,.06,a,.54)
      b.add(plants.Seto,i%2?'#a9b87f':'#93ac79',x+u*.82,y+h+1+(i*.37%.46),z+v*.82,1.85*t,1.55*t,1.9*t,a)
    }
  }

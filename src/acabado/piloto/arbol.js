@@ -133,7 +133,7 @@ export function formas(porRacimo=56,semilla=3307){
 const CASILLA=112,ALCANCE=420
 const casillaDe=(x,z)=>[Math.floor(x/CASILLA),Math.floor(z/CASILLA)]
 export function arboles(scene,sol,huerto,small){
- const portes=small?[3307,811,tipuana]:[3307,811,5209,tipuana],niveles=small?[16,11]:[56,26,11,4],alcances=small?[18]:[15,38,120]
+ const portes=small?[3307,811,tipuana]:[3307,811,5209,tipuana],niveles=small?[16,11,4]:[56,26,11,4],alcances=small?[18,70]:[15,38,120]
  const corteza=mapaCorteza(),viento={value:0}
  const matMadera=new T.MeshLambertMaterial({map:corteza,vertexColors:true})
  const matHojas=new T.MeshLambertMaterial({map:mapaHojas(),vertexColors:true,side:T.DoubleSide,alphaTest:.42,alphaToCoverage:true})
