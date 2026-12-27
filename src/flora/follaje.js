@@ -220,6 +220,42 @@ export function pino(copaPino){
  return g
 }
 
+// Eucalipto del paseo sur: tronco grueso y claro que se abre abajo, copa alta con
+// claros y ramillas que cuelgan. Mide 1 de alto, como el pino.
+export function eucalipto(copaOlivo){
+ const m=new Malla(),f=new Malla(),r=random(947),racimos=[]
+ const cruz=V(.03,.21,-.02),luz=luzDeCopa(V(.02,.6,0),V(.32,.5,.32))
+ ramal(m,[V(0,-.05,0),V(.002,.02,0),V(.014,.11,-.012),cruz],[.05,.037,.031,.031],'#a79a88',9)
+ const brazos=[[.4,.2,.78],[2,.24,.63],[3.5,.17,.87],[4.7,.23,.7],[1.2,.05,.95]]
+ for(const [a,d,alto] of brazos){
+   const codo=V(cos(a)*d*.4,.3+alto*.2,sin(a)*d*.4),fin=V(cos(a)*d,alto,sin(a)*d)
+   ramal(m,[cruz.clone().add(V(0,-.02,0)),codo,fin],[.022,.015,.005],'#a5937e',6)
+   racimos.push([fin,.1+.03*r()])
+   for(let l=0;l<4;l++){
+     const b=a+(l-1.5)*.85+r()*.3,o=codo.clone().lerp(fin,.25+.22*l),e=.09+.1*r(),q=o.clone().add(V(cos(b)*e,.02+.09*r(),sin(b)*e))
+     ramal(m,[o,o.clone().lerp(q,.6).add(V(0,.025,0)),q],[.008,.005,.002],'#93806c',4)
+     racimos.push([q,.07+.045*r()])
+   }
+ }
+ const claro=p=>.6+.34*min(1,max(0,(p.y-.35)/.5))
+ for(const [o,rad] of racimos){
+   for(let i=0;i<7;i++){
+     const y=1-2*(i+.5)/7,a=i*2.39996+o.x*40,s=sqrt(1-y*y),fuera=V(cos(a)*s,y*.9,sin(a)*s)
+     const alza=fuera.clone().add(V((r()-.5)*.8,y>.2?.3:-.6,(r()-.5)*.8)).normalize(),l=rad*1.6*(.85+.4*r())
+     ponLamina(f,o.clone().addScaledVector(fuera,rad*.65).addScaledVector(alza,-l*.5),alza,l*(.45+.12*r()),l,luz,claro(o)*lerp(.72,1,(y+1)/2)*(.9+.22*r()),r,fuera)
+   }
+   // Las ramillas que cuelgan, largas y estrechas, por debajo de cada racimo.
+   for(let i=0;i<4;i++){
+     const a=r()*TAU,q=V(cos(a),0,sin(a)),l=rad*(1.5+.9*r())
+     ponLamina(f,o.clone().addScaledVector(q,rad*(.35+.6*r())).add(V(0,-rad*.1,0)),V(q.x*.16,-1,q.z*.16).normalize(),l*.24,l,luz,claro(o)*(.72+.22*r()),r,q)
+   }
+ }
+ const g=conMadera(m.geometria('Eucalipto')),c=f.geometria('Eucalipto.Copa')
+ c.userData.finishMaterial=copaOlivo.userData.finishMaterial
+ g.userData.crown=c
+ return g
+}
+
 // Silueta de lejos: la misma copa, dibujada ramilla a ramilla en su celda.
 export function siluetas(){
  const map=texture((c,w)=>{

@@ -1,3 +1,4 @@
+import {lotPlan} from '../parcelasA/parcelas.js'
 import {corners} from './junctions.js'
 import {sections} from './sections.js'
 import {curbs,footHeight} from './curbs.js'
@@ -8,6 +9,7 @@ import {buildingIndex,clamp,dist} from '../geo.js'
 import {contorno} from './glorieta.js'
 import {tapias} from './tapias.js'
 import {amuebla} from '../calleviva/muebles.js'
+import {basuras,reparteBasuras} from './basuras.js'
 
 // Maquinaria común de los lotes posteriores al A (B1, B2…). Cada lote
 // aporta solo sus tablas. Ver ./b1 y ./b2.
@@ -164,10 +166,13 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
    delete o.viario
    o.lote=nombre
  }
- if(lote.fittings){
+ if(lote.fittings||basuras[nombre]){
+   // En las urbanizaciones las puertas y el paso entre farolas son estimados: ceden las farolas.
+   if('fgh'.includes(nombre[0]))plan.cierres=lotPlan(map).rows
    const f=fixtures(plan,parked,obstacles,reserved,nombre)
-   lote.fittings(f)
+   lote.fittings?.(f)
    amuebla(f.add,nombre)
+   reparteBasuras(f.add,nombre)
    plan.sites=f.sites
    plan.stops=f.stops
  }

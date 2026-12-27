@@ -33,10 +33,6 @@ test('en cada cuadro monta cosas una sola parte, y ninguna se queda sin turno',(
  }
  assert.ok(hubo>=59&&veces.fachadas>=29&&veces.calles>=9&&veces.tiendas>=9&&veces.suelo>=9,JSON.stringify(veces))
  turnos.cuadro();turnos.toca('calles');assert.ok(turnos.toca('suelo',true),'lo urgente no espera')
- assert.ok(turnos.montando)
- // Ya en marcha: una pide a menudo y otra se asoma cada ocho cuadros.
- for(let i=0;i<200;i++){turnos.cuadro();turnos.toca('suelo');if(i%8===0)turnos.toca('fachadas')}
- assert.ok(!turnos.montando,'coincidir a ratos no es montar')
 })
 test('la ventana solo rehace lo que entra y conserva lo demás',()=>{
  const hechas=[],v=new Ventana({paso:1,puntos:4,losas:5,llenar(d,x,z){hechas.push([x,z]);for(let j=0;j<4;j++)for(let i=0;i<4;i++)d[(j*4+i)*4]=(x+i+7*(z+j)+4e3)%251}})
@@ -45,6 +41,17 @@ test('la ventana solo rehace lo que entra y conserva lo demás',()=>{
  v.seguir(5,1,1e3);assert.equal(hechas.length,30);bien(5,1)
  v.seguir(-90,-61,1e3);bien(-90,-61)
  const n=hechas.length;v.rehacer({x0:-90.5,x1:-90,z0:-61.5,z1:-61});v.seguir(-90,-61,1e3);assert.equal(hechas.length,n+1)
+})
+test('una losa a medias sale entera aunque uno se mueva, y al volver no se repite',()=>{
+ const hechas=[],v=new Ventana({paso:1,puntos:4,losas:5,guarda:200,*llenar(d,x,z){for(let j=0;j<4;j++){for(let i=0;i<4;i++)d[(j*4+i)*4]=(x+i+7*(z+j)+4e3)%251;yield}hechas.push([x,z])}})
+ const lee=(x,z)=>v.datos[(((z%20)+20)%20*20+((x%20)+20)%20)*4],bien=(a,b)=>{for(let z=b-8;z<b+8;z++)for(let x=a-8;x<a+8;x++)assert.equal(lee(x,z),(x+7*z+4e3)%251,x+','+z)}
+ // De paso en paso y andando sin esperar a que acabe.
+ for(let x=1;x<60;x+=.5)v.seguir(x,1,0)
+ while(!v.seguir(60,1,0));bien(60,1)
+ const n=hechas.length;v.seguir(41,1,1e3);bien(41,1);v.seguir(60,1,1e3);bien(60,1)
+ const m=hechas.length;v.seguir(41,1,1e3);assert.equal(hechas.length,m);bien(41,1)
+ v.seguir(400,1,0);v.seguir(41,1,1e3);bien(41,1)
+ v.rehacer({x0:41,x1:42,z0:1,z1:2});v.seguir(41,1,1e3);assert.equal(hechas.length,m+1);bien(41,1);assert.ok(m>=n)
 })
 test('la cota de cada punto de la calle llega a la luz y a los materiales',()=>{
  terreno.altura=(x,z)=>20+x*.01-z*.02
@@ -191,4 +198,30 @@ test('una pieza que no cabe en su hoja se parte entre dos caras sin perder ningu
  assert.deepEqual(partes.map(t=>t.attributes.position.count),[16,16,12])
  assert.deepEqual(partes.flatMap(lee),lee(g))
  for(const t of partes)assert.ok(t.attributes.sitio===t.attributes.position&&t.attributes.tono.normalized)
+})
+test('lo que se monta cabe en lo que sobra del cuadro, y lo que se pasa se compensa después',()=>{
+ const gasta=ms=>{const t=performance.now();while(performance.now()-t<ms);}
+ const vuelta=()=>{for(let i=0;i<60;i++){turnos.cuadro();turnos.mide(0)}}
+ vuelta();turnos.cuadro();let da
+ assert.ok(turnos.trabaja('calles',6,ms=>{da=ms}));assert.equal(da,6,'con sitio de sobra manda el límite de cada parte')
+ for(let i=0;i<120;i++){turnos.cuadro();turnos.mide(13)}
+ turnos.cuadro();turnos.trabaja('calles',6,ms=>{da=ms;gasta(5)})
+ assert.equal(da,2,'con el cuadro casi lleno queda el mínimo')
+ turnos.toca('fachadas',false,true);turnos.mide(13);turnos.cuadro();for(let i=0;i<9;i++){turnos.toca('fachadas',false,true);turnos.mide(13);turnos.cuadro()}
+ turnos.trabaja('fachadas',6,ms=>{da=ms;gasta(5)},false,true);assert.equal(da,4,'si falta algo de cerca, algo más')
+ turnos.mide(18);turnos.cuadro()
+ assert.ok(!turnos.trabaja('calles',6,()=>{}),'tras pasarse, el cuadro siguiente descansa')
+ let espera=0;while(!turnos.trabaja('calles',6,()=>{})&&espera<30){turnos.mide(13);turnos.cuadro();espera++}
+ assert.ok(espera<8,'y vuelve a trabajar enseguida')
+ vuelta()
+ // La resolución solo espera mientras el montaje haga pasarse a los cuadros.
+ const monta=(n,ms)=>{for(let i=0;i<n;i++){turnos.cuadro();turnos.trabaja('calles',6,()=>gasta(1.2),true);turnos.mide(ms)}}
+ monta(40,22);assert.ok(turnos.montando,'monta y no cabe')
+ monta(160,17);assert.ok(!turnos.montando,'monta y no se pierde ninguno')
+ for(let i=0;i<40;i++){turnos.cuadro();turnos.mide(22)}
+ assert.ok(!turnos.montando,'si va lento sin montar nada, no es por el montaje')
+ monta(1,9);assert.ok(turnos.pendiente,'acaba de montar algo')
+ for(let i=0;i<61;i++){turnos.cuadro();turnos.mide(9)}
+ assert.ok(!turnos.pendiente,'hace un segundo que no monta nada')
+ vuelta()
 })

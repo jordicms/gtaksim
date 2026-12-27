@@ -71,7 +71,7 @@ export function lodgingPlan(map,obstacles=[],parked=[]){
  }
 
  area('barraques',2,5,39,19)
- rail('barraques',11.55,[[-10.5,4.59],[9.61,18.54]],'red',.94)
+ rail('barraques',11.55,[[-10.5,4.59],[9.61,18.54]],'barraques',1.24)
  rail('barraques',6.25,[[-2.65,-2.36],[16.36,16.56]],'post')
  for(const x of [-2.46,2.26,6.99,11.73,16.46]){
    fixture('barraques','post',x,9.96,.144,.144)
@@ -81,6 +81,8 @@ export function lodgingPlan(map,obstacles=[],parked=[]){
    for(const z of [3.51,6.63,8.81])seat('barraques','les-barraques',x,z,.139,'red')
  }
  trees('barraques','palm',[[-4.34,4.15,5.93],[-7.55,7.88,7.53],[18.16,7.49,6.5]])
+ // El falso pimentero que cuelga sobre la esquina.
+ trees('barraques','lloron',[[-9.35,10.2,5.4]])
  for(const x of [1.71,12.41])pot('barraques',x,1.11,.48)
  for(const x of [-6.91,17.13])pot('barraques',x,9.64,.52)
  area('forn',0,.76,17,3.8)
@@ -132,6 +134,8 @@ export function lodgingPlan(map,obstacles=[],parked=[]){
    pot('orange',k*2.761,5.531,.381)
  }
  trees('orange','palm',[[-7.684,8.068,9.48],[-4.62,6.263,7.62],[4.246,7.04,8.46],[7.573,8.13,9.21]])
+ // Datileras altas tras el murete de la avenida, según la vista aérea.
+ trees('orange','datilera',[[35.5,18.18,9.6],[8.73,18.51,10.4],[-0.67,20.19,9.9],[-15.89,23.59,8.8]])
  for(const x of [-8.75,9.956])fixture('orange','cypress',x,5.91,.73,.75,6.667)
  area('consum',6.85,20.54,64,44)
  for(const [i,x] of [-14.124,-11.514,-8.904,-6.294,-3.684,10.61,19.666,22.276,24.886].entries()){

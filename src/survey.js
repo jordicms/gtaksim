@@ -4,6 +4,7 @@ import {promenadeGround,inPromenade,coastCrossings} from './heliopolis.js'
 import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
+import {solidosJuegos} from './juegos.js'
 import {playingFields} from './playingFields.js'
 import {lodgingPlan} from './lodgings.js'
 import {terracedPlots} from './patioRows.js'
@@ -160,7 +161,7 @@ function coastalYield(crossings,v,pedestrians){
 export function inlandPlan(map,obstacles=[],parked=[],families){
  const height=elevation(map),town=townPlan(map,obstacles,parked,height)
  const pass=oliveresPass(map,height,obstacles)
- obstacles.push(...roadsideColliders(height.corridor))
+ obstacles.push(...roadsideColliders(height.corridor),...solidosJuegos())
  if(height.corridor?.profiles.some(p=>p.kind==='bartolo')){
    obstacles.push({p:rect(...cross,3.9,3.9)})
    for(const [x,z,,w] of towers)obstacles.push({p:rect(x,z,w,w)})

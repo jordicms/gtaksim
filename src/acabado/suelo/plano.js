@@ -2,6 +2,7 @@ import * as T from 'three'
 import {segment,buildingIndex,dist} from '../../geo.js'
 import {lotsOf} from '../../viario/lots.js'
 import {edge,opening,outer} from '../../viario/curbs.js'
+import {pintada} from '../../viario/mediana.js'
 import {bayWidth} from '../../town.js'
 import {stalls,tables} from '../../shopStands.js'
 import {margen,falta,rozan} from '../piloto/zona.js'
@@ -53,7 +54,7 @@ export function ejesDe({viario,town,castello}){
        borde:(s,k)=>edge(r,s,k),fuera:(s,k)=>outer(r,s,k),
        // `soloAceras`: donde los datos no traen acera no hay ni bordillo ni relleno,
        // como en una bifurcación o contra una mediana.
-       abierto:(s,k)=>opening(r,s,k)||!!solo&&outer(r,s,k)<=r.w/2+.5})
+       abierto:(s,k)=>opening(r,s,k)||!!solo&&outer(r,s,k)<=r.w/2+.5||pintada(r,s,k)})
      medidos.add(r)
    }
    // Lo que aún dibuja la calle sin medir: el tramo sur de Sant Tomàs y otras.
@@ -128,11 +129,11 @@ const lineal=c=>new T.Color(c).toArray()
 const igual=(c,q)=>Math.abs(c[0]-q[0])+Math.abs(c[1]-q[1])+Math.abs(c[2]-q[2])<.004
 const discos=['#c27b68','#f4e3cb'].map(lineal),lomos=['#f3f0de','#dedcd0',...calles.flatMap(c=>c.suelo?.bordillos??[])].map(lineal),caras=['#8f918c'].map(lineal)
 // Calzadas de adoquín en espiga y cintas enrasadas de las calles que las tienen.
-const adoquines=calles.flatMap(c=>c.suelo?.adoquin??[]).map(lineal),cintas=calles.flatMap(c=>c.suelo?.cintas??[]).map(lineal)
+const adoquines=calles.flatMap(c=>c.suelo?.adoquin??[]).map(lineal),cintas=calles.flatMap(c=>c.suelo?.cintas??[]).map(lineal),llanos=calles.flatMap(c=>c.suelo?.llano??[])
 export const tipos={losa:1,banda:2,disco:3,bordillo:4,cara:5,calzada:6,adoquin:7,cinta:8}
 // Despiece de la acera: 9, la losa de 40 cm de Sant Tomàs. Va en `borde`, que en
-// las losas no lleva nada más.
-export const despieces={tomas:9,grande:10,rojiza:11}
+// las losas solo lleva detrás el ancho de la acera.
+export const despieces={tomas:9,grande:10,rojiza:11,rosa:12}
 export function tipoDe(c){
  if(adoquines.some(q=>igual(c,q)))return tipos.adoquin
  if(cintas.some(q=>igual(c,q)))return tipos.cinta
@@ -159,7 +160,7 @@ export function* orientando(geometry,ejes,calzada=false){
  // En el campo (`suelo.campo`) lo que no es calzada se queda como estaba: un camino de tierra no lleva losas.
  const deCampo=(x,z)=>juntas.every(c=>c.suelo?.campo||falta(x,z,c.marco)>=margen)
  for(let i=0,vuelta=1;i<n;i+=3){
-   if(!(vuelta++%250))yield
+   if(!(vuelta++%60))yield
    const q=[v(i),v(i+1),v(i+2)]
    let cx=0,cz=0
    for(const j of q){cx+=p.getX(j)/3;cz+=p.getZ(j)/3}
@@ -175,7 +176,14 @@ export function* orientando(geometry,ejes,calzada=false){
      const peso=(rodado||m>-.4?Math.max(m,0):6-m)+(Math.abs(h.offset)<h.d-.05?3:0)-(e.dueno?.suelo.manda??0)
      if(peso<menor){menor=peso;mejor={e,k,h}}
    }
-   const suelo=mejor?.e.dueno?.suelo,tipo=calzada?suelo?.adoquin?tipos.adoquin:tipos.calzada:tipoDe(c)
+   const suelo=mejor?.e.dueno?.suelo;let tipo=calzada?suelo?.adoquin?tipos.adoquin:tipos.calzada:tipoDe(c)
+   // La acera rosa trae sus franjas y sus círculos en la propia losa: las tiras
+   // sueltas de antes se marcan para no dibujarlas encima.
+   // `llano`: una plaza donde la baldosa va lisa, sin franjas, mande la calle que mande.
+   const llano=llanos.some(l=>cx>l.x0&&cx<l.x1&&cz>l.z0&&cz<l.z1)
+   if(llano&&(tipo===tipos.banda||tipo===tipos.disco))tipo=tipos.losa
+   const rosa=llano||suelo?.losa==='rosa',sobra=suelo?.losa==='rosa'&&(tipo===tipos.banda||tipo===tipos.disco)
+   const fondo=llano?-1:rosa&&mejor?mejor.e.fuera(mejor.h.s,mejor.k)-mejor.e.borde(mejor.h.s,mejor.k):9
    // La espiga sigue de lado a lado y de un tramo al siguiente.
    if(tipo===tipos.adoquin&&!calzada&&mejor)mejor.k=1
    // Las cuatro esquinas de una tira: ABC ACD.
@@ -208,11 +216,12 @@ export function* orientando(geometry,ejes,calzada=false){
        calle.set([s,d,tipo,k<0?rumbo+Math.PI:rumbo],j*4)
      }else calle.set(calzada?[s,99,tipo,0]:[s,d,tipo,0],j*4)
      if(calzada)borde.set([99,99],j*2)
+     else if(sobra)borde.set([-50,-50],j*2)
      else if(tipo===tipos.disco)borde.set([x-p.getX(q[0]),z-p.getZ(q[0])],j*2)
      else if(tipo===tipos.adoquin)borde.set([suelo?.franjas??0,mejor?mejor.e.borde(mejor.h.s,1):2],j*2)
-     else borde.set([tipo===tipos.losa?despieces[suelo?.losa]??9:9,9],j*2)
+     else borde.set([tipo===tipos.losa?llano?despieces.rosa:despieces[suelo?.losa]??9:9,fondo],j*2)
    }
-   if(cuadro&&!calzada&&tipo!==tipos.losa&&tipo!==tipos.adoquin){
+   if(cuadro&&!calzada&&!sobra&&tipo!==tipos.losa&&tipo!==tipos.adoquin){
      const [a,b,c,d]=cuadro,lado=(m,o)=>Math.hypot(p.getX(m)-p.getX(o),p.getY(m)-p.getY(o),p.getZ(m)-p.getZ(o))
      const ab=lado(a,b),bc=lado(b,c),l=Math.min(ab,bc),primero=ab<bc?[a,d]:[a,b],segundo=ab<bc?[b,c]:[c,d]
      for(const j of primero)borde.set([0,l],j*2)
@@ -222,6 +231,7 @@ export function* orientando(geometry,ejes,calzada=false){
  }
  const largo=new Float32Array(p.count),resto=new Int16Array(p.count*4),corto=v=>Math.round(Math.max(-99,Math.min(99,v))*paso)
  for(let i=0;i<p.count;i++){
+   if(i%3000===0)yield
    largo[i]=calle[i*4];resto[i*4]=corto(calle[i*4+1]);resto[i*4+1]=corto(borde[i*2]);resto[i*4+2]=corto(borde[i*2+1])
    resto[i*4+3]=Math.round((calle[i*4+2]*16+calle[i*4+3]+8)*junta)
  }
@@ -273,14 +283,16 @@ export function* rellenando(ejes,calle,tapado,height){
  // siga la pendiente.
  for(const {p,tono,alto=.03} of suelo.explanadas??[]){
    const c=tinta(tono??suelo.tono??'#ddd3c1'),v=p.map(([x,z])=>new T.Vector2(x,z))
-   const pon=(a,b,d,n)=>{
+   let hasta=pos.length+900
+   const pon=function*(a,b,d,n){
      const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],l=[[a,b],[b,d],[d,a]].map(([p,q])=>Math.hypot(p[0]-q[0],p[1]-q[1])),i=l.indexOf(Math.max(...l))
-     if(n&&l[i]>2.2){const [p,q,r]=[[a,b,d],[b,d,a],[d,a,b]][i],h=m(p,q);pon(p,h,r,n-1);pon(h,q,r,n-1);return}
+     if(n&&l[i]>2.2){const [p,q,r]=[[a,b,d],[b,d,a],[d,a,b]][i],h=m(p,q);yield* pon(p,h,r,n-1);yield* pon(h,q,r,n-1);return}
+     if(pos.length>hasta){hasta=pos.length+900;yield}
      for(const [x,z] of [a,b,d]){pos.push(x,height(x,z)+alto,z);color.push(c.r,c.g,c.b)}
    }
    for(const t of T.ShapeUtils.triangulateShape(v,[])){
      const q=t.map(i=>p[i]),giro=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0])
-     pon(...giro>0?[q[0],q[2],q[1]]:q,14)
+     yield* pon(...giro>0?[q[0],q[2],q[1]]:q,14)
    }
  }
  const g=new T.BufferGeometry()
@@ -363,7 +375,10 @@ export function lamina(map,ejes,small){
  // Dos dibujos, uno al lado del otro: leerlos de una vez cuesta la mitad.
  const c=document.createElement('canvas');c.width=2*w;c.height=w
  const a=c.getContext('2d',{willReadFrequently:true}),b=a,trazo=(g,p,cierra)=>{g.beginPath();for(const [x,z] of p)g.lineTo(x,z);if(cierra)g.closePath()}
- return new Ventana({paso:1/q,puntos:w,losas:small?17:11,nombre:'Suelo · usos',llenar(datos,x,z){
+ // El lienzo apunta los trazos y no pinta hasta que se lee: leer un punto entre
+ // paso y paso hace que cada uno pague lo suyo.
+ const pinta=()=>a.getImageData(0,0,1,1)
+ return new Ventana({paso:1/q,puntos:w,losas:small?17:11,nombre:'Suelo · usos',guarda:small?400:160,*llenar(datos,x,z){
    const suyas=rozan(x,z,lado,0,c=>c.suelo?.tramo)
    if(!suyas.length)return false
    const roza=([x0,x1,z0,z1],m)=>x0<x+lado+m&&x1>x-m&&z0<z+lado+m&&z1>z-m
@@ -382,7 +397,7 @@ export function lamina(map,ejes,small){
        const g=a.createRadialGradient(u,v,0,u,v,r),c=v=>canal==='g'?`rgb(0,${Math.round(v*255)},0)`:`rgb(0,0,${Math.round(v*255)})`
        g.addColorStop(0,c(fuerza));g.addColorStop(.45,c(fuerza*.7));g.addColorStop(1,c(0));a.fillStyle=g;a.fillRect(u-r,v-r,2*r,2*r)
      }
-     a.restore()
+     a.restore();pinta();yield
      const proximos=ejes.aMenos(x+lado/2,z+lado/2,lado*.71+16)
      const calzadas=(z0,z1,ds)=>{
        if(z1<=z0)return
@@ -400,6 +415,7 @@ export function lamina(map,ejes,small){
      }
      const corte=Math.max(z0,Math.min(z1,limpiar?.z1??z0)),fuera=[4,3.3,2.6,1.9,1.2,.6,.2,-.1]
      calzadas(corte,z1,fuera);calzadas(z0,corte,[...fuera,-.34,-.6,-1])
+     pinta();yield
      const {tierra=[]}=calle.suelo
      if(tierra.length){
        // Solares sin valla: junto a la acera sigue habiendo tierra, no solera.
@@ -422,7 +438,7 @@ export function lamina(map,ejes,small){
      b.lineCap='butt';for(const {p,ancho} of limpiar?.lineas??[]){b.lineWidth=ancho;trazo(b,p);b.stroke()}
      // Entre .76 y .82 solo se quita la rigola; la acera no se entera.
      b.strokeStyle='#cc0000';b.lineWidth=1.5;for(const p of limpiar?.rigolas??[]){trazo(b,p);b.stroke()}
-     b.restore()
+     b.restore();pinta();yield
    }
    const {data:u}=a.getImageData(0,0,2*w,w)
    for(let j=0;j<w;j++)for(let i=0;i<w;i++){

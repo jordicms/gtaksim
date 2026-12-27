@@ -71,7 +71,8 @@ function fence(view,f,{type,w,d,j},wire){
      b(ivory,x,0,top,span+.026,.099,d+.142)
      b(iron,x,0,cap+.615,span,.043,.041)
      for(let k=0;k<10;k++)b(iron,x0+k*span/10,0,cap+.298,.025,.711,.024,0,0,i%9<3?.357:0)
-     if(i%3===0)b(white,x0,0,top+.181,.227,1.199,.295)
+     // El pilar arranca en la albardilla: si baja más, asoma una placa por la cara del muro.
+     if(i%3===0)b(white,x0,0,top+.39,.227,.78,.295)
    }else if(mesh){
      beam(white,h-.013,.738)
      beam('#eeece0',h+.356,.079,d+.065)

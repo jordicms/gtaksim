@@ -10,7 +10,9 @@ import {parkingLines} from './viario/parking.js'
 import {streetFurniture} from './viario/streetView.js'
 import {shoreSurface} from './viario/shore.js'
 import {inA} from './viario/sections.js'
-import {aLaAcera} from './viario/arrimo.js'
+import {aLaAcera,enCalzada} from './viario/arrimo.js'
+import {lejosDePuertas} from './viario/farolas.js'
+import {lotPlan} from './parcelasA/parcelas.js'
 import {lotAt,lotRemainder,lotRepainted} from './viario/lots.js'
 import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
@@ -61,7 +63,7 @@ import {region} from './region.js'
 import {streetFinish} from './pbr.js'
 import {isSection} from './survey.js'
 import {residential} from './residential.js'
-import {vegetation,umbrella} from './botany.js'
+import {vegetation,umbrella,eucalipto} from './botany.js'
 import {cespedDeSuelo,esCesped} from './flora/seto.js'
 import {troncoOlivo,troncoCipres} from './flora/follaje.js'
 import {residency} from './residency.js'
@@ -90,7 +92,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const plants=vegetation(),soil=soilMap()
   const survey=aerialSurvey(map,options.small,options.canvas)
   const farView=longView(map,soil,options.small,survey)
-  props.Pino=umbrella(plants.Pino)
+  props.Pino=umbrella(plants.Pino);props.Eucalipto=eucalipto(plants.Olivo)
   const palms=props.palmeral=palmeral(scene,options.small)
   const breezes=[palms.reloj,...Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)]
   const localShops=closeShops(catalog,options.small)
@@ -357,7 +359,9 @@ export function buildWorld(scene,map,height,props,options={}){
   const lights=[],clubs=[]
   if(pass)buildPass(scene,pass,height,{asphalt,paint},props,plants,buildings,materials.passage)
   if(town)centre({scene,plan:town,outcrop,breezes,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint,asphalt})
-  const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
+  // Azar que gastaban los árboles quitados: el resto de la ciudad no cambia.
+  const pasa=n=>{while(n--)rng()}
+  const shoreView={pasa,scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   let localSignals
   if(viario){
     const streetView={...shoreView,viario,gravel,batch}
@@ -489,7 +493,8 @@ export function buildWorld(scene,map,height,props,options={}){
         const replaced=enPasoAP(x,z)||viario?.runs.has(r.id)&&inA(x,z)||lotAt(viario,x,z)?.runs.get(r.id)?.lit||lotAt(viario,x,z)?.sinPostes?.(x,z)
         // Los caminos rurales no llevan farolas, tampoco al cruzar la franja de la N-340.
         if(!replaced&&!viario?.lots?.some(l=>l.runs.get(r.id)?.sinFarolas)){
-          const [fx,fz]=aLaAcera(viario,x,z)
+          // Delante de una puerta estorba: se corre hasta su pilar.
+          const [fx,fz]=lejosDePuertas(lotPlan(map).rows,...aLaAcera(viario,x,z),(u,v)=>!mapIndex(u,v,.15)&&!enCalzada(viario,u,v))
           add(tube,'#374857',fx,2.62,fz,.072,5.24,.072)
           add(tube,'#29363c',fx,.46,fz,.132,1.08,.132)
           add(tube,'#434947',fx,5.18,fz,.27,.11,.27)

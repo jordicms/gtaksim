@@ -44,6 +44,45 @@ const comun=small=>`
    bisel=mat2(.7071,.7071,-.7071,.7071)*(sign(m)*(1.-smoothstep(vec2(.002),vec2(.009),d)));
    return (1.-smoothstep(max(0.,.0022-px*.6),.0022+px*.6,min(d.x,d.y)))*min(1.,.0092/px);
  }
+ // Panal de t metros: junta y casilla.
+ float panal(vec2 p,float t,float px,out vec2 id){
+   p/=t;const vec2 r=vec2(1.,1.732),h=vec2(.5,.866);
+   vec2 a=mod(p,r)-h,b=mod(p-h,r)-h,g=dot(a,a)<dot(b,b)?a:b;
+   id=floor((p-g)*2.+.5);g=abs(g);
+   return mix(1.-smoothstep(.05,.1+px/t*.5,.5-max(dot(g,h),g.x)),.3,smoothstep(.25,.7,px/t));
+ }
+ // Acera de Sant Tomàs y Castelló, desde el bordillo: franja rosa de panal,
+ // paño crema rayado con sus círculos, otra franja rosa, paño crema liso y una
+ // cenefa roja menuda contra las casas. Cada 8,4 m la cruza un paño rosa.
+ vec3 aceraRosa(vec2 q,float ancho,float px,float fino,out vec2 id,out vec2 n,out float jn){
+   vec2 dentro,bis,id2;float s=mod(q.x,8.44),paso=1.-step(1.7,s);
+   float cen=max(1.9,ancho-.62),medio=min(1.86,ancho*.5);
+   n=vec2(0.);
+   if(q.y>cen){
+     // Rojo de 10 cm.
+     jn=junta(q,vec2(.1),.0022,px,id,dentro,bis);n=bis*.3*fino;
+     return vec3(.37,.182,.135)*(.86+.28*azar(id));
+   }
+   if(paso>.5||q.y<.6||q.y>medio&&q.y<medio+.6){
+     float h=panal(q,.082,px,id2);
+     jn=junta(q,vec2(.4),.002,px,id,dentro,bis)*.6;n=bis*.2*fino;
+     return mix(vec3(.5,.325,.262),vec3(.27,.125,.098),h)*(.9+.2*azar(id));
+   }
+   jn=junta(q,vec2(.4),.0028,px,id,dentro,bis);n=bis*.34*fino;
+   vec3 c=vec3(.52,.475,.375)*(.9+.2*azar(id));
+   if(q.y<medio){
+     // Rayado de lado a lado y dos círculos por paño: el grande gris y el rojo.
+     float raya=1.-smoothstep(.008,.013+px*.5,abs(fract(q.x/.1)-.5)*.1);
+     vec2 a=vec2(s-3.35,q.y-.5*(.6+medio)),b=vec2(s-4.62,a.y);
+     float r=length(a),r2=length(b),R=min(.6,.5*(medio-.6)-.01);
+     if(r<R||r2<.6*R){
+       if(r2<r){r=r2;c=vec3(.31,.142,.112);}else c=vec3(.33,.31,.265);
+       raya=1.-smoothstep(.008,.013+px*.5,abs(fract(r/.1)-.5)*.1);jn=0.;n=vec2(0.);
+     }
+     c*=1.-.42*mix(raya,.2,smoothstep(.025,.07,px));
+   }
+   return c;
+ }
  // Calzada de adoquín enrasada: e es la distancia a su orilla y \`franjas\`,
  // cada cuántos metros la cruza una cinta clara. Deja el relieve en n.
  vec3 adoquinado(vec2 q,float e,float franjas,float px,float fino,vec4 m,vec4 g,out vec2 n,out float rug){
@@ -203,7 +242,7 @@ export function firmes(sumar,small){
          vec3 c=vColor.rgb*vec3(.6,.565,.5);
          // Una banda o un bordillo de la calle no pasan por encima de otra calzada.
          bool cruce=u.a>.82;
-         if((tipo==2||tipo==4)&&u.a>.54)discard;
+         if((tipo==2||tipo==4)&&u.a>.54||tipo<4&&bordeV.x<-40.)discard;
          if(tipo==7)cruce=false;
          vec2 largo=vec2(cos(calleV.w),sin(calleV.w)),n=vec2(0.);
          float jn=0.,hueco=0.;
@@ -269,6 +308,18 @@ export function firmes(sumar,small){
              caraSuelo=vec3(largo.y,.25+canto*.7,-largo.x);
            }
            rugoso=.8;
+         }else if(bordeV.x>11.5&&bordeV.y<0.){
+           // Plaza: el mismo panal rosa, sin franjas y a escuadra con el mapa.
+           float h=panal(pisada,.082,px,id);
+           jn=junta(pisada,vec2(.4),.002,px,id,dentro,bis)*.6;n=bis*.2*fino;
+           c=mix(vec3(.5,.325,.262),vec3(.27,.125,.098),h)*(.9+.2*azar(id));
+           grano=capa(pisada+azar(id)*1.7,1.);
+           c*=.6+.8*grano.b;n+=(grano.rg*2.-1.)*.3;
+         }else if(bordeV.x>11.5&&q.y<bordeV.y+3.){
+           q.y-=.157;
+           c=aceraRosa(q,bordeV.y-.157,px,fino,id,n,jn);
+           grano=capa(q+azar(id)*1.7,1.);
+           c*=.6+.8*grano.b;n+=(grano.rg*2.-1.)*.3;
          }else{
            // Losa de 40 cm alineada con el bordillo.
            q.y-=.157;

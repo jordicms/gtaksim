@@ -40,6 +40,31 @@
 - 24, donde se distinguen por su color en la ortofoto. Sitio y ancho medidos; el alto es estimado.
 - Usan la planta de flor que ya había. Otras cinco se ven en la foto, pero en el juego estorbarían.
 
+**7. Edificios sueltos**
+Los 361 de más de 40 m² que seguían sin acabado fuera del casco:
+
+| Qué son | Cuántos | Qué se ha hecho |
+|---|---|---|
+| Suelo, no edificio (pistas, patios, solares) | 39 | Salen de la cuenta en `ciudad.json` |
+| Con modelo propio | 20 | Ya estaban dibujados: salen de la cuenta |
+| No se ven desde una calle, un camino, la N-340, el paseo ni la playa | 91 | Se quedan como estaban |
+| Medidos y a la vista | 72 | Acabado ligero |
+| Sin medir y a la vista | 139 | En 87, la fachada hecha a mano ya tiene relieve y se conserva. Las traseras y costados de relleno, y ocho casas de campo enteras, llevan fachada nueva con acabado ligero |
+
+- Las fachadas nuevas están en `src/parcelasH/resto/`; la lista, en `src/acabado/ligero/sueltos.js`.
+- Alturas y contornos, del Catastro. Los huecos de esas traseras, costados y casas de campo son estimados: siguen el número de viviendas y plantas, no una foto.
+
+| | Antes | Después |
+|---|---|---|
+| Espaldas de la fila del Serradal | ![](vistas/s-serrano-0.jpg) | ![](vistas/s-serrano-1.jpg) |
+| Riu Millars | ![](vistas/s-millars-0.jpg) | ![](vistas/s-millars-1.jpg) |
+| Pintor Ribera, traseras | ![](vistas/s-ribera2-0.jpg) | ![](vistas/s-ribera2-1.jpg) |
+| Casa junto a la carretera, norte | ![](vistas/s-c18-0.jpg) | ![](vistas/s-c18-1.jpg) |
+| Casa de campo del norte | ![](vistas/s-c372-0.jpg) | ![](vistas/s-c372-1.jpg) |
+| Casa de campo del oeste | ![](vistas/s-c792-0.jpg) | ![](vistas/s-c792-1.jpg) |
+| Casa de campo de La Parreta | ![](vistas/s-c952-0.jpg) | ![](vistas/s-c952-1.jpg) |
+| Casa de campo de Vila-roig | ![](vistas/s-c1454-0.jpg) | ![](vistas/s-c1454-1.jpg) |
+
 | Heliòpolis | La Parreta |
 |---|---|
 | ![](vistas/b-heliopolis.jpg) | ![](vistas/b-parreta.jpg) |

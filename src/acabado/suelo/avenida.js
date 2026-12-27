@@ -62,7 +62,8 @@ export const formasAvenida=()=>({brazo:[farolaBrazo(),farolaBrazo(true)],listone
 export function sitiosAvenida(survey,quiere,dentro){
  const f=(tipo,si=true)=>(quiere.farolas==='castello'||quiere.bancos==='castello')&&si?(survey.castello?.fixtures??[]).filter(t=>t.type===tipo&&dentro(t.p)):[]
  return {
-   brazos:f('lamp',quiere.farolas==='castello').map(({p,a,k})=>({p,a:-a+(k<0?PI:0),foco:offset([...p,a],k*1.07,0)})),
+   fernandinas:f('lamp',quiere.farolas==='castello').filter(t=>t.fernandina).map(({p,a})=>({p,a:-a})),
+   brazos:f('lamp',quiere.farolas==='castello').filter(t=>!t.fernandina).map(({p,a,k})=>({p,a:-a+(k<0?PI:0),foco:offset([...p,a],k*1.07,0)})),
    listones:f('bench',quiere.bancos==='castello').filter(t=>!t.flat).map(({p,a,w})=>({p,a:-a,w,caja:footprint([...p,a],w+.1,.75)})),
    corros:f('ring').map(({p,a})=>({p,a:-a})),
    alcorques:f('tree',quiere.alcorques).filter(t=>!t.grass).map(({p,a})=>({p,a:-a}))

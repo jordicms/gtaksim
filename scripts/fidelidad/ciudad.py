@@ -13,7 +13,7 @@ m=json.load(open('data/benicassim.json'));L=json.load(open('docs/fidelidad/ciuda
 for k,v in L['propios'].items():est[k]|=set(v)
 COLOR={'publicado':('#ffc233','Completo, publicado'),'acabado':('#ff7a3d','Completo, unido'),
  'ramas':('#c77dff','Completo, en marcha'),
- 'ligero':('#5b9dff','Ligero, unido'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
+ 'ligeroPublicado':('#5b9dff','Ligero, publicado'),'ligero':('#a9cbff','Ligero, unido'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
 area=lambda p:abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1])))/2
 B=[];suma=Counter();num=Counter()
 # Contornos del catastro que son suelo: pistas, patios y solares. No cuentan.
@@ -24,6 +24,7 @@ for n,b in enumerate(m['buildings']):
     if n in est['publicado']:e='publicado'
     elif n in est['acabado']:e='acabado'
     elif n in est['ramas']:e='ramas'
+    elif n in est.get('ligeroPublicado',()):e='ligeroPublicado'
     elif n in est.get('ligero',()):e='ligero'
     elif n in est['medido'] or f'{math.floor(x/180)},{math.floor(z/180)}' in sect:e='revisada'
     else:e='falta'
@@ -45,7 +46,7 @@ for r in m['roads']:
     if r.get('walk'):continue
     gorda=r['kind'] in('trunk','primary','motorway')
     d.line([P(*p) for p in r['p']],fill='#55565c' if gorda or r['kind']=='secondary' else '#393a3f',width=S*2 if gorda else S)
-for orden in('falta','revisada','ligero','ramas','acabado','publicado'):
+for orden in('falta','revisada','ligero','ligeroPublicado','ramas','acabado','publicado'):
     for p,e,*_ in B:
         if e==orden:d.polygon([P(*q) for q in p],fill=COLOR[e][0])
 usados=[]
@@ -68,6 +69,7 @@ mk=Image.new('L',(W,H),0);ImageDraw.Draw(mk).rounded_rectangle(M,20*S,fill=255);
 d.text((30*S,26*S),'Brisa · Cómo está Benicàssim',font=F(30,True),fill='#f5f5f5')
 x=30*S
 for e in COLOR:
+    if not num[e]:continue
     v=pc(e);t=f'{v:.1f} %'.replace('.',',') if v<10 else f'{v:.0f} %'
     d.rounded_rectangle((x,82*S,x+22*S,104*S),5*S,fill=COLOR[e][0])
     d.text((x+32*S,80*S),t,font=F(20,True),fill='#fff');w=d.textlength(t,font=F(20,True))

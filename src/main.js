@@ -6,6 +6,7 @@ import {sprintSpeed} from './motion.js'
 import {shopPin} from './shopRoutes.js'
 import {resolutionKey,preferredResolution} from './resolution.js'
 import {alivio,vigia} from './alivio.js'
+import {turnos} from './acabado/piloto/obra.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
@@ -751,9 +752,11 @@ function traveling(){
 }
 function loop(ms){
  reloj.cuadro?.(true)
- const desde=ayuda&&performance.now()
+ const desde=performance.now()
  pasa(ms)
- ayuda?.cuadro(ms,performance.now()-desde,!paused&&!flat&&!lost&&!document.hidden&&!s.photos.lens&&!view?.arrival&&!$('velo').classList.contains('puesto'))
+ const juego=performance.now()-desde
+ turnos.mide(juego)
+ ayuda?.cuadro(ms,juego,!paused&&!flat&&!lost&&!document.hidden&&!s.photos.lens&&!view?.arrival&&!$('velo').classList.contains('puesto'))
  reloj.cuadro?.(false)
 }
 function pasa(ms){

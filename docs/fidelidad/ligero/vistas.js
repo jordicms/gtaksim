@@ -26,5 +26,13 @@ const vistas=[
 {"id": "k-7560", "cell": "Casas de campo", "title": "Casa en la ladera de Montemolino", "solo": false},
 {"id": "k-3711", "cell": "Casas de campo", "title": "Casa con recercos azules", "solo": false},
 {"id": "k-3762", "cell": "Casas de campo", "title": "Caseta junto a La Parreta", "solo": false},
-{"id": "k-3537", "cell": "Casas de campo", "title": "Casa del monte", "solo": false}
+{"id": "k-3537", "cell": "Casas de campo", "title": "Casa del monte", "solo": false},
+{"id": "s-serrano", "cell": "Edificios sueltos", "title": "Espaldas de la fila del Serradal", "solo": false},
+{"id": "s-millars", "cell": "Edificios sueltos", "title": "Riu Millars", "solo": false},
+{"id": "s-ribera2", "cell": "Edificios sueltos", "title": "Pintor Ribera, traseras", "solo": false},
+{"id": "s-c18", "cell": "Edificios sueltos", "title": "Casa junto a la carretera, norte", "solo": false},
+{"id": "s-c372", "cell": "Edificios sueltos", "title": "Casa de campo del norte", "solo": false},
+{"id": "s-c792", "cell": "Edificios sueltos", "title": "Casa de campo del oeste", "solo": false},
+{"id": "s-c952", "cell": "Edificios sueltos", "title": "Casa de campo de La Parreta", "solo": false},
+{"id": "s-c1454", "cell": "Edificios sueltos", "title": "Casa de campo de Vila-roig", "solo": false}
 ]

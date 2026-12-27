@@ -30,7 +30,7 @@ export function solids(at,obstacles,sections){
 
 // Hand-built street furniture based on November 2024 street views. The
 // dimensions, gate spacing, plant species and signage are visual estimates.
-export function bassot({scene,at,height,place,pole,spot,palm,pine,plants,props,lights}){
+export function bassot({scene,at,height,place,pole,spot,palm,pine,plants,props,lights,pasa=()=>{}}){
  const ink='#29393d',blue='#20558f',white='#faf5e8',sand='#d9b795'
  const b=(...args)=>place(box,...args)
  function sign(text,z,d,y,w,h,rot=0,bg=blue){
@@ -109,7 +109,8 @@ export function bassot({scene,at,height,place,pole,spot,palm,pine,plants,props,l
  // The access runs between the trees. Leave the centre of the crossing clear.
  const t=beachZ
  for(const k of [-1,1])b('#b89171',t+1.57*k,8.52,.144,7.36,.027,.275)
- spot(pine,t-8.8,10.64,8.85)
+ if(props.Eucalipto){place(props.Eucalipto,0xffffff,t-8.8,9,.1,10.6,9.8,10.6,1.3);pasa(2)}
+ else spot(pine,t-8.8,10.64,8.85)
  for(let row=0;row<5;row++)b(row%2?'#a2a260':'#9ca15d',t-6.12,15.1+row*2.6,.037,2.61,.07,8.69)
  for(const [u,d,h] of [[-5,17.1,7.22],[-7.73,21.21,6.56],[-4.8,24.3,7.69]])spot(palm,t+u,d,h)
  pole(t-2.37,11.38,2.7,.044)

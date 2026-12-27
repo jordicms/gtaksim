@@ -136,7 +136,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    renderer.shadowMap.enabled=graphics?.shadows??high;renderer.shadowMap.type=T.PCFShadowMap
  }
  function adapt(ms,active){
-   if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens,!alivio.paso&&!turnos.montando))return
+   if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens,!alivio.paso&&!turnos.montando,turnos.pendiente))return
    buffer(range>300)
  }
  function menosPuntos(){

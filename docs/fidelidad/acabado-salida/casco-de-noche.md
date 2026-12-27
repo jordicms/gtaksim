@@ -26,4 +26,4 @@ El «antes» es la versión anterior con el acabado puesto (`ed0bdb06`).
 ## Pendiente
 
 - La Vinya, Leopoldo Querol y el Músic Albéniz mejoran, pero conservan tramos con poca luz.
-- Siguen oscuras la Sentinella, la Mar, Correus, Borriana, Violant de Casalduch, parte de la avinguda del Ferrocarril y el carril oeste de Miquel Peris.
+- El resto de calles oscuras se trata en `casco-cierre.md`.

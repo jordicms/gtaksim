@@ -29,6 +29,9 @@ export const caminsPots=[[-1131.41,-55.77],[-1132.81,-56.35],[-1134.2,-56.93]]
 export const ecoPlants=[[-1035.09,-9.6],[-1036.31,-10.52]]
 export const barberaPosts=[[-863.84,-73.49],[-865.68,-73.63],[-867.51,-73.78],[-869.33,-73.92]]
 export const desertPots=[[-1053.78,223.39],[-1157.81,167.52]]
+// Las matas del Passatge del Sagrat Cor, leídas en la ortofoto con un metro de
+// margen. Que estén en maceteros es estimado.
+export const sagratPots=[[-937.4,299.2],[-937.6,302.5],[-942.6,327.4]]
 export const workshopFence={x:-1381.09,z:402.57,yaw:-Math.PI/2,span:15.42}
 export {bulevard}
 export const core=(x,z)=>x> -871&&x< -816&&z>164&&z<170||
@@ -186,8 +189,8 @@ function frontageRow(r,a,k){
    {trees:[10,23.5,38.3,44.9,57.5],lamps:[16,34.2],cars:[7,29.12,57.5]}:
    {trees:[10,17,26.67,41.7,57],lamps:[14,47],cars:[12.3,42.4,59.9]}
 }
-// El seto de una terraza de Sant Tomàs: ahí no cabe una farola.
-const seto=[-962.87,-297.02]
+// Donde no cabe una farola en Sant Tomàs: el seto de una terraza, la llegada a Tropical Surf y el paso entre dos mesas.
+const sinFarola=[[-962.87,-297.02],[-992.8,-59.67],[-973.19,-342.37]]
 // Entradas de Marvic, Futur Cas, Macetas Pons y Asoko: un banco corrido las taparía.
 const sinBanco=[[-962,-304],[-962.6,-300.5],[-990.4,-101.9],[-990,-106.9]]
 export function townPlan(map,obstacles,parked,height){
@@ -200,7 +203,7 @@ export function townPlan(map,obstacles,parked,height){
  const fence=workshopFence
  obstacles.push({p:rotated(fence.x,fence.z,fence.yaw,fence.span,.29)})
  obstacles.push({p:rect(...barrel,.72,.72)})
- for(const pot of [...desertPots,...caminsPots])obstacles.push({p:rect(...pot,.684,.684)})
+ for(const pot of [...desertPots,...caminsPots,...sagratPots])obstacles.push({p:rect(...pot,.684,.684)})
  for(const plant of ecoPlants)obstacles.push({p:rect(...plant,.502,.502)})
  for(const post of barberaPosts)obstacles.push({p:rect(...post,.14,.14)})
  const gate=bulevard
@@ -270,13 +273,14 @@ export function townPlan(map,obstacles,parked,height){
        parked.push({p,a,v:0,parked:true,seed:((parked.length*41+31)%97)/97})
        obstacles.push({parked:true,p:[pos(t-u,d-v),pos(t+u,d-v),pos(t+u,d+v),pos(t-u,d+v)]})
      }
+     const bahia=t=>r.id===97410879&&k<0&&pos(t,0)[1]<-291.4?2.06:0
      function add(type,t,margin,gap,copa){
        // Una farola entre árboles medidos busca el hueco: la copa le tapaba la luz.
        if(type==='lamp'&&suyos){
-         const sitio=pos(t,k*(edge+margin))
+         const en=t=>pos(t,k*(edge+margin+bahia(t))),sitio=en(t)
          if(!clear(sitio,gap)||fixtures.some(o=>o.copa===undefined&&dist(o.p,sitio)<Math.max(.94,gap+o.gap)))return
-         const libre=d=>Math.min(.1,...fixtures.filter(o=>o.copa!==undefined).map(o=>dist(o.p,pos(t+d,k*(edge+margin)))-(o.copa||2.3)))
-         for(const d of [0,1,-1,2,-2,3,-3,4,-4,5,-5].filter(d=>dist(seto,pos(t+d,k*(edge+margin)))>1.8).map(d=>[d,libre(d)]).sort((a,b)=>b[1]-a[1]))if(poner(type,t+d[0],margin,gap))return
+         const libre=d=>Math.min(.1,...fixtures.filter(o=>o.copa!==undefined).map(o=>dist(o.p,en(t+d))-(o.copa||2.3)))
+         for(const d of [0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,8,-8].filter(d=>sinFarola.every(p=>dist(p,en(t+d))>1.8)).map(d=>[d,libre(d)]).sort((a,b)=>b[1]-a[1]))if(poner(type,t+d[0],margin,gap))return
          return
        }
        if(type==='tree'&&(suyos&&copa===undefined||pelado&&pos(t,0)[1]>pelado[0]&&pos(t,0)[1]<pelado[1]))return
@@ -286,7 +290,7 @@ export function townPlan(map,obstacles,parked,height){
        else poner(type,t,margin,gap,copa)
      }
      function poner(type,t,margin,gap,copa){
-       const bayNorth=r.id===97410879&&k<0&&pos(t,0)[1]<-291.4?2.06:0
+       const bayNorth=bahia(t)
        // Keep the Femavi arrival clear of the relocated tree pit.
        if(bayNorth&&type==='tree'&&Math.abs(pos(t,0)[1]+305.82)<.5)t-=1.46
        if(bayNorth&&type==='lamp'&&Math.abs(pos(t,0)[1]+344.97)<.65)t+=2.09
@@ -371,6 +375,10 @@ export function townPlan(map,obstacles,parked,height){
      }
      if(kind==='bayer')for(let t=2.8;t<l-.9;t+=3.68)add('post',t,.22,.11)
    }
+ }
+ for(const {sueltos,p} of arbolado)if(sueltos)for(const [x,z,copa] of p){
+   fixtures.push({type:'tree',p:[x,z],kind:'albeniz',k:1,yaw:0,gap:.9,copa})
+   obstacles.push({p:rect(x,z,.24,.24)})
  }
  return {fixtures,streets,naves:navesPlan(map,obstacles,parked),ocio:ocioPlan(map,obstacles,parked),sala:salaPlan(map,obstacles,parked),parque:parquePlan(map,obstacles,parked),miradores:miradorPlan(map,obstacles,parked),montornes:montornesPlan(map,obstacles,parked,height),kart:kartPlan(map,obstacles,parked),torres:torresPlan(map,obstacles,parked),gual:gualPlan(map,obstacles,parked),aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
 }

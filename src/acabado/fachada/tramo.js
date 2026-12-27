@@ -7,6 +7,7 @@ import {estimado} from './estimado.js'
 import {MallaViva,Hojas,Lamina,compactar,trocear,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo,turnos} from '../piloto/obra.js'
+import {lejania as aCaja} from '../piloto/zona.js'
 import {preparar} from '../../programs.js'
 
 // Fachadas en volumen de las calles registradas, con las esquinas y medianeras
@@ -143,7 +144,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
  const niveles=small?[1]:[0,1,2],tope=[lejos,media,cerca]
- let previo=null,previoEn,activas=false,cuadro=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
+ let previo=null,previoEn,activas=false,cuadro=0,llamadas=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
  const lamina=new Lamina(reserva.huellas,corta)
  mat.rastro.value=lamina.textura
  const cuenta={tope:reserva.tope,usado:lamina.bytes}
@@ -175,8 +176,22 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  // apunta y se hace a ratos. Hasta acabar no se busca en mallas nuevas, porque
  // cada una se mira una sola vez y tienen que estar todas sus casas.
  const altas=[]
- function* alta(grupo){for(let i=0;i<grupo.length;i+=3){apuntar(grupo.slice(i,i+3));yield}caduca=true}
- const levantar=grupo=>{altas.push(alta(grupo))}
+ function* alta(grupo){for(const casa of grupo){apuntar([casa]);yield}caduca=true}
+ // Los sectores se cargan a cientos de metros, y aquí solo se levanta lo próximo:
+ // el resto espera, con su caja, a que uno se acerque.
+ const esperan=new Map()
+ const levantar=grupo=>{
+   if(!grupo.length||esperan.has(grupo))return
+   const q={x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity}
+   for(const {p} of grupo)for(const [x,z] of p){q.x0=Math.min(q.x0,x);q.x1=Math.max(q.x1,x);q.z0=Math.min(q.z0,z);q.z1=Math.max(q.z1,z)}
+   esperan.set(grupo,q)
+ }
+ const llama=grupo=>{esperan.delete(grupo);altas.push(alta(grupo))}
+ function acercarse(){
+   const van=[]
+   for(const [grupo,q] of esperan){const d=aCaja(ojo.x,ojo.z,q);if(d<PIDE)van.push([d,grupo])}
+   for(const [,grupo] of van.sort((a,b)=>a[0]-b[0]))llama(grupo)
+ }
  function apuntar(grupo){
    for(const f of fachadasDe(grupo)){
      // Un sector puede volver a cargarse: sus casas ya están apuntadas.
@@ -209,7 +224,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  // que el resto de la ciudad no cuesta nada en cada cuadro.
  let proximas=null,caduca=false
  let aqui=new Set()
- const visto=new T.Vector3(1e9,0,0),RADIO=lejos+HOLGURA.suelta[small?1:0]+14
+ const visto=new T.Vector3(1e9,0,0),RADIO=lejos+HOLGURA.suelta[small?1:0]+14,PIDE=RADIO+70
  function alrededor(){
    if(proximas&&!caduca&&Math.hypot(ojo.x-visto.x,ojo.z-visto.z)<12)return proximas
    visto.copy(ojo);caduca=false
@@ -362,7 +377,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    if(o.isInstancedMesh&&!o.userData.detail)return
    const n=o.isInstancedMesh?o.count:(ind?.count??pos.count)/3,m=new T.Matrix4(),v=[new T.Vector3(),new T.Vector3(),new T.Vector3()],nuevos=new Map()
    for(let i=0;i<n;i++){
-     if(i%1500===1499)yield
+     if(i%500===499)yield
      let x,z,j=i*3
      if(o.isInstancedMesh){x=o.instanceMatrix.array[i*16+12];z=o.instanceMatrix.array[i*16+14]}
      else{const k=ind?ind.array[j]:j;x=pos.getX(k);z=pos.getZ(k)}
@@ -417,9 +432,17 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  function repasar(){
    for(const c of alrededor())for(const o of c.tapados.keys())if(!o.parent)c.tapados.delete(o)
    for(const s of scene.children)if(s.name.startsWith('Sector '))for(const o of s.children)if(o.isMesh&&!vistos.has(o)){
-     vistos.add(o)
      const b=o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere
-     if(b&&!enMarco(b.center.x,b.center.z,b.radius))continue
+     if(b){
+       const {center:{x,z},radius:r}=b
+       if(!enMarco(x,z,r)){vistos.add(o);continue}
+       if(Math.hypot(x-ojo.x,z-ojo.z)-r>PIDE)continue
+       // Una casa suya sigue esperando: primero se apunta, y la malla se mira después.
+       let falta=false
+       for(const [grupo,q] of esperan)if(aCaja(x,z,q)<r+8){llama(grupo);falta=true}
+       if(falta)continue
+     }
+     vistos.add(o)
      cola.push(o)
    }
  }
@@ -514,15 +537,16 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  return {levantar,raiz,casas,lotes,lamina,
    // Para medir el coste de esta parte sola.
    activar(v){this.apagada=!v},
-   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length+altas.length},
+   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length+altas.length+[...esperan.values()].filter(q=>aCaja(ojo.x,ojo.z,q)<lejos).length},
    get bytes(){return cuenta.usado},
    actualizar(camera,activa,rhythm){
-     if(!casas.length&&!altas.length)return
+     if(!casas.length&&!altas.length&&!esperan.size)return
      activa=activa&&!this.apagada
      ojo.copy(camera.position);camera.getWorldDirection(frente);abrir(camera)
      // Un giro brusco o un cambio de vista se miran ya, sin esperar a su cuadro.
      const gira=frente.dot(mirado)<.99||ojo.distanceToSquared(mirador)>4
      // Lejos de las calles no hay nada que hacer.
+     if((!(llamadas++%20)||ritmo.prisa)&&esperan.size)acercarse()
      const lista=alrededor()
      if(!lista.length&&!cola.length&&!altas.length)return
      if((!(cuadro++%20)||ritmo.prisa)&&!altas.length)repasar()
@@ -550,15 +574,15 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      }
      if(activa){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
-       if((altas.length||busca||cola.length||obra||cuadro>=descansa)&&turnos.toca('fachadas',false,this.faltan)){
-         const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length+altas.length>8?small?4:9:small?.8:1.2))
+       if(altas.length||busca||cola.length||obra||cuadro>=descansa)turnos.trabaja('fachadas',this.faltan||cola.length+altas.length>8?small?6:9:small?.8:1.2,ms=>{
+         const fin=performance.now()+ms
          while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
          while((busca||cola.length)&&performance.now()<fin){
            busca??=buscar(cola.shift(),vistos)
            if(busca.next().done)busca=null
          }
          trabajar(fin)
-       }
+       },false,this.faltan)
        if(listas.length&&cuadro%(ritmo.prisa?1:this.faltan?4:SUBE)===0)meter()
      }
      if(!activa||!lista.some(c=>c.nivel>=0))return

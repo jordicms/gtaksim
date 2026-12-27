@@ -317,6 +317,14 @@ import caminsOest from './camins-oest/calle.js'
 import caminsNord from './camins-nord/calle.js'
 import caminsMig from './camins-mig/calle.js'
 import caminsTorre from './camins-torre/calle.js'
+import patisCasc from './patis-casc/calle.js'
+import patisComba from './patis-comba/calle.js'
+import patisFerrocarril from './patis-ferrocarril/calle.js'
+import patisFarja from './patis-farja/calle.js'
+import patisJaume from './patis-jaume/calle.js'
+import patisVoramar from './patis-voramar/calle.js'
+import patisNord from './patis-nord/calle.js'
+import patisSalvador from './patis-salvador/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -372,4 +380,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  // Segunda fila: viales interiores entre las calles ya hechas.
  segonaEstelles,segonaBau,segonaBonterra,termalismeEst,segonaPedrera,segonaCartaPobla,segonaFerrandis440,segonaFerrandis735,segonaFerrandis870,segonaTorre,argentinaOest,
  caminsOest,caminsNord,caminsMig,caminsTorre,
+ // Patios y traseras del casco que asoman a una calle o se ven desde el aire.
+ patisCasc,patisComba,patisFerrocarril,patisFarja,patisJaume,patisVoramar,patisNord,patisSalvador,
  ...ligeras]

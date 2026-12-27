@@ -84,10 +84,19 @@ function ground({plan,height,paving,gravel,batch,plants}){
    const unit=(s,t,u,v,color,y=.035)=>quad(paving,[at(z+s,u),at(z+s,v),at(z+t,v),at(z+t,u)],y,color)
    const i=z-plazaEnd,bridge=z>=120
    const grey=bridge&&i%3===0||!bridge&&i%7===0
-   const palette=['#e3e7e9','#e7e9ea','#d8dfe1','#e0e4e6']
-   unit(0,1,-4.78,4.78,grey?'#989998':palette[i%4])
-   for(const side of [-1,1])unit(0,1,4.78*side,5.22*side,grey?'#aba99f':'#e5e2d9')
-   if(z>0&&i%6===2)unit(0,.29,-2.16,-1.62,'#939694',.046)
+   const palette=bridge?['#e3e7e9','#e7e9ea','#d8dfe1','#e0e4e6']:['#e6e1d8','#e9e4db','#e1dcd2','#e5dfd5']
+   unit(0,1,-4.78,4.78,bridge&&grey?'#989998':palette[i%4])
+   for(const side of [-1,1])unit(0,1,4.78*side,5.22*side,bridge&&grey?'#aba99f':'#e5e2d9')
+   if(bridge)continue
+   // Losa clara con franjas grises de dos en dos, partidas por la canaleta, y
+   // tiras de césped del lado del mar. Contado en fotos; el paso es estimado.
+   unit(0,1,.86,.95,'#55585a',.044)
+   const n=(i*7)%5
+   if(i%2===0){
+     unit(.12,.44,n<3?-4.78:-3.1,.86,'#a3a29e',.044)
+     unit(.2,.5,.95,n%2?4.78:3.3,'#9b9b98',.044)
+   }else if(n<3)unit(.3,.52,-4.78,-.4-n*.6,'#aaa9a4',.044)
+   if(i%6===3&&!plan.cruza(at(z+.5,3),.5))quad(gravel,[at(z+.16,1.7),at(z+.16,4.25),at(z+.78,4.25),at(z+.78,1.7)],.05,'#7fa04e')
  }
 }
 
@@ -154,6 +163,13 @@ function furnishings({plan,scene,batch,props,plants,height,lights,palm,shadow}){
        const [u,v]=local(.035,.123)
        label(scene,'TORREÓ',u,y+1.487,v,a,1.034,.292,'#226875')
      }
+   }else if(kind==='cubo'){
+     put(box,'#77756e',p,.09,.44,.12,.8,a);put(box,'#dbd6ca',p,.32,.5,.4,.9,a)
+     cast(p,1.1,1.5,a)
+   }else if(kind==='maceta'){
+     put(box,'#d5d0c4',p,.3,.5,.56,.5,a);put(box,'#e2ddd2',p,.62,.6,.12,.6,a);put(box,'#5d4a39',p,.685,.5,.02,.5,a)
+     put(plants.Seto,'#8aa160',p,.95,.62,.6,.62,a)
+     cast(p,1.2,1.2)
    }else if(kind==='mosaic'){
      put(tube,'#6d7978',p,1.32,.161,2.75,.161)
      const tiles=['#7b9da7','#d7ded1','#3d728b','#dde9e4','#4d90a3']
