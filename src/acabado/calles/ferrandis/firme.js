@@ -2,6 +2,13 @@ import {inland,junction,margin,seaEdge} from '../../../terrers.js'
 import {offset} from '../../../ratlla.js'
 import {OBRA as O} from './obra.js'
 
+// Hacia el mar la acera no es igual en toda la avenida (fotos de noviembre de 2024):
+// baldosa gris hasta el mirador, paños granates ante la celosía y, desde el Eurosol,
+// losa gris con bandas crema. El carril pasa allí a adoquín, con bordillo teja.
+export const finGris=1618,paseoGris=2074,finAdoquin=2600
+export const baldosa=z=>z<finGris?[O.gris,'#a5a29b']:z<paseoGris?[O.acera,'#ffffff']:[O.paseo,'#aca89f']
+export const TEJA='#b98c68'
+
 // Aceras, carril bici y bordillos de un tramo [z0,z1], un dedo por encima de
 // los del juego y con sus mismas filas y anchos: nada cambia de sitio.
 export function* firme(obra,plan,height,[z0,z1]){
@@ -21,12 +28,14 @@ export function* firme(obra,plan,height,[z0,z1]){
    const paso=marks.some(q=>Math.abs(q.z-m)<1.9),alto=m>2074,h=alto?.105:.021
    // Hacia el mar: carril a la cota de la calzada, bordillo y acera.
    {
-     banda(O.carril,'#ffffff',kerb,right,h,h,right(m)-kerb(m),{origen:kerb})
+     const [losa,tono]=baldosa(m),adoquin=alto&&m<finAdoquin
+     banda(adoquin?O.adoquin:O.carril,adoquin?'#a5796a':'#ffffff',kerb,right,h,h,right(m)-kerb(m),{origen:kerb})
+     if(alto&&!paso){canto(t=>kerb(t)-.012,-.01,h+.022,TEJA);banda(O.granito,TEJA,t=>kerb(t)-.012,t=>kerb(t)+.3,h+.022,h+.022,0)}
      const f=seaEdge(m),y=paso?.144:.137,dentro=t=>right(t)+.15
      canto(t=>right(t)-.022,h-.03,y,paso?'#a9958a':'#b3afa6')
      banda(O.granito,paso?'#b39a8c':'#c0bcb3',t=>right(t)-.022,dentro,y,y,0)
-     if(paso){banda(O.botones,'#a8584a',dentro,t=>right(t)+.95,y,y,0);if(f-right(m)>1.1)banda(O.acera,'#ffffff',t=>right(t)+.95,f,y,y,f-right(m)-.95)}
-     else banda(O.acera,'#ffffff',dentro,f,y,y,f-right(m)-.15)
+     if(paso){banda(O.botones,'#a8584a',dentro,t=>right(t)+.95,y,y,0);if(f-right(m)>1.1)banda(losa,tono,t=>right(t)+.95,f,y,y,f-right(m)-.95)}
+     else banda(losa,tono,dentro,f,y,y,f-right(m)-.15)
    }
    // Hacia el pueblo.
    if(!junction(m)){
