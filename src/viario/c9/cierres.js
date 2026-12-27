@@ -1,4 +1,4 @@
-import {pretiles} from './margenes.js'
+import {pretiles,troncos} from './margenes.js'
 import {box} from '../../art.js'
 import {dist,move,yaw} from '../../geo.js'
 
@@ -25,7 +25,7 @@ for(const p of [costa,pedrera])for(let i=1;i<p.length;i++){
  const huella=[move(a,t,0,-w),move(a,t,0,w),move(b,t,0,w),move(b,t,0,-w)]
  tabiques.push({a,b,t,l,huella,baranda})
 }
-export const solidos=[...pretiles,...islas,...tabiques.map(o=>o.huella)]
+export const solidos=[...pretiles,...troncos,...islas,...tabiques.map(o=>o.huella)]
 export function cierres({height,batch,paving,gravel}){
  const punto=([x,z],h)=>[x,height(x,z)+h,z]
  for(const [i,p] of islas.entries()){

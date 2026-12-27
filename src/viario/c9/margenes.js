@@ -1,5 +1,5 @@
 import {box} from '../../art.js'
-import {dist,move,yaw} from '../../geo.js'
+import {dist,move,segment,yaw} from '../../geo.js'
 
 // V5 y V45–46. Remate de obra junto a la última batería. El hueco
 // hasta el inicio del murete del paseo deja la bajada a la arena.
@@ -17,7 +17,36 @@ export const pretiles=lineas.map(({a,b,t,w})=>[
  move(a,t,0,-w/2),move(a,t,0,w/2),move(b,t,0,w/2),move(b,t,0,-w/2)
 ])
 
-export function margenes({batch,plants,height,strip,paving,gravel}){
+// El pinar del lado del monte, tronco a tronco según la vista aérea: [x,z,alto].
+export const pinar=[[42.5,-1808.4,7.4],[52.2,-1819,8.8],[68.1,-1816.4,9.6],[73,-1820.4,8.2],[79.6,-1821.7,9.9],[64.2,-1839.2,7.1],
+ [67.6,-1833.5,8.5],[84,-1833.2,9.2],[91.8,-1829.2,10.3],[85,-1840.7,8.1],[97.9,-1826.7,7.7],[50.2,-1826.3,7.9]]
+export const troncos=pinar.map(([x,z])=>[[x-.2,z-.2],[x+.2,z-.2],[x+.2,z+.2],[x-.2,z+.2]])
+// Matorral seco entre el pinar y la senda, y el arcén de tierra clara.
+function monte({viario,batch,props,plants,height,strip,gravel}){
+ for(const [i,[x,z,h]] of pinar.entries()){
+   const f=.72+.09*(i%4)
+   batch.add(props.Pino,0xffffff,x,height(x,z)-.05,z,h*f,h,h*f,i*2.4)
+ }
+ const via=viario.links.find(o=>o.id===390463584)
+ if(!via)return
+ const tonos=['#e0c890','#d8bd84','#c2b682','#ecd9a4','#b9ad74']
+ let n=0
+ for(let i=1;i<via.p.length;i++){
+   const a=via.p[i-1],b=via.p[i],t=yaw(a,b),l=dist(a,b)
+   if(Math.min(a[0],b[0])<38||Math.max(a[0],b[0])>190)continue
+   const k=move(a,t,0,1)[1]<a[1]?1:-1
+   for(let s=0;s<l;s+=2.2)strip(gravel,move(a,t,s),move(a,t,Math.min(l,s+2.2)),1.7,k*(via.w/2+.87),.012,'#d6c8ad',.05)
+   for(let s=.6;s<l;s+=1.7)for(let f=0;f<4;f++){
+     const j=n++,[x,z]=move(a,t,s+.5*Math.sin(j*2.3),k*(via.w/2+2.5+f*1.75+.7*Math.sin(j*1.7)))
+     if(j%5===3||pinar.some(p=>Math.hypot(p[0]-x,p[1]-z)<.7)||viario.links.some(o=>o!==via&&o.p.some((q,m)=>m&&segment(x,z,o.p[m-1],q).d<o.w/2+1)))continue
+     const e=.42+.34*Math.abs(Math.sin(j*3.1))+f*.09
+     batch.add(plants.Seto,tonos[j%5],x,height(x,z)+e*.3,z,e*1.45,e,e*1.35,j)
+   }
+ }
+}
+export function margenes(view){
+ const {batch,plants,height,strip,paving,gravel}=view
+ monte(view)
  for(const {a,t,l,clase,w} of lineas){
    const blanco='#ece3d1',mar=clase==='balaustres',base=clase==='zocalo'
    const n=Math.ceil(l/(base?2.45:1.88)),u=l/n

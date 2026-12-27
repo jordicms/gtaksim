@@ -43,7 +43,7 @@ export function dibujaSendas({viario,strip,paving,asphalt,gravel,paint,height}){
        }
        const banda=(layer,a,b,y,color)=>layer.quad(punto(0,a,y),punto(1,a,y),punto(1,b,y),punto(0,b,y),color,.36,1)
        banda(asphalt,-1,1,.02,'#dedede')
-       for(const k of [-1,1])banda(paint,k*(1-.226/w),k*(1-.014/w),.033,'#e1ddc7')
+       for(const k of [-1,1])banda(paint,k*(1-.2/w),k*(1-.03/w),.033,'#f0ede2')
      })
      continue
    }
