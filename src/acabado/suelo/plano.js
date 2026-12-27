@@ -188,6 +188,8 @@ export function* orientando(geometry,ejes,calzada=false){
    if(llano&&(tipo===tipos.banda||tipo===tipos.disco))tipo=tipos.losa
    const rosa=llano||dibujada(suelo?.losa),sobra=dibujada(suelo?.losa)&&(tipo===tipos.banda||tipo===tipos.disco)
    const fondo=llano?-1:rosa&&mejor?mejor.e.fuera(mejor.h.s,mejor.k)-mejor.e.borde(mejor.h.s,mejor.k):9
+   // Donde la ficha no trae el ancho de la acera, la loseta se dibuja igual.
+   const visto=!llano&&despieces[suelo?.losa]>12?Math.max(fondo,1.6):fondo
    // La espiga sigue de lado a lado y de un tramo al siguiente.
    if(tipo===tipos.adoquin&&!calzada&&mejor)mejor.k=1
    // Las cuatro esquinas de una tira: ABC ACD.
@@ -223,7 +225,7 @@ export function* orientando(geometry,ejes,calzada=false){
      else if(sobra)borde.set([-50,-50],j*2)
      else if(tipo===tipos.disco)borde.set([x-p.getX(q[0]),z-p.getZ(q[0])],j*2)
      else if(tipo===tipos.adoquin)borde.set([suelo?.franjas??0,mejor?mejor.e.borde(mejor.h.s,1):2],j*2)
-     else borde.set([tipo===tipos.losa?llano?despieces.rosa:despieces[suelo?.losa]??9:9,fondo],j*2)
+     else borde.set([tipo===tipos.losa?llano?despieces.rosa:despieces[suelo?.losa]??9:9,visto],j*2)
    }
    if(cuadro&&!calzada&&!sobra&&tipo!==tipos.losa&&tipo!==tipos.adoquin){
      const [a,b,c,d]=cuadro,lado=(m,o)=>Math.hypot(p.getX(m)-p.getX(o),p.getY(m)-p.getY(o),p.getZ(m)-p.getZ(o))

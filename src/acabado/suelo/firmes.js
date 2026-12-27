@@ -96,7 +96,7 @@ const comun=small=>`
      c=mod(e.x,4.8)<.6||e.y<.2||e.y>ancho-.5?vec3(.55,.51,.44):vec3(.46,.27,.22);
    }else if(tipo<15.5){
      float s=mod(e.x,5.8);
-     bool cinta=e.y<.4||ancho>1.7&&abs(e.y-ancho+.7)<.2||s<.4||s>1.4&&s<1.8;
+     bool cinta=e.y>0.&&e.y<.4||ancho>1.7&&abs(e.y-ancho+.7)<.2||s<.4||s>1.4&&s<1.8;
      c=cinta?vec3(.235,.125,.105):vec3(.52,.48,.385);
    }else if(tipo>16.5)c=vec3(.46,.3,.25);
    else c=abs(e.y-ancho*.5)<.2?vec3(.36,.15,.125):vec3(.53,.49,.42);

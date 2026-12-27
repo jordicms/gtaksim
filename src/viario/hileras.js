@@ -48,7 +48,7 @@ export function hileras({scene,batch,props,plants,height}){
  aparte?.flush()
 }
 // Sentinella: el pinar del montículo, sus olivos y el murete de piedra con valla.
-const sentinella=[['Pino',-1045.7,-398.2,11.6,10.5],['Olivo',-1033.2,-398.3,2,1.9],['Olivo',-1039.8,-386.5,1.7,1.7],['Olivo',-1018.3,-383.6,2.4,2.1],['Pino',-1050.2,-414,6,6.6],['Pino',-1035.3,-421.1,6,6.4]]
+const sentinella=[['Pino',-1045.7,-398.2,11.6,10.5],['Olivo',-1033.2,-398.3,2,1.9],['Olivo',-1026,-401.4,1.5,1.5],['Olivo',-1039.8,-386.5,1.7,1.7],['Olivo',-1018.3,-383.6,2.4,2.1],['Pino',-1050.2,-414,6,6.6],['Pino',-1035.3,-421.1,6,6.4]]
 const murete=[[-1036,-412.4],[-1030.5,-412.9],[-1024.8,-413.6]]
 // Ferrandis: pinos y cipreses altos detrás del seto de poniente. La fila es
 // estimada: la copa se ve en la calle y el tronco no.
@@ -58,7 +58,6 @@ export function sueltos({batch,props,plants,height,strip,paving}){
  strip(paving,[-867.5,-412.9],[-916.6,-408.1],3.02,0,.024,'#9ca5a6',.19)
  for(const [n,x,z,w,h] of sentinella)batch.add(props[n],0xffffff,x,height(x,z)-.05,z,w,h,w,z)
  for(const [n,x,z] of altos){const pino=n==='Pino',h=pino?10.5+z%3:2+z%2*.2,w=pino?8.4:1.5;batch.add(props[n],0xffffff,x,height(x,z)-.05,z,w,h,w,z)}
- for(const x of [-1027.5,-1025.6,-1029.4])batch.add(plants.Seto,'#7d9563',x,height(x,-403.9)+.75,-403.9,2.1,1.6,1.7,x)
  for(let i=1;i<murete.length;i++){
    const [a,b]=[murete[i-1],murete[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(a[0]+b[0])/2,z=(a[1]+b[1])/2,y=height(x,z),rot=-Math.atan2(b[1]-a[1],b[0]-a[0])
    batch.add(box,'#a3977f',x,y+.3,z,l+.1,.8,.32,rot);batch.add(box,'#8b8f8a',x,y+1.5,z,l+.1,.04,.04,rot);batch.add(box,'#8b8f8a',x,y+1.1,z,l+.1,.04,.04,rot)

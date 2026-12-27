@@ -95,7 +95,8 @@ export function formas(porRacimo=56,semilla=3307){
  }
  const cruz=V(.03+(r()-.5)*.03,.43+.07*r(),-.024+(r()-.5)*.03),chata=.9+.2*r(),hueco=1+(r()*3|0)
  if(cae)cruz.set(.085,.315,.03)
- tramo([V(0,-.071,0),V(.006,.08,-.02),V(.013,.25,-.034),cruz],[.036,.025,.021,.02],11)
+ // El tronco ladeado sigue un poco más allá de la cruz: si no, se ve el cielo por ella.
+ tramo([V(0,-.071,0),V(.006,.08,-.02),V(.013,.25,-.034),cruz,...cae?[cruz.clone().add(V(.003,.05,.001))]:[]],[.036,.025,.021,.02,...cae?[.009]:[]],11)
  const racimos=[]
  for(let j=0;j<11;j++){
    const a=j*2.4,d=j>8?.07+.04*(j-9):.2+r()*.17,h=cae?.97-2.5*d*d+r()*.05-(j%3===1?.12:0):1.0-d*.5+r()*.05
