@@ -1,5 +1,6 @@
 import {clamp,collides,dist,yaw,segment,move} from '../geo.js'
 import {lotPoint,inA} from './sections.js'
+import {pintada} from './mediana.js'
 
 // Each interval is given by the easier coordinate to check on the ortho:
 // local X on transversal ways and local Z on longitudinal ones. Positive
@@ -133,6 +134,7 @@ export function edge(r,s,k){
 export const opening=(r,s,k)=>r.openings.some(o=>(!o.k||o.k===k)&&o.lo<=s&&o.hi>=s)
 export function rise(r,s,k){
  if(tiled(r)||r.kind==='b1-ras')return .021
+ if(pintada(r,s,k))return .02
  // En un ramal sin acera no aparece un escalón por terminar una boca.
  if(r.kind==='b1'&&!outer(r,s,k))return .022
  let factor=1

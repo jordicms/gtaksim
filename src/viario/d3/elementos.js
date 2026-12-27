@@ -1,9 +1,11 @@
+import {alumbra} from '../postes.js'
 import {boniche,mar,cruce,romerets,norte,nou,tren,bateria,cremaller,farja,puente,
  ensanche,avenida,sur} from './secciones.js'
 
 // Farolas leídas por su sombra en la ortofoto y en las vistas de 2024. Las
 // que tapan los árboles siguen el mismo intervalo (estimadas).
-export function elementos({run,row,place,sign}){
+export function elementos({add,run,row,place,sign}){
+ alumbra({add,run},'d3')
  // En las aceras de un metro la farola va pegada al bordillo para dejar paso.
  // Ferrocarril: farolas en la mediana verde y en el arcén de la batería.
  for(const z of [480,447,413])place(run(tren),z,4.2,'lamp')

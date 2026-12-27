@@ -41,5 +41,8 @@ export const arbolado=[
    [-907.3,10.5,0],[-909.9,35.3,0],[-915.3,88.3,0],[-921.7,102.7,0],[-920.6,138.1,0],
  ]},
  // Santa Àgueda entre Bisbe Serra y Sant Tomàs: aceras al sol y sin un solo árbol.
- {vias:[46581987],z:[-512,-440],p:[]}
+ {vias:[46581987],z:[-512,-440],p:[]},
+ // Passatge del Sagrat Cor: a pie, sin acera ni calzada. Se plantan donde dice la
+ // lista, con el tronco al este del paso.
+ {vias:[23946321],sueltos:true,p:[[-938.2,308.9,2.6],[-938.7,318.8,2.7]]}
 ]

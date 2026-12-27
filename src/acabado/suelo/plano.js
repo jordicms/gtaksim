@@ -2,6 +2,7 @@ import * as T from 'three'
 import {segment,buildingIndex,dist} from '../../geo.js'
 import {lotsOf} from '../../viario/lots.js'
 import {edge,opening,outer} from '../../viario/curbs.js'
+import {pintada} from '../../viario/mediana.js'
 import {bayWidth} from '../../town.js'
 import {stalls,tables} from '../../shopStands.js'
 import {margen,falta,rozan} from '../piloto/zona.js'
@@ -53,7 +54,7 @@ export function ejesDe({viario,town,castello}){
        borde:(s,k)=>edge(r,s,k),fuera:(s,k)=>outer(r,s,k),
        // `soloAceras`: donde los datos no traen acera no hay ni bordillo ni relleno,
        // como en una bifurcación o contra una mediana.
-       abierto:(s,k)=>opening(r,s,k)||!!solo&&outer(r,s,k)<=r.w/2+.5})
+       abierto:(s,k)=>opening(r,s,k)||!!solo&&outer(r,s,k)<=r.w/2+.5||pintada(r,s,k)})
      medidos.add(r)
    }
    // Lo que aún dibuja la calle sin medir: el tramo sur de Sant Tomàs y otras.

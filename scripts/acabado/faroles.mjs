@@ -1,6 +1,6 @@
 // Dónde cabe un farol de pared en una calle que no tiene farolas: muro liso de
 // 3,3 a 4,6 m, sin huecos, balcones ni locales debajo, repartidos a los dos lados.
-//   node scripts/acabado/faroles.mjs creus[,colon…] [metros entre faroles]
+//   node scripts/acabado/faroles.mjs creus[,colon…] [metros entre faroles] [otra calle dentro de esa ficha]
 // Escribe la lista [x, z, rumbo hacia la calle] que va en la ficha. Es estimada.
 import {readFileSync} from 'node:fs'
 import {simulation} from '../../src/sim.js'
@@ -11,17 +11,17 @@ import {alzado,medidas} from '../../src/acabado/fachada/alzado.js'
 import {fachadasDe} from '../../src/acabado/fachada/tramo.js'
 import {calles} from '../../src/acabado/calles/indice.js'
 
-const [,,ids,cada=15]=process.argv
+const [,,ids,cada=15,otra]=process.argv
 const data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
 for(const id of ids.split(',')){
-const calle=calles.find(c=>c.id===id),{marco:q}=calle.fachadas,{nombre,x0=-1e9,x1=1e9,z0=-1e9,z1=1e9}=calle.fachadas.mirar
+const calle=calles.find(c=>c.id===id),{marco:q}=calle.fachadas,{nombre,x0=-1e9,x1=1e9,z0=-1e9,z1=1e9}=otra?{nombre:otra}:calle.fachadas.mirar
 const segs=data.roads.filter(r=>(r.name||'').includes(nombre)).flatMap(r=>r.p.slice(1).map((b,i)=>[r.p[i],b]))
 const eje=(x,z)=>segs.reduce((m,[[a,c],[d,e]])=>{const L=(d-a)**2+(e-c)**2,t=Math.max(0,Math.min(1,((x-a)*(d-a)+(z-c)*(e-c))/L)),h=Math.hypot(x-a-(d-a)*t,z-c-(e-c)*t);return h<m[0]?[h,a+(d-a)*t,c+(e-c)*t]:m},[1e9])
 const dentro=buildings.filter(b=>b?.p?.some(([x,z])=>x>q.x0&&x<q.x1&&z>q.z0&&z<q.z1)),libres=[]
 for(const f of fachadasDe(recipe(dentro,0,0,height,()=>40,fronts).group)){
  if(!f.calles.includes(calle))continue
  const m=medidas(f.block,f.i,f.spec,f),{point,length:L}=m.a,o=point(0,0,0),n=point(0,0,1).map((v,i)=>v-o[i]),[d,ex,ez]=eje(o[0],o[2])
- if(L<2||d>11||(ex-o[0])*n[0]+(ez-o[2])*n[2]<.6*d)continue
+ if(L<2||d>14||(ex-o[0])*n[0]+(ez-o[2])*n[2]<.6*d)continue
  const u=point(1,0,0).map((v,i)=>v-o[i]),tri=[],piezas=alzado(f.block,f.i,f.spec,{hoja:{u:0,v:0,du:1,dv:1}},true,m).geometrias
  for(const [mat,g] of Object.entries(piezas)){
    const p=g.attributes.position,ix=g.index,k=j=>{const v=ix.getX(j),x=p.getX(v)-o[0],y=p.getY(v),z=p.getZ(v)-o[2];return [x*u[0]+z*u[2],y,x*n[0]+z*n[2]]}
