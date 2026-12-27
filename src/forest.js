@@ -26,8 +26,8 @@ export function silhouettes(kind){
 // La caña trae su propio dibujo, entero en cada plano.
 function siluetaCana(){
  const s=new Surface(),R=.37
- for(let j=0;j<3;j++){
-  const a=j*Math.PI/3+.3,p=(u,y)=>[Math.cos(a)*u*R,y,Math.sin(a)*u*R]
+ for(let j=0;j<2;j++){
+  const a=j*Math.PI/2+.3,p=(u,y)=>[Math.cos(a)*u*R,y,Math.sin(a)*u*R]
   s.tri(p(-1,-.03),p(1,-.03),p(1,.97),0xffffff,[[0,0],[1,0],[1,1]])
   s.tri(p(-1,-.03),p(1,.97),p(-1,.97),0xffffff,[[0,0],[1,1],[0,1]])
  }
@@ -43,7 +43,7 @@ export const species={
  // Frutal de copa redonda y baja, casi hasta el suelo.
  naranjo:{model:'Seto',scale:.94,radius:1.13,range:.3},
  buganvilla:{model:'Flor',scale:.94,radius:1.13,range:.4},
- cana:{forma:cana,scale:1,radius:.33,range:.3}
+ cana:{forma:cana,scale:1,radius:.33,range:.14}
 }
 
 export function woodland(onCompile,props){
@@ -110,6 +110,7 @@ export function woodland(onCompile,props){
      const tint=new T.Color(shade*(.91+r()*.20),shade,.92*shade)
      // El matorral es más seco que un jardín.
      if(kind==='scrub'){tint.r*=.86;tint.g*=.74;tint.b*=.78}
+     if(kind==='cana'){tint.r*=.84;tint.g*=.86}
      tmp.scale.set(h*width,h,h*width);tmp.updateMatrix()
      low.setMatrixAt(n-1-i,tmp.matrix)
      // De lejos usa la silueta de la mata, teñida del color de la flor.

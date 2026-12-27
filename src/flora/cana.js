@@ -47,7 +47,7 @@ let forma
 export function cana(){
  if(forma)return forma
  const m=new Malla(),r=random(93),V=(x,y,z)=>new T.Vector3(x,y,z),luz=luzDeCopa(V(0,-.2,0),V(.5,1.1,.5))
- for(let i=0;i<6;i++){
+ for(let i=0;i<4;i++){
    const a=i*2.39996,d=i?.14+.05*r():0,alza=V(cos(a)*.08,1,sin(a)*.08).normalize()
    ponLamina(m,V(cos(a)*d,-.03,sin(a)*d),alza,.33+.05*r(),.88+.15*r(),luz,.92+.14*r(),r)
  }

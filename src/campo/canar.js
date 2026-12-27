@@ -18,7 +18,7 @@ export const enCanar=(x,z)=>mancha(x,z)>=0
 const orilla=(p,x,z)=>{let d=1e9;for(let i=0;i<p.length;i++)d=Math.min(d,segment(x,z,p[i],p[(i+1)%p.length]).d);return d}
 
 // Espeso en los diez metros de fuera, que es lo que se ve, y más claro por dentro.
-const PASO=2.1,ORILLA=9
+const PASO=2.5,ORILLA=7
 export function canar(cx,cz,small=false){
  const cerca=manchas.filter((_,i)=>{const [a,b,c,d]=cajas[i];return b>cx&&a<cx+LADO&&d>cz&&c<cz+LADO})
  if(!cerca.length)return null
@@ -29,8 +29,8 @@ export function canar(cx,cz,small=false){
    const p=cerca.find(q=>dentro(q,x,z))
    if(!p)continue
    const d=orilla(p,x,z)
-   if(w>(d<ORILLA?.93:.24))continue
-   plantas.push({x,z,kind:'cana',r:.9,h:(d<1.5?2.3:2.9)+1.2*azar(i,j,3),width:d<ORILLA?1+.25*w:1.7})
+   if(w>(d<ORILLA?.93:.14))continue
+   plantas.push({x,z,kind:'cana',r:.9,h:(d<1.5?2.3:2.9)+1.2*azar(i,j,3),width:d<ORILLA?1.25+.25*w:2})
  }
  // La tierra de debajo, en sombra y con hoja seca.
  function pinta(ctx){

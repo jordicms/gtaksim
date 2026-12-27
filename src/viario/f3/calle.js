@@ -19,7 +19,7 @@ export function configura(plan,map){
  for(const t of runs.values()){
    t.lit=true
    t.tiles={color:'#cfc9bc'}
-   if(t.kind==='b1-hormigon')t.ground='#c4b190'
+   if(t.kind==='b1-hormigon')t.ground=[v.murillo,v.balaguerT,v.zucaina].includes(t.id)?'#aba08c':'#c4b190'
    // Fleming: losa clara con paños rojizos, vistos en la calle; su compás es estimado.
    if(fleming.has(t.id))t.tiles={color:'#d9cfbc',ink:'#b4735f',step:4.6,tramo:1.5}
    if(!t.left||!t.right)t.walkSide=t.left?-1:t.right?1:0

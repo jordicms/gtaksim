@@ -9,7 +9,7 @@ const azar=(a,b,c=0)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;retur
 const eje={};for(const k in p)eje[k]=trazado(p[k])
 
 // [vía, lado (1 derecha), desde, hasta, del eje al pie, alto, piedra]
-const rodeno=['#e08a66','#c9704f','#e8a07c','#b9654a'],caliza=['#e6dfd2','#cfc8bb','#f1ebdf','#bdb6a8']
+const rodeno=['#a67b6a','#94685a','#b08a7a','#875b4e'],caliza=['#e6dfd2','#cfc8bb','#f1ebdf','#bdb6a8']
 export const cortes=[
  ['desert',-1,206,256,4.5,1.5,rodeno],['desert',-1,326,406,4.5,3,rodeno],['desert',-1,476,604,4.5,2.5,rodeno],
  ['desert',-1,762,800,4.5,1.1,rodeno],['desert',-1,980,1008,4.5,1.5,rodeno],
@@ -19,7 +19,7 @@ export const cortes=[
 // [vía, lado, desde, hasta, del eje al centro, alto, ancho, ¿lleva alambrada?, color]
 export const bordillos=[
  // Bajada al convento: muro de rodeno en seco con malla verde.
- ['bajada',1,68,108,3.1,.8,.4,true,'#a9674d'],
+ ['bajada',1,68,108,3.1,.8,.4,true,'#8f6d60'],
  ['norte',1,92,262,2.35,.28,.42],['este',1,22,80,2.3,.42,.2],['este',-1,24,78,2.3,.42,.2],['acacies',-1,34,108,8.3,.4,.22,true]
 ]
 // [desde, hasta] del quitamiedos, siempre del lado del barranco. Se corta donde sale otro camino.
@@ -49,8 +49,8 @@ export function rocas(){
        // En las puntas la roca baja hasta el suelo.
        const punta=Math.min(1,.42+Math.min(s-desde,hasta-s)/6)
        const [x,z]=eje[v].at(s,k*(d+mete*alto+.45*(q-.5)))
-       r.push({x,z,y:sube*alto*punta,w:paso*(.72+.25*q),h:mide*alto*punta*(.85+.4*w),f:(f===2?.62:.42)*alto*(.8+.4*q)+.3,
-         giro:-eje[v].angle(s)+Math.PI/2+(w-.5)*.7,cae:(q-.5)*.24,color:tonos[Math.floor(w*3.99)],mata:f===2&&q>.3?.7+.8*w:0})
+       r.push({x,z,y:sube*alto*punta,w:paso*(.84+.25*q),h:mide*alto*punta*(.85+.4*w),f:(f===2?.62:.42)*alto*(.8+.4*q)+.3,
+         giro:-eje[v].angle(s)+Math.PI/2+(w-.5)*.4,cae:(q-.5)*.24,color:tonos[Math.floor(w*3.99)],mata:f===2&&q>.66?.7+.8*w:0})
      }
    })
  }
