@@ -6,6 +6,15 @@ import {endRatlla,inRatlla,cycleAt,ratllaSolids,square,pavement} from './ratlla.
 import {ratlla} from './ratllaView.js'
 import {crossingSign} from './coastProps.js'
 
+// Árboles del paseo y de la arena, sacados de la vista aérea: [Z, separación].
+// Eucaliptos en grupos, datileras en la franja que parte acera y carril bici, y
+// palmeras bajas detrás del murete. Las alturas son estimadas.
+export const eucaliptos=[[2855,9.6],[2877,10.8],[2886,10.7],[2907,8.9],[2982,7],[2986,10.5],[3064,6.4],[3066,10],[3075,8.2],[3082,9.8],[3153.6,6.6],[3154,10.8],[3167,7.1],[3169,10.8],
+ [3229,6.4],[3232,10.1],[3239,8.5],[3351,6.6],[3353,10.8],[3363,6.6],[3365,10.8],[3371,8.1],[3378,10.8],[3436,10.8],[3442,8.7],[3459,8.2],[3512,7],[3521,8.1],[3533,7.6],[3540,10.6],[3546,8.7],[3577,10.8],[3581,10]]
+export const datileras=[2867,2897,2917,2948,2995,3006,3017,3034,3042,3090,3117,3129,3158,3179,3186,3242,3253,3273,3279,3286,3297,3308,3315,3387,3568,3600,3604,3610,3616,3626]
+export const deArena=[[2827,20.6],[2828,24.9],[2832,22.3],[2836,20.6],[2985,21.4],[2991,23.6],[2992,14.9],[2999,21.3],[3010,17.9],[3014,14.2],[3017,25],[3020,22.1],[3024,14.2],[3033,16.4],[3037,24.6],[3046,17.5],[3046,25.6],
+ [3061,24.3],[3065,27.8],[3091,17.5],[3104,19.7],[3115,19.5],[3162,18.8],[3167,14.5],[3182,17.1],[3188,16.3],[3195,15.5],[3204,15.5],[3236,17.8],[3245,16.7],[3289,17.7],[3295,16],[3610,15.8],[3616,17.1]]
+
 // Local chainage follows the CV-1502 centre line. Positive offsets face the sea.
 export const endPromenade=endRatlla
 export const access=z=>junction(z)||[2846.7,2964.6,3077.5,3201.4].some(t=>Math.abs(t-z)<4.4)
@@ -70,7 +79,22 @@ export function promenadeGround(map,obstacles,parked=[]){
    return 0
  }
 }
-export function heliopolis({scene,map,height,lights,palm,pine,plants,props,paving,asphalt,strip,paint,elevated}){
+function arboles({at,height,place,batch,props,pine,palm,spot,shadow}){
+ const pie=(z,d,w,l)=>{place(shadow,0xffffff,z,d,.153,l,1,l);place(box,'#967c59',z,d,.129,w,.045,w)}
+ const palmera=(z,d,h,especie,talla,grueso)=>{
+   if(!props.palmeral)return spot(palm,z,d,h)
+   const [x,v]=at(z,d);props.palmeral.planta({x,y:height(x,v),z:v,h,especie,talla,grueso,giro:z*1.7,vence:.05*Math.sin(z*3.1)})
+ }
+ for(const [z,d] of eucaliptos){
+   const h=9.6+2.2*Math.sin(z*1.93),[x,v]=at(z,d)
+   pie(z,d,1.9,7)
+   if(props.Eucalipto)batch.add(props.Eucalipto,0xffffff,x,height(x,v)+.1,v,h*1.12,h,h*1.12,z*2.3)
+   else spot(pine,z,d,h)
+ }
+ for(const z of datileras){pie(z,6.25,1.3,4);palmera(z,6.25,7.6+1.5*Math.sin(z*2.7),'datilera',.95)}
+ for(const [z,d] of deArena)palmera(z,d,2.7+.8*Math.sin(z+d*2),'canaria',.62,.2)
+}
+export function heliopolis({scene,map,height,lights,palm,pine,plants,props,paving,asphalt,strip,paint,elevated,pasa=()=>{}}){
  const at=crossSection(map),rng=random(4311),batch=new Batch(scene,112),shadow=contactPatch()
  const ink='#29393d',stone='#d1b695',white='#ebe9dc',blue='#116495'
  const crosses=crossings(map)
@@ -144,16 +168,15 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   for(const s of [-1,1])pole(z+s*.27,2.32,.56,.035)
   b(ink,z,2.32,.56,.07,.07,.72)
   const d=10.72
-  place(shadow,0xffffff,z,d,.153,4,1,4)
-  b('#967c59',z,d,.129,1.49,.045,1.49)
-  if(z<2988&&z>2895||z>3142&&Math.round(z/13.35)%3===0||rng()<.28)spot(pine,z,d,6.6+rng()*1.7)
-  else spot(palm,z,d,6+rng()*3)
+  // Aquí iba un árbol cada 13 m; los de verdad se plantan abajo.
+  pasa(z<2988&&z>2895||z>3142&&Math.round(z/13.35)%3===0||rng()<.28?2:28);rng()
   if(z>2880&&z<3100){rng();rng()} // Keep the remaining tree sequence stable.
   if(rng()<.54){
     place(props.Banco,0xffffff,z+2,10.48,.13,1,1,1,Math.PI/2)
     place(props.Papelera,0xffffff,z+3.45,10.64,.13,1,1,1)
   }
  }
+ arboles({at,height,place,batch,props,pine,palm,spot,shadow})
  for(let z=2812;z<endBassot-2;z+=25){
   if(Math.abs(z-stopZ)<14||crosses.some(v=>z>startBassot&&Math.abs(v-z)<3.15))continue
   const d=5.28
@@ -222,7 +245,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  for(let j=-4;j<=4;j++)b(white,z,6.53+j*.185,2.67-j*j*.016,.21,.091,4.58,0,0,-.17*j)
  b(blue,z,7.01,1.37,.13,1.26,3.94)
  b(white,z,6.51,.59,.56,.121,3.34)
- const view={scene,at,height,place,pole,spot,palm,pine,plants,props,lights}
+ const view={scene,at,height,place,pole,spot,palm,pine,plants,props,lights,pasa}
  bassot(view)
  ratlla({...view,batch,shadow,asphalt,paving,elevated,paint,map,crosses})
  batch.flush()

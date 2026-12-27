@@ -46,6 +46,8 @@ export function torreonPlan(map,obstacles=[]){
  function nearPath([x,z],r=.5){
    return paths.some(({p,w})=>p.some((b,i)=>i>0&&segment(x,z,p[i-1],b).d<w/2+r))
  }
+ // Lo mismo sin contar el propio paseo.
+ const cruza=([x,z],r)=>paths.some(({p,w},k)=>k>0&&p.some((b,i)=>i>0&&segment(x,z,p[i-1],b).d<w/2+r))
  const raised=paths.filter(v=>['tarima','cala','arena','enlace'].includes(v.id))
  function pavement(x,z){
    if(z<plazaEnd||z>182||x< -82||x>63)return 0
@@ -109,6 +111,13 @@ export function torreonPlan(map,obstacles=[]){
    const step=s=>[x+s*Math.sin(a),z+s*Math.cos(a)]
    wall('bench',step(-1.1),step(1.1),.59,.68)
  }
+ // Bancos de piedra en cubo y macetas donde acaba la losa, entre los tramos de
+ // banco corrido y sin tapar ningún sendero.
+ for(let z=-68,i=0;z<119;z+=4.3,i++){
+   const p=at(z,4.32),lejos=q=>dist(q,p)>1.6
+   if(cruza(p,.75)||!props.every(q=>lejos(q.p))||barriers.some(({a,b})=>segment(...p,a,b).d<.95)||towerBeds.some(q=>dist(q,p)<2.2))continue
+   prop(i%5===2?'maceta':'cubo',p,angle(z),.5)
+ }
  const bank=map.surfaces?.find(([k,p])=>k==='water'&&p.some(([x,z])=>x===-69.6&&z===124.1))?.[1]
- return {at,road,angle,paths,props,barriers,nearPath,bank,pavement}
+ return {at,road,angle,paths,props,barriers,nearPath,cruza,bank,pavement}
 }
