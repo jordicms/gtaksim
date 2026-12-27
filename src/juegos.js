@@ -6,7 +6,7 @@ import {footprint} from './ratlla.js'
 // parque acuático ya tienen los suyos.
 export const juegos=[
  // Heliòpolis
- ['slide',-825,2681.6,-.92],['spring',-822,2677.2,.3],
+ // Los del Tobogán azul (−827, 2687) ya están en salines.js.
  ['slide',-1011.1,2621.9,.32],['spring',-1010.5,2628.9,.8],
  ['slide',-411,3091.9,-.9],['spring',-411.3,3098.5,-.5],['spring',-406.8,3100.5,-.5],
  ['slide',-327,2811.5,.6],['spring',-329,2820.7,.7],
