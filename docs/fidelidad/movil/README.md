@@ -84,6 +84,10 @@ La compilación (`scripts/listas.mjs`) saca las listas del programa y las junta 
 
 Dicen lo mismo casilla por casilla (`test/listas.test.mjs`). Donde se pisan dos calles manda la primera, igual que antes. `faltas.mjs` se para con un error si la lista no ha llegado.
 
+## Árboles lejanos en ordenador
+
+Cada calle terminada pasa sus árboles al modelo bueno: de 278 a 918, y en Castelló 166 de los que entran en el cuadro están a más de 250 m. A más de 120 m llevan ahora 494 triángulos en vez de 1.324: sin ramitas y con menos hojas, más grandes. En 15 vistas del mismo instante cambia como mucho el 0,06 % de los puntos.
+
 ## Probado y descartado: agrupar los datos de los sombreadores
 
 Cámara, niebla y luces iban una sola vez por cuadro en un bloque común, y no se repetían las listas iguales. La imagen salía igual y bajaban las órdenes, pero no el gasto. Milisegundos de procesador por cuadro, sin freno, mediana de 12 parejas:
