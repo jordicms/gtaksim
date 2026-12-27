@@ -8,12 +8,15 @@ export function aerialSurvey(map,small,canvas){
  const valid=installSurvey(map.buildings,survey)
  const roofs={value:null},amount={value:0},layer={value:0}
  let started=false,fields,terrain
- function load(src,w,h,assign){
+ const de=small?'-movil.webp':'.webp'
+ function load(src,w,h,chica,assign){
    const image=new Image()
    image.decoding='async'
    image.src=src
    image.decode().then(()=>{
-     if(image.naturalWidth===w&&image.naturalHeight===h)assign(image)
+     // El móvil baja las suyas, ya a su tamaño; el archivo suelto lleva las grandes.
+     const {naturalWidth:W,naturalHeight:H}=image
+     if(W===w&&H===h||small&&W===chica[0]&&H===chica[1])assign(image)
    }).catch(()=>{}) // A missing image leaves the vector chart in place.
  }
  function apply(){
@@ -28,7 +31,7 @@ export function aerialSurvey(map,small,canvas){
  function start(){
    if(started||!valid)return
    started=true
-   load(window.roofPack||'./cubiertas.webp',roofSheet,roofSheet,image=>{
+   load(window.roofPack||'./cubiertas'+de,roofSheet,roofSheet,[roofSheet/2,roofSheet/2],image=>{
      const side=small?roofSheet/2:roofSheet
      const c=document.createElement('canvas')
      c.width=c.height=side
@@ -39,7 +42,7 @@ export function aerialSurvey(map,small,canvas){
      roofs.value=photo;amount.value=1
      if(canvas)canvas.dataset.roofs=String(side)
    })
-   load(window.fieldPack||'./huerta.webp',2048,4096,image=>{fields=image;apply()})
+   load(window.fieldPack||'./huerta'+de,2048,4096,[768,1536],image=>{fields=image;apply()})
    window.fieldPack=window.roofPack=null
  }
  return {roofs,amount,layer,start,trees:valid?survey.trees:[],attach(chart){terrain=chart;apply()}}
