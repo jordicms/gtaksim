@@ -899,6 +899,8 @@ async function boot(){
  if(selectedCar)garage={...garage,id:selectedCar.id}
  const benchmarking=new URLSearchParams(location.search).get('medir')==='trafico'
  s=benchmarking?simulation(map):simulation(map,notice,records,garage)
+ // La ciudad va sin tráfico por ahora. Con `?trafico` vuelven los coches en marcha.
+ s.circula=benchmarking||new URLSearchParams(location.search).has('trafico')
  try{s.bests=loadBests(JSON.parse(localStorage.getItem(climbKey)))}catch{}
  try{s.showGhost=localStorage.getItem('brisa-referencia-1')!=='false'}catch{}
  s.onBest=saved=>{try{localStorage.setItem(climbKey,JSON.stringify(saved))}catch{}}

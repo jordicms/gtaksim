@@ -190,6 +190,8 @@ Sin aviso, un vehículo inmovilizado del tráfico se conserva mientras estés a 
 
 ### Desvíos y calles bloqueadas
 
+> **Sin coches en marcha por ahora.** Desde el 27 de diciembre de 2026 la ciudad va sin tráfico, para probarla sola. Siguen la gente y los coches aparcados. Añade `?trafico` a la dirección para verlo. Los ensayos y los sucesos de este apartado ponen sus propios coches.
+
 Prueba el [desvío en Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?suceso=desvio&coche=gt) desde **T → Ciudad**. Una furgoneta inmovilizada corta la calle de sentido único. El GPS indica cuántos metros se añaden al viaje y por qué calle desviarse. El compacto de delante señaliza y gira por Santa Rita, sigue por la Vinya y vuelve a Santa Àgueda. También puedes probarlo con [contactos Rapier](https://jordicms.github.io/gtaksim/index.html?suceso=desvio&coche=gt&fisica=rapier).
 
 El GPS de carretera comprueba qué parte del carril ocupa cada vehículo inmovilizado. Si el destino queda antes del obstáculo, conserva el acceso. Si ya estás dentro de una calle bloqueada sin salida legal, la línea termina antes del obstáculo y aparece un aviso. En paseo libre detente cerca de la avería para pedir asistencia con **Q** o **Avisar al taller**. También puedes solicitar la retirada de un coche aparcado si un golpe lo ha desplazado hasta cortar un carril. El triángulo del mapa distingue estos casos de los coches dañados que siguen en su plaza. Al retirarse el vehículo, se vuelve a calcular el camino. **R** restablece la circulación de la zona y recoloca tu vehículo sin perder el destino.

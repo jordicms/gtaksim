@@ -202,7 +202,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }))
  const garageState=preferences(garage)
  const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
- const s={bayDoor,incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
+ // `circula` pone coches en marcha por la calle. El juego lo apaga desde main.js.
+ const s={circula:true,bayDoor,incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.guests=inland?.evening?.guests
  s.summerGuests=inland?.summer?.guests
@@ -766,15 +767,15 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const era=reloj.pon?.('trafico')
   const p=player(),r=s.rhythm,school=r.school&&schools.some(stop=>dist(stop.p,p)<170)
   const party=r.party&&[3,12].some(i=>dist(stops[i].p,p)<180)
-  s.event=school?'Hora punta · Doble fila':party?(dist(stops[12].p,p)<dist(stops[3].p,p)?'Verbena · Els Dolors':'Verbena · Sant Tomàs'):r.beach&&edge(p[1])-p[0]<115?'Día de playa':''
+  s.event=school?s.circula?'Hora punta · Doble fila':'Entrada al cole':party?(dist(stops[12].p,p)<dist(stops[3].p,p)?'Verbena · Els Dolors':'Verbena · Sant Tomàs'):r.beach&&edge(p[1])-p[0]<115?'Día de playa':''
   const list=net.nearby(p,3)
   // Narrow roads near the summit cannot absorb a town's rush-hour traffic.
   const climb=p[0]< -2380&&climbs.find(q=>q.distance(...p)<21)
-  const trafficLimit=s.near.e.r.coastal?5:climb?(climb.kind==='bartolo'?2:5):school?38:Math.round((r.light<.4?7:17)*alivio.trafico)
+  const trafficLimit=!s.circula?0:s.near.e.r.coastal?5:climb?(climb.kind==='bartolo'?2:5):school?38:Math.round((r.light<.4?7:17)*alivio.trafico)
   const walkerLimit=climb?3:Math.round((party?40:r.beach||school?25:10)*alivio.trafico)
   s.incidents.update(s,p,school)
   s.diversions.refresh()
-  if(!s.lab&&school&&s.traffic.length<38){
+  if(s.circula&&!s.lab&&school&&s.traffic.length<38){
    for(const stop of schools){
     if(dist(stop.p,p)>145)continue
     for(const slot of schoolBays.get(stop)){

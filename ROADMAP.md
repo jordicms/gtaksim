@@ -47,9 +47,9 @@ Repaso del 27 de diciembre de 2026, por orden de lo que se espera ganar. Son can
 
 | | Idea | Situación | Qué ayudaría |
 |---|---|---|---|
-| 1 | Trazado de calles ya calculado | Se calcula al abrir el juego: 7,8 s en el Mac, medidos con carga. Entero pesaría 22 MB comprimido, así que va por zonas | Arranque |
-| 2 | Fachadas y tiendas ya montadas por zona | Se construyen en el teléfono al acercarse | Tirones al llegar |
-| 3 | Tráfico lejano con menos cálculo, o en otro hilo | El tráfico es el 73 % de las reglas: unos 0,45 de 0,6 ms por cuadro en el Mac | Procesador del móvil |
+| 1 | Trazado de calles ya calculado | **En marcha.** Se calcula al abrir el juego: 7,8 s en el Mac, medidos con carga. Entero pesaría 22 MB comprimido, así que va por zonas | Arranque |
+| 2 | Fachadas y tiendas ya montadas por zona | **En marcha.** Se construyen en el teléfono al acercarse | Tirones al llegar |
+| 3 | Ciudad sin tráfico | Hecho: los coches en marcha se han quitado y vuelven con `?trafico`. Eran el 73 % de las reglas, con la gente: unos 0,45 de 0,6 ms por cuadro en el Mac | Procesador del móvil |
 | 4 | Árboles y casas lejanos como láminas | Hay versiones ligeras: el árbol lejano lleva 494 triángulos | Ordenador y vuelo |
 | 5 | Sombra de rincones y aleros ya calculada | Hoy se calcula en cada cuadro, en ordenador y en Alta | Gráfica del ordenador |
 | 6 | Menos órdenes por dibujo | Las láminas grandes ya existen. Se estimaron 350 órdenes menos de 1.400, con riesgo | Procesador |
