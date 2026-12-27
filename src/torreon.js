@@ -1,4 +1,6 @@
 import {lineX,dist,segment,rect,random} from './geo.js'
+import {visits} from './visits.js'
+import {cierres,enPlaza} from './torre.js'
 
 export function walkLine(map){
  const points=map.roads.filter(r=>r.kind==='pedestrian'&&/Ferrandis|Bernat Artola|Pilar Coloma/.test(r.name)&&r.p[0][0]>-90&&r.p[0][1]<151&&r.p[0][1]>-1670&&!(r.p[0][1]===-816.3||r.p[0][1]===-771.6)).flatMap(r=>r.p)
@@ -58,6 +60,8 @@ export function torreonPlan(map,obstacles=[]){
  }
  const props=[],barriers=[]
  for(const p of towerBeds)obstacles.push({p:rect(...p,2.24,2.24)})
+ // La pasarela, las letras y la valla al pie de la torre.
+ for(const p of cierres)obstacles.push({p:p.map(q=>enPlaza(q,visits[0][1],visits[0][2]))})
  function prop(kind,p,a=0,w=.25,size=1){
    props.push({kind,p,a,size})
    if(w>0)obstacles.push({p:rect(...p,w,w)})
