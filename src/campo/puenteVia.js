@@ -19,6 +19,19 @@ export function puentesVia(map,height){
  }
 }
 
+// La N-340 pasa por encima de la vía en Z 3750…3832 (vista pública de julio de 2025). El relieve
+// no trae el desnivel, así que los carriles se cortan en el borde de la calzada en vez de cruzarla.
+const cruces=[[-1455.3,3750,3814],[-1460.5,3770,3832]]
+export const libraNacional=linea=>{
+ const [k,a,b,...resto]=linea,[x,z]=[(a[0]+b[0])/2,(a[1]+b[1])/2]
+ if(k!=='rail'||x>-1448||x<-1463||Math.max(a[1],b[1])<3750||Math.min(a[1],b[1])>3832)return [linea]
+ const [,z0,z1]=cruces[x>cruces[0][0]?0:1],en=w=>[a[0]+(b[0]-a[0])*(w-a[1])/(b[1]-a[1]||1),w]
+ const [p,q]=a[1]<b[1]?[a,b]:[b,a],o=[]
+ if(p[1]<z0)o.push([k,p,q[1]>z0?en(z0):q,...resto])
+ if(q[1]>z1)o.push([k,p[1]<z1?en(z1):p,q,...resto])
+ return o
+}
+
 // Paso sobre el camino de la Parreta: dos filas de pilas con su cabezal, a los lados de la
 // calzada, y la barandilla verde. Medidas a ojo sobre la vista pública de noviembre de 2024.
 export const parreta=[-1479,3164.5]

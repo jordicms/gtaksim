@@ -33,8 +33,8 @@ import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
-import {puentesVia,parreta,pilasVia} from './campo/puenteVia.js'
-import {pieles,piel} from './campo/roca.js'
+import {puentesVia,parreta,pilasVia,libraNacional} from './campo/puenteVia.js'
+import {pieles,piel,veteado} from './campo/roca.js'
 import {curvas,panelCurva} from './campo/curvas.js'
 import {urbanizacion} from './calleviva/tipos.js'
 import {bocas,boca,enTunel} from './campo/tunel.js'
@@ -302,7 +302,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    }
   }
   let vuelta=0
-  for(const [k,a,d,resto] of cell.lines){
+  for(const [k,a,d,resto] of cell.lines.flatMap(libraNacional)){
    if(++vuelta%25===0)yield
    const w=dist(a,d)
    if(w<.1)continue
@@ -398,7 +398,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   if(cell.pieles.length){
    const monte=new Surface()
    for(const p of cell.pieles)piel(monte,p,height)
-   monte.flush(root,soil)
+   const cara=monte.flush(root);if(cara)cara.material.onBeforeCompile=veteado(soil)
   }
   cell.rocas.forEach((p,n)=>roca(b,formasRoca,p,apoyo,n))
   for(const p of cell.gomas)goma(b,p,apoyo)
