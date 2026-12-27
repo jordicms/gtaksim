@@ -227,7 +227,7 @@ export function buildWorld(scene,map,height,props,options={}){
       if(!l)continue
       if(pass?.covers(road,i))continue
       if(kind){
-        centreRoad(road,kind,a,b,{asphalt,paving,strip:cortando(strip,road,cruzan(road,a,b)),paint})
+        centreRoad(road,kind,a,b,{asphalt,paving,gravel,strip:cortando(strip,road,cruzan(road,a,b)),paint})
         continue
       }
       if(isPromenade(road.id,a,b)||onAvenue(road.id,a,b)||onCorte(road.id,a,b)){

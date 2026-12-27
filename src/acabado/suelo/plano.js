@@ -136,7 +136,7 @@ export const tipos={losa:1,banda:2,disco:3,bordillo:4,cara:5,calzada:6,adoquin:7
 // 13 a 16 son de losetas de un palmo: gris con paños rojizos (Jaume I), paños
 // rosas largos (Jaume I sur), crema recuadrada en granate (avinguda de Barcelona)
 // y crema con una cinta roja a lo largo (casco alto). 17, rosa lisa (el Clot).
-export const despieces={tomas:9,grande:10,rojiza:11,rosa:12,panos:13,largos:14,recuadros:15,cinta:16,rosada:17}
+export const despieces={tomas:9,grande:10,rojiza:11,rosa:12,panos:13,largos:14,recuadros:15,cinta:16,rosada:17,pastilla:18}
 const dibujada=l=>despieces[l]>11
 export function tipoDe(c){
  if(adoquines.some(q=>igual(c,q)))return tipos.adoquin

@@ -11,10 +11,19 @@ function marcasB2(view){
 
 // El lote B2 es un plan aparte con la misma forma que los de A y B1.
 // El tráfico conserva la anchura cartográfica y las reglas generales.
+// Els Dolors al sur de Quatre Camins: bolardos negros a los dos lados y faroles al
+// este. El ritmo sale de las fotos; el sitio exacto de cada uno es estimado.
+// En la acera oeste se interrumpen ante Pipes i Carasses, Jinete Pálido y Paola Sánchez.
+function mueblesDolors({row,run}){
+ const r=run(23976870)
+ row(r,-1,.59,'lantern',[24,55.5,92,122,160.5,182.5,204])
+ for(const k of [-1,1])row(r,k,.23,'bollard',Array.from({length:44},(_,i)=>6+i*4.7+(k>0?1.6:0)).filter(z=>z<206&&!(k>0&&(z>80&&z<97||z>184))))
+}
+
 export const loteB2={profiles:perfiles,access:acceso,replaced:sustituidas,bounds:limites,inside:enB2,
  parking:aparcamiento,crossings:pasos,mouths:bocas,walks:aceras,draw:marcasB2,mapped:true,
  // Dolors pasa de una franja de casillas a la otra dentro del lote.
- merge:true}
+ merge:true,fittings:mueblesDolors}
 
 // Quatre Camins 24 (town.js). La fila es real, pero en noviembre de 2024 se
 // corta ante las persianas de los garajes, con el bordillo amarillo.

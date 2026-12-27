@@ -5,7 +5,7 @@ import {Cuerpo,M} from './materia.js'
 // fachada, crucero, cúpula y torre, el de las fotos públicas del templo. Las
 // alturas se han sacado de esas fotos con la planta como medida.
 const {PI,sin,cos,hypot}=Math
-const barro='#a88d72',barroClaro='#b39c83',barroOscuro='#987d64',almagre='#97745c',almagreBajo='#866450',piedra='#a9a7a0',clara='#c9c5ba',teja='#b08468',azul='#43536a',blanco='#dcd8c8',bronce='#5f6458',forja='#23272a'
+const barro='#a89079',barroClaro='#b39f8b',barroOscuro='#987f69',almagre='#a08168',almagreBajo='#8f725b',piedra='#a9a7a0',clara='#c9c5ba',teja='#b08468',azul='#43536a',blanco='#dcd8c8',bronce='#5f6458',forja='#23272a'
 export const frente=12.45
 // Se dibuja por partes: cada `yield` deja seguir al juego.
 export function* templo(small){

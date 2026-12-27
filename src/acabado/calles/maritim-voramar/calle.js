@@ -6,7 +6,8 @@ import vista from './vista.js'
 // Extremo norte del paseo: la plaza del hotel Voramar, con su aparcamiento, el
 // arranque de la Avinguda de Barcelona y la terraza. El hotel va aparte, en
 // hotel.js. La terraza conserva sus mesas y sus sombrillas.
-const vias=[45561371,24030997,24030998,839714417,866472330,586081338]
+// El tramo final de Barcelona (866472330) lleva la loseta de la avenida: es de barcelona-baix.
+const vias=[45561371,24030997,24030998,839714417,586081338]
 export default {
  id:'maritim-voramar',nombre:'Passeig Marítim, plaza del Voramar',
  marco:{x0:-110,x1:22,z0:-1775,z1:-1670},vista,
