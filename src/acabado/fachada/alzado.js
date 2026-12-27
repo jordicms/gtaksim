@@ -153,7 +153,9 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    for(let j=lo;j<=hi;j++)for(const [y,h] of [[j*level-w,w],...j<hi&&second?[[j*level+v,second]]:[]])bandas.push({l:-mitad,r:mitad,b:y,t:Math.min(height,y+h),c,m:REVOCO,de:[0,0]})
  }
  // Dónde cae cada punto del muro en la lámina de huellas; sin sitio, ninguna.
- const marca=hoja?([u,y])=>[hoja.u+hoja.du*Math.min(1,Math.max(0,(u+mitad)/length)),hoja.v+hoja.dv*Math.min(1,Math.max(0,(y-bajo)/(height-bajo)))]:()=>[-1,-1]
+ // Al compilar no se sabe qué sitio tendrá: `sobre` apunta la proporción (hechas.js).
+ const sobre=hoja?.sobre??((s,t)=>[hoja.u+hoja.du*s,hoja.v+hoja.dv*t])
+ const marca=hoja?([u,y])=>sobre(Math.min(1,Math.max(0,(u+mitad)/length)),Math.min(1,Math.max(0,(y-bajo)/(height-bajo)))):()=>[-1,-1]
  // Muro: rejilla con los cantos de cada hueco, y las jambas hacia dentro.
  const agujeros=[...huecos,...logias],corta=(vs,lo,hi)=>[...new Set(vs.map(v=>+Math.max(lo,Math.min(hi,v)).toFixed(4)))].sort((x,y)=>x-y)
  // Un trozo que sigue igual en la fila de encima crece con ella en vez de repetirse.
