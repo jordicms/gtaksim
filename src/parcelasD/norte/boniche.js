@@ -38,10 +38,11 @@ finca(5672,F,{tone:'#eee3bf',trim:'#e5d7ab',b:'~V1.3 P1.4#aluminio',a:'~V1.3',bp
  ...cuerpos([20306,20307,20311,20313],{tone:'#6f7a4c',trim:'#7c8659',b:'~L2.4#4c5738',bb:'~L2.4#4c5738',bp:'~L2.4#4c5738',aire:1.6,liso:true,remate:undefined,azotea:'#8a9166'}),
  ...cuerpos([20309,20314],{tone:'#a55a45',a:'V.8',ap:'V.8',remate:undefined})},caras:{...t.caras,...lisas}})}
 
-// 5673 · la torre norte ya la midió B4. Aquí, la que mira a Boniche.
-finca(5673,F,{tone:'#e9c3ae',trim:'#efe9dd',b:'~V1.3 P1.4#aluminio',a:'M1.8 V1.2 V.9 V1.2 B3.2 B3.2 V1.2 V.9 V1.2 M1.8',aa:'~V1.2',bp:'~V1.2',ap:'~V1.2 V.8',...persianas,mirador:'#dfe0dc',hierro:'#d6d2c8',vuelo:1.05,azotea:'#b87761',remate:['ático',.75,10,'#c5745d'],salta:[20316,20318,20320],
- caras:{'20321/0':{a:'M1.8 V1.2 V.9 V1.2 B3.4 B3.4 V1.2 V.9 V1.2 B3.4 B3.4 V1.2 M1.8'},'20321/2':{a:'V1.2 M1.6 V1.2',b:'~V1.2'},'20321/12':{a:'V1.2 M1.6 V1.2',b:'~V1.2'},'20321/3':{a:'V1.2 B4.4 B4.4 V1.2'},'20321/11':{a:'V1.2 B4 B4'}},
- vol:{20323:{tone:'#c5745d',a:'',ap:'',remate:undefined}}})
+// 5673 · la torre norte ya la midió B4. Aquí, la que mira a Boniche: crema rosado,
+// con miradores en las esquinas y paños de ventana pequeña (vista pública de 2024).
+finca(5673,F,{tone:'#e6d3c1',trim:'#f1eadd',b:'~V1.3 P1.4#aluminio',a:'M1.8 V1.2 V.9 V1.2 B3.2 B3.2 V1.2 V.9 V1.2 M1.8',aa:'~V1.2',bp:'~V1.2',ap:'~V1.2 V.8',...persianas,mirador:'#dfe0dc',hierro:'#d6d2c8',vuelo:1.05,azotea:'#b87761',remate:['ático',.75,10,'#c5745d'],salta:[20316,20318,20320],
+ caras:{'20321/0':{a:'M1.8 V1.2 V.9 V1.2 B3.4 B3.4 V1.2 V.9 V1.2 B3.4 B3.4 V1.2 M1.8'},'20321/2':{a:'M2.6 V1.2 V1.2 M2.6',b:'~V1.2'},'20321/12':{a:'M2.5 V1.2 V.9 M2.5',b:'~V1.2'},'20321/3':{a:'M2.6 B3.4 V1 V1 V1'},'20321/11':{a:'V1 V1 V1 V1 M2.6'}},
+ vol:{20323:{tone:'#dcc2ad',a:'',ap:'',remate:undefined}}})
 marquesina(5673,[20316,20318,20320],{metal:'#3f6b52',color:'#3f6b52',alto:2.5,caida:.22})
 
 // 5675 · pie sur de las torres a rayas: el resto es de B4.

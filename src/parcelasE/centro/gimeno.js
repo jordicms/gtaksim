@@ -33,10 +33,14 @@ finca(4628,F,{tone:'#b9b6ae',trim:'#c4c1b9',mira:270,b:'V1.3#blanco V1.1x1#blanc
 finca(4629,F,{tone:'#ecc56a',trim:'#f3ead2',mira:0,b:'V1.5#nogal D1.2#nogal V1.5#nogal',a:'~V1.3#nogal',bp:'~V1.4#nogal',ap:'~V1.2#nogal',hoja:'mallorquina',v:'nogal',teja:'hip',caida:.17,alero:.46,barro:'#cfa386',bajos:{bp:'~A1.7#nogal',teja:'hip',caida:.14},cocheras:{15404:{chapa:'#4f86b5',postes:'#8d9092',n:2}}})
 // Salmón de dos plantas con ventanas de medio punto y peto de balaustres.
 finca(4630,F,{tone:'#e2a583',trim:'#f3ead8',mira:0,b:'R1.6#blanco D1.1#blanco',a:'A2.1#blanco',bp:'~R1.6#blanco',ap:'~V1.5x1.1#blanco',reja:'blanco',v:'blanco',hoja:'media',azotea:'#a7abab',remate:['balaustre',.85,1,'#f3ead8'],aire:.9,bajos:{b:'~A1.8#blanco',remate:undefined,azotea:'#d9d6cd'}})
-// Hotel Orange: las tres alas, la marquesina y los salones ya estaban hechos.
-// Se rematan los dos almacenes del fondo.
+const largo='~T3.7',ala={tone:'#f3e8cd',trim:'#fbf4e2',dentro:'#f3e8cd',baranda:'barras',hierro:'#3a3734',v:'#3f3a36',hoja:'vidrio',hondo:1.2,aire:.15,teja:undefined,tejas:undefined,azotea:'#c9b8a2',
+ b:'~H2.6#carbon',bb:'~H2.6#carbon',bp:'~H2.6#carbon',a:largo,aa:largo,ap:largo,extra:{slab:'#fbf4e2'}}
+// Hotel Orange: la marquesina y los salones ya estaban hechos. Las alas llevan
+// balcón corrido crema con baranda negra fina (vista pública de 2024) y se
+// rematan los dos almacenes del fondo.
 finca(4631,F,{tone:'#ece2cb',trim:'#dcd0b4',mira:315,b:'~V1.6#carbon',bp:'~V1.6#carbon O2.6#nogal',hoja:'media',v:'nogal',teja:'hip',caida:.12,barro:parda,
- salta:[15408,15409,15410,15411,15412,15413,15414,15416,15418,15419,15420,15421,15422,15423,15424,15425,15426]})
+ vol:Object.fromEntries([15411,15419,15420,15421,15424].map(b=>[b,ala])),
+ salta:[15408,15409,15410,15412,15413,15414,15416,15418,15422,15423,15425,15426]})
 finca(4632,F,{tone:'#c98663',trim:'#e6cdb2',mira:180,b:'~A2.6#nogal',bp:'~V1.5#nogal',hoja:'mallorquina',v:'nogal',teja:'hip',caida:.17,alero:.55,barro:'#d99a76',caras:{'15427/0':{b:'~N2.6'},'15427/2':{b:'~N2.6'}}})
 finca(4633,F,{...blanca,mira:180,b:'V2#carbon _1 N3.2 V1.4#carbon',bb:'~V1.6#nogal',bp:'~V1.6#nogal',hoja:'media',v:'nogal',teja:'ridge',caida:.2,alero:.45,barro:'#c9b49a',vol:{15429:{bp:'~N2.4',teja:'hip'}}})
 

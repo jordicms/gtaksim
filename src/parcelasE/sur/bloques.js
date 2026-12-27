@@ -43,11 +43,12 @@ finca(4614,F,{tone:'#e2cb78',trim:'#efe9d6',franja:'#efe9d6',azotea:'#cfcac0',v:
  salta:[15332,15333,15334]})
 marquesina(4614,F,[15332,15333,15334],{losa:'#b7b9b6',poste:'#6d7173'})
 
-// Ferrandis Salvador 138, Benisol: torre tostada con terrazas corridas de
-// barandilla parda en las cuatro esquinas. Los locales del paseo no se tocan.
-const esquina=(r,v)=>r.length>4.5?{b:vanos('N',r,4),a:vanos('Q',r,4.6,.1),bw:3,extra:{slab:'#e8d3ab'}}:r.length>1.3?{b:'',a:vanos('Q',r,2.6,.08),extra:{slab:'#e8d3ab'}}:{b:'',a:''}
+// Ferrandis Salvador 138, Benisol: torre beige de forjados crema, con galerías
+// cerradas de carpintería oscura en las cuatro esquinas (vista pública de 2024). Los locales del paseo no se tocan.
+const FORJADO='#f0e4cd'
+const esquina=(r,v)=>r.length>4.5?{b:vanos('N',r,4),a:vanos('M',r,3.2,.08),bw:3,extra:{slab:FORJADO}}:r.length>1.3?{b:'',a:vanos('M',r,2.6,.08),extra:{slab:FORJADO}}:{b:'',a:''}
 const medio=(r,v)=>v.levels>11?{b:'',a:r.length>4?'v.7':''}:r.length>9?{b:'~N2.4 R1.1',a:'~V1.3 V.7x1'}:r.length>3?{b:'N2',a:'V1.2 V1.2'}:{b:'',a:''}
-finca(4615,F,{tone:'#c8a67d',trim:'#dcc098',azotea:'#c18f70',baranda:'mate',hierro:'#6b5542',v:'#e9e3d4',hoja:'vidrio',puerta:'vidrio',vuelo:.3,remate:['ático',.6,11,'#c8a67d'],
+finca(4615,F,{tone:'#dac8ad',trim:FORJADO,azotea:'#c18f70',mirador:FORJADO,luz:'carbon',fondo:.2,baranda:'mate',hierro:'#4f453b',v:'#e9e3d4',hoja:'vidrio',puerta:'vidrio',vuelo:.3,remate:['ático',.6,11,'#dac8ad'],
  lados:lados(medio),
  vol:{...cada([15338,15339,15340,15341],{lados:lados(esquina)}),15343:{remate:undefined,lados:lados(medio)},
   15337:{tone:'#dba58e',trim:'#f0e4d6',teja:'hip',caida:.24,barro:'#cf8a5e',remate:undefined,lados:lados(r=>({b:r.length>3?'H2.6#blanco':''}))}}})
