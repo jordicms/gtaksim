@@ -62,6 +62,8 @@ export const HOLGURA={levanta:[18,14,9],suelta:[34,26,18]}
 export const ANDADO=9
 // Cuánto se abre de más lo que ve la cámara, en radianes, y lo que asoma un balcón.
 const GIRO=.2,VUELO=3
+// Hasta dónde llega el retrovisor (src/mirrors.js).
+const ESPEJO=140
 // Triángulos a la vista como mucho; con su sombra se dibujan dos veces. Cuando
 // hay muchas casas delante, el detalle completo se queda en las más próximas.
 const TOPE=72000
@@ -160,7 +162,8 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      // Lo opaco va delante de todo: así no se pinta lo que luego tapa.
      malla.renderOrder={vario:-9,piedra:-8,madera:-7,revoco:-6,ladrillo:-5,vidrio:2,mate:3,hierro:4}[nombre]
      if(nombre==='hierro')malla.customDepthMaterial=mat.sombra
-     malla.principal=camara
+     // La capa 2 es la que enseña el retrovisor.
+     malla.principal=camara;malla.layers.enable(2)
      raiz.add(malla);return malla
    },anchoDe(nombre,compacta),comun)
  }
@@ -476,10 +479,11 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    c.d=Math.hypot(du,v)*c.corto
    c.espalda=espaldas&&deEspaldas(v,c.espalda)
    c.q=c.espalda?1e9:relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
-   // De espaldas no se ve la cara; detrás de la cámara, tampoco nada.
-   c.fuera=v<-1.5||c.d>40&&p.dot(frente)>c.marco.mitad+6
+   const detras=c.d>40&&p.dot(frente)>c.marco.mitad+6
+   // De espaldas no se ve la cara; detrás de la cámara, solo en el espejo y hasta donde llega.
+   c.fuera=v<-1.5||detras&&c.d>ESPEJO
    // Las que caen a un lado de la pantalla siguen puestas: dan sombra y salen en el espejo.
-   c.lado=aUnLado(c)
+   c.lado=detras?2:aUnLado(c)?1:0
  }
  const base=c=>c.hecho[1]?1:0
  function completas(lista){

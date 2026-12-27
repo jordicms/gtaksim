@@ -33,21 +33,23 @@ export class MallaViva extends T.BatchedMesh{
  // todas las hojas. Con ellos no hace falta guardar los de cada pieza.
  constructor(piezas,vertices,indices,material,comun){
    super(piezas,vertices,comun?vertices*1.5:indices,material)
-   this.comun=comun;this.sitioV=new Tramos(vertices);this.sitioI=comun?null:new Tramos(indices);this.fichas=new Map();this.aLaVista=0;this.apartadas=new Set()
+   this.comun=comun;this.sitioV=new Tramos(vertices);this.sitioI=comun?null:new Tramos(indices);this.fichas=new Map();this.aLaVista=0;this.apartadas=new Map()
  }
  setVisibleAt(id,si){if(this.getVisibleAt(id)!==si)this.aLaVista+=si?1:-1;return super.setVisibleAt(id,si)}
- // Lo apartado no se manda en la vista de la cámara `principal`, pero sigue dando
- // sombra y saliendo en el espejo, que se dibujan con otra cámara.
- apartar(id,si){
-   if(this.apartadas.has(id)===si)return
-   si?this.apartadas.add(id):this.apartadas.delete(id);this._visibilityChanged=true
+ // Lo apartado no se manda en la vista de la cámara `principal`. Con 1 sigue dando
+ // sombra y saliendo en el espejo, que se dibujan con otra cámara; con 2, solo sale
+ // en el espejo. Con 0 vuelve a estar en todo.
+ apartar(id,modo){
+   if((this.apartadas.get(id)??0)===modo)return
+   modo?this.apartadas.set(id,modo):this.apartadas.delete(id);this._visibilityChanged=true
  }
  onBeforeRender(renderer,scene,camera,...q){
-   const corta=camera===this.principal&&this.apartadas.size>0
-   if(corta!==!!this.corta){this.corta=corta;this._visibilityChanged=true}
+   // A la sombra se llega sin escena.
+   const corta=!this.apartadas.size?0:camera===this.principal?1:scene?0:2
+   if(corta!==(this.corta??0)){this.corta=corta;this._visibilityChanged=true}
    if(!corta||!this._visibilityChanged)return super.onBeforeRender(renderer,scene,camera,...q)
    const quitadas=[]
-   for(const id of this.apartadas){const s=this._instanceInfo[id];if(s.visible){s.visible=false;quitadas.push(s)}}
+   for(const [id,modo] of this.apartadas)if(modo>=corta){const s=this._instanceInfo[id];if(s.visible){s.visible=false;quitadas.push(s)}}
    super.onBeforeRender(renderer,scene,camera,...q)
    for(const s of quitadas)s.visible=true
  }
@@ -189,7 +191,7 @@ export class Hojas{
    for(const [id,m,par] of van){
      de.getMatrixAt(id,matriz)
      const n=m.poner(de.sacar(id),matriz)
-     m.setVisibleAt(n,de.getVisibleAt(id));m.apartar(n,de.apartadas.has(id));m.vacia=0
+     m.setVisibleAt(n,de.getVisibleAt(id));m.apartar(n,de.apartadas.get(id)??0);m.vacia=0
      par[0]=m;par[1]=n;m.fichas.get(n)[5]=par
      m.visible||=de.visible
    }
