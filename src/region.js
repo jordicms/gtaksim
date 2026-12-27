@@ -33,7 +33,9 @@ import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
-import {puentesVia} from './campo/puenteVia.js'
+import {puentesVia,parreta,pilasVia} from './campo/puenteVia.js'
+import {pieles,piel} from './campo/roca.js'
+import {curvas,panelCurva} from './campo/curvas.js'
 import {bocas,boca,enTunel} from './campo/tunel.js'
 import {rocas,roca} from './campo/bordes.js'
 import {arbolesFuera,palmerasTorre,cespedesTorre} from './singulares/arbolado.js'
@@ -90,7 +92,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],bocas:[],rocas:[],pont:false,canas:false,cespedes:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],bocas:[],rocas:[],pieles:[],curvas:[],vias:false,pont:false,canas:false,cespedes:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -168,6 +170,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const p of pergolas)at(...p).pergolas.push(p)
  for(const p of bocas)at(p.x,p.z).bocas.push(p)
  for(const p of rocas)at(p.x,p.z).rocas.push(p)
+ for(const p of pieles)at(p.x,p.z).pieles.push(p)
+ for(const p of curvas(height.corridor))at(p.x,p.z).curvas.push(p)
+ at(...parreta).vias=true
  const formasRoca=bloques(soil)
  at(pont.x,pont.z).pont=true;at(rotondaSur.x,rotondaSur.z).canas=true
  for(const p of [...palmeras,...palmerasTorre])at(...p).palmeras.push(p)
@@ -306,7 +311,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    const bar=(c,h,v,t,offset=0,forma=box)=>b.add(forma,c,x+Math.sin(angle)*offset,y+h,z+Math.cos(angle)*offset,len+.026,v,t,angle,0,grade)
    if(k==='rail'){
     bar('#756e6b',-.05,.17,3.8)
-    if(cota!==height){bar('#aaa598',-.62,.98,4.9);for(const s of [-1,1])bar('#c0bbae',.2,.7,.22,s*2.35)}
+    if(cota!==height){bar('#b5b0a4',-.3,.34,5.1);for(const s of [-1.9,-.65,.65,1.9])bar('#a29d92',-.8,.7,.5,s);for(const s of [-1,1])bar('#c0bbae',.05,.4,.22,s*2.44)}
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&
@@ -380,6 +385,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   if(props.palmeral)for(const [x,z,h] of cell.palmeras)props.palmeral.suelta(b,{x,y:apoyo(x,z),z,h})
   for(const p of cell.pergolas)pergola(b,p,apoyo)
   for(const p of cell.bocas)boca(b,p)
+  for(const p of cell.curvas)panelCurva(b,p)
+  if(cell.vias)pilasVia(b,height,enPuente)
+  if(cell.pieles.length){
+   const monte=new Surface()
+   for(const p of cell.pieles)piel(monte,p,height)
+   monte.flush(root,soil)
+  }
   cell.rocas.forEach((p,n)=>roca(b,formasRoca,p,apoyo,n))
   for(const p of cell.gomas)goma(b,p,apoyo)
   // Survey additions go last, preserving the deterministic sequence of
