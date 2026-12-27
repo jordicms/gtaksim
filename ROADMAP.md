@@ -25,7 +25,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Pendiente, a 27 de diciembre de 2026
 
-El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/ciudad.png)). Lo que queda se ordena en cuatro fases. **La 1 está en marcha y se termina antes de empezar otra.** Las misiones actuales quedan aparcadas: se probarán otras ideas de juego sobre la base.
+El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/ciudad.png)). Lo que queda se ordena en tres fases. **La 1 está en marcha y se termina antes de empezar otra.** Las misiones actuales quedan aparcadas: se probarán otras ideas de juego sobre la base.
 
 #### Fase 1 · Cerrar la ciudad
 

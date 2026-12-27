@@ -2,7 +2,7 @@
 
 22 de diciembre de 2026. Lista corta de lo que falta para que alguien abra Brisa en el móvil, entienda qué hacer y juegue unos 20 minutos seguidos sin ayuda.
 
-**Cuándo:** después de completar las 167 casillas de la ciudad, decidido el 22 de diciembre de 2026. Probar en un teléfono real no espera.
+**Aparcada** el 27 de diciembre de 2026. Primero se cierra la ciudad y luego se probarán otras ideas de juego. Lo que dice del teléfono real sigue pendiente.
 
 ## Qué se juega
 
