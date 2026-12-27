@@ -1,7 +1,7 @@
 import {firmeSinAcera} from '../trazos.js'
 import {banda} from '../h3/suelo.js'
 import {remates} from '../../parcelasH/bartola/remates.js'
-import {biondas} from '../../campo/bordes.js'
+import {biondas} from '../../campo/cunetas.js'
 import {vista,cierraObra} from '../carretera/vista.js'
 import {bionda} from '../carretera/barreras.js'
 import * as v from './secciones.js'

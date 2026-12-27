@@ -1,11 +1,14 @@
 import {laderas} from './laderas/plan.js'
 import {solidos as escalones} from './calleviva/escaleras.js'
-import {solidos as bordes} from './campo/bordes.js'
+import {solidos as cunetas} from './campo/cunetas.js'
 import {promenadeGround,inPromenade,coastCrossings} from './heliopolis.js'
 import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {solidosJuegos} from './juegos.js'
+import {solidosTunel} from './campo/tunel.js'
+import {solidosBordes} from './campo/bordes.js'
+import {solidosPont} from './singulares/pontFerro.js'
 import {playingFields} from './playingFields.js'
 import {lodgingPlan} from './lodgings.js'
 import {terracedPlots} from './patioRows.js'
@@ -162,7 +165,7 @@ function coastalYield(crossings,v,pedestrians){
 export function inlandPlan(map,obstacles=[],parked=[],families){
  const height=elevation(map),town=townPlan(map,obstacles,parked,height)
  const pass=oliveresPass(map,height,obstacles)
- obstacles.push(...roadsideColliders(height.corridor),...solidosJuegos())
+ obstacles.push(...roadsideColliders(height.corridor),...solidosJuegos(),...solidosTunel(),...solidosBordes(),...solidosPont())
  if(height.corridor?.profiles.some(p=>p.kind==='bartolo')){
    obstacles.push({p:rect(...cross,3.9,3.9)})
    for(const [x,z,,w] of towers)obstacles.push({p:rect(x,z,w,w)})
@@ -205,6 +208,6 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
    return Infinity
  }
  // Bancales: solo con la ciudad terminada, nunca en los planos previos de cierres.
- if(!families)obstacles.push(...laderas(map).solidos,...escalones(map),...bordes())
+ if(!families)obstacles.push(...laderas(map).solidos,...escalones(map),...cunetas())
  return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports,viario,northPavement,yieldDistance}
 }

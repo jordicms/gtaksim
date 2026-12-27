@@ -4,7 +4,7 @@ const white='#fbf6e8',blue='#397ca7',teal='#287f85',iron='#425957'
 const half=Math.PI/2
 
 // Seasonal huts, canoes and dinghies. Everything is built from shared primitives, including Eco.
-export function summer({local,letter,shadow,plants,plan},kind,p){
+export function summer({local,letter,shadow,plants,plan},kind,p,orden=0){
  const draw=(...args)=>local(p,...args)
  const b=(...args)=>draw(box,...args)
  const rod=(c,x,z,y,r,h)=>draw(tube,c,x,z,y,r,h,r)
@@ -53,6 +53,10 @@ export function summer({local,letter,shadow,plants,plan},kind,p){
    b('#e9c559',0,0,.575,1.49,.044,1.948)
    rod(white,0,.95,3.366,.042,6.12)
    shade(3.21,6.139)
+ }else if(kind==='bandera'){
+   const c=['#b8343c','#2c5fa5','#3f8f5a','#f2f1ea'][orden]
+   rod(white,0,0,3.4,.045,7);draw(ball,white,0,0,6.92,.07,.07,.07)
+   for(let i=0;i<4;i++)b(c,.03*Math.sin(i*1.7),.2+i*.33,6.28-.05*i,.022,.92,.34,.16*Math.cos(i*1.7))
  }else if(kind==='pot'){
    rod(white,0,0,.305,.508,.736)
    rod('#655142',0,0,.681,.469,.052)

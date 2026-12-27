@@ -13,9 +13,11 @@ const mercado=[cerca('jaume-1377',1377,'F1377',[-485.04,-948.38],[-480.09,-998.6
 // modelled before from photographs and stay. White wall, dark slats and palms
 // close the southern stretch; wire and hedges the other two sides. West of
 // (-817.7,-1043.5) an inner lane runs on the boundary: no fence there.
+// En la avinguda de Barcelona, tapia de bloque visto con machones blancos.
+const bloque={muro:[2.013,.213,'#b9b3a6','sillar'],pilar:[.413,2.187,cal,cal,undefined,4.2],seto:[2.387,.787,verde,.313],jamba:[.487,2.187,cal,tapa]}
 const camping={muro:[.813,.213,cal],reja:[1.013,'lamas','#5b6166',2.313],seto:[2.213,.787,verde,.313],jamba:[.487,2.187,cal,tapa]}
 const bonterra=[
- cerca('barcelona-1422-sur',1422,'O',[-628.97,-889.65],[-588.39,-946.74],camping,[[66,6.013,2,negro,'abierta']],{fans:[palma(14,3,7.6),palma(38,3,8),palma(58,3,8.4)]}),
+ cerca('barcelona-1422-sur',1422,'F1422',[-628.97,-889.65],[-588.39,-946.74],bloque,[[66,6.013,2,negro,'abierta']],{fans:[palma(14,3,7.6),palma(38,3,8),palma(58,3,8.4)]}),
  ...contorno('colombia-1422',1422,'O',[[-808.76,-901.96],[-777.79,-899.75],[-676.39,-892.56]],{muro:[.587,.213,'#e3ddcc'],reja:[1.413,'alambre','#6e8a6a',2.313],seto:[2.213,.787,verde,.313]}),
  cerca('colombia-1422-este',1422,'O',[-664.9,-891.74],[-628.97,-889.65],{muro:[.587,.213,'#e3ddcc'],reja:[1.413,'alambre','#6e8a6a',2.313],seto:[2.213,.787,verde,.313]}),
  cerca('colombia-1422-oeste',1422,'O',[-850.29,-905.42],[-829.16,-903.29],{muro:[1.587,.213,cal]}),

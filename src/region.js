@@ -33,12 +33,21 @@ import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
-import {rocas,piezas} from './campo/bordes.js'
+import {rocas as cortes,piezas} from './campo/cunetas.js'
 import {canar,enCanar} from './campo/canar.js'
-import {roca,bordillo} from './campo/bordesView.js'
+import {penya,bordillo} from './campo/cunetasView.js'
 import {weatheredStone} from './materials.js'
 import {urbanizacion} from './calleviva/tipos.js'
 import {puentesVia} from './campo/puenteVia.js'
+import {bocas,boca,enTunel} from './campo/tunel.js'
+import {rocas,roca} from './campo/bordes.js'
+import {arbolesFuera,palmerasTorre,cespedesTorre} from './singulares/arbolado.js'
+import {relleno} from './singulares/vista.js'
+import {rotondaSur} from './campo/canas.js'
+import {dibujaRotondaSur} from './campo/canasVista.js'
+import {pont} from './singulares/pontFerro.js'
+import {dibujaPont} from './singulares/pontFerroVista.js'
+import {bloques} from './costa/roca.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
 import * as T from 'three'
@@ -86,7 +95,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],rocas:[],bordillos:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],bocas:[],rocas:[],pont:false,canas:false,cespedes:[],cortes:[],bordillos:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -156,16 +165,21 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const t of escaleras(map))at(t.x,t.z).escaleras.push(t)
  for(const t of luces(map))at(t.x,t.z).luces.push(t)
  for(const t of juegos)at(t.x,t.z).juegos.push(t)
- for(const t of arboles)at(t.x,t.z).arboles.push(t)
+ for(const t of [...arboles,...arbolesFuera])at(t.x,t.z).arboles.push(t)
  const piedraViva=weatheredStone(soil,0)
- for(const t of rocas())at(t.x,t.z).rocas.push(t)
+ for(const t of cortes())at(t.x,t.z).cortes.push(t)
  for(const t of piezas())at(t.x,t.z).bordillos.push(t)
  for(const p of farolas)at(...p).features.push(['street_lamp',p])
  for(const p of bancos)at(...p).bancos.push(p)
  const enPuente=puentesVia(map,height)
  for(const t of gomas)at(...t[1][0]).gomas.push(t)
  for(const p of pergolas)at(...p).pergolas.push(p)
- for(const p of palmeras)at(...p).palmeras.push(p)
+ for(const p of bocas)at(p.x,p.z).bocas.push(p)
+ for(const p of rocas)at(p.x,p.z).rocas.push(p)
+ const formasRoca=bloques(soil)
+ at(pont.x,pont.z).pont=true;at(rotondaSur.x,rotondaSur.z).canas=true
+ for(const p of [...palmeras,...palmerasTorre])at(...p).palmeras.push(p)
+ for(const {p} of cespedesTorre)at(...p[0]).cespedes.push(p)
  for(const p of piscinas(map).aros)if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
  // De una vez, o con build.pasos() por trozos de menos de un par de milisegundos.
  const build=(...a)=>{const p=pasos(...a);let r;do r=p.next();while(!r.done);return r.value}
@@ -295,6 +309,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    const w=dist(a,d)
    if(w<.1)continue
    const x=(a[0]+d[0])*.5,z=(a[1]+d[1])*.5,angle=-Math.atan2(d[1]-a[1],d[0]-a[0])
+   if(k==='rail'&&enTunel(x,z))continue
    const alto=k==='rail'&&enPuente(x,z),cota=alto!==false&&alto!==undefined?enPuente:height
    const y=cota(x,z),grade=Math.atan2(cota(...d)-cota(...a),w),len=w/Math.cos(grade)
    const bar=(c,h,v,t,offset=0,forma=box)=>b.add(forma,c,x+Math.sin(angle)*offset,y+h,z+Math.cos(angle)*offset,len+.026,v,t,angle,0,grade)
@@ -314,6 +329,12 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      for(let f=0;f<5;f++)for(let j=0;j<m;j++){
       const t=(j+.5+(f%2?.22:-.22))/m,s=(j*7+f*5+Math.floor(Math.abs(a[1])))%6
       b.add(box,['#a89c86','#978b77','#b5aa95','#8b8272','#a3937a','#9f9788'][s],a[0]+(d[0]-a[0])*t,height(...a)+(height(...d)-height(...a))*t+.17+f*.31,a[1]+(d[1]-a[1])*t,w/m-.05-.012*s,.265-.01*(s%3),.36+.012*s,angle,0,grade)
+     }
+     // Detrás, más alto, el muro de ladrillo del solar. Queda dentro del talud.
+     {
+      const u=x-1.15,v=z
+      b.add(box,'#8a6f62',u,y+1.55,v,len+.03,3.5,.2,angle,0,grade);b.add(box,'#a08f82',u,y+3.33,v,len+.03,.07,.27,angle,0,grade)
+      for(let f=0;f<9;f++)b.add(box,'#75594c',u,y+1.75+f*.17,v,len+.03,.022,.212,angle,0,grade)
      }
      // El poste de madera asoma por detrás.
      if(Math.min(a[1],d[1])<=-516.1&&Math.max(a[1],d[1])>-516.1)b.add(tube,'#6a5644',-1045.75,height(-1045.75,-516.1)+3.3,-516.1,.075,7.4,.075)
@@ -373,8 +394,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(const [x,z,a] of cell.bancos)b.add(props.Banco,0xffffff,x,apoyo(x,z),z,1,1,1,a)
   if(props.palmeral)for(const [x,z,h] of cell.palmeras)props.palmeral.suelta(b,{x,y:apoyo(x,z),z,h})
   for(const p of cell.pergolas)pergola(b,p,apoyo)
+  for(const p of cell.bocas)boca(b,p)
+  cell.rocas.forEach((p,n)=>roca(b,formasRoca,p,apoyo,n))
   for(const p of cell.gomas)goma(b,p,apoyo)
-  for(const t of cell.rocas)roca(b,piedraViva,t,apoyo,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.9))
+  for(const t of cell.cortes)penya(b,piedraViva,t,apoyo,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.9))
   for(const t of cell.bordillos)bordillo(b,t,apoyo)
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.
@@ -384,7 +407,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     tree(x,z,h,'garden')
   }
   // Árboles medidos en la ortofoto. Los cierres y las casas ya se miraron al medirlos.
-  for(let {x,z,h,r,kind,width} of [...medidos||[],...cell.arboles]){
+  for(let {x,z,h,r,kind,width,cerca=1} of [...medidos||[],...cell.arboles]){
     if(++vuelta%25===0)yield
     // El cañar se midió como matas y olivos sueltos: allí van las cañas.
     if(canas&&kind!=='pine'&&enCanar(x,z))continue
@@ -393,17 +416,17 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(enPlataforma(x,z,Math.max(1,r))||enSenda(x,z,.3)||reserve(x,z,.36)||solid(x,z,.45)&&!cell.bancales.some(t=>t.encima(x,z))||deckAt(x,z,.3)||wallAt(x,z,.4))continue
     canopy.push([x,z,r*2.3,kind])
     // En un pinar cerrado y en Eco, el árbol completo solo se dibuja a unos 30 m.
-    forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width,small?.72:1)
+    forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width,small?.72*cerca:cerca)
   }
   if(canas)for(const {x,z,h,kind,width} of canas.plantas){
     if(++vuelta%25===0)yield
     if(solid(x,z,.8)||roadAt(x,z,.7)||enAsfalto(x,z)||enSolera(x,z)||reserve(x,z,.6)||gardens?.reserved(x,z,.6))continue
     forest.add(x,terrainBed(x,z,pt,height.corridor)-.05,z,h,kind,width)
   }
-  if(medidos)for(const {x,z,r,h,kind,width} of orla(cx,cz,cell.orla,small)){
+  if(medidos)for(const {x,z,r,h,kind,width,cerca} of orla(cx,cz,cell.orla,small)){
     if(++vuelta%25===0)yield
     if(solid(x,z,r)||roadAt(x,z,Math.max(1.3,r*.8))||enAsfalto(x,z)||enPlataforma(x,z,1)||enSenda(x,z,.3)||enSolera(x,z)||gardens?.reserved(x,z,.5))continue
-    forest.add(x,terrainBed(x,z,pt,height.corridor)-.12,z,h,kind,width)
+    forest.add(x,terrainBed(x,z,pt,height.corridor)-.12,z,h,kind,width,cerca)
   }
   // El campo junto a las carreteras, por tipos de suelo. En un talud de obra, donde no es muro.
   if(tierra){
@@ -435,6 +458,14 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   // Hasta aquí llega la rejilla del terreno; los bancales no se alisan con ella.
   ground.rejilla=ground.p.length/3
   for(const t of cell.bancales){yield;bancal(piedra,t,cama,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.8),(...q)=>ground.quad(...q,green[kindAt(...t.medio)]||'#b8ac88'))}
+  if(cell.pont)dibujaPont(b,root,height,ground,forest)
+  if(cell.cespedes.length){
+   // Capa aparte: sobre el suelo la taparía el color de la finca.
+   const verde=new Surface()
+   for(const p of cell.cespedes)relleno(verde,height,p,'#7f9d4c',.06)
+   verde.flush(root)
+  }
+  if(cell.canas)dibujaRotondaSur(b,root,height,ground)
   yield
   for(const t of cell.sendas)senda(piedra,t,cama)
   yield

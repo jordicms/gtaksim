@@ -3,12 +3,18 @@ import {edge,opening} from './curbs.js'
 
 // Marcas comunes de los lotes posteriores al A, con sus mismas cotas y tonos.
 const marfil='#fffdf2'
+// Gran Avinguda Jaume I: el eje es una doble línea continua que se corta en los cruces.
+const doble=new Set([467794289,467794293,597036558,545878493,597036557,467794307,467794300,343272066,866472329,169409385,169409386,1017310423,467794277,467794271,467797009,1017310418,1584703516,467797004,467797002,1584703515,1017310416,1017310417,1017018944,37524039])
 export function marcasLote({viario,strip,paint}){
  const linea=(a,b,w=.115,c=marfil,y=.036)=>strip(paint,a,b,w,0,y,c)
  for(const r of viario.runs.values()){
    const {kind,length:l,at,w}=r
    // Eje discontinuo en las vías de dos sentidos con anchura para dos carriles.
-   if(!r.divider&&(kind==='b1-eje'||kind==='b1-arcen'))for(let s=1.4;s<l-2.8;s+=6.2){
+   if(!r.divider&&kind==='b1-eje'&&doble.has(r.id))for(let s=.6;s<l-.6;s+=2.4){
+     const t=Math.min(l-.6,s+2.4),m=(s+t)/2
+     if(r.marks.some(q=>Math.abs(q.s-m)<3.2)||opening(r,m,1)&&opening(r,m,-1))continue
+     for(const d of [-.13,.13])linea(at(s,d),at(t,d),.1)
+   }else if(!r.divider&&(kind==='b1-eje'||kind==='b1-arcen'))for(let s=1.4;s<l-2.8;s+=6.2){
      if(r.marks.some(m=>Math.abs(m.s-s-1.15)<3.05))continue
      linea(at(s),at(s+2.3),.112)
    }

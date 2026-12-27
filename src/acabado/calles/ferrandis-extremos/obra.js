@@ -1,5 +1,6 @@
 import {offset,localPoint} from '../../../ratlla.js'
 import {OBRA as O} from '../ferrandis/obra.js'
+import {baldosa,TEJA} from '../ferrandis/firme.js'
 import {murete,tubos} from '../ferrandis/muros.js'
 import {perfil} from '../../../viario/ferrandis-extremos/perfil.js'
 
@@ -7,7 +8,7 @@ import {perfil} from '../../../viario/ferrandis-extremos/perfil.js'
 // paseo, muro de la arena, farolas y cierres de parcela. La sección sale de
 // src/viario/ferrandis-extremos; aquí solo se le pone material y volumen.
 const {round,max,sin,cos,ceil,abs,PI,hypot,atan2}=Math
-const TIPOS={acera:[O.acera,'#ffffff'],botones:[O.botones,'#a8584a'],rojo:[O.carril,'#ffffff'],gris:[O.gres,'#7d7f7e'],paseo:[O.granito,'#c9c4b7'],bordillo:[O.granito,'#c4c0b6']}
+const TIPOS={acera:[O.acera,'#ffffff'],botones:[O.botones,'#a8584a'],rojo:[O.carril,'#ffffff'],gris:[O.gres,'#7d7f7e'],paseo:[O.granito,'#c9c4b7'],bordillo:[O.granito,'#c4c0b6'],teja:[O.granito,TEJA],mar:baldosa(0)}
 export function plano({map},franja){
  const survey=map.street||map.inland,p=perfil(map,survey,franja)
  return {...p,*hacer(t){yield* suelo(t,p);yield* muro(t,p);yield* farolas(t,p,franja);yield* cierres(t,p)}}
@@ -33,7 +34,7 @@ function* suelo({o,height},{at,tramos}){
      const g=tipo==='acera'&&w<1.2?[O.granito,'#cdc8bb']:TIPOS[tipo],uv=[[S,0],[S+l,0],[S+l,abs(D-B)],[S,abs(C-A)]]
      if(tipo==='acera'&&a>4021&&b<4091&&C<0&&w>1.2){rosada(o,punto,a,b,[A,B],[C,D],y);continue}
      if(tipo==='paseo'){losas(o,punto,a,b,S,l,[A,B],[C,D],y);continue}
-     o.cara([punto(a,A,y),punto(b,B,y),punto(b,D,y),punto(a,C,y)],g[0],g[1],uv,undefined,tipo==='bordillo'||tipo==='botones'?0:w)
+     o.cara([punto(a,A,y),punto(b,B,y),punto(b,D,y),punto(a,C,y)],g[0],g[1],uv,undefined,tipo==='bordillo'||tipo==='teja'||tipo==='botones'?0:w)
    }
  }
 }
@@ -101,6 +102,8 @@ const ESTILOS={
  stone:{base:[1.3,O.mamposteria,'#b59b80']},white:{base:[1.32,O.liso,cal],seto:1.95},garden:{base:[1.32,O.liso,cal],seto:2.4},hedge:{base:[.49,O.liso,cal],seto:1.8},
  timber:{base:[.71,O.mamposteria,'#b59b80'],listones:[4,.95,.225,'#82573a'],seto:1.95},scallop:{base:[.71,O.mamposteria,'#b59b80'],barras:[.8,1.75,hierro],seto:1.95},
  clay:{base:[.71,O.liso,barro],barras:[.8,1.75,'#d9bfa4']},peach:{base:[.71,O.liso,barro],barras:[.8,1.85,hierro],seto:1.95},iron:{base:[.71,O.liso,cal],barras:[.8,1.85,hierro],seto:1.95},picket:{base:[.71,O.liso,cal],tablas:[.8,1.85,'#f3f0e6'],seto:1.95},
+ // Entre Z 432 y 476, al oeste: seto sobre un zócalo de ladrillo rosado.
+ 'zocalo-rosado':{base:[.71,O.plaqueta,'#c48a78'],seto:1.95},
  gate:{chapa:'#5f6468'},slats:{chapa:'#7d7f7f'},
  pantalla:{base:[.35,O.liso,'#d8d2c4'],panel:[.35,2.1,'#eceae2']},celosia:{base:[1,O.liso,'#ebe4d7'],rejilla:'#bd7757',seto:1.9},'celosia-roja':{base:[1,O.plaqueta,'#a8614a'],rejilla:'#f1ede2',seto:1.9},reja:{base:[.95,O.liso,'#dcc7a9'],barras:[1.02,2.1,hierro],seto:1.7},
  listones:{base:[.92,O.liso,'#d1b695'],listones:[7,1.1,.143,'#99523a']},mohino:{base:[.47,O.liso,'#b39c80'],listones:[9,.56,.118,'#f1ede2'],seto:1.6},seto:{base:[.92,O.liso,'#e9decb'],barras:[1,1.6,hierro],seto:1.8},

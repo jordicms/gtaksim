@@ -1,6 +1,7 @@
+import {Color} from 'three'
 import {cortes,paseo} from './viario/c8/paseo.js'
 import {Batch,box,ball,tube,contactPatch} from './art.js'
-import {random,lineX} from './geo.js'
+import {random,lineX,dist} from './geo.js'
 import {beachStrip} from './ratlla.js'
 import {ribbon} from './ribbon.js'
 import {streetFrame} from './coastProps.js'
@@ -116,6 +117,18 @@ function walls({plan,plants,local}){
  }
 }
 
+// Adelfas rosas que asoman sobre la tapia de las torres de Coloma (agosto de 2024).
+// El portillo, a 34,3 m, queda libre.
+const rosa=new Color(1.5,2.2,2.3),palido=new Color(1.7,3.4,2.9)
+function adelfas({plan,plants,local}){
+ const [a,b]=[[-31.6,-1175.9],[-37.3,-1244.5]],largo=dist(a,b),rng=random(1655)
+ for(let u=1.6;u<largo-1;u+=2.3){
+   if(Math.abs(u-34.3)<2)continue
+   const p=[a[0]+(b[0]-a[0])*u/largo-.86,a[1]+(b[1]-a[1])*u/largo,rng()*6]
+   local(p,plants.Flor,rng()<.7?rosa:palido,0,0,1.86+rng()*.22,1.15,.92+rng()*.3,1.25)
+ }
+}
+
 function furniture(frame){
  const {plan,local,lights,height,palm,shadow}=frame
  for(const {kind,p,size,l} of plan.props){
@@ -157,7 +170,7 @@ function furniture(frame){
      b('#ccc6b5',0,0,1.13,.37,.09,.306)
      rod('#b7c8c8',-.126,0,1.226,.075,.165)
      cast(.86,.64)
-   }else summer(frame,kind,p)
+   }else summer(frame,kind,p,size)
  }
 }
 
@@ -168,6 +181,7 @@ export function coast(view){
  const frame=streetFrame({...view,batch,plan,shadow:contactPatch()})
  pavement(frame)
  walls(streetFrame({...view,batch:boundary,plan}))
+ adelfas(streetFrame({...view,batch:boundary,plan}))
  boundary.flush()
  furniture({...frame,local:vestir(frame.local)})
  const [x,z]=[3.04,-1692.61]

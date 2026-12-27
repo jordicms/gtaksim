@@ -3,7 +3,7 @@ import {offset} from '../../../ratlla.js'
 
 // Obra propia de la avenida: suelos, muretes, vallas, toldos y farolas en una
 // sola malla por tramo. Las texturas se pintan en metros dentro del sombreado.
-export const OBRA={liso:0,acera:1,carril:2,granito:3,gres:4,mamposteria:5,plaqueta:6,madera:7,metal:8,lona:9,vidrio:10,chapa:11,botones:12,seto:13,hormigon:14,bombilla:15}
+export const OBRA={liso:0,acera:1,carril:2,granito:3,gres:4,mamposteria:5,plaqueta:6,madera:7,metal:8,lona:9,vidrio:10,chapa:11,botones:12,seto:13,hormigon:14,bombilla:15,gris:16,paseo:17,adoquin:18}
 const {cos,sin,PI,hypot}=Math,color=new T.Color(),memoria=new Map()
 const lineal=c=>memoria.get(c)??memoria.set(c,color.set(c).toArray().map(v=>Math.round(v*255))).get(c)
 
@@ -138,10 +138,24 @@ export function materialObra({acabadoRuido},small){
          float h=texture2D(acabadoRuido,vec2(vSitioO.x+vSitioO.z,vSitioO.y)*1.3).g*.6+texture2D(acabadoRuido,qr*3.1).b*.6;cO*=.35+1.05*h;alzaO=h*.05;aspO=.95;
        }else if(tO==14){
          cO*=.86+.18*fO.b+.2*(gO.r-.5);float j=junta(q/vec2(3.2,60.),vec2(.002,0.),vec2(pxO.x/3.2,0.));cO*=1.-.4*j;cO=mix(cO,tinta(203.,180.,142.),clamp((mO.g-.42)*1.8,0.,.6));
+       }else if(tO==16||tO==17){
+         // Baldosa gris de un palmo con acanaladuras. En el paseo del sur (17), cenefa
+         // crema a lo largo y una banda crema de través cada 3,4 m.
+         vec2 g=q/.2,id=floor(g);float n=azarO(id),lejosT=clamp(1.-max(pxO.x,pxO.y)*3.,0.,1.);
+         if(tO==17)cO=mix(cO,tinta(208.,199.,180.),max(step(mod(q.x,3.4),.6),step(q.y,.4)));
+         cO*=1.+(n-.5)*.15*lejosT;float j=junta(g,vec2(.02),pxO/.2);cO*=1.-.34*j;alzaO=-j*.0025;
+         float cerca=clamp(1.-max(pxO.x,pxO.y)*42.,0.,1.),ran=smoothstep(.36,.46,abs(fract(g.y*5.)-.5))*cerca;cO*=1.-.12*ran;alzaO-=ran*.001;
+         cO=mix(cO,tinta(205.,184.,148.),clamp((gO.g-.5)*1.1+(mO.g-.5)*.6,0.,.2));aspO=.8;
+       }else if(tO==18){
+         // Adoquín pequeño a rompejuntas, con piezas más y menos cocidas.
+         vec2 g=q/vec2(.2,.1);g.x+=.5*mod(floor(g.y),2.);float n=azarO(floor(g)),lejosT=clamp(1.-max(pxO.x,pxO.y)*4.,0.,1.);
+         cO*=1.+(n-.5)*.34*lejosT+(gO.r-.5)*.2;cO=mix(cO,cO*vec3(.9,1.02,1.1),step(.7,n)*lejosT);
+         float j=junta(g,vec2(.03,.055),pxO/vec2(.2,.1));cO*=1.-.4*j;alzaO=-j*.003;
+         cO=mix(cO,tinta(205.,184.,148.),clamp((gO.g-.5)*1.2,0.,.2));aspO=.86;
        }else{
          cO*=.95+.1*mO.r+.05*fO.b;cO*=1.-.13*smoothstep(.55,.75,mO.a);
        }
-       if(tO==0||tO>=5&&tO!=9&&tO!=14)cO*=1.+(gO.r-.5)*.18;
+       if(tO==0||tO>=5&&tO!=9&&tO!=14&&tO<16)cO*=1.+(gO.r-.5)*.18;
        diffuseColor.rgb=cO*(.42+.58*luzO);`)
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(aspO,.06,1.);')
      .replace('#include <metalnessmap_fragment>','float metalnessFactor=metO;')

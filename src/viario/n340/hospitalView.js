@@ -3,13 +3,14 @@ import {franja,calzada} from '../carretera/calzada.js'
 import {linea,paralela} from '../carretera/marcas.js'
 import {bionda,barandilla,solidoLineal} from '../carretera/barreras.js'
 import {muro} from '../carretera/muros.js'
+import {cartel,panel} from '../carretera/senales.js'
 import {tablero} from '../carretera/tablero.js'
 import {trazado} from '../carretera/trazado.js'
 import {ejeNacional,cotaNacional,calle,paso,portal,cotaPuente,semi,vano} from './hospital.js'
 
 // Paso inferior de Santa Àgueda bajo la N-340.
 const enZ=z=>ejeNacional.project(-1106,z).s
-const defensas=[[enZ(-852),enZ(-765),semi-.5,-1],[enZ(-843),enZ(-765),-semi+.5,1]]
+const defensas=[[enZ(-852),enZ(-765),semi-.5,-1],[enZ(-843),enZ(-765),-semi+.5,1],[enZ(-700),enZ(-642),-semi+.5,1]]
 const junto=(x,z)=>Math.abs(portal(x,z))<vano+1.2&&Math.abs(paso.d(x,z))<semi+1
 export const solidosHospital=()=>defensas.flatMap(([desde,hasta,d])=>solidoLineal(ejeNacional,{desde,hasta,d,ancho:.26,falta:junto}))
 // Lo que se pinta sobre el vano va a la cota del tablero.
@@ -43,6 +44,9 @@ export function dibujaHospital(base,n){
      muro(v,{...eje,at:(s,q)=>paso.at(s,q)},{desde,hasta,d:k*(semi+.15),mira:k,obra:'hormigon',alto:(x,z)=>cotaNacional(z)+.1,
        pie:(x,z)=>base.height(...paso.at(paso.s(x,z),k*(semi+.35)))})
  }
+ // Entrada norte al pueblo, tras la bionda.
+ cartel(n,{p:[-1087.7,-646],a:-.067,ancho:3,libre:1.5,lineas:['BENICÀSSIM (nord) ↗','BENICASIM (norte) ↗'],renglon:.44,tipo:'blanca'})
+ panel(n,{p:[-1087.7,-646],a:-.067,ancho:1,y:n.en([-1087.7,-646])[1]+2.62,lineas:['200 m'],renglon:.28,tipo:'blanca'})
  for(const [desde,hasta,q,mira] of defensas)bionda(n,ejeNacional,{desde,hasta,d:q,mira})
  linea(v,paralela(calle,0,4,calle.length,4),{ancho:.11,trazo:2,hueco:3.4})
  for(const k of [-1,1])linea(v,paralela(calle,k*2.95,4,calle.length,4),{ancho:.1})

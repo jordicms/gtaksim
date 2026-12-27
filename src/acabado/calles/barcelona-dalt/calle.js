@@ -7,7 +7,7 @@ export default boca({
  id:'barcelona-dalt',nombre:'Avinguda de Barcelona, del 2 al 21',via:'Avinguda de Barcelona',caras:quitando(caras,dibujadas),
  // El supermercado tiene su propia ficha.
  sin:['-764.6,-774.7/-766.4,-742.0/1'],
- vias:[23958301,316359127,520371490,470381888,519123025],zona:[-866,-688,-795,-553],suelo:{soloAceras:true,hondo:3,ejes:[
+ vias:[23958301,316359127,520371490,470381888,519123025],zona:[-866,-688,-795,-553],suelo:{losa:'recuadros',soloAceras:true,hondo:3,ejes:[
    {id:23958301,w:4.4,acera:0,p:[[-850.2,-568.8],[-859.8,-557]]},
    {id:316359127,w:4.4,acera:0,p:[[-849.6,-554.3],[-850.2,-568.8]]},
    {id:520371490,w:6.6,acera:0,p:[[-850.2,-568.8],[-848.5,-572.2],[-842,-582.5],[-832.3,-595.9]]},
