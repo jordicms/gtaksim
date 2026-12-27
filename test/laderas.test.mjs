@@ -80,6 +80,12 @@ test('en Eco se plantan menos árboles',()=>{
  const [i,j]=casillasMedidas()[0].split(',').map(Number)
  assert.ok(arbolado(i*180,j*180,true).length<arbolado(i*180,j*180).length)
 })
+test('cada árbol y cada buganvilla sale con su casilla, no con la de al lado',()=>{
+ for(const k of casillasMedidas()){
+   const [i,j]=k.split(',').map(Number)
+   for(const t of arbolado(i*180,j*180))assert.ok(t.x>=i*180&&t.x<i*180+180&&t.z>=j*180&&t.z<j*180+180,`${t.kind} ${t.x}, ${t.z} en ${k}`)
+ }
+})
 test('ninguna cara de un bancal o de una senda sale con la normal a cero, y la tierra mira arriba',()=>{
  const caras=[],s={tri:(...q)=>caras.push(q.slice(0,3))},cruz=([a,b,c])=>{const u=b.map((v,i)=>v-a[i]),v=c.map((w,i)=>w-a[i]);return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]}
  for(const t of muros.slice(0,40))bancal(s,t,map.street.height,()=>{},(a,b,c)=>assert.ok(cruz([a,b,c])[1]>0))
