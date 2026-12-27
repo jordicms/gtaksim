@@ -1,6 +1,7 @@
 // Qué casillas de una lista de lo visible hay que volver a mirar cuando algo cambia.
-// La lista guarda por casilla una huella de las piezas que tiene a menos de CERCA
-// metros, contados hasta su borde: una por perfil, `ordenador.movil`. Si la huella
+// La lista guarda por casilla una huella de lo que tiene a menos de CERCA metros: las
+// piezas, hasta su borde, y uno a uno los muebles, los árboles y demás cosas repetidas.
+// Hay una por perfil, `ordenador.movil`. Si la huella
 // es la misma, lo de alrededor no ha cambiado y la casilla se deja como estaba.
 export const CERCA=40
 // Las casillas del conjunto y las que quedan a `n` de distancia, si existen.
