@@ -1,4 +1,5 @@
 import {levantar} from '../esglesia/montar.js'
+import {formaDe} from '../../forma.js'
 import {edifici,mastiles,ocupa,enFrente,ancho} from './edifici.js'
 import vista from './vista.js'
 
@@ -13,6 +14,6 @@ function* obra({map,small}){
 }
 export default {
  id:'ajuntament',nombre:'Ajuntament',marco,vista,
- montar:levantar({obra,marco,quita:(o,x,y,z)=>o.geometry.type==='BoxGeometry'&&ocupa(x,z,1.75)}),
+ montar:levantar({obra,marco,quita:(o,x,y,z)=>formaDe(o).type==='BoxGeometry'&&ocupa(x,z,1.75)}),
  luces:()=>[-3.2,3.2].map(d=>{const [x,z]=enFrente(ancho/2+d,1.6);return [x,26,z,'terrace']})
 }

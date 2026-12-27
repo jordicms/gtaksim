@@ -7,6 +7,7 @@ import {farola,vidrioFarola,banco,alcorque,bolardo,hito,poste,mata,canto} from '
 import {calcos,celda} from './calcos.js'
 import {enPunto,enTramo} from './plano.js'
 import {calles} from '../calles/indice.js'
+import {formaDe} from '../forma.js'
 import {formasAvenida,sitiosAvenida,eraDeAvenida,vidrioBrazo} from './avenida.js'
 
 const {PI,cos,sin,hypot,abs,round,max,min}=Math
@@ -255,7 +256,7 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  const piezas=new Set([tube,box,cone,ball]),moviles=[],deAvenida=eraDeAvenida({...S,alcorques:S.arboles.filter(t=>t.lado)},{box,tube},junto)
  const luces=[...S.farolas,...S.propias.filter(t=>t.luz)],focos=[...luces,...S.brazos.map(b=>({p:b.foco})),...S.propias.filter(t=>t.foco).map(t=>({p:t.foco}))],hoyos=[...S.arboles,...S.propias.filter(t=>t.arbol)],postes=S.propias.filter(t=>!t.luz&&!t.arbol&&!t.nuevo),anchas=postes.filter(t=>t.quita)
  yield* guardado.apartar(scene,dentro,(o,x,y,z,e,k)=>{
-   const g=o.geometry
+   const g=formaDe(o)
    if(o.material.isMeshBasicMaterial){
      if(g.type!=='IcosahedronGeometry')return false
      if(small&&!o.frustumCulled){if(!moviles.some(m=>m.o===o))moviles.push({o,...reordenadas(o,(x,z)=>junto(focos,x,z,.02))});return false}

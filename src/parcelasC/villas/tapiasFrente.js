@@ -76,7 +76,7 @@ const cala=[
 // CP 1479. Black railing on a white base before the lawn of the tower,
 // a tennis court and lamp-topped piers on Conde Bau.
 const faro=[
- cerca('coloma-1479',1479,paseo,[-61.3,-909.8],[-58.1,-939.2],{muro:[.487,.213,cal],reja:[.887,'barras',negro,1.813],montantes:[2.413,negro,.047],jamba:[.413,1.613,cal,tapa]},[[4.2,1.413,1.313,negro]],{araucarias:[[8.4,6,14,1]],fans:[palma(13,4,7),palma(22,7,8)],parasols:[[27,9,9,5.2]]}),
+ cerca('coloma-1479',1479,paseo,[-61.3,-909.8],[-58.1,-939.2],{muro:[.487,.213,cal],reja:[.887,'barras',negro,1.813],montantes:[2.413,negro,.047],jamba:[.413,1.613,cal,tapa]},[[4.2,1.413,1.313,negro]],{araucarias:[[8.4,6,14,3.3]],fans:[palma(13,4,7),palma(22,7,8)],parasols:[[27,9,9,5.2]]}),
  cerca('bau-1479-pista',1479,bau,[-153.5,-949.5],[-155,-936.4],{muro:[.913,.213,'#5c8a63'],reja:[2.413,'tenis','#4e6b55',2.013]}),
  cerca('bau-1479',1479,bau,[-155,-936.4],[-156.9,-919.6],{muro:[.913,.213,cal],pilar:[.413,1.687,cal,tapa,'farol',5.6],seto:[1.687,.613,verde]},[[1.6,1.087,1.613,negro],[6.1,3.413,1.613,negro]],{parasols:[[9.6,3.2,9,5.72],[13.4,3.4,9.6,5.72]]})
 ]
@@ -97,7 +97,7 @@ const vila=[
 const cana={muro:[.413,.213,cal],reja:[1.413,'cana','#8d7758',2.013]}
 const pareja=[cerca('coloma-1481',1481,'V2024',[-73.9,-796.3],[-71.9,-815.4],{...cana,jamba:[.513,2.013,cal,'#8f8a7c','bola']},[[9.4,3.013,1.787,'#a08a6b','cana']],{panels:[[7.63,.187,1.287,.413,'azulejo','#ffffff',-.013],[11.17,.187,1.287,.413,'azulejo','#ffffff',-.013]],fans:[palma(4.4,4,6.6),palma(13.4,3.6,8.8,.987)]})]
 // CP 1482.
-const estrecho=[cerca('coloma-1482',1482,'V2024',[-75,-786.3],[-73.9,-796.3],{muro:[.887,.213,cal],seto:[1.813,.613,verde],jamba:[.387,1.713,cal,tapa]},[[6.6,2.613,1.613,cal,'lamasBlancas']],{araucarias:[[3,4.6,13,1]]}),
+const estrecho=[cerca('coloma-1482',1482,'V2024',[-75,-786.3],[-73.9,-796.3],{muro:[.887,.213,cal],seto:[1.813,.613,verde],jamba:[.387,1.713,cal,tapa]},[[6.6,2.613,1.613,cal,'lamasBlancas']],{araucarias:[[3,4.6,13,2.9]]}),
  cerca('bau-1482',1482,bau,[-169.84,-798.95],[-170.31,-793.86],{muro:[.913,.213,cal],jamba:[.387,1.713,cal]},[[2.6,2.813,1.613,'#5a6a5f','lisa']])]
 // CP 1483 · Los Príncipes. White base, two brown boards and a hedge that
 // follow the bend; black gates on Jorge Comín, a rusty car port by the wall

@@ -5,6 +5,7 @@ import {Obra,OBRA as O,materialObra,encendido} from '../ferrandis/obra.js'
 import {firme,materialFirme} from './firme.js'
 import {rotulos} from './rotulos.js'
 import {villas} from './villas.js'
+import {formaDe} from '../../forma.js'
 import {murete,farol,cabeza,banco,fuente,papelera,cubo,bordillo} from './piezas.js'
 
 // Lo común a todo el paseo: pavimento, murete, bordillos del césped, farolas,
@@ -69,7 +70,7 @@ export function paseo({z0,z1,cada=0,cubos=[],papeleras=[],propio}){
    const guardado=almacen(),casillas=new Map(),formas=new Set([box,tube,ball])
    for(const q of fuera)for(let i=Math.floor((q.x-q.R)/8);i<=(q.x+q.R)/8;i++)for(let j=Math.floor((q.z-q.R)/8);j<=(q.z+q.R)/8;j++){const k=i*4096+j;casillas.has(k)?casillas.get(k).push(q):casillas.set(k,[q])}
    const tapa=(x,y,z)=>casillas.get(Math.floor(x/8)*4096+Math.floor(z/8))?.some(q=>{const u=x-q.x,v=z-q.z,h=y-height(q.x,q.z);return h>q.y0&&h<q.y1&&Math.abs(u*q.c-v*q.s)<q.w&&Math.abs(u*q.s+v*q.c)<q.l})
-   yield* guardado.apartar(scene,(x,z)=>z>z0-4&&z<z1+4&&x>-110&&x<40,(q,x,y,z)=>(formas.has(q.geometry)||/^Playa\./.test(q.geometry.name))&&!!tapa(x,y,z))
+   yield* guardado.apartar(scene,(x,z)=>z>z0-4&&z<z1+4&&x>-110&&x<40,(q,x,y,z)=>(formas.has(formaDe(q))||/^Playa\./.test(q.geometry.name))&&!!tapa(x,y,z))
    return {nuevas,guardado,
      activar(si){for(const q of nuevas)q.visible=si;guardado.poner(!si)},
      actualizar(rhythm){encendido.value=1-rhythm.light},

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {lucesApagadas} from '../../llamadas.js'
 import {elevation} from '../../geo.js'
+import {formaDe} from '../forma.js'
 import {peso,lejania,enAlguna,vivero} from './zona.js'
 import {calles} from '../calles/indice.js'
 import {terreno} from './terreno.js'
@@ -55,8 +56,9 @@ export function piloto(map,maps){
  function buscarBombillas(scene){
    const simple=new T.IcosahedronGeometry(1,0)
    scene.traverse(o=>{
-     const g=o.geometry
-     if(o.isInstancedMesh&&g.type==='IcosahedronGeometry'&&g.parameters.radius===1&&g.attributes.position.count===240&&o.material.isMeshBasicMaterial&&o.instanceMatrix.count>200)bombillas.push([o,g,simple])
+     if(!o.isInstancedMesh)return
+     const g=formaDe(o)
+     if(g.type==='IcosahedronGeometry'&&g.parameters.radius===1&&g.attributes.position.count===240&&o.material.isMeshBasicMaterial&&o.instanceMatrix.count>200)bombillas.push([o,g,simple])
    })
  }
  function aplicar(){

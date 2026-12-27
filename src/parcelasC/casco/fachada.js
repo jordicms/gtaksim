@@ -315,6 +315,11 @@ function componer(lotes,salida,cp,source,s){
        // Las franjas de la finca se miden desde la acera y no pasan de su cara:
        // un cuerpo volado las repetiría una planta más arriba.
        if(own.extra?.patches)spec.patches=v.volado?[]:own.extra.patches.map(([t,w,...r])=>[t,Math.min(w,+l.toFixed(2)),...r])
+       // Las losas se miden en el cuerpo alto: en el de una planta quedarían en el aire.
+       if(own.extra?.ledges){
+         const caben=own.extra.ledges.filter(q=>q[2]<v.levels*3+.5)
+         if(caben.length)spec.ledges=caben;else delete spec.ledges
+       }
        Object.assign(spec,cara.extra)
      }else{
        spec.lightJoinery=true
