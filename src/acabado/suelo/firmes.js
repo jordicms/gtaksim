@@ -88,6 +88,15 @@ const comun=small=>`
  // recuadrada en granate; 16, crema con una cinta roja a lo largo.
  vec3 losetas(vec2 q,float ancho,float tipo,float px,float fino,out vec2 id,out vec2 n,out float jn){
    vec2 dentro,bis;
+   if(tipo>17.5){
+     // Bayer: hiladas de 40 cm que cruzan la acera, una lisa y otra de pastillas.
+     float hilada=floor(q.x/.4),pastilla=mod(hilada,2.);
+     jn=junta(q+vec2(0.,.3*mod(floor(hilada*.5),2.)),vec2(.4,.6),.0025,px,id,dentro,bis);
+     vec2 t=abs(fract(q/.075)-.5);
+     float hueco=pastilla*smoothstep(.27,.34,max(t.x,t.y)),cerca=clamp(1.-px*32.,0.,1.);
+     n=bis*.26*fino;
+     return mix(vec3(.36,.325,.31),mix(vec3(.245,.2,.185),mix(vec3(.3,.25,.235),vec3(.19,.15,.14),hueco),cerca),pastilla)*(.86+.28*azar(id));
+   }
    jn=junta(q,vec2(.2),.002,px,id,dentro,bis);
    vec2 e=(id+.5)*.2;vec3 c;
    if(tipo<13.5){
@@ -111,24 +120,18 @@ const comun=small=>`
    vec2 id,bis;
    float jn=espiga(q,px,id,bis),r1=azar(id),r2=azar(id+31.);
    vec4 h=capa(q+id*.37,1.);
-   vec3 c=vec3(.262,.258,.25)*(.8+.38*r1)*(1.+(r2-.5)*vec3(.09,.02,-.07))*(.6+.8*h.b);
+   vec3 c=vec3(.345,.308,.262)*(.8+.38*r1)*(1.+(r2-.5)*vec3(.09,.02,-.07))*(.6+.8*h.b);
    n=(h.rg*2.-1.)*.36+(vec2(r1,r2)-.5)*.07*fino+bis*.42*fino;
-   float orilla=step(-.2,e)*step(.5,franjas),reja=0.;
+   float orilla=step(-.34,e)*step(.5,franjas);
+   // La junta es de mortero y va más clara que la piedra.
+   c=mix(c,vec3(.43,.4,.355)*(.6+.8*h.b),.62*jn);jn=0.;
    if(franjas>.5){
      // Cinta de hormigón a lo largo de la orilla y otra igual que cruza.
      float t=abs(fract(q.x/franjas+.5)-.5)*franjas-.17,cinta=max(orilla,1.-smoothstep(-px*.5,px*.5,t));
      vec2 id2,dentro,bis2;
      float j2=orilla>.5?junta(vec2(q.x,.5),vec2(.8,8.),.003,px,id2,dentro,bis2):junta(vec2(q.y,.5),vec2(.8,8.),.003,px,id2,dentro,bis2);
-     j2=max(j2,(1.-smoothstep(.002,.005+px,min(abs(t),abs(e+.2))))*min(1.,.01/px));
+     j2=max(j2,(1.-smoothstep(.002,.005+px,min(abs(t),abs(e+.34))))*min(1.,.01/px));
      c=mix(c,vec3(.41,.39,.35)*(.88+.2*azar(id2+5.))*(.6+.8*h.b),cinta);jn=mix(jn,j2,cinta);n=mix(n,(h.rg*2.-1.)*.3,cinta);
-     // Rejilla corrida de desagüe pegada a la cinta.
-     float ra=abs(e+.285)-.075;
-     reja=(1.-smoothstep(-px*.5,px*.5,ra))*(1.-cinta*(1.-orilla));
-     if(reja>.001){
-       float barra=abs(fract(q.x/.032)-.5)*2.,llena=smoothstep(.42-px*22.,.42+px*22.,barra),marco=smoothstep(-.013,-.009,ra),pieza=1.-smoothstep(.002,.004+px,abs(fract(q.x)-.5)*1.-.496);
-       llena=mix(llena,.56,smoothstep(.006,.02,px));
-       c=mix(c,mix(vec3(.012),vec3(.105,.1,.095)*(.8+.4*m.g),max(llena,marco)),reja);jn*=1.-reja;n=mix(n,vec2((fract(q.x/.032)-.5)*.5*fino,0.),reja);
-     }
    }
    c*=1.-.6*jn;
    // Las ruedas pulen dos carriles y en medio gotean los coches.
@@ -137,7 +140,7 @@ const comun=small=>`
    c*=1.+(g.r-.5)*.3+(m.g-.5)*.26;
    float mancha=smoothstep(.62,.8,m.r*.7+g.g*.35);
    c*=1.-.3*mancha;
-   rug=mix(.86-.1*mancha-.08*rueda,.55,reja);
+   rug=.94-.08*mancha-.05*rueda;
    return c;
  }
  vec3 asfalto(vec2 p,vec4 grano){

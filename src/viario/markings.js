@@ -1,4 +1,5 @@
 import {isletaJaume,amarillasJaume} from './isletas.js'
+import {marcasCasco} from './casco.js'
 import {dist,move,yaw} from '../geo.js'
 import {lotAngle,lotPoint} from './sections.js'
 import {edge,opening} from './curbs.js'
@@ -179,9 +180,17 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
    }
  }
  if(viario.runs.has(468909405))isletaJaume(line)
+ marcasCasco({viario,strip,paint,asphalt})
  if(viario.runs.has(467794289))amarillasJaume(line,viario.runs.get(467794289),edge)
  for(const {p,a,enter,leave,id} of viario.marks){
    const span=leave-enter,n=Math.max(3,Math.round(span/.944))
+   // El carril bici de la rotonda de l'Estació cruza entre dos filas de cuadros.
+   if(id===62295055){
+     // Lo verde se queda en las aceras: en la calzada sigue el asfalto.
+     strip(asphalt,move(p,a,-1.3),move(p,a,1.3),leave-enter,(enter+leave)/2,.03,'#ffffff')
+     for(const e of [-1.35,1.35])for(let d=enter+.45;d<leave-.2;d+=.95)line(move(p,a,e,d-.25),move(p,a,e,d+.25),.5,ivory,.054)
+     continue
+   }
    for(let i=0;i<n;i++){
      const d=enter+(i+.5)*span/n
      const high=id===297971729&&d< -1.5

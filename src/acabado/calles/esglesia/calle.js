@@ -25,12 +25,14 @@ const quita=(o,x,y,z,e,k)=>{
 }
 export default {
  id:'esglesia',nombre:'Plaza de la iglesia',marco,vista,
- suelo:{vias:[23946341],tramo:{x0:-960,x1:-912,z0:-272,z1:-226},acera:2.4,losa:'grande',tono:'#dcd3c4',
+ suelo:{vias:[23946341],tramo:{x0:-960,x1:-912,z0:-272,z1:-226},acera:2.4,losa:'grande',tono:'#b5afa8',
    // Lo que los datos dejan en tierra a los dos lados del templo.
    explanadas:[
      {p:[[7.9,18.9],[7.9,-13],[12.2,-13],[12.2,18.9]].map(q=>alMundo(...q))},
      {p:[[12.2,-12.6],[12.2,-26],[-13,-26],[-13,-12.6]].map(q=>alMundo(...q)),tono:'#a3a19e'},
-     {p:[[-7.9,18.9],[-13,18.9],[-13,-13],[-7.9,-13]].map(q=>alMundo(...q))}
+     {p:[[-7.9,18.9],[-13,18.9],[-13,-13],[-7.9,-13]].map(q=>alMundo(...q))},
+     // Un claro de tierra entre dos losas, delante del teatro.
+     {p:[[-924.2,-261.5],[-921.6,-261.5],[-921.6,-256.3],[-924.2,-256.3]],tono:'#dfd4c0',alto:.012}
    ]},
  montar:levantar({obra,nombres:['Sant Tomàs de Villanueva','Rellotge de Sant Tomàs'],marco,quita}),
  luces:()=>[...lucesPlaza(),...[-5.5,5.5].map(x=>{const [X,Z]=alMundo(x,15.5);return [X,24,Z,'terrace']})]

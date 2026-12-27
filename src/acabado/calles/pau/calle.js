@@ -10,5 +10,6 @@ export default tramo({
  zona:[-980,-853,-149,-109],relleno:1.5,
  vias:[23957548],
  locales:{direccion:/La Pau, (1|6|7|18|20|22|24|26)(?!\d)/},
- suelo:adoquinado
+ // Acera gris rosada, más apagada que la de Els Dolors.
+ suelo:{...adoquinado,tono:'#c8bcb5'}
 })
