@@ -149,6 +149,7 @@ import {alzadosHMontornes} from '../parcelasH/montornes/alzados.js'
 import {alzadosHCentro} from '../parcelasH/centro/alzados.js'
 import {alzadosHEste} from '../parcelasH/este/alzados.js'
 import {alzadosHSueltas} from '../parcelasH/sueltas/alzados.js'
+import {alzadosHResto} from '../parcelasH/resto/alzados.js'
 import {alzadosGrandes} from '../singulares/alzados.js'
 import {alzadosCampo} from '../singulares/campo/alzados.js'
 import {alzadosAnexos} from '../singulares/anexos/alzados.js'
@@ -220,6 +221,7 @@ export const surveyedFaces=[
  ...alzadosHCentro,
  ...alzadosHEste,
  ...alzadosHSueltas,
+ ...alzadosHResto,
  ...alzadosGrandes,
  ...alzadosCampo,
  ...alzadosAnexos,
