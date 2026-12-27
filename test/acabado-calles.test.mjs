@@ -99,6 +99,18 @@ test('la hoja más vacía pasa sus piezas a las demás y se cierra, sin perder n
    assert.equal(h.hojas.reduce((t,m)=>t+m.aLaVista,0),2)
  }
 })
+test('lo apartado no sale en la cámara principal, pero sí en la sombra y el espejo',()=>{
+ const m=new MallaViva(4,80,120,new T.MeshBasicMaterial()),I=new T.Matrix4(),camara=new T.PerspectiveCamera(),otra=new T.PerspectiveCamera()
+ m.principal=camara;m.perObjectFrustumCulled=m.sortObjects=false
+ const cara=()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(12),3));g.setIndex(carasDe(4));return g},ids=[0,1,2].map(()=>m.poner(cara(),I))
+ for(const id of ids)m.setVisibleAt(id,true)
+ const salen=c=>{m.onBeforeRender(null,null,c,m.geometry,m.material);return m._multiDrawCount}
+ assert.equal(salen(camara),3)
+ m.apartar(ids[1],true);assert.deepEqual([salen(camara),salen(otra),salen(camara),m.aLaVista],[2,3,2,3])
+ m.onBeforeShadow(null,null,camara,otra,m.geometry,m.material);assert.equal(m._multiDrawCount,3)
+ m.apartar(ids[1],false);assert.equal(salen(camara),3)
+ m.apartar(ids[2],true);m.quitar(ids[2]);assert.deepEqual([salen(camara),m.apartadas.size],[2,0])
+})
 test('una pieza guardada en 20 bytes vuelve a su sitio con menos de un milímetro de error',()=>{
  const g=new T.BufferGeometry(),n=8,p=[-977.31,22.4,-200.2,-965.2,22.4,-199.1,-965.2,31.7,-199.1,-977.31,31.7,-200.2,-970,24,-200,-969.95,24,-200,-969.95,24.05,-200,-970,24.05,-200]
  g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(n*4).fill(9),4,true))

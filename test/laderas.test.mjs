@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {survey} from '../src/survey.js'
-import {segment,collides} from '../src/geo.js'
+import {segment,collides,lineX} from '../src/geo.js'
 import {lotPlan} from '../src/parcelasA/parcelas.js'
 import {privatePools} from '../src/privatePools.js'
 import {trips} from '../src/trips.js'
@@ -53,6 +53,9 @@ test('las sendas van de la calle a la casa sin pisar la calzada ni cruzar un ban
    assert.ok(!calles(x,z).some(q=>segment(x,z,q.a,q.b).d<q.w))
    assert.ok(!muros.some(t=>Math.abs(t.x-x)<60&&Math.abs(t.z-z)<60&&collides([t.punto(0),t.punto(t.l),t.punto(t.l,t.f),t.punto(0,t.f)],x,z,.3)),`bancal en ${x}, ${z}`)
  }
+})
+test('ningún árbol medido crece en el agua',()=>{
+ for(const {x,z,kind} of arboles)assert.ok(x<lineX(map.shore,z)-2,`${kind} en el mar, ${x.toFixed(1)}, ${z.toFixed(1)}`)
 })
 test('los árboles medidos dejan libres calles, casas, llegadas y puertas',()=>{
  assert.ok(arboles.length>30000)

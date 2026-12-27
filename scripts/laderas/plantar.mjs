@@ -3,7 +3,7 @@
 //   node scripts/laderas/plantar.mjs <carpeta con med-<zona>.json> [zona…]
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {zonas,casilla} from './zonas.mjs'
-import {aCasa,aAgua,aCierre,aPuerta,aCoche,aLlegada,aCalle,enAcera,ajeno,reservado,reja} from './ciudad.mjs'
+import {aCasa,aAgua,aCierre,aPuerta,aCoche,aLlegada,aCalle,enAcera,enPlaya,ajeno,reservado,reja} from './ciudad.mjs'
 import {segment} from '../../src/geo.js'
 const [carpeta,...pedidas]=process.argv.slice(2)
 const B='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
@@ -21,6 +21,9 @@ for(const [nombre,z] of Object.entries(zonas)){
  for(const [x,w,medido,clase] of JSON.parse(readFileSync(`${carpeta}/med-${nombre}.json`))){
    const no=k=>{fuera[k]=(fuera[k]||0)+1},c=casilla(x,w);let r=medido,tipo=clase
    if(!suyas.has(c)){no('otra casilla');continue}
+   // Lo que se mide en la arena y en el agua son sombras y reflejos, y los árboles del
+   // paseo ya los pone el propio paseo.
+   if(enPlaya(x,w)){no('paseo, arena o mar');continue}
    const bajo=tipo==='mata'||tipo==='naranjo'||tipo==='joven',margen=bajo?.15:-.35
    const casa=aCasa(x,w),calle=aCalle(x,w),agua=aAgua(x,w),puerta=aPuerta(x,w),coche=aCoche(x,w),llega=aLlegada(x,w)
    if(casa<.8){no('casa');continue}
