@@ -79,8 +79,11 @@ const caja=o=>o.t==='texto'?{x:o.x,y:o.y,w:0,h:0}:o.t==='oval'?{x:o.x-o.rx,y:o.y
  return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}})():o
 const tiradores=['#92928a','#d0cfc3','#c6c7bd','#aeb5b0']
 
-export function disponer(id){
- const ops=trazar(id).map((o,i)=>({...o,i}))
+export function disponer(id){const g=disponiendo(id);for(;;){const r=g.next();if(r.done)return r.value}}
+// Lo mismo a pasos: hay fachadas dibujadas con miles de trazos.
+export function* disponiendo(id){
+ const ops=trazar(id);ops.forEach((o,i)=>{o.i=i})
+ yield
  // Vidrios con su marco: el último rectángulo opaco que los rodea de cerca.
  const huecos=[]
  for(const g of ops.filter(o=>o.t==='vidrio')){
@@ -109,7 +112,8 @@ export function disponer(id){
  const m={id,huecos,muro:[],planos:[],textos:[],figuras:[],macetas:[],faroles:[],trama:null}
  const rayas=[],finos=[]
  let sombra=null
- for(const o of ops){
+ for(const [n,o] of ops.entries()){
+   if(n%400===399)yield
    if(o.t==='vidrio')continue
    const b=caja(o),cx=b.x+b.w/2,cy=b.y+b.h/2
    const h=huecos.filter(h=>h.i<o.i&&o.i!==h.marcoI&&dentro(h,cx,cy)&&(b.w<=h.w+10&&b.h<=h.h+14||o.t==='texto')).at(-1)
@@ -148,6 +152,7 @@ export function disponer(id){
    }else if(o.t==='linea'&&o.clip&&!o.clip.curva)m.ballesta=true // reja plegable: de día está recogida
    else m.figuras.push(o)
  }
+ yield
  // Un muro dibujado piedra a piedra se hace con el aparejo de laja, no con
  // cien siluetas sueltas.
  const lajas=m.figuras.filter(o=>o.t==='poli'&&!o.ovalo&&o.a>.9&&o.p.length>5)
@@ -166,14 +171,19 @@ export function disponer(id){
  // Solo si es barro cocido; una pizarra a tiras se queda con sus piezas.
  const barro=c=>parseInt(c.slice(1,3),16)>1.4*parseInt(c.slice(3,5),16)
  const iguales=new Map()
- for(const q of m.planos)if(q.h<9&&q.w<40&&q.w>2*q.h&&barro(q.c)){const k=q.w+'|'+q.h;iguales.set(k,[...iguales.get(k)??[],q])}
+ for(const q of m.planos)if(q.h<9&&q.w<40&&q.w>2*q.h&&barro(q.c)){const k=q.w+'|'+q.h,l=iguales.get(k);l?l.push(q):iguales.set(k,[q])}
  for(const l of iguales.values())if(l.length>150){
    const suyos=new Set(l),paso=k=>{const v=[...new Set(l.filter(q=>k==='y'||q.y===l[0].y).map(q=>q[k]))].sort((a,b)=>a-b);return v[1]-v[0]}
    m.planos=m.planos.filter(q=>!suyos.has(q));m.trama={dy:paso('y'),dx:paso('x'),c:m.muro[0]?.c}
  }
- // Lamas de persianas pintadas sobre un plano.
+ yield
+ // Lamas de persianas pintadas sobre un plano. Van por altura: hay dibujos con
+ // miles de rayas y cientos de planos, y cada plano solo mira las de la suya.
+ const tiras=[...rayas,...finos].filter(o=>o.h<3).sort((a,b)=>a.y-b.y)
  for(const q of m.planos){
-   const n=[...rayas,...finos].filter(o=>o.h<3&&o.w>.8*q.w&&o.w<q.w+4&&dentro(q,o.x+o.w/2,o.y,1)).length
+   let i=0,n=0
+   for(let j=tiras.length;i<j;){const k=i+j>>1;if(tiras[k].y>q.y-1)j=k;else i=k+1}
+   for(let o;(o=tiras[i])&&o.y<q.y+q.h+1;i++)if(o.w>.8*q.w&&o.w<q.w+4&&dentro(q,o.x+o.w/2,o.y,1))n++
    if(n>5)q.lamas=q.h/(n>16?n/2:n)
  }
  // Por dónde se entra: una hoja con tirador, un paño estrecho hasta el suelo,

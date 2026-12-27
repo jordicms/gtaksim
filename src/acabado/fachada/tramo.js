@@ -377,7 +377,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    if(o.isInstancedMesh&&!o.userData.detail)return
    const n=o.isInstancedMesh?o.count:(ind?.count??pos.count)/3,m=new T.Matrix4(),v=[new T.Vector3(),new T.Vector3(),new T.Vector3()],nuevos=new Map()
    for(let i=0;i<n;i++){
-     if(i%1500===1499)yield
+     if(i%500===499)yield
      let x,z,j=i*3
      if(o.isInstancedMesh){x=o.instanceMatrix.array[i*16+12];z=o.instanceMatrix.array[i*16+14]}
      else{const k=ind?ind.array[j]:j;x=pos.getX(k);z=pos.getZ(k)}
