@@ -32,7 +32,7 @@ export const kits={'lavamac-benicassim':'lavanderia'}
 export const generos=({t,m,l,r,W,D,B,y0,fino,caja,escaparate})=>{
  const maquina=(u,y,v)=>{
    caja(u,y,v,.62,.86,.6,'#eceeed');caja(u,y+.72,v+.005,.6,.11,.605,'#c9cecf');caja(u+.2,y+.75,v+.01,.12,.05,.61,'#c2216b')
-   const z=v+.31,k=y0+y+.38;t.disco(m,u,k,z,.21,.21,{c:'#a9b0b2'},fino?undefined:8);t.disco(m,u,k,z+.006,.155,.155,{c:'#3b5560'},fino?undefined:8)
+   const z=v+.33,k=y0+y+.38;t.disco(m,u,k,z,.21,.21,{c:'#a9b0b2'},fino?undefined:8);t.disco(m,u,k,z+.035,.155,.155,{c:'#3b5560'},fino?undefined:8)
  }
  return {lavanderia(){
    const n=Math.max(1,Math.floor((W-.2)/.72))
