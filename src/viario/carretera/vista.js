@@ -25,7 +25,9 @@ export function vista(view,altura=view.height,obra=new Surface()){
  v.planta=plantador(v)
  return v
 }
-export const cierraObra=(view,obra)=>obra.p.length?obra.flush(view.scene,null,true):undefined
+// `obra` en el material: el acabado le pone juntas y aguas (src/acabado/piloto/hormigon.js).
+const levanta=(view,obra)=>{const m=obra.flush(view.scene,null,true);if(m)m.material.userData.obra=true;return m}
+export const cierraObra=(view,obra)=>obra.p.length?levanta(view,obra):undefined
 
 // Estaciones cada `paso` metros, con los dos extremos.
 export function cortes(a,b,paso){
@@ -37,5 +39,5 @@ export function cortes(a,b,paso){
 // que no ve. Se usa igual que una `Surface`.
 export function obraLarga(lado=360){
  const celdas=new Map(),en=a=>{const k=Math.floor(a[0]/lado)*1000+Math.floor(a[2]/lado);if(!celdas.has(k))celdas.set(k,new Surface());return celdas.get(k)}
- return {quad(a,...r){en(a).quad(a,...r)},tri(a,...r){en(a).tri(a,...r)},cierra(view){for(const c of celdas.values()){const m=c.flush(view.scene,null,true);m?.geometry.computeBoundingSphere()}}}
+ return {quad(a,...r){en(a).quad(a,...r)},tri(a,...r){en(a).tri(a,...r)},cierra(view){for(const c of celdas.values()){const m=levanta(view,c);m?.geometry.computeBoundingSphere()}}}
 }

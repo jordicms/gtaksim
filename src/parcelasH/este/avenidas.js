@@ -44,7 +44,9 @@ villa(103,F,{tone:'#f4f2ec',teja:'hip',barro:PARDA,w:'R1.3',alta:'V1.1 T2',baran
 villa(36,F,{tone:'#f5f3ec',azotea:'#b97f63',liso:true,w:'V1',alta:'V1.1'})
 villa(100,F,{tone:'#efece4',azotea:'#c9c3b6',liso:true,w:'v.7',puerta:'s'})
 // Corral y casetas de bloque.
-villa(99,F,{tone:'#cfc9bd',azotea:'#c4c6c2',liso:true,w:'v.9',puerta:'o',vol:{3382:{azotea:'#a58a76'}}})
+villa(99,F,{tone:'#cfc9bd',azotea:'#c4c6c2',liso:true,w:'v.9',puerta:'o',vol:{3382:{azotea:'#a58a76'},
+ // Un cobertizo: paredes ciegas y una puerta entre dos ventanucos al lado del sol (estimado).
+ 3381:{tone:'#d8cfbd',lados:lados(r=>({b:r.length>20&&r.mira>120&&r.mira<180?'v.9 P1 v.9':''}))}}})
 villa(101,F,{tone:'#d9caa6',teja:'hip',barro:ROJA,w:'V1.1',alta:'V1.2',cocheras:[],puerta:'s',tejas:[3386]})
 villa(102,F,{tone:'#e2d3b2',teja:'ridge',barro:PARDA,w:'V1.1',alta:'R1.1',hierro:BLANCO,vol:{3391:{azotea:'#c9cbc8'},3392:{azotea:'#e6e6e2'}}})
 villa(25,F,{tone:'#6d8398',trim:BLANCO,azotea:'#aeb2b2',liso:true,w:'R1.1',puerta:'s'})
