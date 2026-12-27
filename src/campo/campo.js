@@ -89,12 +89,14 @@ export function orla(cx,cz,caminos,small=false){
    const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(l/2.1),u=(b[0]-a[0])/l,v=(b[1]-a[1])/l
    for(let q=0;q<n;q++)for(const lado of [-1,1])for(let f=0;f<3;f++){
      const p=l*(q+.5)/n,w=azar(a[0]+p*u,a[1]+p*v,f*2+lado)
-     if(w<(small?.55:.12))continue
+     // La tercera fila apenas asoma entre las otras dos: basta con menos de la mitad.
+     if(w<(small?.55:f===2?.6:.12))continue
      const d=lado*(medio+2.4+f*2.3+1.3*(w-.5)),o=p+(azar(w,q,f)-.5)*1.4,x=a[0]+u*o-v*d,z=a[1]+v*o+u*d
      if(x<cx||x>=cx+LADO||z<cz||z>=cz+LADO)continue
-     plantas.push(planta(x,z,'scrub',.85+.35*f+.4*azar(x,z),1+.35*f+.6*azar(z,x)))
+     // La malla entera, solo en la primera fila y de cerca: las de detrás quedan tapadas.
+     plantas.push({...planta(x,z,'scrub',.85+.35*f+.4*azar(x,z),1+.35*f+.6*azar(z,x)),cerca:f?.06:.13})
    }
  }
- const tope=small?200:560,cada=plantas.length/tope
+ const tope=small?200:300,cada=plantas.length/tope
  return cada<=1?plantas:plantas.filter((_,n)=>Math.floor(n/cada)!==Math.floor((n-1)/cada))
 }

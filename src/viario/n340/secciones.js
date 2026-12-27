@@ -75,8 +75,8 @@ export const glorietas=[
    parterres:[{hacia:-.075,corte:10.1,color:'#4f7a3f'},{hacia:3.05,corte:12.2,color:'#4f7a3f'}],
    plantas:[['olivo',-1144,2978.6,4.6],['olivo',-1135.9,2978.9,3.8],['adelfa',-1151.8,2982.2,1.5],['adelfa',-1126,2981.6,1.6],
      ['olivo',-1140.6,3007.6,4.4],['olivo',-1134.7,3009.3,3.8],['adelfa',-1144,3012,1.4],['adelfa',-1128.5,3008.6,1.4]]},
- {c:[-1287.6,3593.4],isla:27.7,gorjal:27.7,fuera:36.3,bordillo:'bicolor',orla:2.1,orlaColor:'#b06a56',relleno:'#b3ada3',loma:.3,
-   plantas:[['olivo',-1293.4,3579.2,4.4],['olivo',-1284.4,3580.6,4],['pino',-1278,3586.4,5.2],['adelfa',-1300,3587,1.6],
+ {c:[-1287.6,3593.4],isla:27.7,gorjal:27.7,fuera:36.3,bordillo:'bicolor',orla:2.1,orlaColor:'#b06a56',relleno:'#a5a5a1',loma:.3,
+   plantas:[['olivo',-1293.4,3579.2,4.4],['olivo',-1284.4,3580.6,4],['olivo',-1278,3586.4,4.6],['olivo',-1290.4,3608,4.2],['olivo',-1279,3603,3.8],['olivo',-1302.6,3592.6,4],['adelfa',-1300,3587,1.6],
      ['adelfa',-1301.4,3598.8,1.8],['adelfa',-1298.4,3598,1.5],['mata',-1296,3606,1],['mata',-1281,3604,1],['mata',-1274,3597,.9]]}
 ]
 const abre=abreBocas(perfiles,()=>true)

@@ -16,7 +16,7 @@ bloque(3802,F,{tone:'#d9cbaa',trim:'#e6dcc2',franja:'#e6dcc2',azotea:'#bdbab1',h
 // Ladrillo gris claro con un paño salmón, forjados ocres y, en los frentes curvos,
 // terrazas de lado a lado con baranda gris (vista pública de 2024).
 bloque(4032,F,{tone:'#c9bba4',trim:'#e0bd8c',franja:'#e0bd8c',azotea:'#b0705a',baranda:'vidrio',hierro:'#59636c',v:'#59636c',dentro:CREMA,tapia:CREMA,
- cara:r=>r.edges.length>2?{b:'~Q.95',a:'~Q.95',aire:.02,bw:1.3,hoja:'vidrio',franja:'#e0bd8c'}
+ cara:r=>r.edges.length>2&&!mar(r)?{b:'~N.9',a:'~V.9x1.3',aire:.12,franja:'#e0bd8c'}:r.length>1.8&&r.edges.length>2?{b:'~Q.95',a:'~Q.95',aire:.02,bw:1.3,hoja:'vidrio',franja:'#e0bd8c'}
   :r.length>4.5&&r.length<8?{b:'V1.2 V1.2',a:'V1.2x1.2 V1.2x1.2',extra:{strips:[[.5,2.4,'#dba887']]}}
   :torre('T3.6','V1.5x1.4 V1.5x1.4',{desde:4.6,extra:{strips:[[.5,3.2,'#dba887']]}})(r),terraza:{slab:'#e0bd8c'},cocheras:[11970,11972]})
 const AZUL='#2f5b9c'
