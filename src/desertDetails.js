@@ -1,5 +1,5 @@
 import {box,tube,ball} from './art.js'
-import {llauradors,barrel,desertPots,workshopFence} from './town.js'
+import {llauradors,barrel,desertPots,sagratPots,workshopFence} from './town.js'
 
 const stone='#ded4be',white='#f3f1e7',cream='#e3d5b9',steel='#85888a',
  zinc='#51575a',oak='#935b31',iron='#353638',red='#a63b34'
@@ -71,6 +71,7 @@ export function pottedTree({batch,stamp,height,plants},[x,z],pot,lip){
 }
 function pots(opts){
  const {batch,stamp,height}=opts
+ for(const p of sagratPots)pottedTree(opts,p,'#cbbfae','#a89b88')
  for(const [i,p] of desertPots.entries())pottedTree(opts,p,i?oak:'#b85538','#803e29')
  const [x,z]=barrel,y=height(x,z)
  batch.add(stamp,0xffffff,x,y+.039,z,1.5,1,1.38)

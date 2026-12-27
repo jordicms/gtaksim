@@ -2,6 +2,7 @@ import {move} from '../geo.js'
 import {bike,edge,extra,opening,outer,rise,tiled} from './curbs.js'
 import {stationSquare} from './station.js'
 import {cornerSurfaces} from './junctions.js'
+import {pintada,pintaMediana} from './mediana.js'
 
 // Keep junctions, changes in section and both edges of each ramp as
 // explicit vertices. Do not interpolate a vertical kerb across a driveway.
@@ -101,7 +102,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
          asphalt.quad(q(a,k*base,.006),q(b,k*base,.006),q(b,k*z,.006),q(a,k*x,.006),
            gran&&r.id===467794289&&m<31?'#ffffff':'#e0dfd9',1,.15,.41)
        }
-       if(open)continue
+       if(open||pintada(r,m,k))continue
        const h=rise(r,a,k),j=rise(r,b,k)
        // The kerb face is a real vertical surface. Its top follows the ramp.
        const walk=(l,u,c,lift=0,layer=paving)=>{
@@ -154,17 +155,11 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
  }
  stationSquare({viario,asphalt,paving,paint,gravel,height,strip})
  cornerSurfaces({viario,paving,asphalt,height})
+ pintaMediana(viario.runs,edge,asphalt,ground)
  // The three refuges are separated by the actual crossing, not one
  // raised wedge across the pedestrian path.
  const west=viario.runs.get(24806992),east=viario.runs.get(223025593)
  if(west&&east){
-   const centre=(z,r,k)=>r.at(r.chain(z),k)
-   // Acaba en el paso de cebra: más allá no hay mediana y tapaba los dos carriles.
-   for(let z=-61;z<0;z+=1){
-     const left=centre(z,west,-3.62),right=centre(z,east,-3.62)
-     const before=centre(z+1,west,-3.62),after=centre(z+1,east,-3.62)
-     paving.quad(...[left,right,after,before].map(p=>ground(p,.016)),'#abaea3')
-   }
    for(const m of west.marks){
      const end=d=>move(m.p,m.a,0,d)
      strip(asphalt,end(m.enter),end(m.leave),4.59,0,.022,'#f9f8f6')

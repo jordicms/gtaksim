@@ -33,7 +33,4 @@ El «antes» es la versión anterior con el acabado puesto (`ed0bdb06`).
 
 ## Pendiente
 
-- La mediana de Miquel Peris entre los dos sentidos parece pintada en la ortofoto. En el juego es una acera elevada.
-- Los dos árboles y los maceteros del Sagrat Cor.
-- Cuatro farolas de Sant Tomàs siguen rozando una copa.
-- Papeleras y contenedores: los datos del casco apenas traen.
+- Nada: la mediana, el Sagrat Cor, las farolas de Sant Tomàs y los contenedores están en `casco-cierre.md`.
