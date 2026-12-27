@@ -32,7 +32,7 @@ import {arbolado} from './flora/arbolado.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
 import * as T from 'three'
-import {Batch,box,tube,ball,Surface} from './art.js'
+import {Batch,box,seto,tube,ball,Surface} from './art.js'
 import {dist,random,collides,segment,buildingIndex} from './geo.js'
 import {SIZE} from './stream.js'
 import {protectedLand,detailed} from './landReservations.js'
@@ -103,7 +103,11 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(const [a,b] of keepLine(lots.cut,p,i-1)){
     const n=Math.ceil(dist(a,b)/7)
     const point=j=>a.map((v,k)=>v+(b[k]-v)*j/n)
-    for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
+    // Lo que queda de un seto entre dos cierres medidos, si no llega a 1,2 m ni
+    // toca otro tramo que llegue, es solo murete.
+    const sigue=(q,j)=>j>0&&j<p.length&&keepLine(lots.cut,p,j-1).some(t=>dist(...t)>=1.2&&t.some(v=>dist(v,q)<.05))
+    const resto=dist(a,b)<1.2&&!sigue(a,i-1)&&!sigue(b,i+1)
+    for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1),resto])
   }
  }
  if(walls.lot){
@@ -257,13 +261,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    }
   }
   let vuelta=0
-  for(const [k,a,d] of cell.lines){
+  for(const [k,a,d,resto] of cell.lines){
    if(++vuelta%25===0)yield
    const w=dist(a,d)
    if(w<.1)continue
    const x=(a[0]+d[0])*.5,z=(a[1]+d[1])*.5,angle=-Math.atan2(d[1]-a[1],d[0]-a[0])
    const y=height(x,z),grade=Math.atan2(height(...d)-height(...a),w),len=w/Math.cos(grade)
-   const bar=(c,h,v,t,offset=0)=>b.block(c,x+Math.sin(angle)*offset,y+h,z+Math.cos(angle)*offset,len+.026,v,t,angle,0,grade)
+   const bar=(c,h,v,t,offset=0,forma=box)=>b.add(forma,c,x+Math.sin(angle)*offset,y+h,z+Math.cos(angle)*offset,len+.026,v,t,angle,0,grade)
    if(k==='rail'){
     bar('#756e6b',-.05,.17,3.8)
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
@@ -275,17 +279,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      bar(garden?'#f3e6ce':'#c6a188',.23,.84,.21)
      bar('#e9d8bd',.69,.105,.27)
      if(garden){
-      bar('#4c7036',1.03,.86,.54)
-      for(let j=0;j<w;j+=1.17){
-       const t=(j+.26)/w
-       foliage.add(props.Seto,'#849b5e',a[0]+t*(d[0]-a[0]),height(...a)+1.08+j*Math.tan(grade),a[1]+t*(d[1]-a[1]),.93,.55,.73,angle)
-      }
+      if(!resto)bar('#61803b',1.03,.86,.54,0,seto)
      }else{
       for(const h of [.84,1.18])bar('#455656',h,.046,.069)
       b.block('#e5d6be',a[0],height(...a)+.55,a[1],.32,1.37,.32)
      }
     }
-    else if(k==='hedge')bar('#58723c',.68,1.68,.64)
+    else if(k==='hedge')bar('#61803b',.68,1.68,.64,0,seto)
     else if(k==='guard_rail'){bar('#abb0ae',.71,.26,.12);b.block('#7d8282',x,y+.32,z,.11,.73,.11)}
     else{
      const fence=k==='fence',h=fence?.46:1.28
@@ -349,7 +349,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     })
   }
   if(cell.oldFence)oldFence(cell.oldFence,b,foliage,props,height)
-  for(const [wall,i,n,step]of cell.walls){if(++vuelta%8===0)yield;gardenDivider(wall,i,n,step,b,foliage,height,props)}
+  for(const [wall,i,n,step]of cell.walls){if(++vuelta%8===0)yield;gardenDivider(wall,i,n,step,b,foliage,height)}
   yield
   const cama=(x,z)=>terrainBed(x,z,pt,height.corridor),piedra=medidos||cell.bancales.length||cell.sendas.length||cell.escaleras.length?new Surface():null
   // Hasta aquí llega la rejilla del terreno; los bancales no se alisan con ella.
