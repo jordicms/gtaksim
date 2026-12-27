@@ -111,6 +111,9 @@ test('con todo lleno, el local que se tiene delante le quita el sitio al más le
  // Se llega desde 120 m, con el sitio ya ocupado por lo de atrás.
  camera.position.set(fin[0],fin[1]+1.6,fin[2]-120);anda(400)
  camera.position.set(fin[0],fin[1]+1.6,fin[2]);anda(400)
+ // Quieto y con todo lleno, los que no caben no se vuelven a levantar para nada.
+ anda(700);const {obra}=m.mallas,pone=obra.poner;let intentos=0
+ obra.poner=function(...a){intentos++;return pone.apply(this,a)};anda(1300);assert.equal(intentos,0)
  delete globalThis.document
  const d=l=>l.O.distanceTo(camera.position),puestos=m.locales.filter(l=>l.ids[0].obra!==undefined),fuera=m.locales.filter(l=>!puestos.includes(l)&&d(l)<(l.portal?84:150))
  assert.ok(puestos.length<=CABEN&&fuera.length,'la prueba necesita que no quepan todos')
