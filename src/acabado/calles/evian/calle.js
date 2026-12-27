@@ -6,8 +6,8 @@ import {quitando} from '../bocas/boca.js'
 
 // Évian-les-Bains, de la plaza de les Corts a Miquel Peris.
 export default tramo({
- // Faroles de pared estimados, donde la calle quedaba a oscuras.
- apliques:[[-947.62,333.24,1.49]],
+ // Faroles de pared estimados, donde la calle quedaba a oscuras. El 2 alumbra el doble.
+ apliques:[[-947.62,333.24,1.49],[-962.9,334.51,1.471],[-977.9,335.83,1.496]],
  id:'evian',nombre:'Carrer d’Évian-les-Bains',via:"d'Evian-les-Bains",caras:quitando({...caras,...torres},[...masia,...dibujadas]),
  zona:[-980,-816,309,357],relleno:1.5,
  vias:[374568960],
