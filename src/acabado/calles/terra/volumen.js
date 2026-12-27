@@ -74,10 +74,10 @@ const caras={
  '-882.3,181.7/-882.9,187.0/3':[3.42,'#eee1ca',[[6,10],[22,23],[23,22]],{faja:1}],
  '-891.6,211.0/-897.3,211.0/2':[3.33,'#fff2d6',[[10,6],[0,0]],{balcon:[1,5.28,0.52,'barras','#394646']}],
  '-897.3,211.0/-902.2,211.0/2':[3.31,'#f0e2c6',[[25,26],[18,19]],{balcon:[2,1.64,0.47,'barras','#3b3b37']}],
- '-1064.5,-19.0/-1061.3,-18.6/2':[3.43,'#edb499',[0,[29]],{balcon:[1,2.8,0.77,'barras','#343338']}],
- '-1061.3,-17.9/-1058.0,-17.3/2':[3.43,'#edb499',[0,[29]],{faja:1}],
- '-1058.0,-16.7/-1054.8,-16.2/2':[3.44,'#edb499',[0,[29]],{faja:1}],
- '-1054.9,-15.4/-1051.5,-14.9/2':[3.44,'#edb499',[0,[29]],{balcon:[1,3.02,0.77,'barras','#343338']}],
+ '-1064.5,-19.0/-1061.3,-18.6/2':[3.43,'#edb499',[0,[29]],{eco:1}],
+ '-1061.3,-17.9/-1058.0,-17.3/2':[3.43,'#edb499',[0,[29]],{eco:1}],
+ '-1058.0,-16.7/-1054.8,-16.2/2':[3.44,'#edb499',[0,[29]],{eco:1}],
+ '-1054.9,-15.4/-1051.5,-14.9/2':[3.44,'#edb499',[0,[29]],{eco:1}],
  '-903.1,153.2/-909.2,152.9/5':[3.18,'#e7c39d',[0,[12,13],[13,12],[12,13],[13,12]],{faja:1}],
  '-909.2,152.9/-915.3,152.6/5':[3.16,'#e7c39d',[0,[13,12],[12,13],[13,12],[12,13]],{faja:1}],
  '-915.3,152.6/-919.9,152.4/5':[3.14,'#e7c39d',[[5],[13],[12],[13],[12]],{faja:1}],
@@ -201,6 +201,9 @@ function ficha(k,[H,color,plantas,x={},puerta]){
  if(x.losa)s.ledges=rows.map((_,j)=>[.5,L,r3(H*(j+1)-.04),.17,.6,x.losa])
  // El último número sube la losa, para que no tape el rótulo de abajo (Dinamic).
  if(b){const [q,w,d,tipo,c,alza]=b;s.rails=Array.from({length:q},(_,j)=>[(j+.5)/q,w,d,tipo,c,1,...alza?[undefined,undefined,alza]:[]])}
+ // Habitaciones del Hotel Eco Avenida: balcón de obra con baranda blanca y una
+ // pantalla rosa a la izquierda (caminsShops.js).
+ if(x.eco)Object.assign(s,{slab:'#e6ac8b',rails:[[.5,L-.06,.72,'barras','#f3efe6',1]],ledges:[[.5,L-.12,r3(H+.04),.42,.74,'#be8064'],[0,.13,r3(H-.12),H,.76,'#eac3af']]})
  // Adosados de Jorge Comín: balcón de madera sobre el portal, con sus dos
  // pilares, y un tejadillo sobre la ventana de al lado.
  if(x.comin!==undefined){

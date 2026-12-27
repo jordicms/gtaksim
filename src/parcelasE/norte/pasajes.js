@@ -19,6 +19,9 @@ function franjas(p){
  }
  return out
 }
+// La parte despejada de la losa: los árboles crecen solo en los bordes.
+const claro=[[-934.4,1310.5],[-929.8,1290.4],[-910.5,1299.9],[-893,1293.9],[-890.5,1307.2],[-892.7,1314.2],[-900.8,1319.6],[-923.5,1320]]
+export const enSolera=(x,z)=>x>-935&&x< -890&&z>1290&&z<1321&&claro.reduce((s,a,i)=>{const b=claro[(i+1)%claro.length];return a[1]>z!==b[1]>z&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]?!s:s},false)
 // Montones de escombro [x, z, radio, alto], donde los enseña la ortofoto del PNOA.
 const escombro=[[-920.3,1312.8,1.5,.55],[-916.1,1313.8,.9,.35],[-919.2,1304.7,.7,.3],[-928.9,1309.2,1.6,.5],[-932.4,1310.2,1,.35],[-894.8,1315.7,.8,.25]]
 function solera(p,height,paving){
@@ -27,7 +30,7 @@ function solera(p,height,paving){
  for(let i=1;i<f.length;i++)for(let k=0;k<n;k++){
    // Paños de losa con distinto desgaste, siempre los mismos.
    const g=((i>>1)*7+(k>>1)*5)%4
-   paving.quad(m(f[i-1],k/n),m(f[i-1],(k+1)/n),m(f[i],(k+1)/n),m(f[i],k/n),['#8d8579','#958d80','#877f73','#918779'][g])
+   paving.quad(m(f[i-1],k/n),m(f[i-1],(k+1)/n),m(f[i],(k+1)/n),m(f[i],k/n),['#aaa396','#b2ab9e','#a49d90','#aea698'][g])
  }
  for(const [x,z,r,h] of escombro)for(let k=0;k<5;k++){
    const q=(j,e)=>y([x+Math.cos(j*1.2566)*r*e*(j%2?1:.75),z+Math.sin(j*1.2566)*r*e],e<1?h*(.8+.2*(j%3)):.02)
