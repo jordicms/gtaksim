@@ -10,6 +10,8 @@ export default tramo({
  zona:[-980,-816,309,357],relleno:1.5,
  vias:[374568960],
  // El juego la dibuja aparte y no trae eje medido: es el de los datos.
- suelo:{ejes:[{id:374568960,w:4.4,sinRigola:true,p:[[-825.5,329.3],[-879.2,334],[-891,335.1],[-903.3,336.2],[-942,339.6],[-999.3,344.8]]}]},
+ suelo:{ejes:[{id:374568960,w:4.4,sinRigola:true,p:[[-825.5,329.3],[-879.2,334],[-891,335.1],[-903.3,336.2],[-942,339.6],[-999.3,344.8]]}],
+   // El Passatge del Sagrat Cor, pavimentado de casa a casa. Sigue en Músic Albéniz.
+   explanadas:[{p:[[-944.9,309],[-934.8,309],[-935.7,319.4],[-934.4,322.9],[-936.3,324.6],[-937,332.4],[-947,332.6],[-945.8,319.6]]}]},
  locales:{direccion:/Évian-les-Bains, (2|4|19)(?!\d)/,vueltas:['uji-tienda']}
 })

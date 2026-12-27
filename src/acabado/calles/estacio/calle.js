@@ -11,7 +11,7 @@ export default tramo({
  zona:[-882,-762,-204,-42],fondo:20,
  vias:[23920891,586081313,105892228,69908686,62295049,62295055,664892724,62295052,62295058,62295067,441532831,69908684,105892227],
  suelo:{losa:'grande',ejes:[
-   {id:664892724,w:4.4,p:[[-852.8,-198.8],[-850.6,-209.6],[-846.4,-225.6]]}
+   {id:664892724,w:4.4,p:[[-852.5,-199.2],[-851.1,-203.3],[-848.6,-210.1],[-845.8,-226.1]]}
  ]},
  // La Pau, 13 y Josep Barberà, 30 hacen esquina con la plaza.
  locales:{direccion:/Estaci[oó], (2|5|8|9|11|15)(?!\d)|La Pau, 13|Barber.*, 30/,esquinas:['casa-vicente'],vueltas:['silvestre-side']},
