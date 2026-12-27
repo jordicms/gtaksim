@@ -102,7 +102,9 @@ export const aparcamiento=[
 
 // La calzada de la Corte llega 1,5 m más al oeste que el perfil de A,
 // como en B5: bordillo a 3,1 m del eje y tapias a 4,6 m.
-export const ensanches=[[169409381,-1,-540,-360,1.5,4.6]]
+// El Clot frente al parque: el carril bici va a cota de calzada, no sobre la acera.
+export const carrilClot=[-432,-467],ensancheClot=2.75
+export const ensanches=[[169409381,-1,-540,-360,1.5,4.6],[71810138,1,...carrilClot,ensancheClot]]
 
 // Pérez Bayer: el lado este da al aparcamiento de la estación, que ya
 // dibuja src/bayerParking.js con su primera fila. Sin acera ni cordón.
