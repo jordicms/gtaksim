@@ -4,6 +4,7 @@ import {loading} from './loading.mjs'
 import {generateKTX} from './ktx.mjs'
 import {imagenes} from './imagenes.mjs'
 import {bake} from './zones.mjs'
+import {cocer} from './montadas.mjs'
 import {arrivalPack} from './llegada.mjs'
 import {build} from 'esbuild'
 import {sinListas,listas} from './listas.mjs'
@@ -42,6 +43,8 @@ const css=await read('src/style.css')+'\n'+splash.css
 const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022'})
 const code=gzipSync(worker.outputFiles[0].contents).toString('base64')
 const manifest=await bake(JSON.parse(await read('data/benicassim.json')))
+const montadas=await cocer(JSON.parse(await read('data/benicassim.json')))
+Object.assign(manifest,montadas)
 const [surfaces,roofs,fields]=await Promise.all(['relieve','cubiertas','huerta'].map(name=>readFile('assets/'+name+'.webp')))
 for(const name of imagenes)await copyFile('assets/'+name,'web/'+name)
 // Coches y gente del acabado, y las listas de lo visible: dentro del archivo suelto y aparte en la web.
@@ -78,7 +81,7 @@ const page=(screen,extra,head='')=>template.replace('<!--APP-->',()=>head).repla
 await writeFile('Brisa.html',page(splash.offline,dentro+'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.modelosPack='+JSON.stringify(sueltos)+';window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('Brisa-Diagnostico.html',(await read('Brisa.html')).replace('<body>','<body data-diagnostic>'))
 await writeFile('web/index.html',page(splash.online+antes,'window.zones='+JSON.stringify(manifest)+';',install))
-console.log(Object.keys(manifest).length-Object.keys(sueltos).length-Object.keys(piezas).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
+console.log(Object.keys(manifest).length-Object.keys(sueltos).length-Object.keys(piezas).length-Object.keys(montadas).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
 const viewer=(await read('src/estudio.html')).replace('/*LOADING_CSS*/',()=>splash.css)
  .replace('<!--LOADING-->',()=>splash.collection).replace('/*ESTUDIO*/',()=>`window.litoral="${coast}";${studio.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')}`)

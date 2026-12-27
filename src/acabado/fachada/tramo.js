@@ -9,6 +9,7 @@ import {calles} from '../calles/indice.js'
 import {ritmo,turnos} from '../piloto/obra.js'
 import {lejania as aCaja} from '../piloto/zona.js'
 import {preparar} from '../../programs.js'
+import {montadas} from './montadas.js'
 
 // Fachadas en volumen de las calles registradas, con las esquinas y medianeras
 // que se ven desde ellas. Qué caras son lo dice el caras.js de cada calle, que
@@ -117,6 +118,8 @@ const FIJA={
  movil:{tope:0,piezas:430,revoco:[247e2,371e2],vario:[763e2,1144e2],vidrio:[6e3,9e3],hierro:[34e2,51e2],ladrillo:[6e3,9e3],huellas:[8,2]}
 }
 
+// Lo que la ficha de la calle dice de una casa y no está en su alzado.
+export const vidaDe=({block,i,calles},small)=>({...propias[block.p[i].map(x=>x.toFixed(1)).join()],funde:small?funde:undefined,chalet:calles.every(c=>c.ligera)})
 export function claveDe(block,i){
  const f=([x,z])=>x.toFixed(1)+','+z.toFixed(1),p=block.p
  return f(p[i])+'/'+f(p[(Number(i)+1)%p.length])+'/'+block.levels
@@ -160,6 +163,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no',lados=pide.get('lados')!=='no',enteras=!corta||pide.get('altas')==='no'
  const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
+ const hechas=compacta&&enteras===!small&&pide.get('hechas')!=='no'&&globalThis.zones?montadas(globalThis.zones,small?'movil':'pc'):null
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
  const niveles=small?[1]:[0,1,2],tope=[lejos,media,cerca]
  let previo=null,previoEn,activas=false,cuadro=0,llamadas=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
@@ -226,8 +230,8 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      const salvo=[...spec.signs??(spec.sign?[spec.sign]:[]),...spec.flag?[[spec.flag[0],spec.flag[1],.2,spec.flag[3]]]:[]].map(([t,y,w,h])=>[(t-.5)*2*mitad,y,w/2+.07,h])
      const f1=block.fronts?.[i]
      if(f1?.plate!=null)salvo.push([(platePosition(f1,2*mitad).t-.5)*2*mitad,level+.08,.69,.75])
-     const vida={...propias[block.p[i].map(x=>x.toFixed(1)).join()],funde:small?funde:undefined,chalet:f.calles.every(c=>c.ligera)}
-     const c={f,block,i,spec,vida,corto:acorta(f.calles,small),m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],donde:[null,null,null],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
+     const vida=vidaDe(f,small)
+     const c={clave,casilla:hechas?.casilla(block.p[i])??null,f,block,i,spec,vida,corto:acorta(f.calles,small),m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],donde:[null,null,null],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
        // En una calle con mucha cuesta el muro viejo baja varios metros más que la casa.
        marco:{mitad,height,level,pie:Math.min(-4,(block.foot??block.base-3)-a.bottom-.5),tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso,
          nichos:m.logias.map(g=>[g.l-.12,g.r+.12,g.walkIn&&!g.n?-99:g.y-.2,g.t+.25,g.d+.15])}}
@@ -256,7 +260,17 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    aqui=presentes(proximas.filter(c=>c.d<AQUI).map(c=>c.f))
    const siguen=new Set(proximas)
    for(const c of antes)if(!siguen.has(c)){mostrar(c,-1);for(const n of [2,1,0])soltar(c,n)}
+   acopio()
    return proximas
+ }
+ // Las casillas ya montadas se piden algo antes de que hagan falta, y se sueltan
+ // cuando no queda en ellas ninguna casa por poner.
+ function acopio(){
+   if(!hechas)return
+   const faltan=new Set()
+   for(const c of proximas)if(c.casilla&&!faltan.has(c.casilla)&&niveles.some(n=>!c.hecho[n]&&!c.lista[n]))faltan.add(c.casilla)
+   for(const k of faltan)hechas.lector(k)
+   hechas.limpiar(faltan)
  }
  function soltar(c,n){
    if(obra?.c===c&&obra.n===n)obra=null
@@ -299,8 +313,14 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  // par de milisegundos.
  function* construir(c,nivel){
    const base=Math.min(nivel,1)
-   c.m??=medidas(c.block,c.i,c.spec,c.f)
    if(!c.hojas[base])c.hojas[base]=lamina.pedir(c.largo,c.muro,!nivel)
+   const lector=hechas?.lector(c.casilla)
+   if(lector?.tiene(c.clave,nivel)){
+     const r=yield* lector.casa(c.clave,nivel,c.u,c.hojas[base]),h=r.huella
+     yield
+     return apila(c,nivel,r.piezas.flatMap(([nombre,g,matriz])=>trocear(g,lotes[nombre]?.trozo).map(geometria=>[lotes[nombre],{geometria,matriz}])),h&&(small?new Uint16Array(h.buffer):h))
+   }
+   c.m??=medidas(c.block,c.i,c.spec,c.f)
    const pasos=porPasos(c.block,c.i,c.spec,{...c.vida,hoja:c.hojas[base]},nivel===2,c.m)
    let r=pasos.next()
    while(!r.done){yield;r=pasos.next()}
@@ -311,11 +331,13 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      if(g)for(const geometria of trocear(g.geometria,lotes[nombre]?.trozo))piezas.push([lotes[nombre],{geometria,matriz:g.matriz}])
    }
    yield
-   const huella=hoja&&r.value.huella(hoja.w,hoja.h)
+   apila(c,nivel,piezas,hoja&&r.value.huella(hoja.w,hoja.h))
+ }
+ function apila(c,nivel,piezas,huella){
    c.triangulos[nivel]=piezas.reduce((t,[,g])=>t+g.geometria.index.count/3,0)
    // El sorteo y la luz ya no hacen falta cuando están las dos versiones.
    if(small||nivel===2)c.m=undefined
-   c.lista[nivel]=1;listas.push({c,n:nivel,piezas,hoja,huella})
+   c.lista[nivel]=1;listas.push({c,n:nivel,piezas,hoja:nivel<2&&c.hojas[nivel],huella})
  }
  // De una en una y con calma: pasar piezas obliga a subir la hoja que las recibe.
  let juntado=0
@@ -363,7 +385,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  function trabajar(hasta){
    if(!obra&&cuadro<descansa&&!ritmo.prisa)return
    // Lo que hace falta, en orden: se mira una vez por cuadro y no con cada casa.
-   const toca=(c,n)=>!(c.hecho[n]||c.lista[n]||vetada(c,n)||c.q>tope[n]+HOLGURA.levanta[n]||n===2&&!c.hecho[1]&&!c.lista[1]||!n&&(c.hecho[1]||c.q<media&&!vetada(c,1)))
+   const toca=(c,n)=>!(c.hecho[n]||c.lista[n]||vetada(c,n)||c.q>tope[n]+HOLGURA.levanta[n]||n===2&&!c.hecho[1]&&!c.lista[1]||!n&&(c.hecho[1]||c.q<media&&!vetada(c,1))||hechas&&hechas.lector(c.casilla)===undefined)
    let fila
    while(performance.now()<hasta){
      if(!obra){
@@ -371,7 +393,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
          fila=[]
          for(const c of alrededor())for(const n of niveles)if(toca(c,n))fila.push([c,n,c.q+(n===2?28:0)+(!llega||junto(c)&&n<2?0:seVe(c)?1e3:2e3)])
          // Si no hay nada que hacer, se vuelve a mirar dentro de unos cuadros.
-         if(!fila.length){descansa=cuadro+8;return}
+         if(!fila.length){acopio();descansa=cuadro+8;return}
          fila.sort((a,b)=>b[2]-a[2])
        }
        let c,n;do{if(!fila.length)break;[c,n]=fila.pop()}while(!toca(c,n))
