@@ -1,7 +1,7 @@
 import {vista,cierraObra} from '../carretera/vista.js'
 import {cuna} from '../carretera/calzada.js'
 import {linea,paralela,cebreado,flecha,ceda} from '../carretera/marcas.js'
-import {bionda,solidoLineal} from '../carretera/barreras.js'
+import {bionda,barrera,barandilla,solidoLineal} from '../carretera/barreras.js'
 import {encadena,calzadas,troncoCorriente} from '../carretera/tronco.js'
 import {trazado} from '../carretera/trazado.js'
 import {cartel} from '../carretera/senales.js'
@@ -26,16 +26,24 @@ const arboles=[
  ['pino',-1122.6,-884,7.4],['pino',-1124,-868,6.6],['pino',-1123,-852,7],['pino',-1120.4,-838,7.4],['pino',-1090.6,-838,7.2],['pino',-1094.6,-818,7.6],['adelfa',-1094,-847.4,1.5],['adelfa',-1089.6,-846.4,1.4],
  ['pino',-1126.6,-962,6.4],['pino',-1127,-976,6]
 ]
-// Biondas junto al barranco. Su posición exacta es estimada.
-const defensas=[[2126,2236,-1],[2126,2236,1]]
+// Biondas: Z inicial y final, y lado (−1 levante, 1 poniente). Vistas en las fotos de calle; dónde
+// empieza y acaba cada una es estimado, siempre fuera de los cruces y de las entradas a fincas.
+const defensas={
+ troncoNorte:[[-2290,-2204,1],[-1676,-1500,-1],[-1300,-1157,-1],[-1300,-1040,1]],
+ troncoSur:[[2126,2236,-1],[2126,2236,1],[1689,1744,-1],[1760,1880,-1],[1689,1810,1],[1828,1945,1]],
+ troncoFinal:[[3700,3862,-1],[4080,4200,-1],[4208,4390,1],[4576,4684,1],[4580,4710,-1],[4825,4900,1]]
+}
+// Pretiles del puente sobre el barranco (Z 3915): bloques de hormigón y pasamanos azul.
+const pretiles=[[3892,3940,-1],[3892,3940,1]]
 const cadena=(ids,run)=>encadena(ids.map(run).filter(Boolean))
 const enZ=(e,z)=>{let a=0,b=e.length;const sube=e.at(b)[1]>e.at(0)[1];for(let i=0;i<30;i++){const m=(a+b)/2;(e.at(m)[1]<z)===sube?a=m:b=m}return a}
 const biondas=run=>{
- const e=cadena(s.troncoSur,run)
- return defensas.map(([a,b,k])=>{const [d,h]=[enZ(e,a),enZ(e,b)].sort((x,y)=>x-y);return [e,d,h,k*6.35,-k]})
+ return Object.entries(defensas).flatMap(([nombre,l])=>{const e=cadena(s[nombre],run);return l.map(t=>tramo(e,t,nombre==='troncoNorte'?5.65:6.35))})
 }
+const tramo=(e,[a,b,k],q)=>{const [d,h]=[enZ(e,a),enZ(e,b)].sort((x,y)=>x-y);return [e,d,h,k*q,-k]}
+const enPuente=run=>{const e=cadena(s.troncoFinal,run);return pretiles.map(t=>tramo(e,t,6.5))}
 export const solidosTramos=plan=>[...cuerpos(isletas),...solidosHospital(),
- ...biondas(id=>plan.runs.get(id)).flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
+ ...[...biondas(id=>plan.runs.get(id)),...enPuente(id=>plan.runs.get(id))].flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
 
 export function dibujaTramos(base){
  const v=vista(base,alturaTramos(base.height)),run=id=>v.viario.runs.get(id)
@@ -49,7 +57,11 @@ export function dibujaTramos(base){
  troncoCorriente(v,norte,{semi:5.3,carril:3.55,berma:1.4,pisa,continua:solida(norte,[[-1080,-780],[-720,300],[-1700,-1450]])})
  troncoCorriente(v,sur,{semi:6,carril:3.6,berma:2,pisa,hasta:sur.length,continua:solida(sur,[[1600,1760],[2760,2900],[1930,1975]])})
  troncoCorriente(v,fin,{semi:6,carril:3.6,berma:2,pisa,continua:solida(fin,[[3390,3480],[4080,4260],[4640,4920]])})
- for(const [e,desde,hasta,d,mira] of biondas(run))bionda(v,e,{desde,hasta,d,mira})
+ for(const [e,desde,hasta,d,mira] of biondas(run))bionda(v,e,{desde,hasta,d,mira,paso:6})
+ for(const [e,desde,hasta,d] of enPuente(run)){
+   barrera(v,e,{desde,hasta,d,alto:.62,recto:true,color:'#bdb9ae'})
+   barandilla(v,e,{desde,hasta,d,color:'#3d6fa8',alto:.42,tubos:[.42],base:.6,paso:4})
+ }
 
  // Hospital: cuñas de asfalto y cebreados de las dos divergencias.
  cuna(v,v.asphalt,[[-1114.4,-1001],[-1118.4,-984],[-1119,-955],[-1114.2,-955]])

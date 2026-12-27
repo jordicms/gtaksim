@@ -281,6 +281,8 @@ function barriers(profile,raw,sample){
      if(!profile.clear(p))return
      // The photographed right hander has a rock cutting and an inside rail.
      if(kind==='desert'&&Math.abs(p.s-7783)<44)return sign>0?'rail':undefined
+     // Bionda del lado del valle vista en las fotos de calle, donde la caída es menor.
+     if(kind==='desert'&&Math.hypot(p.x+3548,p.z+218)<62&&sign*(p.nz*.79-p.nx*.61)>0)return 'rail'
      if(kind==='bartolo'&&sign<0&&p.s>2907)return 'parapet'
      const x=p.x+p.nx*sign*12,z=p.z+p.nz*sign*12
      const rise=raw(x,z)-p.y
