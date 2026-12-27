@@ -302,6 +302,21 @@ import juanCarlosFinal from './juan-carlos-final/calle.js'
 import sardana from './sardana/calle.js'
 import camiVilaRoig from './cami-vila-roig/calle.js'
 import baladres from './baladres/calle.js'
+import segonaEstelles from './segona-estelles/calle.js'
+import segonaBau from './segona-bau/calle.js'
+import segonaBonterra from './segona-bonterra/calle.js'
+import termalismeEst from './termalisme-est/calle.js'
+import segonaPedrera from './segona-pedrera/calle.js'
+import segonaCartaPobla from './segona-carta-pobla/calle.js'
+import segonaFerrandis440 from './segona-ferrandis-440/calle.js'
+import segonaFerrandis735 from './segona-ferrandis-735/calle.js'
+import segonaFerrandis870 from './segona-ferrandis-870/calle.js'
+import segonaTorre from './segona-torre/calle.js'
+import argentinaOest from './argentina-oest/calle.js'
+import caminsOest from './camins-oest/calle.js'
+import caminsNord from './camins-nord/calle.js'
+import caminsMig from './camins-mig/calle.js'
+import caminsTorre from './camins-torre/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -354,4 +369,7 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  agulles,pollosa,ullat,bonetTarrega,almadrava,fontBartola,fontParreta,fontAgueda,colombiaEst,
  josepGarcia,masCastell,miravet,cremaller,gladiol,magnolia,octubre,riuAnna,martos,albacete,jucar,santes,
  fuster,tirado,juanCarlosNord,juanCarlosFinal,sardana,camiVilaRoig,baladres,
+ // Segunda fila: viales interiores entre las calles ya hechas.
+ segonaEstelles,segonaBau,segonaBonterra,termalismeEst,segonaPedrera,segonaCartaPobla,segonaFerrandis440,segonaFerrandis735,segonaFerrandis870,segonaTorre,argentinaOest,
+ caminsOest,caminsNord,caminsMig,caminsTorre,
  ...ligeras]

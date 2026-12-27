@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {recortar} from './recorte.js'
+import {turnos} from './obra.js'
 
 // Mapa en planta que sigue al jugador. Es un cuadrado de losas que da la vuelta
 // sobre sí mismo: al avanzar solo se rehace la fila que entra, que cae donde
@@ -27,7 +28,9 @@ export class Ventana{
    this.puestas.forEach((p,k)=>{if(p&&p[0]*L<x1&&p[0]*L+L>x0&&p[1]*L<z1&&p[1]*L+L>z0)this.puestas[k]=null})
    this.i=NaN
  }
- seguir(x,z,limite=1){
+ // `turno`: con qué nombre espera su vez. Si falta algo de más adentro que las dos
+ // filas del borde, no espera.
+ seguir(x,z,limite=1,turno=null){
    const {lado:L,losas:n}=this,i=Math.floor(x/L),j=Math.floor(z/L)
    // El centro solo decide dónde se apaga el borde, en 48 metros: de medio en medio
    // metro no se nota, y no hay que mandarlo en cada cuadro a cada sombreador.
@@ -42,6 +45,7 @@ export class Ventana{
      this.cola.sort((a,b)=>b[2]-a[2])
    }
    if(!this.cola.length)return true
+   if(turno&&!turnos.toca(turno,this.cola.at(-1)[2]<(n-1)/2-1))return false
    const fin=performance.now()+limite
    do this.poner(...this.cola.pop());while(this.cola.length&&performance.now()<fin)
    return !this.cola.length

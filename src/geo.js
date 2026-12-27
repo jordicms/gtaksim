@@ -280,7 +280,12 @@ export function elevation(map){
    // six-metre cross-slope through the two canopies. Keep the N-340's
    // longitudinal grade and join its level apron to the two banks.
    if(montecasim&&x> -1140&&x< -1040&&z> -579&&z< -437){
-     const u=clamp(Math.min((x+1140)/24,(-1040-x)/20,(z+579)/36,(-437-z)/32),0,1)
+     // Como en el MDT05 del IGN, el talud del pueblo cae entre las gasolineras y las
+     // casas de Santa Àgueda: junto a la Vinya acaba en X −1057, y el cruce queda en
+     // el terreno. Más al sur sigue el borde de la calle hasta los −1040 de Montecasim.
+     const k=clamp((-526-z)/18,0,1),pie=Math.min(-1040,-1050.6+(z+555.6)*.175)
+     const borde=pie+(-1057-pie)*k*k*(3-2*k),ancho=20+Math.max(-7,(borde+1040)/2)
+     const u=clamp(Math.min((x+1140)/24,(borde-x)/ancho,(z+579)/36,(-437-z)/32),0,1)
      const bed=33.98-(z+510)*.036-(x+1086)*.008
      return value+(bed-value)*u*u*(3-2*u)
    }

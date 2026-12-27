@@ -14,6 +14,21 @@ import {pavements,laneHalf} from '../../castello.js'
 // que usa el juego; aquí no se mueve nada.
 export const enPunto=(calle,x,z,m=0)=>!!calle.suelo&&falta(x,z,calle.suelo.tramo)<m
 export const enTramo=(calle,p,m=0)=>enPunto(calle,p[0],p[1],m)
+// Las casas con alguna esquina a menos de `m` metros del tramo. Las cajas se
+// calculan una vez: mirar todas las esquinas de la ciudad por cada calle pesaba.
+const cajas=new WeakMap()
+export function casasEn(map,calle,m){
+ const {buildings:l}=map
+ let c=cajas.get(l)
+ if(c?.length!==l.length*4){
+   c=new Float64Array(l.length*4)
+   l.forEach(({p},i)=>c.set([0,1].flatMap(q=>[Math.min(...p.map(v=>v[q])),Math.max(...p.map(v=>v[q]))]),i*4))
+   cajas.set(l,c)
+ }
+ if(!calle.suelo)return []
+ const {x0,x1,z0,z1}=calle.suelo.tramo
+ return l.filter((b,i)=>c[i*4+1]>x0-m&&c[i*4]<x1+m&&c[i*4+3]>z0-m&&c[i*4+2]<z1+m&&b.p.some(p=>enPunto(calle,p[0],p[1],m)))
+}
 const alcance=c=>c.suelo?.alcance??{x0:c.marco.x0-margen,x1:c.marco.x1+margen,z0:c.marco.z0-margen,z1:c.marco.z1+margen}
 // Un sector fuera de todas las calles no necesita saber nada de ellas.
 export function toca(geometry){
@@ -67,13 +82,21 @@ export function ejesDe({viario,town,castello}){
  }
  // Casillas de 10 m con los ejes que pasan cerca.
  const casillas=new Map(),caja=lista.map(e=>[0,1].map(i=>[Math.min(...e.p.map(p=>p[i])),Math.max(...e.p.map(p=>p[i]))]))
+ // De cien en cien metros, los que pueden tocar alguna de sus casillas.
+ const trozos=new Map(),trozo=(i,j)=>{
+   const k=i*4096+j
+   if(!trozos.has(k))trozos.set(k,lista.map((_,n)=>n).filter(n=>[i*100,j*100].every((v,q)=>caja[n][q][0]-26<=v+100&&caja[n][q][1]+26>=v)))
+   return trozos.get(k)
+ }
+ // Los que pasan a menos de `d` metros de un punto.
+ lista.aMenos=(x,z,d)=>lista.filter((e,n)=>caja[n].every(([a,b],q)=>(q?z:x)>a-d&&(q?z:x)<b+d)&&e.p.some((p,i)=>i&&segment(x,z,e.p[i-1],p).d<d))
  lista.cerca=(x,z)=>{
    const i=Math.floor(x/10),j=Math.floor(z/10),k=i*4096+j
    if(!casillas.has(k)){
      const c=[i*10+5,j*10+5]
      // Solo los ejes que pueden ser el más próximo a algún punto de la casilla.
-     const d=lista.map((e,n)=>caja[n].some(([a,b],q)=>c[q]<a-26||c[q]>b+26)?1e9:e.p.reduce((m,p,n)=>n?Math.min(m,segment(...c,e.p[n-1],p).d):m,1e9)),tope=Math.min(26,Math.min(...d)+21)
-     casillas.set(k,lista.filter((_,n)=>d[n]<tope))
+     const suyos=trozo(Math.floor(i/10),Math.floor(j/10)),d=suyos.map(n=>{const e=lista[n];return caja[n].some(([a,b],q)=>c[q]<a-26||c[q]>b+26)?1e9:e.p.reduce((m,p,n)=>n?Math.min(m,segment(...c,e.p[n-1],p).d):m,1e9)}),tope=Math.min(26,Math.min(...d)+21)
+     casillas.set(k,suyos.filter((_,n)=>d[n]<tope).map(n=>lista[n]))
    }
    return casillas.get(k)
  }
@@ -292,27 +315,36 @@ export function franja(e,d){
  return [...lado(-1),...lado(1).reverse()]
 }
 export function lamina(map,ejes,small){
+ // El borde de una calle sale igual para todas sus losas: se guarda el de las últimas.
+ const hechos=new Map(),guarda=(f,n)=>(e,d)=>{
+   let m=hechos.get(e)
+   if(!m){if(hechos.size>=60)hechos.delete(hechos.keys().next().value);hechos.set(e,m=new Map())}
+   const k=n+d
+   if(!m.has(k))m.set(k,f(e,d))
+   return m.get(k)
+ },orillasDe=guarda(orillas,'o'),franjaDe=guarda(franja,'f')
  // En el móvil, losas de la mitad: cada una que entra cuesta la cuarta parte.
  const q=small?1.3:1.6,lado=small?20:40,w=lado*q,cosas=new Map()
  for(const calle of calles)if(calle.suelo){
    const dentro=(p,m)=>enTramo(calle,p,m),{fixtures}=(map.street||map.inland)?.town||{fixtures:[]},medio=p=>[0,1].map(i=>p.reduce((s,v)=>s+v[i],0)/p.length)
    const caja=p=>[Math.min(...p.map(v=>v[0])),Math.max(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[1]))]
-   cosas.set(calle,{casas:map.buildings.filter(e=>e.p.some(p=>dentro(p,4))).map(e=>({p:e.p,c:caja(e.p)})),
+   cosas.set(calle,{casas:casasEn(map,calle,4).map(e=>({p:e.p,c:caja(e.p)})),
      nubes:[...[...tables(map,map.storefronts||[]),...stalls].map(t=>[medio(t.p),Math.min(4,1+dist(t.p[0],t.p[2])*.7),'g',.85]).filter(([m])=>dentro(m)),
        ...fixtures.filter(f=>dentro(f.p)&&(f.type==='bench'||f.type==='lamp')).map(({type,p})=>[p,type==='bench'?1.9:.9,'g',type==='bench'?.8:.65]),
        ...fixtures.filter(f=>f.type==='tree'&&dentro(f.p,4)).flatMap(({p})=>[[p,3.4,'b',1],[p,1.7,'g',.6]])]})
  }
- const lienzo=()=>{const c=document.createElement('canvas');c.width=c.height=w;return c.getContext('2d',{willReadFrequently:true})}
- const a=lienzo(),b=lienzo(),trazo=(g,p,cierra)=>{g.beginPath();for(const [x,z] of p)g.lineTo(x,z);if(cierra)g.closePath()}
+ // Dos dibujos, uno al lado del otro: leerlos de una vez cuesta la mitad.
+ const c=document.createElement('canvas');c.width=2*w;c.height=w
+ const a=c.getContext('2d',{willReadFrequently:true}),b=a,trazo=(g,p,cierra)=>{g.beginPath();for(const [x,z] of p)g.lineTo(x,z);if(cierra)g.closePath()}
  return new Ventana({paso:1/q,puntos:w,losas:small?17:11,nombre:'Suelo · usos',llenar(datos,x,z){
    const suyas=rozan(x,z,lado,0,c=>c.suelo?.tramo)
    if(!suyas.length)return false
    const roza=([x0,x1,z0,z1],m)=>x0<x+lado+m&&x1>x-m&&z0<z+lado+m&&z1>z-m
-   for(const g of [a,b]){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,w,w);g.globalCompositeOperation='lighten';g.lineJoin=g.lineCap='round'}
+   a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='source-over';a.fillStyle='#000';a.fillRect(0,0,2*w,w);a.globalCompositeOperation='lighten';a.lineJoin=a.lineCap='round'
    for(const calle of suyas){
      const {tramo:{x0,x1,z0,z1},cruces=[],limpiar}=calle.suelo,{casas,nubes}=cosas.get(calle),cerca=casas.filter(e=>roza(e.c,3))
-     const marco=(g,z0,z1)=>{g.save();g.setTransform(q,0,0,q,-x*q,-z*q);g.beginPath();g.rect(x0,z0,x1-x0,z1-z0);g.clip()}
-     marco(a,z0,z1)
+     const marco=(g,z0,z1,en=w)=>{g.save();g.beginPath();g.rect(en,0,w,w);g.clip();g.setTransform(q,0,0,q,en-x*q,-z*q);g.beginPath();g.rect(x0,z0,x1-x0,z1-z0);g.clip()}
+     marco(a,z0,z1,0)
      for(let i=0;i<6;i++){
        a.strokeStyle=`rgb(${Math.round(255*((i+1)/6)**1.4)},0,0)`;a.lineWidth=2*(1.9*(1-i/6)+.12)
        for(const e of cerca){trazo(a,e.p,true);a.stroke()}
@@ -324,15 +356,15 @@ export function lamina(map,ejes,small){
        g.addColorStop(0,c(fuerza));g.addColorStop(.45,c(fuerza*.7));g.addColorStop(1,c(0));a.fillStyle=g;a.fillRect(u-r,v-r,2*r,2*r)
      }
      a.restore()
-     const proximos=ejes.filter(e=>e.p.some((p,i)=>i&&segment(x+lado/2,z+lado/2,e.p[i-1],p).d<lado*.71+16))
+     const proximos=ejes.aMenos(x+lado/2,z+lado/2,lado*.71+16)
      const calzadas=(z0,z1,ds)=>{
        if(z1<=z0)return
        marco(b,z0,z1)
        for(const d of ds){
          const v=Math.round(255*(.5-d/8));b.strokeStyle=`rgb(${v},0,0)`
          for(const e of proximos){
-           if(d>.2&&calle.suelo.sinSolera){for(const p of orillas(e,d)){trazo(b,p,true);b.fillStyle=b.strokeStyle;b.fill()}continue}
-           if(calle.suelo.sinSolera){trazo(b,franja(e,d),true);b.fillStyle=b.strokeStyle;b.fill();continue}
+           if(d>.2&&calle.suelo.sinSolera){for(const p of orillasDe(e,d)){trazo(b,p,true);b.fillStyle=b.strokeStyle;b.fill()}continue}
+           if(calle.suelo.sinSolera){trazo(b,franjaDe(e,d),true);b.fillStyle=b.strokeStyle;b.fill();continue}
            const ancho=2*(Math.max(e.borde(e.largo/2,1),e.borde(e.largo/2,-1))+d)
            if(ancho>.2){b.lineWidth=ancho;b.lineCap='butt';trazo(b,e.p);b.stroke()}
          }
@@ -362,9 +394,11 @@ export function lamina(map,ejes,small){
      b.strokeStyle='#cc0000';b.lineWidth=1.5;for(const p of limpiar?.rigolas??[]){trazo(b,p);b.stroke()}
      b.restore()
    }
-   const u=a.getImageData(0,0,w,w).data,v=b.getImageData(0,0,w,w).data
-   for(let i=0;i<v.length;i+=4)u[i+3]=v[i]
-   datos.set(u)
+   const {data:u}=a.getImageData(0,0,2*w,w)
+   for(let j=0;j<w;j++)for(let i=0;i<w;i++){
+     const n=(j*w+i)*4,m=(j*2*w+i)*4
+     datos[n]=u[m];datos[n+1]=u[m+1];datos[n+2]=u[m+2];datos[n+3]=u[m+4*w]
+   }
  }})
 }
-export const edificios=(map,calle)=>buildingIndex(map.buildings.filter(b=>b.p.some(p=>enPunto(calle,p[0],p[1],30))))
+export const edificios=(map,calle)=>buildingIndex(casasEn(map,calle,30))

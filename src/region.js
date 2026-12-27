@@ -3,7 +3,9 @@ import {cercaPaso} from './viario/d8/rasante.js'
 import {cercaMontornes} from './viario/h2/rasante.js'
 import {sueloN340,matorral} from './viario/n340/terreno.js'
 import {enPlataforma} from './viario/ap7/nivel.js'
+import {aLaAcera,enCalzada} from './viario/arrimo.js'
 import {enSenda} from './parcelasH/sueltas/sendas.js'
+import {enSolera} from './parcelasE/norte/pasajes.js'
 import {cercaPretil} from './viario/c9/rasante.js'
 import {cercaTalud} from './viario/c8/terraplen.js'
 import {lotPlan,keepLine} from './parcelasA/parcelas.js'
@@ -163,6 +165,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    return cell.zones.find(q=>q.x1<=x&&q.x2>=x&&q.z1<=z&&q.z2>=z&&collides(q.p,x,z,0))?.k
   }
   const roadAt=(x,z,margin)=>cell.roads.some(([a,b,w])=>segment(x,z,a,b).d<w+margin)
+  // El ancho nominal no cuenta el aparcamiento: junto a una vía se mira la medida.
+  const enAsfalto=(x,z)=>!!viario&&roadAt(x,z,6)&&enCalzada(viario,x,z)
   const grid=new Map()
   const pt=(x,z)=>{
     const key=x*100000+z
@@ -176,7 +180,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   }
   function tree(x,z,h,k){
    if(medidos)return
-   if(enPlataforma(x,z,3)||enSenda(x,z)||gardens?.reserved(x,z,.531)||setbacks?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
+   if(enPlataforma(x,z,3)||enSenda(x,z)||enSolera(x,z)||gardens?.reserved(x,z,.531)||setbacks?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
    const rural=k==='forest'||k==='wood'
    const kind=k==='scrub'?'scrub':k==='orchard'?'orchard':
     rng()<(rural?.81:.47)?'pine':rng()<.49?'orchard':'cypress'
@@ -192,7 +196,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
        !cell.rivers.some(([a,b])=>segment(x,z,a,b).d<1.6)&&
       (!height.corridor||height.corridor.distance(x,z)>r+2.55)
    }
-   if(reserve(x,z,.36)||poolAt(x,z,.56)||deckAt(x,z,.43)||wallAt(x,z,.48)||painted(x,z,1.128)||paths(x,z,.997))return
+   if(reserve(x,z,.36)||poolAt(x,z,.56)||deckAt(x,z,.43)||wallAt(x,z,.48)||painted(x,z,1.128)||paths(x,z,.997)||enAsfalto(x,z))return
    if(!clear()){
      width*=.71
      if(!clear())return
@@ -340,8 +344,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     tree(x,z,h,'garden')
   }
   // Árboles medidos en la ortofoto. Los cierres y las casas ya se miraron al medirlos.
-  for(const {x,z,h,r,kind,width} of [...medidos||[],...cell.arboles]){
+  for(let {x,z,h,r,kind,width} of [...medidos||[],...cell.arboles]){
     if(++vuelta%25===0)yield
+    // La copa se midió desde el aire; el tronco no puede salir de la calzada.
+    if(enAsfalto(x,z))[x,z]=aLaAcera(viario,x,z)
     if(enPlataforma(x,z,Math.max(1,r))||enSenda(x,z,.3)||reserve(x,z,.36)||solid(x,z,.45)&&!cell.bancales.some(t=>t.encima(x,z))||deckAt(x,z,.3)||wallAt(x,z,.4))continue
     canopy.push([x,z,r*2.3,kind])
     // En un pinar cerrado y en Eco, el árbol completo solo se dibuja a unos 30 m.

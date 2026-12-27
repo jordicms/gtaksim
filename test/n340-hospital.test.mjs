@@ -53,7 +53,7 @@ test('Hospital · el GPS cruza por debajo y el terreno cierra sin huecos',()=>{
  assert.ok(ruta.some((p,i)=>i&&segment(...c,ruta[i-1],p).d<.6))
  assert.ok(ruta.slice(1).reduce((t,p,i)=>t+dist(p,ruta[i]),0)<calle.length+8)
  const caras=[],capa={tri:(...q)=>caras.push(q.slice(0,3)),quad(){}}
- for(let x=-1188;x<-1056;x+=6)for(let z=-906;z<-714;z+=6)if(!sueloN340(capa,x,z,'#fff',height)){
+ for(let x=-1188;x<-1056;x+=6)for(let z=-906;z<-690;z+=6)if(!sueloN340(capa,x,z,'#fff',height)){
    const p=(u,v)=>[u,height.lecho(u,v)-.23,v]
    caras.push([p(x,z),p(x,z+6),p(x+6,z+6)],[p(x,z),p(x+6,z+6),p(x+6,z)])
  }
@@ -63,11 +63,11 @@ test('Hospital · el GPS cruza por debajo y el terreno cierra sin huecos',()=>{
    for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const k=Math.floor(x/6)+i+','+(Math.floor(z/6)+j);if(!celdas.has(k))celdas.set(k,[]);celdas.get(k).push(t)}
  }
  const dentro=([a,b,c],x,z)=>{const s=(p,q)=>(q[0]-p[0])*(z-p[2])-(q[2]-p[2])*(x-p[0]),[u,v,w]=[s(a,b),s(b,c),s(c,a)];return u>=-1e-6&&v>=-1e-6&&w>=-1e-6||u<=1e-6&&v<=1e-6&&w<=1e-6}
- for(let x=-1170.3;x<-1070;x+=1.7)for(let z=-890.4;z<-730;z+=1.7){
+ for(let x=-1170.3;x<-1070;x+=1.7)for(let z=-890.4;z<-697;z+=1.7){
    if(obra.dentro(x,z)||enVano(x,z)||obra.cerca(x,z)?.some(h=>h.e<.1))continue
    assert.ok(celdas.get(Math.floor(x/6)+','+Math.floor(z/6))?.some(t=>dentro(t,x,z)),'Hueco en '+x.toFixed(1)+','+z.toFixed(1))
  }
  // Fuera de la obra el terreno es el de siempre.
- for(let x=-1185;x<=-1055;x+=4)for(const z of [-914.9,-705.1])assert.ok(Math.abs(height(x,z)-height.natural(x,z))<.05,x+','+z)
- for(let z=-915;z<=-705;z+=4)for(const x of [-1184.9,-1055.1])assert.ok(Math.abs(height(x,z)-height.natural(x,z))<.05,x+','+z)
+ for(let x=-1185;x<=-1055;x+=4)for(const z of [-914.9,-690.1])assert.ok(Math.abs(height(x,z)-height.natural(x,z))<.05,x+','+z)
+ for(let z=-915;z<=-690;z+=4)for(const x of [-1184.9,-1055.1])assert.ok(Math.abs(height(x,z)-height.natural(x,z))<.05,x+','+z)
 })

@@ -9,6 +9,7 @@ import {arena,materialArena} from './arena.js'
 import {matas} from './matas.js'
 import {cierre,murete,tubos} from './muros.js'
 import {Letreros} from './letreros.js'
+import {formaDe} from '../../forma.js'
 
 // Lo común a todos los tramos de Ferrandis Salvador: suelo de la avenida,
 // farolas, cierres, patios hundidos y la arena que se mete en el paseo.
@@ -139,7 +140,7 @@ export function avenida({z0,z1,arena:playa,propio,perfil}){
    yield* guardado.apartar(scene,(x,z)=>z>cajaZ[0]&&z<cajaZ[1]&&x>-420&&x<1100,(q,x,y,z)=>{
      if(q.userData.detail===undefined)return false
      if(seto(q))return maceta.has(x.toFixed(2)+z.toFixed(2))
-     return piezas.has(q.geometry)&&!!tapa(x,y,z)
+     return piezas.has(formaDe(q))&&!!tapa(x,y,z)
    })
    const planos=scene.children.filter(q=>q.isMesh&&!q.isInstancedMesh&&q.geometry.type==='PlaneGeometry'&&q.material.isMeshBasicMaterial&&tapa(q.position.x,q.position.y,q.position.z,true))
    return {malla,manto,verde,letras,guardado,

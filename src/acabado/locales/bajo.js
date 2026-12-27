@@ -446,7 +446,13 @@ function piezasSueltas(t,P,toldos,fino,W,H){
    if(P.some(q=>q.c==='#fff4bb'&&Math.abs(q.u-o.u)<.03&&Math.abs(q.y-o.y)<.12&&o.w<.2))continue
    const menuda=o.w<.45&&o.t<.25
    if(menuda&&!fino)continue
-   t.caja('obra',{u:o.u,y:o.y-o.t/2,w:o.w,h:o.t,v0:Math.max(.05,o.z-o.d/2),v1:o.z+o.d/2,b:menuda?0:Math.min(.006,o.w/5,o.t/5),o:{c:mate(o.c),de:'liso'},fondo:true})
+   // De un balaustre, de lejos, solo se ve el frente.
+   const barrote=o.w<.13&&o.t<1&&o.d<.13
+   if(barrote&&!fino){
+     const l=o.u-o.w/2,r=o.u+o.w/2,a=o.y-o.t/2,b=o.y+o.t/2,v=o.z+o.d/2
+     t.cara('obra',[[l,a,v],[r,a,v],[r,b,v],[l,b,v]],{c:mate(o.c),de:'liso',a:.9});continue
+   }
+   t.caja('obra',{u:o.u,y:o.y-o.t/2,w:o.w,h:o.t,v0:Math.max(.05,o.z-o.d/2),v1:o.z+o.d/2,b:menuda||barrote?0:Math.min(.006,o.w/5,o.t/5),o:{c:mate(o.c),de:'liso'},fondo:true})
  }
 }
 function maceta(t,u,y,v,azar){

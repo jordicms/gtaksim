@@ -10,6 +10,7 @@ import {parkingLines} from './viario/parking.js'
 import {streetFurniture} from './viario/streetView.js'
 import {shoreSurface} from './viario/shore.js'
 import {inA} from './viario/sections.js'
+import {aLaAcera} from './viario/arrimo.js'
 import {lotAt,lotRemainder,lotRepainted} from './viario/lots.js'
 import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
@@ -77,7 +78,7 @@ import {avenue} from './avenue.js'
 import {tarmac,slabs,planar,weatheredStone} from './materials.js'
 import * as T from 'three'
 import {Batch,Surface,ball,box,seto,tube,cone,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
-import {lineX,random,rect,nearRoad,dist,buildingIndex} from './geo.js'
+import {lineX,random,rect,nearRoad,dist,segment,buildingIndex} from './geo.js'
 
 export function buildWorld(scene,map,height,props,options={}){
   const signs=options.small?signCache():null
@@ -203,6 +204,9 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const main=map.roads.filter(r=>/Ferrandis|Avinguda de Barcelona/.test(r.name))
   const corridor=height.corridor
+  // Un seto de la avenida no cierra la calle que desemboca en ella.
+  const bocas=map.roads.filter(r=>!r.walk&&!main.includes(r)&&r.p.some(p=>main.some(m=>m.p.some(q=>dist(p,q)<9)))).flatMap(r=>r.p.slice(1).map((q,i)=>[r.p[i],q,r.w/2+.55]))
+  const tapaBoca=(x,z,u,v)=>[-4.5,-3,-1.5,0,1.5,3,4.5].some(t=>bocas.some(([a,b,m])=>segment(x+u*t,z+v*t,a,b).d<m))
   for(const road of map.roads){
     if(road.coastal||corridor?.route.has(road)||town?.kart&&road.kind==='raceway')continue
     const {w,p,walk}=road
@@ -292,7 +296,9 @@ export function buildWorld(scene,map,height,props,options={}){
         }
       }
       strip(asphalt,a,b,w,0,0,'#ffffff',Math.min(w*.31,l*.3))
-      if(w<5.7||road.one)continue
+      // Una calzada de carretera con dos carriles en el mismo sentido también lleva
+      // bordes y discontinua; una calle de un solo sentido, no.
+      if(w<5.7||road.one&&!(w>=6.6&&road.name.startsWith('Carretera ')))continue
       for(const side of [-1,1])strip(paint,a,b,.115,(w/2-.45)*side,.019,'#f9f3dd')
       const at=t=>[a[0]+dx*t/l,a[1]+dz*t/l]
       for(let d=1;d<l-1;d+=8)strip(paint,at(d),at(Math.min(l,d+3.75)),.145,0,.022,white)
@@ -308,6 +314,7 @@ export function buildWorld(scene,map,height,props,options={}){
           for(const k of [-1,1]){
            const ux=x-k*dz/l*(side+1.3),uz=z+k*dx/l*(side+1.3)
            const rot=-Math.atan2(dz,dx)
+           if(tapaBoca(ux,uz,dx/l,dz/l))continue
            block('#e8dfbf',ux,.23,uz,9,.72,.44,rot)
            add(seto,'#61803b',ux,.77,uz,8.9,.61,.66,rot)
            if(k===1&&d%26===5){
@@ -480,11 +487,12 @@ export function buildWorld(scene,map,height,props,options={}){
         const replaced=enPasoAP(x,z)||viario?.runs.has(r.id)&&inA(x,z)||lotAt(viario,x,z)?.runs.get(r.id)?.lit||lotAt(viario,x,z)?.sinPostes?.(x,z)
         // Los caminos rurales no llevan farolas, tampoco al cruzar la franja de la N-340.
         if(!replaced&&!viario?.lots?.some(l=>l.runs.get(r.id)?.sinFarolas)){
-          add(tube,'#374857',x,2.62,z,.072,5.24,.072)
-          add(tube,'#29363c',x,.46,z,.132,1.08,.132)
-          add(tube,'#434947',x,5.18,z,.27,.11,.27)
-          add(cone,'#29363c',x,5.77,z,.48,.29,.48)
-          lights.push([x,height(x,z)+5.41,z])
+          const [fx,fz]=aLaAcera(viario,x,z)
+          add(tube,'#374857',fx,2.62,fz,.072,5.24,.072)
+          add(tube,'#29363c',fx,.46,fz,.132,1.08,.132)
+          add(tube,'#434947',fx,5.18,fz,.27,.11,.27)
+          add(cone,'#29363c',fx,5.77,fz,.48,.29,.48)
+          lights.push([fx,height(fx,fz)+5.41,fz])
         }
         if(rng()<.44&&!main.includes(r)){
           const tx=x+(b[0]-a[0])*2.4/l,tz=z+(b[1]-a[1])*2.4/l
@@ -493,9 +501,9 @@ export function buildWorld(scene,map,height,props,options={}){
             // this lamp and tree. Keep the rest of the city stable.
             if(tx< -595&&tx> -1440&&tz> -720&&tz<260){
               const yaw=rng()*6
-              if(!replaced)add(props.Olivo,0xffffff,tx,-.16,tz,1.18,1.42,1.18,yaw)
+              if(!replaced){const [ox,oz]=aLaAcera(viario,tx,tz);add(props.Olivo,0xffffff,ox,-.16,oz,1.18,1.42,1.18,yaw)}
             }else if(replaced){rng();rng();rng()}
-            else pine(tx,tz,5+rng()*3)
+            else pine(...aLaAcera(viario,tx,tz),5+rng()*3)
           }
         }
       }

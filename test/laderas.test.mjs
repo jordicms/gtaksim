@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {survey} from '../src/survey.js'
-import {segment,collides} from '../src/geo.js'
+import {segment,collides,lineX} from '../src/geo.js'
 import {lotPlan} from '../src/parcelasA/parcelas.js'
 import {privatePools} from '../src/privatePools.js'
 import {trips} from '../src/trips.js'
@@ -54,6 +54,9 @@ test('las sendas van de la calle a la casa sin pisar la calzada ni cruzar un ban
    assert.ok(!muros.some(t=>Math.abs(t.x-x)<60&&Math.abs(t.z-z)<60&&collides([t.punto(0),t.punto(t.l),t.punto(t.l,t.f),t.punto(0,t.f)],x,z,.3)),`bancal en ${x}, ${z}`)
  }
 })
+test('ningún árbol medido crece en el agua',()=>{
+ for(const {x,z,kind} of arboles)assert.ok(x<lineX(map.shore,z)-2,`${kind} en el mar, ${x.toFixed(1)}, ${z.toFixed(1)}`)
+})
 test('los árboles medidos dejan libres calles, casas, llegadas y puertas',()=>{
  assert.ok(arboles.length>30000)
  for(const {x,z,r,kind} of arboles){
@@ -79,6 +82,12 @@ test('las piscinas corregidas no tocan casas ni calles y son las mismas para dib
 test('en Eco se plantan menos árboles',()=>{
  const [i,j]=casillasMedidas()[0].split(',').map(Number)
  assert.ok(arbolado(i*180,j*180,true).length<arbolado(i*180,j*180).length)
+})
+test('cada árbol y cada buganvilla sale con su casilla, no con la de al lado',()=>{
+ for(const k of casillasMedidas()){
+   const [i,j]=k.split(',').map(Number)
+   for(const t of arbolado(i*180,j*180))assert.ok(t.x>=i*180&&t.x<i*180+180&&t.z>=j*180&&t.z<j*180+180,`${t.kind} ${t.x}, ${t.z} en ${k}`)
+ }
 })
 test('ninguna cara de un bancal o de una senda sale con la normal a cero, y la tierra mira arriba',()=>{
  const caras=[],s={tri:(...q)=>caras.push(q.slice(0,3))},cruz=([a,b,c])=>{const u=b.map((v,i)=>v-a[i]),v=c.map((w,i)=>w-a[i]);return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]}

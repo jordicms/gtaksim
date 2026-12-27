@@ -70,6 +70,8 @@ En móvil mira cada casilla también con los locales nuevos quitados. Un local q
 
 Al dar acabado a una calle cambian los árboles, las tapas y las aceras de alrededor, y las listas de sus vecinas dejan de reconocerlos: se dibujan aunque queden detrás de las casas. En Sant Tomàs eran 129 dibujos más por cuadro en móvil. `caducas.mjs` dice qué parte de lo montado no conoce cada lista: del 6 al 9 % recién hecha, y del 20 al 78 % en las 107 anteriores al 26 de diciembre por la tarde.
 
+Rehechas las 17 de más paso, Castelló dibuja en móvil 130 piezas, como la versión publicada (`cf5a4a10`), y Sant Tomàs baja de 307 a unas 200. En marcha y a 60, las dos versiones pierden los mismos cuadros desde el segundo 15 (`marcha.mjs`). Quedan por rehacer unas 100 listas; las calles que aún no tienen se hacen detrás.
+
 ### En un solo archivo
 
 La compilación (`scripts/listas.mjs`) saca las listas del programa y las junta en un archivo aparte. El juego lo pide con el primer cuadro; hasta que llega, o si no llega, lo dibuja todo. Los `vista.js` siguen en cada calle y las fichas no cambian.
@@ -81,6 +83,27 @@ La compilación (`scripts/listas.mjs`) saca las listas del programa y las junta 
 | Leerlas en móvil, a freno 4 | unos 200 ms, al arrancar | 20 ms, ya en marcha |
 
 Dicen lo mismo casilla por casilla (`test/listas.test.mjs`). Donde se pisan dos calles manda la primera, igual que antes. `faltas.mjs` se para con un error si la lista no ha llegado.
+
+## Montar las calles sin pasarse del cuadro
+
+Con 48 calles registradas no se notaba; con 491, sí. Al arrancar o al llegar de un viaje, con el procesador frenado cuatro veces, el juego iba a unos 20 cuadros por segundo durante diez segundos, y para aguantar bajaba la resolución a la mitad. Eran dos cosas:
+
+- Búsquedas que miraban la ciudad entera por cada losa, cada calle o cada punto: ahora van por casillas y por cajas, con el mismo resultado.
+- Cada parte (calles, fachadas, tiendas y mapas del suelo) gastaba su tiempo en el mismo cuadro. Ahora trabaja una por cuadro (`turnos`, en `piloto/obra.js`). Las fachadas próximas van un cuadro sí y otro no mientras falten.
+
+Mientras varias partes esperan turno no se prueba a subir la resolución: fallaba, y el fallo se paga un minuto entero.
+
+| Castelló, móvil frenado ×4 | Publicado (48 calles) | 491 calles, antes | 491 calles, ahora |
+|---|---|---|---|
+| Cuadros perdidos, primeros 15 s | 77 y 81 | 211 y 218 | 47 y 46 |
+| Perdidos del 15 al 75, de 3.600 | 3 y 6 | 23 y 28 | 8 y 7 |
+| Llega a la resolución más alta (682 de ancho) | segundo 22 | segundo 59, o no llega | segundo 33 |
+
+Las tiendas lejanas tardan más en estar; las fachadas a menos de 60 m, lo mismo o hasta un par de segundos más. `scripts/acabado/pareja.mjs` no enseña nada de esto: mide con todo ya montado, sin alivio y con la nitidez fija.
+
+## Árboles lejanos en ordenador
+
+Cada calle terminada pasa sus árboles al modelo bueno: de 278 a 918, y en Castelló 166 de los que entran en el cuadro están a más de 250 m. A más de 120 m llevan ahora 494 triángulos en vez de 1.324: sin ramitas y con menos hojas, más grandes. En 15 vistas del mismo instante cambia como mucho el 0,06 % de los puntos.
 
 ## Probado y descartado: agrupar los datos de los sombreadores
 
@@ -104,6 +127,8 @@ Hacía falta ahorrar 0,5 ms en móvil. Medido con `gasto.mjs` y el ordenador car
 
 ## Pendiente
 
+- Contra `cf5a4a10`, el procesador del móvil gasta de 0,6 a 1,25 ms más por cuadro a freno 4.
+- En los primeros 15 segundos se pierden de 3 a 7 cuadros más que en `cf5a4a10`, aunque el tirón más largo baja de unos 425 a entre 239 y 301 ms.
 - La memoria de la página casi no baja: unos 590 MB. Las mallas se guardan por si el teléfono pierde la gráfica.
 - La primera vez que salen los rótulos `kinesis` hay un parón de 46–82 ms a freno 4.
 - La lámina de escaparates lejanos pierde algo de detalle. A 30 y 60 m no se aprecia; en una calle con muchas tiendas juntas no se ha mirado.
@@ -114,4 +139,4 @@ Sin recorte (antes) y con él (después), en el mismo instante y en Alta: `creus
 
 ## Cómo se mide
 
-`scripts/acabado/movil.mjs [freno]`, `alterna.mjs`, `relevo.mjs`, `gasto.mjs`, `memoria.mjs movil`, `oculto.mjs` y `faltas.mjs`.
+`scripts/acabado/movil.mjs [freno]`, `alterna.mjs`, `relevo.mjs`, `gasto.mjs`, `marcha.mjs`, `memoria.mjs movil`, `oculto.mjs` y `faltas.mjs`.

@@ -1,10 +1,11 @@
 import * as T from 'three'
 import {lucesApagadas} from '../../llamadas.js'
 import {elevation} from '../../geo.js'
+import {formaDe} from '../forma.js'
 import {peso,lejania,enAlguna,vivero} from './zona.js'
 import {calles} from '../calles/indice.js'
 import {terreno} from './terreno.js'
-import {obras,ritmo} from './obra.js'
+import {obras,ritmo,turnos} from './obra.js'
 import {tarjeta} from './recorte.js'
 import {prepararSombras,sombrasLejanas} from './luz.js'
 import {prepararFarolas,horas,farolas} from './horas.js'
@@ -55,8 +56,9 @@ export function piloto(map,maps){
  function buscarBombillas(scene){
    const simple=new T.IcosahedronGeometry(1,0)
    scene.traverse(o=>{
-     const g=o.geometry
-     if(o.isInstancedMesh&&g.type==='IcosahedronGeometry'&&g.parameters.radius===1&&g.attributes.position.count===240&&o.material.isMeshBasicMaterial&&o.instanceMatrix.count>200)bombillas.push([o,g,simple])
+     if(!o.isInstancedMesh)return
+     const g=formaDe(o)
+     if(g.type==='IcosahedronGeometry'&&g.parameters.radius===1&&g.attributes.position.count===240&&o.material.isMeshBasicMaterial&&o.instanceMatrix.count>200)bombillas.push([o,g,simple])
    })
  }
  function aplicar(){
@@ -99,13 +101,14 @@ export function piloto(map,maps){
    luz(rhythm,s){
      const {sun,fill,renderer,camera}=ctx
      const p=s.player(),q=on&&!s.flight?1:0
+     turnos.cuadro()
      copas.actualizar(s.t,camera)
      if(q){
        const {x,z}=camera.position
-       terreno.ventana.seguir(x,z,ritmo.prisa||.6)
+       terreno.ventana.seguir(x,z,ritmo.prisa||.6,'cota')
        if(turno++%20===0||ritmo.prisa)residencia(camera.position)
        // De camino, a ratos; si se llega de golpe, deprisa.
-       if(obra.pendientes)obra.trabajar(performance.now()+(ritmo.prisa||(enAlguna(x,z,60)?ligero?4:8:ligero?.8:1.2)))
+       if(obra.pendientes&&turnos.toca('calles'))obra.trabajar(performance.now()+(ritmo.prisa||(enAlguna(x,z,60)?ligero?4:8:ligero?.8:1.2)))
      }
      fijas?.activar(!!q&&recorta);fijas?.sujeta()
      sombras.actualizar(camera,!!q,s.speed>1)

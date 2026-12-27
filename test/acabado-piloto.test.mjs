@@ -24,8 +24,8 @@ test('la prueba cubre la salida y Sant Tomàs y se apaga fuera',()=>{
  assert.equal(vivero.huerto,null)
 })
 test('los árboles nuevos ocupan lo mismo que los de antes y los lejanos pesan menos',()=>{
- const cerca=formas(),lejos=formas(11)
- for(const {madera,hojas} of [cerca,lejos]){
+ const cerca=formas(),lejos=formas(11),minimo=formas(4)
+ for(const {madera,hojas} of [cerca,lejos,minimo]){
    hojas.computeBoundingBox();madera.computeBoundingBox()
    assert.ok(madera.boundingBox.min.y<0&&madera.boundingBox.min.y>-.12)
    assert.ok(hojas.boundingBox.min.y>.4&&hojas.boundingBox.max.y<1.35)
@@ -33,7 +33,7 @@ test('los árboles nuevos ocupan lo mismo que los de antes y los lejanos pesan m
    assert.ok(Array.from(hojas.attributes.normal.array).every(Number.isFinite))
  }
  const caras=f=>(f.madera.attributes.position.count+f.hojas.attributes.position.count)/3
- assert.ok(caras(cerca)<5600&&caras(lejos)<1500)
+ assert.ok(caras(cerca)<5600&&caras(lejos)<1500&&caras(minimo)<500)
 })
 test('el ruido es repetible y no tiene costura al repetirse',()=>{
  const a=pixelesRuido(64),b=pixelesRuido(64)
