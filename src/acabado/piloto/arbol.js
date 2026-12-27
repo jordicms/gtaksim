@@ -71,7 +71,11 @@ class Malla{
 // anchura. No se cambia la especie ni el sitio, solo cómo están hechas.
 // `porRacimo` son las ramitas de cada racimo: cuantas menos, más grandes. La
 // semilla cambia el porte: altura de la cruz, ramas, huecos y anchura de la copa.
+// La tipuana de Sant Tomàs y Castelló se abre antes, se ladea y deja caer las
+// puntas: copa alta y honda, no una sombrilla.
+export const tipuana=7001
 export function formas(porRacimo=56,semilla=3307){
+ const cae=semilla===tipuana
  const r=random(semilla),lejos=porRacimo<20,minimo=porRacimo<6,madera=new Malla(),hojas=new Malla()
  const tramo=(puntos,radios,lados=9)=>{
    // A más de cien metros una ramita no llega a un punto de pantalla.
@@ -90,15 +94,16 @@ export function formas(porRacimo=56,semilla=3307){
      for(const [u,v] of [[i-1,j],[i,j],[i,j+1],[i-1,j],[i,j+1],[i-1,j+1]])madera.punto(...anillos[u][v])
  }
  const cruz=V(.03+(r()-.5)*.03,.43+.07*r(),-.024+(r()-.5)*.03),chata=.9+.2*r(),hueco=1+(r()*3|0)
+ if(cae)cruz.set(.085,.315,.03)
  tramo([V(0,-.071,0),V(.006,.08,-.02),V(.013,.25,-.034),cruz],[.036,.025,.021,.02],11)
  const racimos=[]
  for(let j=0;j<11;j++){
-   const a=j*2.4,d=j>8?.07+.04*(j-9):.2+r()*.17,h=1.0-d*.5+r()*.05
-   const fin=V(cos(a)*d,h*(.93+.07*chata),sin(a)*d),codo=V(cos(a-.2)*d*.5,h-.26+r()*.04,sin(a-.2)*d*.5)
+   const a=j*2.4,d=j>8?.07+.04*(j-9):.2+r()*.17,h=cae?.97-2.5*d*d+r()*.05-(j%3===1?.12:0):1.0-d*.5+r()*.05
+   const fin=V(cos(a)*d,h*(.93+.07*chata),sin(a)*d),codo=V(cos(a-.2)*d*.5,cae?.5+.4*(h-.4)+r()*.05:h-.26+r()*.04,sin(a-.2)*d*.5)
    tramo([cruz,codo,fin],[.0125,.0085,.0035],5)
    racimos.push([fin,.15+r()*.05])
    for(let k=0;k<2;k++){
-     const b=a+(k?.5:-.46),e=d*(.78+r()*.42)+.03,q=V(cos(b)*e,h-.03-r()*.07,sin(b)*e)
+     const b=a+(k?.5:-.46),e=d*(.78+r()*.42)+.03,q=V(cos(b)*e,h-.03-r()*(cae?.2:.07),sin(b)*e)
      tramo([codo,codo.clone().lerp(q,.6).add(V(0,.02,0)),q],[.006,.0045,.002],3)
      // Algún racimo falta: por ahí se ve el cielo.
      if(k&&j%5===hueco)continue
@@ -110,7 +115,7 @@ export function formas(porRacimo=56,semilla=3307){
    // Repartidas por la piel del racimo, aplastado como una nube baja.
    const y=1-2*(i+.5)/porRacimo,a=i*2.39996+r()*.5,s=sqrt(1-y*y),f=.55+.45*sqrt(r())
    const fuera=V(cos(a)*s,y*.62,sin(a)*s),p=o.clone().addScaledVector(fuera,rad*f)
-   const lado=V(r()-.5,(r()-.5)*.7,r()-.5).normalize(),alza=fuera.clone().add(V((r()-.5)*.9,.35+r()*.5,(r()-.5)*.9)).normalize()
+   const lado=V(r()-.5,(r()-.5)*.7,r()-.5).normalize(),alza=fuera.clone().add(V((r()-.5)*.9,(cae?-.75:.35)+r()*.5,(r()-.5)*.9)).normalize()
    const u=lado.cross(alza).normalize(),talla=min(minimo?2.3:1.5,sqrt(30/porRacimo)*(lejos?.92:1.04)),w=(.062+r()*.03)*talla,l=(.115+r()*.06)*talla
    // La normal sale de la copa entera, no de cada hoja: luz suave y con volumen.
    const n=fuera.clone().normalize().multiplyScalar(.55).add(p.clone().sub(centro).multiply(V(1,2.1,1)).normalize()).normalize()
@@ -127,7 +132,7 @@ export function formas(porRacimo=56,semilla=3307){
 const CASILLA=112,ALCANCE=420
 const casillaDe=(x,z)=>[Math.floor(x/CASILLA),Math.floor(z/CASILLA)]
 export function arboles(scene,sol,huerto,small){
- const portes=small?[3307,811]:[3307,811,5209],niveles=small?[16,11]:[56,26,11,4],alcances=small?[18]:[15,38,120]
+ const portes=small?[3307,811,tipuana]:[3307,811,5209,tipuana],niveles=small?[16,11]:[56,26,11,4],alcances=small?[18]:[15,38,120]
  const corteza=mapaCorteza(),viento={value:0}
  const matMadera=new T.MeshLambertMaterial({map:corteza,vertexColors:true})
  const matHojas=new T.MeshLambertMaterial({map:mapaHojas(),vertexColors:true,side:T.DoubleSide,alphaTest:.42,alphaToCoverage:true})
@@ -157,12 +162,16 @@ export function arboles(scene,sol,huerto,small){
      `)
  }
  const tmp=new T.Object3D(),n=huerto.puestos.length
- const puestos=huerto.puestos.map(({p,ancho,alto=1,claro=1})=>{
+ const puestos=huerto.puestos.map(({p,ancho,alto=1,claro=1,kind,copa})=>{
    // Alrededor de la altura y anchura del árbol al que sustituye.
    const r=random(Math.round(p[0]*31)*193+Math.round(p[2]*17)>>>0),h=(4.5+1.05*r())*alto,w=h*(.66+.2*ancho)*(.88+.2*r())
    tmp.position.set(...p);tmp.rotation.set((r()-.5)*.07,r()*2*PI,(r()-.5)*.07);tmp.scale.set(w,h,w*(.93+.14*r()));tmp.updateMatrix()
    const t=.82+.26*r()
-   return {p,k:casillaDe(p[0],p[2]).join(),porte:r()*portes.length|0,m:tmp.matrix.clone(),tronco:new T.Color().setScalar((.85+.28*r())*claro),copa:new T.Color(t*(.94+.2*r()),t,t*(.88+.14*r()))}
+   // La tipuana lleva el radio medido en la ortofoto y su altura de verdad.
+   const cae=kind==='tomas'||kind==='castello',radio=Math.max(2.2,Math.min(4.6,copa||2.7))
+   if(cae){const a=(6.3+1.3*r())*(.62+.15*radio),b=radio/.56;tmp.scale.set(b*(.95+.1*r()),a,b*(.95+.1*r()));tmp.updateMatrix()}
+   if(cae)return {p,k:casillaDe(p[0],p[2]).join(),porte:portes.length-1,m:tmp.matrix.clone(),tronco:new T.Color().setScalar((.7+.2*r())*claro),copa:new T.Color(t*(.8+.12*r()),t*.86,t*.86)}
+   return {p,k:casillaDe(p[0],p[2]).join(),porte:r()*(portes.length-1)|0,m:tmp.matrix.clone(),tronco:new T.Color().setScalar((.85+.28*r())*claro),copa:new T.Color(t*(.94+.2*r()),t,t*(.88+.14*r()))}
  })
  // Dos lotes, madera y hojas, con todos los portes y distancias dentro: dos
  // llamadas de dibujo sea cual sea el reparto.
