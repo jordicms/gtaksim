@@ -34,6 +34,9 @@ import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
 import {puentesVia} from './campo/puenteVia.js'
+import {bocas,boca,enTunel} from './campo/tunel.js'
+import {rocas,roca} from './campo/bordes.js'
+import {bloques} from './costa/roca.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
 import * as T from 'three'
@@ -81,7 +84,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],bocas:[],rocas:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -157,6 +160,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const enPuente=puentesVia(map,height)
  for(const t of gomas)at(...t[1][0]).gomas.push(t)
  for(const p of pergolas)at(...p).pergolas.push(p)
+ for(const p of bocas)at(p.x,p.z).bocas.push(p)
+ for(const p of rocas)at(p.x,p.z).rocas.push(p)
+ const formasRoca=bloques(soil)
  for(const p of palmeras)at(...p).palmeras.push(p)
  for(const p of piscinas(map).aros)if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
  // De una vez, o con build.pasos() por trozos de menos de un par de milisegundos.
@@ -286,6 +292,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    const w=dist(a,d)
    if(w<.1)continue
    const x=(a[0]+d[0])*.5,z=(a[1]+d[1])*.5,angle=-Math.atan2(d[1]-a[1],d[0]-a[0])
+   if(k==='rail'&&enTunel(x,z))continue
    const alto=k==='rail'&&enPuente(x,z),cota=alto!==false&&alto!==undefined?enPuente:height
    const y=cota(x,z),grade=Math.atan2(cota(...d)-cota(...a),w),len=w/Math.cos(grade)
    const bar=(c,h,v,t,offset=0,forma=box)=>b.add(forma,c,x+Math.sin(angle)*offset,y+h,z+Math.cos(angle)*offset,len+.026,v,t,angle,0,grade)
@@ -364,6 +371,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(const [x,z,a] of cell.bancos)b.add(props.Banco,0xffffff,x,apoyo(x,z),z,1,1,1,a)
   if(props.palmeral)for(const [x,z,h] of cell.palmeras)props.palmeral.suelta(b,{x,y:apoyo(x,z),z,h})
   for(const p of cell.pergolas)pergola(b,p,apoyo)
+  for(const p of cell.bocas)boca(b,p)
+  cell.rocas.forEach((p,n)=>roca(b,formasRoca,p,apoyo,n))
   for(const p of cell.gomas)goma(b,p,apoyo)
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.

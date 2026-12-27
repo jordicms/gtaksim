@@ -1,10 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {campo,orla} from '../src/campo/campo.js'
+import {bocas,enTunel} from '../src/campo/tunel.js'
 import {casillas,huertos,setos} from '../src/campo/datos.js'
 import {casillasMedidas} from '../src/flora/arbolado.js'
 import {species} from '../src/forest.js'
 import {puentesVia} from '../src/campo/puenteVia.js'
+import {elevation} from '../src/geo.js'
+import {readFileSync} from 'node:fs'
 import {gomas,palmeras,enParque} from '../src/parques.js'
 
 const todas=Object.keys(casillas).map(k=>({k,i:k.split(',').map(Number)}))
@@ -56,4 +59,17 @@ test('el matorral del convento va a los dos lados del camino y deja libre la hie
  for(const {x,z} of p)assert.ok(Math.abs(z-630)>4&&Math.abs(z-630)<11&&x>=-4680&&x<-4500)
  assert.ok(p.some(q=>q.z<630)&&p.some(q=>q.z>630))
  assert.deepEqual(orla(0,0,camino),[])
+})
+test('la vía pasa llana bajo el monte de Termalisme y el relieve no hace escalones junto a la AP-7',()=>{
+ const map=JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url))),height=elevation(map)
+ for(const b of bocas){
+   assert.ok(Math.abs(height(b.x-b.u*8,b.z-b.v*8)-b.cota)<.1)
+   assert.ok(height(b.x+b.u*16,b.z+b.v*16)>b.cota+8)
+ }
+ assert.ok(height(-1452,-650)>90)
+ for(const [k,p] of map.tracks)if(k==='rail')for(let i=1;i<p.length;i++){
+   const [a,c]=[p[i-1],p[i]],m=[(a[0]+c[0])/2,(a[1]+c[1])/2]
+   if(m[1]>-1300&&m[1]<-190&&!enTunel(...m))assert.ok(height(...m)<44,'vía en cuesta en '+m)
+ }
+ for(let x=-1640;x<=-1400;x+=20)for(let z=-1240;z<-960;z+=4)assert.ok(Math.abs(height(x,z+4)-height(x,z))<3.5,'escalón en '+[x,z])
 })
