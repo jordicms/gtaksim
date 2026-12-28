@@ -10,6 +10,7 @@ import {contorno} from './glorieta.js'
 import {tapias} from './tapias.js'
 import {amuebla} from '../calleviva/muebles.js'
 import {basuras,reparteBasuras} from './basuras.js'
+import {resultado} from '../trazado/cinta.js'
 
 // Maquinaria común de los lotes posteriores al A (B1, B2…). Cada lote
 // aporta solo sus tablas. Ver ./b1 y ./b2.
@@ -20,6 +21,11 @@ import {basuras,reparteBasuras} from './basuras.js'
 // una sola vez. `borde` y `fondo` son las funciones del lote A.
 export const abreBocas=(perfiles,dentro)=>function(runs,map,borde,fondo){
  const tramos=[...runs.values()].filter(r=>perfiles.has(r.id))
+ const lista=resultado(()=>calculaBocas(tramos,dentro,runs,map,borde,fondo))
+ for(const [id,k,lo,hi] of lista)runs.get(id).openings.push({k,lo,hi})
+}
+function calculaBocas(tramos,dentro,runs,map,borde,fondo){
+ const lista=[]
  const mitad=(via,s,k)=>via?borde(via,s,k):0
  // Los vértices del lote, una vez para todos sus tramos.
  const nudos=map.roads.flatMap(q=>{
@@ -49,7 +55,7 @@ export const abreBocas=(perfiles,dentro)=>function(runs,map,borde,fondo){
          const k=via.project(...dentro).offset<0?-1:1
          d=Math.max(fondo(via,u.s,k),borde(via,u.s,k))
        }
-       r.openings.push(s<.5?{k:0,lo:0,hi:Math.min(d,r.length)}:{k:0,lo:Math.max(0,r.length-d),hi:r.length})
+       lista.push(s<.5?[r.id,0,0,Math.min(d,r.length)]:[r.id,0,Math.max(0,r.length-d),r.length])
        return
      }
      for(const otro of lados){
@@ -64,12 +70,13 @@ export const abreBocas=(perfiles,dentro)=>function(runs,map,borde,fondo){
        const u=via?.project(...v).s??0
        const derecha=via?mitad(via,u,1):q.w/2,izquierda=via?mitad(via,u,-1):q.w/2
        const lo=s-(adelante?izquierda:derecha),hi=s+(adelante?derecha:izquierda)
-       r.openings.push({k,lo:Math.max(0,lo),hi:Math.min(r.length,hi)})
+       lista.push([r.id,k,Math.max(0,lo),Math.min(r.length,hi)])
        if(!k)break
      }
    })
   }
  }
+ return lista
 }
 
 // Retira coches ya colocados que tapan accesos observados. Se quitan del
