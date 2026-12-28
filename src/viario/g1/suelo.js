@@ -14,6 +14,7 @@ export function dibuja(view){
    const p=(m,n)=>en(lado(lado(a,b,m/8),lado(d,c,m/8),n/8))
    asphalt.quad(p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1),'#ffffff')
  }
+ for(const [w,p]of v.paseo)for(let i=1;i<p.length;i++)strip(asphalt,p[i-1],p[i],w,0,.03,'#ffffff')
  dibujaGlorietas(v.glorietas,view);dibujaIsletas(v.islas,view);dibujaIsletas(v.isletas,view)
  const {marca,ceda}=trazos(view)
  const linea=(p,q,w=.12)=>strip(paint,p,q,w,0,.041,'#f4f1e4')

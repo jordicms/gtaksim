@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {filasSueltas,sueltos} from '../src/calleviva/sueltos.js'
 import {porCasas} from '../src/parcelasC/casco/fachada.js'
-import {lineFrame} from '../src/parcelasA/parcelas.js'
+import {lineFrame,lotPlan} from '../src/parcelasA/parcelas.js'
 import {trazado} from '../src/viario/carretera/trazado.js'
 import {segment} from '../src/geo.js'
 
@@ -14,7 +14,10 @@ test('los cierres sin finca siguen su calle, abren hacia dentro y no pisan otra 
  for(const [n,[id,k,desde,hasta,d]] of sueltos.entries()){
    const via=map.roads.find(r=>r.id===id),eje=trazado(via.p),suyas=filas.filter(f=>f.id.startsWith(`suelto-${n}-`))
    assert.ok(via&&hasta<=eje.length,'vía '+id)
-   assert.ok(Math.abs(suyas.reduce((l,f)=>l+Math.hypot(f.b[0]-f.a[0],f.b[1]-f.a[1]),0)-(hasta-desde))<.5)
+   // Por fuera de una curva la línea es más larga que el eje: lo que gira por lo que se aparta.
+   let gira=0
+   for(let v=desde;v<hasta;v++){const g=eje.angle(Math.min(hasta,v+1))-eje.angle(v);gira+=Math.abs(Math.atan2(Math.sin(g),Math.cos(g)))}
+   assert.ok(Math.abs(suyas.reduce((l,f)=>l+Math.hypot(f.b[0]-f.a[0],f.b[1]-f.a[1]),0)-(hasta-desde))<.3+d*gira,'largo de '+id)
    for(const f of suyas){
      const r=lineFrame(f)
      for(let u=.2;u<r.length;u+=2){
@@ -26,6 +29,14 @@ test('los cierres sin finca siguen su calle, abren hacia dentro y no pisan otra 
        for(const [,q] of [...map.walls,...map.borders])for(let i=1;i<q.length;i++)assert.ok(segment(...p,q[i-1],q[i]).d>.6,f.id+' sobre un muro del mapa')
      }
    }
+ }
+})
+test('ningún cierre sin finca repite la tapia de una finca que sí está',()=>{
+ const [sueltas,fincas]=[true,false].map(k=>lotPlan(map).rows.filter(r=>String(r.id).startsWith('suelto')===k))
+ assert.ok(sueltas.length>10)
+ for(const a of sueltas)for(let u=0;u<=a.length;u++){
+   const [x,z]=a.point(u)
+   for(const b of fincas)assert.ok(segment(x,z,b.point(0),b.point(b.length)).d>1.1,`${a.id} repite ${b.id} en ${u} m`)
  }
 })
 test('una hilera reparte el color por casas aunque la pared venga en varios lienzos',()=>{
