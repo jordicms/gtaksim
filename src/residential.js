@@ -171,7 +171,7 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
  // Arces rojos con tres tutores, falso pimentero, palmera y bancos, situados en la
  // vista de la calle; los del lado norte del jardín, sin foto, son estimados.
  // La copa lleva nombre y material propios: la del seto se cambia de cerca por un modelo siempre verde.
- const copa=plants.Seto.clone(),rojo=new T.Color(2.6,.2,1.6),pardo=new T.Color(.95,.24,1.4)
+ const copa=plants.Seto.clone(),rojo=new T.Color(2.4,.24,.7),pardo=new T.Color(.95,.34,.65)
  copa.name='Arce.Copa';copa.userData={finishMaterial:materialDeCopa('Seto')};copa.userData.finishMaterial.name='Copa · Arce'
  for(const [i,[z,d,c]] of [[911.4,-13.5,pardo],[912.5,-19.7,pardo],[903.5,-13.3,pardo],[904.6,-19.8,rojo],[889.5,-12.9,rojo],[880.8,-13.6,pardo]].entries()){
    rng()

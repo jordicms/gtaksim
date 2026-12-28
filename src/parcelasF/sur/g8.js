@@ -42,7 +42,8 @@ villa(2579,F,{...caseta('#cdb896',{obra:'mamposteria',teja:'ridge',barro:TEJA2})
 // ── Ruinas: paredes sin puertas ni ventanas y la cal caída.
 const ruina=(tone,obra='pelado')=>({...caseta(tone,{obra,azotea:'#9c927f'}),lados:lados(r=>r.length>4?{b:'N1.1'}:{b:''})})
 villa(2854,F,ruina('#cbbda4'))
-villa(2532,F,ruina('#cbbda4'))
+// Solo queda el arranque de los muros.
+villa(2532,F,{...ruina('#cbbda4'),liso:true,azotea:'#94896c',planas:[6284],puerta:'n',extra:{storeys:[1,1]},lados:lados({b:'',a:''})})
 hilera([2610,2597],F,ruina('#e6e2d8'))
 // De estas dos solo quedan piedras. El Catastro aún da el volumen.
 hilera([2860,2334],F,ruina('#cdb896','mamposteria'))

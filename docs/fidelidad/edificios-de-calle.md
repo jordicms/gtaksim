@@ -30,8 +30,25 @@ Treinta cuerpos revisados: 15 quedan hechos, 14 no se ven desde ninguna calle y 
 
 **Pendiente:** 22064, un cuerpo de 2 m² en Jaume I, 101. No tiene las caras medidas; su color sí es el de la casa. Desde la acera de Gregal lo tapan la valla y los árboles.
 
-**Pendiente, fuera de esta tanda:** ocho casetas de menos de 22 m² salen como porches abiertos y son cerradas. Son las parcelas 126, 688, 898, 974, 2183, 3700, 3746 y 4351. La función `villa` toma por porche cualquier cuerpo tan pequeño; se arregla con `planas` en cada fila. Vistas en su foto como cerradas: 126, 898, 974, 3700 y 3746. En la foto de 688, 2183 y 4351 no se distingue la caseta.
+## Tanda 3 · Juvellús, las casetas del campo y Montornés
+
+Los 26 últimos: 15 hechos, uno quitado y 10 que no se ven desde ninguna calle.
+
+- **Camí de Juvellús, parcelas 15, 16 y 606:** la fila entera sigue en pie. La casa enlucida con su balcón y su teja, y al lado dos tramos de dos plantas sin tejado, uno de piedra y otro de cal desconchada. Antes había una caja estrecha, un cubo y un corral de 2 m. El juego los cierra con una cubierta plana oscura: por dentro no están hechos.
+- **Parcela 751, junto al Cigaler:** casa blanca de dos plantas con un porche de dos huecos en cada una. La foto del Catastro es de la ruina que había antes; manda la vista de calle.
+- **Transformador de la parcela 637:** con su torre y su losa. Falta la balsa blanca que tiene pegada, que el mapa no trae.
+- **Casetas y naves de las parcelas 957, 1692, 2325 y 2422**, y la casa amarilla de la 819 con su galería. Sin pintadas.
+- **Ruina de la parcela 2532:** solo el arranque de los muros, a 1 m. Antes era una caseta entera.
+- **Caseta de la parcela 758, cuerpo 3685:** quitada. La ortofoto ya no la tiene y quedaba en mitad del camino.
+- **Acabado ligero** en 52 caras de 12 edificios.
+- **Cinco casetas que salían como porches abiertos**, cerradas como en su foto: parcelas 126, 898 (con su faldón), 974, 3700 y 3746.
+
+**Estimado:** las alturas de Juvellús (6,2, 5,9 y 5,5 m), de la casa nueva (5,8 m), de la torre de la 637 (7,2 m) y de la caseta 898 (4,5 m y 1,2 de faldón). Los contornos de Juvellús y de la 751, leídos en la ortofoto con ±0,4 m. Los lados que no salen en ninguna foto van lisos o con ventanas corrientes. La caseta 898 se queda donde la pone el mapa, unos 3 m al sureste de la real.
+
+**No se ven desde ninguna calle** y se quedan con su color, sin acabado: 3464, 3472, 4739, 5214, 5402, 6134, 6144, 6508 y 6898. Tampoco 22064, que desde Gregal tapan la valla y los árboles; este no se ha podido medir, solo mirar.
+
+**No comprobadas:** las parcelas 688, 2183 y 4351 también salen como porches abiertos. En su foto no se distingue la caseta, así que se quedan como están.
 
 ## Quedan
 
-26 edificios de calle en el resto del municipio, casi todos entre la Torre, Montornés y los caminos del campo.
+Ningún edificio de calle. Siguen los cuerpos de patio y de dentro de parcela, en [cuerpos-interiores.md](cuerpos-interiores.md).
