@@ -67,7 +67,7 @@ export function castelloPlan(map,obstacles=[],parked=[]){
  // The stone tree ring and the small seated figure on the north side.
  fixture('ring',at(293.2,8.76),2.56)
  fixture('figure',at(293.1,11.14),.87,.91)
- for(const [z,k] of [[293,1],[299,-1],[307,-1],[366.6,1],[329,-1],[354,1],[373,1],[380,1],[389,1]]){
+ for(const [z,k] of [[293,1],[299,-1],[307,-1],[366.6,1],[313,-1],[354,1],[373,1],[380,1],[389,1]]){
    const [x,t,r]=at(z,k*4.74),p=[x,t],a=(k>0?Math.PI:0)-r
    if(map.crossings?.some(q=>dist(q,p)<=4.35))continue
    const v={p,a,v:0,parked:true,seed:((z*23+19)%97)/97}
