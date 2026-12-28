@@ -1,6 +1,16 @@
-// Mallas de coches y gente. En el archivo suelto van dentro de la página; en la
-// web se piden aparte, como los sectores, y no retrasan el arranque.
+// En la web, tanto los paquetes de arranque como los modelos opcionales se
+// piden aparte. Solo los primeros impiden empezar a jugar.
 const pedidas=new Map()
+const obligatorias=new Set(['pack','caras','levante','litoral','paseo','workerCode'])
+export class FalloCarga extends Error{
+ constructor(nombre,causa){
+   super(nombre+' '+causa.message,{cause:causa})
+   this.name='FalloCarga'
+   this.aviso=[404,410].includes(causa.status)?
+     'Faltan datos de esta versión de Benicàssim. Vuelve a cargar la página.':
+     'No se han podido descargar los datos de Benicàssim. Comprueba la conexión y vuelve a intentarlo.'
+ }
+}
 async function traer(nombre){
  const dentro=globalThis.modelosPack?.[nombre]
  if(dentro){
@@ -9,18 +19,27 @@ async function traer(nombre){
  }
  const hash=globalThis.zones?.[nombre]
  if(!hash)throw Error('Falta '+nombre)
- for(let n=0;;n++)try{
-   // Lo que la cabecera de la página ya había pedido, una sola vez.
-   const ya=globalThis.adelanto?.[nombre]
-   if(ya)delete globalThis.adelanto[nombre]
-   const r=await(ya??fetch(new URL('zones/'+hash+'.gz',document.baseURI)))
-   if(!r.ok)throw Error(nombre+' '+r.status)
-   return await r.arrayBuffer()
- }catch(e){
-   // Sin conexión siguen los modelos sencillos y se vuelve a probar.
-   if(n>=6)throw e
-   await new Promise(sigue=>setTimeout(sigue,2000*2**n))
- }
+ const ya=globalThis.adelanto?.[nombre]
+ if(ya)delete globalThis.adelanto[nombre]
+ const inicio=obligatorias.has(nombre)
+ // Un minuto para todos los intentos de esta pieza, incluido leer el cuerpo
+ // de una petición adelantada. El trazado tiene su propia alternativa local.
+ const control=inicio?(ya?.control??new AbortController()):null
+ const tope=inicio?setTimeout(()=>control.abort(),60000):null
+ try{
+   for(let n=0;;n++)try{
+     const previa=n===0&&(ya?.respuesta??ya)
+     const r=await(previa||fetch(new URL('zones/'+hash+'.gz',document.baseURI),{signal:control?.signal}))
+     if(!r.ok)throw Object.assign(Error('HTTP '+r.status),{status:r.status})
+     return await r.arrayBuffer()
+   }catch(e){
+     // La página ya consulta version.json al abrir. Una ruta con huella
+     // ausente no se sustituye por una pieza de otra versión.
+     if(inicio&&(n>=2||control.signal.aborted||e.status===404||e.status===410))throw new FalloCarga(nombre,e)
+     if(n>=6||nombre==='trazado')throw e
+     await new Promise(sigue=>setTimeout(sigue,inicio?(n?1500:500):2000*2**n))
+   }
+ }finally{if(inicio)clearTimeout(tope)}
 }
 const pedir=nombre=>traer(nombre).then(b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
 export function adelantar(nombre){

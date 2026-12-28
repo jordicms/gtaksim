@@ -89,7 +89,7 @@ document.addEventListener('dblclick',e=>e.preventDefault())
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})
 document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('input,a'))e.preventDefault()})
 import {visits} from './visits.js'
-import {pieza} from './acabado/pieza.js'
+import {pieza,FalloCarga} from './acabado/pieza.js'
 import {abre} from './trazado/abre.js'
 let panelYa=false
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
@@ -1089,7 +1089,10 @@ function keepOnDevice(){
    })
  }).catch(()=>diagnostic?.event('sw-unavailable'))
 }
-boot().catch(err=>{diagnostic?.event('startup-error',err?.name,true);avisos?.event('startup-error',err);console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
+boot().catch(err=>{
+ diagnostic?.event('startup-error',err?.name,true);avisos?.event('startup-error',err);console.error(err)
+ brisaLoading.fail(err instanceof FalloCarga?err.aviso:'No se pudo iniciar el juego.')
+})
 
 // Optional performance check for the current browser and display.
 let meter
