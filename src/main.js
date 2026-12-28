@@ -57,7 +57,7 @@ const compare=diagnosticParams.get('ensayo')==='comparar'
 const soak=diagnosticParams.get('ensayo')
 const testing=['breve','30','60'].includes(soak)
 let run
-const diagnostic=window.brisaTools?.diagnostics($('view')),avisos=window.brisaAvisos
+const canvas=$('view'),diagnostic=window.brisaTools?.diagnostics(canvas),avisos=window.brisaAvisos
 avisos?.etapa('programa')
 const compareFrame=compare&&diagnostic?window.brisaTools.comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
 const coarse=testing||compare||matchMedia('(pointer:coarse)').matches||
@@ -547,7 +547,7 @@ function resize(){
  const w=flat?(s.photos.lens?900:innerWidth):1,h=flat?(s.photos.lens?600:innerHeight):1
  if($('aerial').width!==w)$('aerial').width=w
  if($('aerial').height!==h)$('aerial').height=h
- if(!lost)view?.resize(high,clarity,stage(),policy==='auto')
+ if(!lost)view?.resize(high,clarity,stage(),policy==='auto'?controller.maxPixels:Infinity)
  $('autoProfile').setAttribute('aria-pressed',String(policy==='auto'))
  $('stableProfile').setAttribute('aria-pressed',String(policy==='stable'))
  $('extraProfiles').hidden=!view||flat||!!s.photos.lens
@@ -765,11 +765,13 @@ function traveling(){
  if(step==='pinta')view.draw(0,cam,orbit,lift)
  return !!step
 }
+let ultimoCoste=0
 function loop(ms){
  reloj.cuadro?.(true)
  const desde=performance.now()
  pasa(ms)
  const juego=performance.now()-desde
+ ultimoCoste=juego
  turnos.mide(juego)
  ayuda?.cuadro(ms,juego,!paused&&!flat&&!lost&&!document.hidden&&!s.photos.lens&&!view?.arrival&&!$('velo').classList.contains('puesto'))
  reloj.cuadro?.(false)
@@ -779,7 +781,7 @@ function pasa(ms){
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
  if(lost&&!flat)return
  const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens&&!view?.arrival
- if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
+ if(policy==='auto'&&controller.sample(ms,measuring,ultimoCoste,coarse||turnos.montando?0:canvas.width*canvas.height))setPolicy('auto')
  view?.adapt(ms,measuring,coarse&&policy==='auto'&&stage()!==5)
  if(!paused&&s.photos.lens){
    pictures.tick(dt)

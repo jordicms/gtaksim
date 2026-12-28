@@ -123,10 +123,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      renderer.setDrawingBufferSize(w,h,dpr)
    post.resize(graphics?.post?.enabled??high)
  }
- function resize(high,mode='auto',stage,automatic=false){
+ function resize(high,mode='auto',stage,maxPixels){
    if(!high||graphics?.reflections===false)reflectionsAt.release()
    range=graphics?.ground?.draw??(high?450:260)
-   const profile=displayProfile({mobile,high,mode,suave,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,zoom:mobile?pageZoom({width:innerWidth,height:innerHeight,screen:globalThis.screen}):1})
+   const profile=displayProfile({mobile,high,mode,suave,stage,maxPixels,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,zoom:mobile?pageZoom({width:innerWidth,height:innerHeight,screen:globalThis.screen}):1})
    if(graphics?.stable){
      const top=Math.min(1,devicePixelRatio,Math.sqrt(780000/Math.max(1,innerWidth*innerHeight)))
      resolution=adaptiveScale({steps:[top*.75,top*.85,top],start:1})

@@ -1,5 +1,5 @@
 import {ranges,airborne} from '../../stream.js'
-import {displayProfile} from '../../resolution.js'
+import {displayProfile,mediumDpr} from '../../resolution.js'
 
 const MiB=1024**2
 const levels={
@@ -34,7 +34,7 @@ export function profile(id,display,overrides={}){
  const base=structuredClone(levels[id])
  const {width,height,dpr=1,mobile=false}=display
  const {steps,start}=displayProfile({width,height,dpr,mobile,high:base.high})
- const resolution=id==='medio'?Math.min(steps[start],1.1):
+ const resolution=id==='medio'?Math.min(steps[start],mediumDpr):
    id==='ultra'?Math.min(Math.max(1,dpr),2,Math.sqrt(4e6/Math.max(1,width*height))):steps[start]
  const result={id,resolution,...base,...overrides}
  for(const name of ['ground','air','post'])result[name]={...base[name],...overrides[name]}
