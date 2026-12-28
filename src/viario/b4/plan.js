@@ -86,7 +86,12 @@ export const loteB4={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
    verja(vista)
    plaza(vista)
    puente(vista)
- },islands:[cierre,...juegosPlaza,...barandas],configure:pisaPuente,fittings:f=>{mobiliarioPlaza(f);alumbra(f,'b4')},mapped:true}
+ },islands:[cierre,...juegosPlaza,...barandas],configure(plan,map){
+   pisaPuente(plan,map)
+   // Leopoldo Querol: loseta crema con paños rojos de lado a lado de la acera.
+   const querol=plan.runs.get(24011190)
+   if(querol)querol.tiles={color:'#ddd3bd',ink:'#b26a5b',step:4.8,tramo:.9}
+ },fittings:f=>{mobiliarioPlaza(f);alumbra(f,'b4')},mapped:true}
 
 export const planB4=(map,setbacks,obstacles,parked)=>{
  despeja(despejadas,obstacles,parked)
