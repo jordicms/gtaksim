@@ -131,7 +131,7 @@ function frontageRow(r,a,k){
    if(a[0]===-1142.9)return k>0?
      {cars:olivar(0,40,[4,26,27]),across:true,trees:[],lamps:[32.74,63.31,102.2],benches:[11.85,43.12,82.08],posts:[4.8,6.52,8.24]}:
      {cars:[8.13,27.73,39.03,48.94,62.45,69.92,88.39,94.08,101.89],trees:[],lamps:[25,66.58,108.13]}
-   if(a[0]===-1111.5&&k>0)return {cars:[7.6,12.9,18.2,23.4,28.6],trees:[],lamps:[]}
+   if(a[0]===-1111.5&&k>0)return {cars:[7.6,13.05,18.5,23.95,29.4],trees:[],lamps:[]}
    if(a[0]===-1170.9)return {cars:k>0?olivar(0,27):[27,33.2,40.5,58],across:k>0,trees:[],lamps:[]}
    return {cars:[],trees:[],lamps:[]}
  }
@@ -299,7 +299,9 @@ export function townPlan(map,obstacles,parked,height){
        parked.push({p,a,v:0,parked:true,seed:((parked.length*41+31)%97)/97})
        obstacles.push({parked:true,p:[pos(t-u,d-v),pos(t+u,d-v),pos(t+u,d+v),pos(t-u,d+v)]})
      }
-     const bahia=t=>r.id===97410879&&k<0&&pos(t,0)[1]<-291.4?2.06:0
+     // Ante el colegio de la Comba la banda sur es del viario: farolas y árboles, tras ella.
+     const combaSur=x=>x> -1470.8&&x< -1419.2||x> -1404.8&&x< -1377.2
+     const bahia=t=>r.id===97410879&&k<0&&pos(t,0)[1]<-291.4||r.id===23970425&&k>0&&combaSur(pos(t,0)[0])?2.06:0
      function add(type,t,margin,gap,copa){
        // Una farola entre árboles medidos busca el hueco: la copa le tapaba la luz.
        if(type==='lamp'&&suyos){
