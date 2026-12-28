@@ -316,8 +316,8 @@ test('Elíes, Peris, Querol, Jaume I y Gregal · cada portón queda libre en tod
  assert.ok(plazas(23957917)>=20&&plazas(246433480)>=14&&plazas(223025596)>=18)
  // Cada calle conserva el resto de su fila.
  // 24 y las doce que añade la segunda fila, vista en las fotos de 2024.
- // Tres menos: su sitio lo ocupa la terraza del Fuit, vallada sobre la fila oeste.
- assert.equal(plazas(24011190),33)
+ // Cuatro menos: la terraza vallada del Fuit y la cochera del bloque 19827.
+ assert.equal(plazas(24011190),32)
  assert.ok(plazas(169409386)===5&&plazas(24019527)===29)
  // Uso sin confirmar: Elíes 18 (obra) y el patio de Querol 24 no se reservan.
  for(const p of [[-756.001,68.612],[-868.311,49.007]])assert.ok(!portones.some(t=>dist(t.p[0],p)<9))

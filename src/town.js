@@ -99,7 +99,7 @@ export function bayWidth(r,z,side){
  if(r.id===23970425&&side<0&&z< -242)return 2.06
  if(r.id===46581987&&side<0&&z> -615)return 1.99
  // Évian, junto a la plaza de les Corts: fila en línea al sur (ortofoto del PNOA).
- if(r.id===374568960&&side>0&&z>336&&z<343)return 2.05
+ if(r.id===374568960&&side<0&&z>336&&z<343)return 2.05
  return 0
 }
 

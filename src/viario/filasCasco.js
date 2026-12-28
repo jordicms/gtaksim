@@ -18,7 +18,7 @@ export const filas=[
  [24020082,1,1,[249,255,261,267,273,279,285,323,329,335]],
  [24020082,-1,1,[231.6,236.8,249,255,261,267,273,279,285]],
  // Évian, a los dos lados del paso de la plaza. Sitios de la ortofoto.
- [374568960,1,0,[-980.5,-975,-969.4,-963.9,-958.2,-952.6,-933.8,-928.2,-922.6,-917]]
+ [374568960,-1,0,[-991.7,-986.1,-980.5,-975,-969.4,-963.9,-958.2,-952.6,-933.8,-928.2,-922.6,-917]]
 ]
 // Isletas con un árbol en la fila sur de la Il·lustració, seguidas, vistas en la foto.
 export const isletas=[32,40]

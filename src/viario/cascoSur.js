@@ -53,11 +53,11 @@ export function pintaCascoSur(map,{strip,paint,asphalt}){
  for(const k of [-1,1])vado(pere,k,-1016.5,-1027)
  vado(evian,1,-992.5,-986.3)
  // La fila de la plaza de les Corts va a la cota de la calle, con raya a trazos.
- for(const [a,b] of [[-984.2,-948.4],[-937,-912.4]]){
-   const q=runs.get(evian),[d,e]=fila(evian,1,a),l=q.chain(a),u=q.chain(b),[i,f]=[Math.min(l,u),Math.max(l,u)]
-   for(let s=i;s<f;s+=4){const v=Math.min(f,s+4);strip(asphalt,q.at(s,(d+e)/2),q.at(v,(d+e)/2),e-d,0,.021,'#dcd8cc')}
-   for(let s=i+.6;s<f-1;s+=4.2)linea(q.at(s,d-.09),q.at(Math.min(f,s+2.35),d-.09),.09)
-   linea(q.at(i,e+.07),q.at(f,e+.07),.15,'#dedcd0',.035)
+ for(const [a,b] of [[-994.6,-948.4],[-937,-912.4]]){
+   const q=runs.get(evian),[d,e]=fila(evian,-1,a),l=q.chain(a),u=q.chain(b),[i,f]=[Math.min(l,u),Math.max(l,u)]
+   for(let s=i;s<f;s+=4){const v=Math.min(f,s+4);strip(asphalt,q.at(s,(d+e)/2),q.at(v,(d+e)/2),d-e,0,.021,'#dcd8cc')}
+   for(let s=i+.6;s<f-1;s+=4.2)linea(q.at(s,d+.09),q.at(Math.min(f,s+2.35),d+.09),.09)
+   linea(q.at(i,e-.07),q.at(f,e-.07),.15,'#dedcd0',.035)
  }
  // Placeta de juegos: bordillo amarillo hasta el paso de les Oliveres. Van en Z.
  vado(oliveres,-1,-205,-187)
