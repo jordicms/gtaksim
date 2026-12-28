@@ -24,7 +24,7 @@ import {privatePools} from './privatePools.js'
 import {walkingAim} from './trips.js'
 import {crowd} from './litoral.js'
 import * as T from 'three'
-import {buildWorld} from './world.js'
+import {mundoPorPartes} from './world.js'
 import {guardado} from './guardado.js'
 import {prensa} from './prensa.js'
 import {laminas} from './art.js'
@@ -34,7 +34,7 @@ import {contactShadow} from './actors.js'
 import {diff,move,sin,PI} from './sim.js'
 import {clamp,dist,elevation} from './geo.js'
 
-export function createView(canvas,map,s,mobile,gt,models,options){
+export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  const graphics=options?.graphics,suave=!!options?.suave
  const renderer=new T.WebGLRenderer({canvas,antialias:!mobile||suave,powerPreference:'high-performance'})
  const holdPrograms=keepPrograms(renderer)
@@ -48,7 +48,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
  const survey=map.street||map.inland,pass=survey?.pass
- const groundLevel=survey?.height||elevation(map),world=buildWorld(scene,map,groundLevel,models.props,{...options,small:mobile,furniture:s.furniture,canvas})
+ const groundLevel=survey?.height||elevation(map),world=yield* mundoPorPartes(scene,map,groundLevel,models.props,{...options,small:mobile,furniture:s.furniture,canvas})
+ yield 'mundo'
  const upper=pass?.roadHeight||groundLevel,paving=map.street?.pavement||footHeight(map,groundLevel)
  const poolDeck=privatePools(map).level
  const footSurface=p=>{

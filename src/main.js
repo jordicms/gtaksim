@@ -33,7 +33,8 @@ import {simulation,jobs,hhmm,days,diff} from './sim.js'
 import {dist,clamp} from './geo.js'
 import {litoral} from './litoral.js'
 import {levante} from './levante.js'
-import {createView} from './graphics/game.js'
+import {vistaPorPartes} from './graphics/game.js'
+import {recoge,porPartes} from './recoge.js'
 import {radar} from './radar.js'
 import {bike} from './bici.js'
 import {phoneTilt,gamepad,blend} from './bikeControls.js'
@@ -921,6 +922,9 @@ async function boot(){
  ponCaras(new Uint8Array(await caras),map.buildings)
  linkAirport(map);conMapa()
  const trazado=await hecho
+ // En el teléfono se suelta la basura entre etapas (recoge.js). En ordenador no hace falta.
+ const suelta=coarse?recoge:()=>{}
+ await suelta()
  const classic=location.hash==='#terrazas'
  if(classic)map.inland=inlandPlan(map)
  else map.street=trazado.calles(()=>survey(map))
@@ -930,6 +934,7 @@ async function boot(){
    location.replace(classic?'#residencial':'#terrazas')
    location.reload()
  }
+ await suelta()
  let garage={}
  try{garage=JSON.parse(localStorage.getItem(profileKey))||{}}catch{}
  const params=diagnosticParams,selectedCar=byId(params.get('coche'))
@@ -964,6 +969,7 @@ async function boot(){
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
  text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Los materiales de los edificios proceden de Poly Haven (CC0). Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los '+trips.filter(t=>t.shop).length+' locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
  brisaLoading.step('Preparando la costa…');avisos?.etapa('modelos')
+ await suelta()
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s,coarse)
  // Some phones refuse the preferred context and accept a plain one.
@@ -992,13 +998,14 @@ async function boot(){
      })
    ])
    window.ktx=null
+   await suelta()
    brisaLoading.step('Iluminando las calles…');avisos?.etapa('ciudad')
    await new Promise(resolve=>requestAnimationFrame(resolve))
    // A GPU reset can also occur while decompressing the initial assets.
    // A half-initialised renderer cannot restore its scene. Keep the 2D game.
    if(!gl.isContextLost()){
      try{
-       view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,suave:gl.getContextAttributes()?.antialias,manifest:window.zones,base:document.baseURI})
+       view=await porPartes(vistaPorPartes($('view'),map,s,coarse,car,models,{source,grain,surfaces,suave:gl.getContextAttributes()?.antialias,manifest:window.zones,base:document.baseURI}),suelta)
        view.format=grain?'KTX2':'procedural'
      }catch(error){if(!gl.isContextLost())throw error}
    }
@@ -1055,6 +1062,7 @@ async function boot(){
    await setContacts(true)
  }
  s.tick(.01);hud()
+ await suelta()
  if(!view)notice('Este navegador no ofrece WebGL 2 · Vista cenital')
  // Keep the illustration until the first frame is submitted, including in aerial mode.
  const now=await new Promise(resolve=>requestAnimationFrame(resolve))
