@@ -11,7 +11,8 @@ const vias={
  // De la plaza a Santa Àgueda, dos carriles hacia el norte y uno hacia el sur.
  471444336:{orilla:[-1,1],eje:doble},
  469742616:{orilla:[-1,1],eje:doble},
- 469742617:{orilla:[-1],eje:[{d:0,trazo:3.75,paso:8}]},
+ // Junto al aparcamiento de poniente no hay raya de borde, solo la de las plazas.
+ 469742617:{orilla:[-1],plazas:[86,210],eje:[{d:0,trazo:3.75,paso:8}]},
  664892717:{orilla:[],eje:[{d:0,trazo:3.75,paso:8,b:318},{d:0,a:318}]}
 }
 export function ejes(road,a,b,strip,paint){
@@ -19,7 +20,8 @@ export function ejes(road,a,b,strip,paint){
  if(!via)return false
  const l=Math.hypot(b[0]-a[0],b[1]-a[1]),en=t=>a.map((v,i)=>v+(b[i]-v)*t/l)
  for(const k of [-1,1]){
-   const junto=via.orilla.includes(k)
+   const junto=via.orilla.includes(k),medio=(a[1]+b[1])/2
+   if(!junto&&medio>via.plazas?.[0]&&medio<via.plazas[1])continue
    strip(paint,a,b,junto?.13:.115,k*(road.w/2-(junto?.22:.45)),.019,junto?amarillo:blanco)
  }
  for(const {d,trazo=0,paso=2.4,a:lo=-Infinity,b:hi=Infinity}of via.eje)for(let t=trazo?1:0;t<l-.2;t+=paso){

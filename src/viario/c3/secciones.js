@@ -56,7 +56,7 @@ export const perfiles=new Map([
  [23977316,[5.2,0,0,'b1']],
  // Santa Rita sur: coches alternos a los dos lados, sin marcar.
  [67497964,[4.2,4.6,5.1,'b1']],
- [23977356,[4,0,0,'b1']],
+ [23977356,[4,4.2,3.8,'b1']],
  // La Sentinella: borde del casco, sin aceras
  [23977433,[4.4,0,0,'b1']],
  [586081106,[4,0,0,'b1']],

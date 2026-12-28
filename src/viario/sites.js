@@ -91,7 +91,9 @@ export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
  sign(south,-132.24,-3.83,'cross',true)
  sign(south,-72.47,3.9,'cross')
  sign(north,-338.01,-5.68,'bus',true)
- row(north,1,.48,'peg',[-322.8,-321.4,-320,-318.6,-317.2,-315.8,-314.4])
+ // Pasado el Trinquet, a los lados del paso de peatones. En la vista de noviembre de
+ // 2024 hay otra más, que aquí caería en la boca de la calle.
+ row(north,1,.48,'peg',[-329.7,-334.7])
  row(south,1,.49,'bollard',[-232.59,-231.18,-229.77,-228.36,-226.95])
  if(south){
    for(const z of [-240.4,-238.11,-235.81,-233.5])place(south,z,-3.47,'peg')

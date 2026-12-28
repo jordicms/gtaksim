@@ -41,7 +41,7 @@ finca(6313,F,{tone:'#963134',trim:'#efece6',b:'R1.9x1.6#blanco P1#gris R1.2x1.1#
 finca(6312,F,{tone:'#e6d29c',trim:'#d8c186',b:'~G3#gris P1.1#gris',bb:'~G3#gris V1.1',a:'~M2.4 V1.3',aa:'~M2.4 V1.3',mirador:'#e6d29c',bajo:['#a97955',3.1,'ladrillo'],hoja:'persiana',v:'blanco',teja:'alero',vueloAlero:.45,aire:.8})
 finca(1124,F,{tone:'#a83f3d',trim:'#efe5c5',obra:'ladrillo',b:'O2.6#pardo P1.2#gris O3.2#pardo',a:'~V1.7#claro V1.4#claro',bandas:['#efe1b4',.55,.1,.1],bajo:['#ecd798'],zocalo:['#b7a89c',1],franja:'#7d3b33'})
 finca(1125,F,{tone:'#aeada7',trim:'#98968f',b:'P1#carbon O2.6#claro _1',bb:'P1#carbon',liso:true})
-finca(1127,F,{tone:'#a5533b',trim:'#ecdcae',obra:'ladrillo',b:'~V1.4#claro P1.1#claro v.6',bb:'~P1.1#claro G2.4#claro V1.2#claro',a:'~M2 V1.2#claro',aa:'~M2 V1.2#claro',mirador:'#efeee9',hoja:'persiana',aire:.9,remate:['ático',.7,3,'#ecd9a4'],teja:'alero',vueloAlero:.35})
+finca(1127,F,{tone:'#8a4a3b',trim:'#ecdcae',obra:'ladrillo',b:'~V1.4#claro P1.1#claro v.6',bb:'~P1.1#claro G2.4#claro V1.2#claro',a:'~M2 V1.2#claro',aa:'~M2 V1.2#claro',mirador:'#efeee9',hoja:'persiana',aire:.9,remate:['ático',.7,3,'#ecd9a4'],teja:'alero',vueloAlero:.35})
 finca(6314,F,{tone:'#d9aa3d',trim:'#c4952f',b:'D1#blanco R1.6x1.3#blanco P.9#nogal',a:'B2.4#blanco',zocalo:['#b7ad9b',.9,'mamposteria'],remate:['barras',.8,2,'gris'],franja:'#a5632f'})
 finca(6315,F,{tone:'#a49c90',trim:'#ddb65a',obra:'mamposteria',b:'G2.6#blanco P1#negro',a:'V1.6#blanco V1.6#blanco',remate:['barras',.8,undefined,'gris'],franja:'#e2d1a0'})
 finca(6317,F,{tone:'#a9a397',trim:'#8f897e',b:'P1.1#gris O2.7#ocre _1',extra:{ledges:[[.5,5.6,3.2,.18,.6]]}})

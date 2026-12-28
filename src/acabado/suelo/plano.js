@@ -8,7 +8,7 @@ import {stalls,tables} from '../../shopStands.js'
 import {margen,falta,rozan} from '../piloto/zona.js'
 import {Ventana} from '../piloto/ventana.js'
 import {calles} from '../calles/indice.js'
-import {pavements,laneHalf} from '../../castello.js'
+import {pavements,laneHalf,bahia} from '../../castello.js'
 
 // Medidas de las calles para dibujar el suelo: qué hay en cada punto, a cuánto
 // queda el bordillo y hacia dónde corre la acera. Todo sale de los mismos ejes
@@ -106,7 +106,7 @@ export function ejesDe({viario,town,castello}){
 
 function ejeCastello(plan,[a,b,izquierda,derecha],dueno,suma){
  const p=[plan.at(a),...plan.axis.filter(([,z])=>z>a+.1&&z<b-.1),plan.at(b)].map(q=>q.slice(0,2)),media=laneHalf((a+b)/2)
- const borde=(s,k)=>media+(a>=287&&!(a>=349&&k<0)?2.75:0)
+ const borde=(s,k)=>media+bahia(Math.max(a,Math.min(b,a+s)),k)
  return ejeSeguido(p,{id:'castello-'+a,dueno,w:media*2,suma,borde,fuera:(s,k)=>Math.max(borde(s,k)+.3,k>0?izquierda:derecha),abierto:(s,k)=>!(k>0?izquierda:derecha)})
 }
 // Un eje quebrado de punta a punta, para que el dibujo no se corte en cada codo.

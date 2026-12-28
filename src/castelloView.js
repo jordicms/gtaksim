@@ -2,7 +2,7 @@ import {box,tube,ball,cone,contactPatch,Batch} from './art.js'
 import {offset} from './ratlla.js'
 import {streetFrame} from './coastProps.js'
 import {random} from './geo.js'
-import {laneHalf,pavements,plaza,playPads} from './castello.js'
+import {bahia,bahias,laneHalf,pavements,plaza,playPads} from './castello.js'
 import {plazaFountain,playground} from './corts.js'
 import {vivero,pesoPropio} from './acabado/piloto/zona.js'
 
@@ -37,12 +37,14 @@ function streets({plan,paving,asphalt,paint,height,strip}){
      mesh.quad(point(a,s),point(a,t),point(b,t),point(b,s),c)
    }
  }
- for(const [a,b,left,right] of pavements){
-   for(const k of [1,-1]){
-     const w=k>0?left:right
+ // Cada manzana, partida donde empieza y acaba su aparcamiento.
+ const tramos=([a,b],k)=>{const z=[a,...k>0?bahias.flat().filter(z=>z>a&&z<b):[],b];return z.slice(1).map((q,i)=>[z[i],q])}
+ for(const fila of pavements){
+   for(const k of [1,-1])for(const [a,b] of tramos(fila,k)){
+     const [desde,,left,right]=fila,w=k>0?left:right
      if(!w)continue
-     const edge=laneHalf((a+b)*.5),parking=a>=287&&!(a>=349&&k===-1)
-     const curb=edge+(parking?2.75:0)
+     const edge=laneHalf((a+b)*.5),parking=a>=287&&!(a>=349&&k===-1),hueco=bahia((a+b)/2,k)
+     const curb=edge+hueco
      const where=(x,z)=>at(z,k*x)
      slab(where,edge-.16,a,w-edge+.16,b-a,-.018,walk)
      if(parking){
@@ -52,13 +54,18 @@ function streets({plan,paving,asphalt,paint,height,strip}){
          slab(where,edge+.04,z-.41,.12,.92,.013,milk,paint)
        }
      }
+     if(hueco&&!parking){
+       slab(where,edge,a,hueco,b-a,-.006,'#d7d4ca',asphalt)
+       for(let z=a+.6;z<b-1.6;z+=2.9)slab(where,edge+.02,z,.1,1.7,.013,milk,paint)
+       for(const z of [a-.1,b-.1])slab(where,edge,z,hueco+.21,.2,-.002,ash)
+     }
      slab(where,curb,a,.21,b-a,-.003,ash)
      const gap=w-curb
      for(const d of [.48,3.8,7.15,10.48]){
        if(d>gap-.29)continue
        slab(where,curb+d,a,.32,b-a,-.005,brick)
      }
-     for(let z=a+1.28;z<b-.45;z+=4.24)slab(where,curb+.21,z,gap-.21,.36,.006,brick)
+     for(let z=desde+1.28;z<b-.45;z+=4.24)if(z>a-.2)slab(where,curb+.21,z,gap-.21,.36,.006,brick)
    }
  }
  paradaCorts({at,height,paint,strip,slab})

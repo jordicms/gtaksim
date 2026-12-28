@@ -91,6 +91,7 @@ document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('inpu
 import {visits} from './visits.js'
 import {pieza} from './acabado/pieza.js'
 import {abre} from './trazado/abre.js'
+import {ponCaras} from './parcelasA/alzados.js'
 let panelYa=false
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
 try{
@@ -900,7 +901,11 @@ async function boot(){
  // Si no ha llegado tres segundos después que el mapa, se calcula aquí.
  let conMapa
  const hecho=abre(()=>unpack('trazado'),new Promise(sigue=>{conMapa=()=>setTimeout(sigue,3000)}))
+ // Sin la tabla de caras no hay ciudad, como sin el mapa: se piden a la vez.
+ const caras=unpack('caras').then(r=>r.arrayBuffer())
+ caras.catch(()=>{})
  map=await (await unpack('pack')).json()
+ ponCaras(new Uint8Array(await caras),map.buildings)
  linkAirport(map);conMapa()
  const trazado=await hecho
  const classic=location.hash==='#terrazas'
@@ -1071,7 +1076,7 @@ function keepOnDevice(){
    const registration=await sw.ready
    if(registration.scope!==registered.scope)return
    button.hidden=false
-   registration.active?.postMessage({prune:sectors,keep:['pack','trazado','levante','paseo','litoral','workerCode'].map(k=>window.zones[k]).filter(Boolean)})
+   registration.active?.postMessage({prune:sectors,keep:['pack','trazado','caras','levante','paseo','litoral','workerCode'].map(k=>window.zones[k]).filter(Boolean)})
    button.onclick=()=>{
      button.disabled=true;button.textContent='Preparando sectores…'
      registration.active?.postMessage({sectors})

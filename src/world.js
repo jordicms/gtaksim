@@ -83,6 +83,7 @@ import {blockStream} from './stream.js'
 import {palmeral} from './flora/palmeral.js'
 import {palmeras} from './flora/plantado/palmeras.js'
 import {oliverMetge} from './viario/oliverMetge.js'
+import {fontSenyor} from './viario/fontSenyor.js'
 import {hileras,sueltos,medidas,orilla,muroMar,enElies} from './viario/hileras.js'
 import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
@@ -386,7 +387,7 @@ export function buildWorld(scene,map,height,props,options={}){
     shoreSurface(streetView)
     localSignals=streetFurniture(streetView)
     hileras(streetView);sueltos(streetView)
-    if(town)oliverMetge(streetView)
+    if(town){oliverMetge(streetView);fontSenyor(streetView)}
     for(const lot of viario.lots){
       const lotView={...streetView,viario:lot}
       publicSurfaces(lotView)

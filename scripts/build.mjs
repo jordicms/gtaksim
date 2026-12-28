@@ -6,6 +6,7 @@ import {imagenes} from './imagenes.mjs'
 import {bake} from './zones.mjs'
 import {cocer} from './montadas.mjs'
 import {trazadoAparte} from './trazado.mjs'
+import {carasAparte} from './caras.mjs'
 import {arrivalPack} from './llegada.mjs'
 import {build} from 'esbuild'
 import {sinListas,listas} from './listas.mjs'
@@ -64,8 +65,8 @@ for(const name of ['coches','lamina-coches','gente','listas']){
 // El mapa, los modelos y el trabajador: dentro del archivo suelto y aparte en la
 // web. Llevan su huella en el nombre, así que al publicar otra versión solo se
 // baja lo que ha cambiado, y no se quedan en el texto de la página.
-const calles=await trazadoAparte()
-const piezas={pack:data,trazado:gzipSync(calles,{level:9}).toString('base64'),levante:model,paseo,litoral:coast,workerCode:code}
+const [calles,caras]=await Promise.all([trazadoAparte(),carasAparte()])
+const piezas={pack:data,trazado:gzipSync(calles,{level:9}).toString('base64'),caras:gzipSync(caras,{level:9}).toString('base64'),levante:model,paseo,litoral:coast,workerCode:code}
 for(const [name,text] of Object.entries(piezas)){
  const bytes=Buffer.from(text,'base64'),hash=createHash('sha256').update(bytes).digest('hex')
  await writeFile('web/zones/'+hash+'.gz',bytes)
