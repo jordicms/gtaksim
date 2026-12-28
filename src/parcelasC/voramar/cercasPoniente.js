@@ -83,7 +83,7 @@ const club=[
  // Al Micalet solo se cierra la polideportiva: el pádel y la fila de coches
  // dan al camino. Al Puig, seto alto recortado (fotos de 2008, 2019 y 2024).
  ...cerca(1637,0,'V2019',{desde:69.4,wall:[.3,.2,'#c9a79c'],top:[2.6,'tenis','#4f7a5a',2.4],noRim:true,huecos:[hoja(71.5,1.3,1.9,'#4f7a5a')]}),
- ...cerca(1637,1,'V2008',{wall:[.4,.24,'#e6e0d2'],top:[2.1,'tenis','#4f7a5a',2.4],noRim:true,seto:[2.8,.8,.4,.3],huecos:[porton(48,3.6,1.9,'#4f7a5a','barras'),hoja(59.5,1.4,1.9,'#4f7a5a')]}),
+ ...cerca(1637,1,'V2008',{wall:[.4,.24,'#e6e0d2'],noRim:true,seto:[2.8,.8,.4,.3],huecos:[porton(48,3.6,1.9,'#4f7a5a','barras'),hoja(59.5,1.4,1.9,'#4f7a5a')]}),
  ...cerca(1679,0,'E',{...verde(1.8,.45),pilar:dos(),huecos:[paso(12.25,5.2),hoja(77,1.2,1.75)]})
 ]
 export const limitesPoniente=[...hileras,...guarner,...pistas,...estelles,...poniente,...club]

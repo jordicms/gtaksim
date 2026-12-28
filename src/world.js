@@ -389,7 +389,7 @@ export function buildWorld(scene,map,height,props,options={}){
   if(town)eveningView({...shoreView,batch})
   heliopolis(shoreView)
   if(summer)summerView({...shoreView,batch,plan:summer})
-  terrersView(shoreView)
+  terrersView({...shoreView,gravel})
   corteView(shoreView)
   schoolView(shoreView)
   torreonView({...shoreView,gravel})

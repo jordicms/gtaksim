@@ -38,7 +38,7 @@ tramo(1.4,-17.7,-1.4,false,'medio',[-9.5]);tramo(1.4,.8,17,false,'medio',[8.9])
 const altos={fondo:3.9,medio:3.1,bajo:2.7}
 // Coches vistos en la fila del Micalet, de norte a sur; los del final se
 // arriman a la pista porque ahí el camino del juego pasa más cerca.
-const coches=[[-9,20.6],[-6.3,20.4],[-3.2,20.5],[8.8,20.9],[11.4,20.8],[13.8,20.7],[16.9,20.5],[19.7,20.3],[23.6,19.7],[26.5,19.4]]
+const coches=[[20.6,-9],[20.4,-6.3],[20.5,-3.2],[20.9,8.8],[20.8,11.4],[20.7,13.8],[20.5,16.9],[20.3,19.7],[20.1,23.6],[20,26.5]]
 
 export function torremar(obstacles,parked){
  const fixtures=[],reservas=[[[-8.6,.2],52,68],[[22.6,-23.3],10.4,20.6],[[-27.8,11.7],17,20],[[-49,-5],16,22]].map(([[v,u],w,l])=>footprint(en(v,u),w,l))
@@ -76,7 +76,7 @@ export const suelos=[
  ['#d3c9b8',-44.7,-4.2,18.2,12.4,.004],['#d3c9b8',-58,-13.6,16.4,6.6,.004],['#d3c9b8',-40.2,4.9,4.6,5.8,.004]
 ]
 export function dibuja(view,{kit}){
- const m=kit(view,marco)
+ const m=kit({...view,paving:view.gravel??view.paving},marco)
  for(const [c,v,u,w,l,y]of suelos)m.floor(c,v,u,w,l,y)
 }
 export function pieza(view,{kind,p,w,l,top:h,owner},{kit}){

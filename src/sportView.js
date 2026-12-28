@@ -13,6 +13,8 @@ const carpet=new Set([1158280058,1158280060])
 function markings(view,court){
  const {p,w,l,width:a,length:d,way,sport,club}=court
  const {floor,point}=kit(view,p)
+ // La tierra batida va con la grava: el pavimento le dibujaba juntas de ladrillo.
+ const suelo=court.torremar&&view.gravel?kit({...view,paving:view.gravel},p).floor:floor
  const tennis=sport==='tennis',paddle=sport==='padel',pickle=sport==='pickleball'
  const basket=sport==='basketball',fronton=sport==='pelota'
  const racquet=tennis||paddle||pickle
@@ -33,8 +35,8 @@ function markings(view,court){
  }
  if(racquet){
    const margin=tennis&&club?2.36:0
-   floor(court.margin??(paddle?'#477e75':'#578460'),0,0,w+.12+2*margin,l+.14+3.46*margin,court.margin?.002:-.058)
-   floor(base,0,0,a+.16,d+.16,court.margin?.019:.006)
+   suelo(court.margin??(paddle?'#477e75':'#578460'),0,0,w+.12+2*margin,l+.14+3.46*margin,court.margin?.002:-.058)
+   suelo(base,0,0,a+.16,d+.16,court.margin?.019:.006)
  }else if(!basket&&!fronton){
    const n=d>70?14:8
    for(let i=0;i<n;i++)floor(i%2?turf:'#629754',0,(i+.5-n/2)*l/n,w,l/n+.003,.005)
