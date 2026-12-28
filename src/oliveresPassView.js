@@ -67,38 +67,46 @@ export function embankment(pass,terrain,{asphalt,paint},batch,rock,props,plants,
  // Seed them separately so new planting does not move the trees outside.
  const rng=random(644)
  for(const k of sides){
+   // Del lado de les Oliveres son olivos viejos, de cuatro a seis metros; en la foto no hay pinos. El modelo del
+   // olivo mide 3,7 m y trae su tronco.
+   const olivos=k<0,arbol=(s,ancho,q,y,giro)=>olivos?
+     batch.add(props.Olivo,0xffffff,...base(...q,y),s*.2,s*.17,s*.206,giro):
+     batch.add(props.Pino,0xffffff,...base(...q,y),s*ancho,s,s*.94,giro)
    for(let t=-69;t<72;t+=5.82+rng()*2.08){
      if(Math.abs(t)<6.1)continue
      const edge=foot(t),d=deck+(edge-deck)*(.73+.154*rng())
      const q=(edge-d)/(edge-deck),h=Math.min(.78,raised(t)*.5)
      const y=h+q*(raised(t)-h)
      const size=6.55+rng()*3.24
-     batch.add(props.Pino,0xffffff,...base(t,k*d,y-.37),size*.91,size,size*.94,rng()*Math.PI*2)
+     arbol(size,.91,[t,k*d],y-.37,rng()*Math.PI*2)
    }
    for(let t=-237;t< -70;t+=6.13+rng()*2.68){
      if(Math.abs(t-pass.comba.t)<10.3)continue
      const edge=foot(t),q=.16+rng()*.27,d=edge-(edge-deck)*q
      const h=Math.min(.78,raised(t)*.5),y=h+q*(raised(t)-h)
      const size=5.41+rng()*4.27
-     batch.add(props.Pino,0xffffff,...base(t,k*d,y-.26),size*.91,size,size*.94,rng()*Math.PI*2)
+     arbol(size,.91,[t,k*d],y-.26,rng()*Math.PI*2)
    }
    for(const j of sides){
      const t=pass.comba.t+j*11.52,d=k*(foot(t)-.45)
-     batch.add(plants.Olivo||props.Pino,0xffffff,...base(t,d,.86),4.59,4.87,4.59,t)
+     batch.add(props.Olivo,0xffffff,...base(t,d,.6),1.23,1.31,1.23,t)
    }
    // A screen of smaller pines breaks up the uniform row as seen from
    // above. Keep the two exits and their sightlines clear.
    for(const t of [-35.8,-19.6,-7.4,8.3,18.3,31.7]){
      const d=deck+(foot(t)-deck)*.33,y=raised(t)*.67+.12
      const size=5.1+1.4*Math.cos(2*t+k)
-     batch.add(props.Pino,0xc3ca9c,...base(t,k*d,y),size*.97,size,size,t)
+     if(olivos)arbol(size,1,[t,k*d],y,t)
+     else batch.add(props.Pino,0xc3ca9c,...base(t,k*d,y),size*.97,size,size,t)
    }
    for(let t=-231;t<73;t+=1.04+rng()*.94){
      if(Math.abs(t)<4.59||pass.comba.open(t))continue
      const edge=foot(t),q=.1+rng()*.52,d=edge-(edge-deck)*q
      const h=Math.min(.78,raised(t)*.5),y=h+q*(raised(t)-h)
-     batch.add(plants.Seto,rng()>.5?'#788656':'#8c9852',...base(t,k*d,y+.13),
-       1.56,1.08+rng()*.66,1.67,t)
+     const tono=rng()>.5?'#788656':'#8c9852',alto=1.08+rng()*.66
+     // Al sur del paso, bajo los olivos solo hay tierra.
+     if(olivos&&t>4)continue
+     batch.add(plants.Seto,tono,...base(t,k*d,y+.13),1.56,alto,1.67,t)
    }
  }
 }

@@ -7,6 +7,8 @@ import {vivero,pesoPropio} from '../acabado/piloto/zona.js'
 import {medida,mueble} from '../calleviva/muebles.js'
 import {urbanizacion} from '../calleviva/tipos.js'
 const iron='#28383b',steel='#858f91',ash='#a7adab',light='#ede5ca',slate='#3c494d'
+// La tapa del iglú va aparte: una bola verde del lote sale como mata de hojas.
+const tapa=ball.clone()
 const wood=['#925a36','#a36b40','#af794d','#98613b']
 export function streetFurniture({scene,height,batch,props,plants,lights,viario,strip,paving}){
  const {face,bulbs,finish}=signFaces(scene)
@@ -35,7 +37,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      part(props.Pino,0xffffff,0,-.041,0,detail,detail,detail)
    }else if(kind==='recycle'){
      ring(0,.52,.62,1.05,'#40824f')
-     part(ball,'#589252',0,1.04,0,.62,.56,.62)
+     part(tapa,'#589252',0,1.04,0,.62,.56,.62)
      part(tube,iron,-.56,1.14,0,.141,.182,.146,0,0,Math.PI/2)
    }else if(kind==='planter'){
      ring(0,.224,.269,.485,'#ddd8c6')

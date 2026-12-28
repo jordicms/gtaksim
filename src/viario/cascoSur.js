@@ -1,6 +1,7 @@
 import {alignment} from './sections.js'
 import {trazos,amarillo} from './trazos.js'
 import {bayWidth} from '../town.js'
+import {isletas} from './filasCasco.js'
 
 // Marcas sueltas del casco sur, que se pinta con el trazado general (../centre.js).
 // Leídas en las fotos públicas de noviembre de 2024; el sitio a lo largo de la calle
@@ -8,12 +9,12 @@ import {bayWidth} from '../town.js'
 // derecha (1) o a la izquierda (-1) del sentido del plano.
 const azul='#4f86b8'
 const cubells=23970101,sanguesa=23957565,tarrega=24807449,ilustracio=23957833,pere=24020081,evian=374568960
-const oliveres=23958107,querol=24011190
+const oliveres=23958107,olivar=586081335,querol=24011190
 export function pintaCascoSur(map,{strip,paint}){
  const runs=new Map()
- for(const r of map.roads)if([cubells,sanguesa,tarrega,ilustracio,pere,evian,oliveres,querol].includes(r.id))
+ for(const r of map.roads)if([cubells,sanguesa,tarrega,ilustracio,pere,evian,oliveres,olivar,querol].includes(r.id))
    runs.set(r.id,{...alignment(r.p),w:r.w,r,marks:[],openings:[]})
- if(runs.size<8)return
+ if(runs.size<9)return
  const {linea,marca,barra,rumbo,zigzag,cebreado}=trazos({viario:{runs},strip,paint})
  // Bordes de la fila de coches: la calzada y el bordillo.
  const fila=(id,k,x)=>{const q=runs.get(id),[,z]=q.at(q.chain(x));return [k*q.w/2,k*(q.w/2+bayWidth(q.r,z,k))]}
@@ -31,16 +32,36 @@ export function pintaCascoSur(map,{strip,paint}){
  vado(sanguesa,-1,-1011,-1023.2);barra(sanguesa,-1023.2,...fila(sanguesa,-1,-1023),.11,amarillo)
  vado(sanguesa,-1,-1066,-1079);reservada(sanguesa,-1,-1077.5,-1072,-1070.4)
  reservada(tarrega,1,-857.4,-852.4)
+ // Plazas de moto junto al 6, con la raya rematada en T, y el vado de después.
+ for(const x of [-965,-967.1,-969.2,-971.3]){
+   const [d,e]=fila(tarrega,-1,x)
+   barra(tarrega,x,d,e+.45,.1);marca(tarrega,d,{a:x-.3,b:x+.3,w:.1})
+ }
+ vado(tarrega,-1,-971.6,-983)
  // Ceda el paso ante l'Estatut: línea de trazos en la boca y un triángulo en el carril.
  const t=runs.get(tarrega),s=t.chain(-926.4)
  for(let d=-1.5;d<5.4;d+=1.2)linea(t.at(s,d),t.at(s,d+.75),.3)
  const v=[[s-1.6,-.62],[s-1.6,.62],[s-4.6,0]].map(q=>t.at(...q))
  for(let i=0;i<3;i++)linea(v[i],v[(i+1)%3],.2)
  vado(ilustracio,1,-1029.5,-1041.5);espiga(ilustracio,1,-1032.6,-1037)
+ // Isletas con árbol en la fila sur, entre los coches: bordillo claro y losa parda.
+ for(const t of isletas){
+   const q=runs.get(ilustracio),s=q.chain(-1025.3)+(q.chain(-1100.6)>q.chain(-1025.3)?t:-t),m=-(q.w/2+bayWidth(q.r,295,-1)/2)
+   linea(q.at(s-1.2,m),q.at(s+1.2,m),1.86,'#d3cdc0',.05)
+   linea(q.at(s-1.05,m),q.at(s+1.05,m),1.56,'#a8806b',.062)
+ }
  for(const k of [-1,1])vado(pere,k,-1016.5,-1027)
  vado(evian,1,-992.5,-986.3)
  // Placeta de juegos: bordillo amarillo hasta el paso de les Oliveres. Van en Z.
  vado(oliveres,-1,-205,-187)
+ // Bordillo y raya amarilla a trazos ante las cocheras del 5, hasta el paso. Más al
+ // sur, el vado de los pilares rayados y la plaza azul del 45.
+ const media=runs.get(oliveres).w/2
+ marca(oliveres,.12-media,{a:-178,b:-134,c:amarillo})
+ marca(oliveres,.42-media,{a:-178,b:-134,trazo:2.1,paso:3.3,c:amarillo})
+ vado(olivar,-1,-15.5,1);reservada(olivar,-1,98.6,93.6)
  zigzag(querol,77,84,1.15,2.05,1.9)
+ marca(querol,-1.7,{a:60.4,b:68,c:amarillo})
+ zigzag(querol,299.6,305,1.86,3.43);marca(querol,3.57,{a:298.8,b:305,c:amarillo})
  for(const giro of [-1,1])rumbo(evian,-988.5,0,giro)
 }

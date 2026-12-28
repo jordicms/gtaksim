@@ -46,9 +46,10 @@ function tiles(view){
  // Continue the paving to the two curved walls and around the far
  // chamfer. The strips follow the bend without covering either lane.
  const corner=kit(view,[-1084.126,399.276,-.656])
- corner.floor(cream,0,2.467,14.499,6.102,.021)
- for(let j=0;j<5;j++)corner.floor(rose,-6.84+j*3.377,2.434,.296,5.737,.039)
- corner.floor(rose,0,4.432,14.525,.417,.047)
+ // La punta este se corta en el bordillo: entera pisaba un metro de calzada.
+ corner.floor(cream,-.875,2.467,12.75,6.102,.021)
+ for(let j=0;j<4;j++)corner.floor(rose,-6.84+j*3.377,2.434,.296,5.737,.039)
+ corner.floor(rose,-.981,4.432,12.562,.417,.047)
  const end=kit(view,[-1090.971,395.82,-.242])
  end.floor(cream,.481,1.67,6.942,5.836,.024)
  end.floor(rose,-.126,3.951,6.391,.321,.035)

@@ -66,7 +66,10 @@ export function torresPlan(map,obstacles,parked){
  put('lamp',[-824.927,357.538,.412],.214,.211)
  put('tree',[-837.236,364.429,.46],.413,.42,8)
  put('tree',offset(salvador,.815,-4.997),.431,.442,11)
- put('lamp',offset(salvador,-2.945,-4.724),.214,.213)
+ // La farola del principio está en el bordillo del paseo y mira a la calzada.
+ const farola=offset(salvador,.9,3.05)
+ farola[2]+=Math.PI
+ put('lamp',farola,.214,.213)
  for(const [j,[i,x]] of spaces.entries())vehicle(crossingBay(i,x),[.14,.55,.18,.61,.29,.45][j],j)
 
  // The cycle of trees and shaded benches starts again at the crossing.
@@ -85,6 +88,11 @@ export function torresPlan(map,obstacles,parked){
    const p=offset([x,z,a],along,-lateral)
    const w=kind==='bench'?1.926:kind==='globe'?.198:kind==='bin'?.393:.471
    put(kind,p,w,kind==='bench'?.67:w,i+Math.round(along))
+ }
+ // Segunda hilera de árboles jóvenes, junto al bordillo del paseo.
+ for(const [i,s] of [[0,5.9],[1,4.6],[2,2.6],[2,12.4],[3,7.4]]){
+   const {start}=byBlock[i]
+   put('sapling',offset(start,s,3.35),.471,.471,i+Math.round(s))
  }
  // Keep every segment of the balustrade on the channel side of the
  // footpath, including the two changes of direction at the benches.

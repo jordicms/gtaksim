@@ -164,6 +164,17 @@ export function dibuja(view){
  // También se detiene quien sale del paseo en sentido contrario.
  alto([-1098.66,457.83],-.05,.455,.077)
  alto([-1099.1,406.27],-.11,.453,.079)
+ // Al norte, en el cruce con Pere el Ceremoniós, el carril sigue en dos filas de cuadros.
+ for(let i=0;i<9;i++)for(const d of [-2.5,-4.7]){
+   const s=.9+i*1.25,[p,q]=[b.at(0,d),b.at(2,d)],en=t=>p.map((v,j)=>v+(v-q[j])*t/2)
+   linea(en(s),en(s+.5),.5)
+ }
+ // Gual norte: bordillo amarillo en la esquina, hasta la bahía.
+ const g=run(jutge),e0=.1-g.w/2,ini=g.chain(-1088)
+ for(let s=ini;s<ini+11.5;s+=2.3)linea(g.at(s,e0),g.at(s+2.3,e0),.15,amarillo)
+ // Carles Salvador, ante el garaje de la casa amarilla: zigzag amarillo en la fila.
+ const c=run(40850412),z0=c.chain(-961.5),picos=[0,1,2,3,4].map(i=>c.at(z0+i*1.9,c.w/2+(i%2?1.85:.15)))
+ for(let i=1;i<5;i++)linea(picos[i-1],picos[i],.12,amarillo)
  // El primer cruce corta en oblicuo la calzada norte de Gual.
  // El segundo desemboca en el andén sur de Carles Salvador.
  for(let i=0;i<8;i++){
