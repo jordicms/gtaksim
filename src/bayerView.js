@@ -65,6 +65,7 @@ function pavilion(view,[name,x,a,z,w,h,style]){
 function tree({b,t,o,floor,seto},h){
  floor(stone,0,0,1.419,1.331,.094)
  floor('#765334',0,0,1.197,1.134,.099)
+ if(h>7)return alto({b,t,seto},h)
  t('#746046',0,0,1.402,.189,2.762,.173)
  t('#a19375',0,0,.382,.221,.622,.214)
  for(let j=0;j<5;j++){
@@ -76,6 +77,21 @@ function tree({b,t,o,floor,seto},h){
    seto(j%3?'#d4ce86':'#b0c896',1.311*u,-1.311*v,top+.378,1.011,.976,1.089,a+.65)
  }
  seto('#d6d89c',0,0,h-.776,1.77,1.412,1.868)
+}
+// Los del paseo han crecido: tronco claro, ramas largas y la copa abierta, con cielo entre medias.
+function alto({b,t,seto},h){
+ const c=h*.42
+ t('#8f8a78',0,0,.3,.24,.6,.23)
+ t('#aaa592',0,0,c/2,.165,c,.155)
+ for(let j=0;j<5;j++){
+   const a=j*1.257+Math.sin(h),u=Math.cos(a),v=Math.sin(a),y=c+.75+(j%3)*.2
+   b('#a19c88',.62*u,-.62*v,y-.35,.12,2.1,.13,a,0,-.62)
+   // Copa de huevo, más alta que ancha: tres vueltas que se cierran hacia arriba.
+   seto(j%2?'#c9b978':'#dcd08e',1.5*u,-1.5*v,y+.35,1.18,1.45,1.22,a)
+   seto(j%3?'#d8c97f':'#bcc08a',1.42*Math.cos(a+.6),-1.42*Math.sin(a+.6),c+(h-c)*.62+(j%2)*.3,1.2,1.55,1.24,a+.65)
+   if(j<3)seto('#cfc487',.72*Math.cos(a*1.7),-.72*Math.sin(a*1.7),h-1.05+j*.12,1.05,1.3,1.08,a)
+ }
+ seto('#d9cf92',0,0,h-.45,.8,1.1,.84)
 }
 function twinLamp({t,b,o,point},h,lights){
  t(iron,0,0,h*.464,.076,h*.935,.076)

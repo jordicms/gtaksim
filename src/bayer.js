@@ -1,4 +1,4 @@
-import {carPark} from './bayerParking.js'
+import {carPark,levante} from './bayerParking.js'
 import {offset} from './ratlla.js'
 import {gardenPlan} from './gardenPlan.js'
 import {buildingIndex} from './geo.js'
@@ -173,7 +173,11 @@ export function bayerPlan(map,obstacles,parked){
    // junctions with Mar and Correus open to the carriageway.
    for(const x of [-68.976,-60.73,-54.14,-46.62,-38.331,-31.53,-21.08,-13.73,-6.57,
      1.73,10.23,20.71,28.82,37.013,45.26,54.51,63.42,72.16,81.39])
-     element('plane',x,7.648+x*.0207,.56,.52,5.76+.49*Math.sin(x*2.35))
+     element('plane',x,7.648+x*.0207,.56,.52,8.3+.6*Math.sin(x*2.35))
+   // La fila de levante, en la franja de césped entre el cordón y el aparcamiento:
+   // contada copa a copa en la vista aérea; el lado sale de la foto de 2024.
+   for(const x of [-36.1,-28.3,-15.5,-5,4.6,10.7,19.8,32.1,37.6,45.8,55.3,63,72.2,80.8,95.9,102])
+     element('plane',x,levante(x),.42,.42,7.9+.7*Math.sin(x*1.7))
    for(const x of [-64.13,-49.82,-34.82,-17.42,-2.34,6.061,24.341,40.875,59.082,76.015])
      element('globes',x,7.613+x*.0207,.287,.287,4.14)
  }

@@ -12,6 +12,10 @@ const reserve=new Set(['0:-193:3','0:-71:9','0:-36:14','1:-193:0','2:-193:1'])
 // Dos visitas llegan a pie a este cordón: la plaza de al lado queda libre, no la siguiente.
 const llegadas=[[-856.85,-370.1],[-853.07,-333.87]]
 
+// Eje de la franja de césped entre el cordón y la primera fila en batería. Pasada la
+// última plaza se arrima al paseo: el carril del aparcamiento pasa a medio metro.
+export const levante=x=>x>50?15.75:15.75+.0198*x
+
 export function carPark(sites,obstacles,parked){
  const bays=[],filled=[],rows=[]
  const origin=sites.paseo
