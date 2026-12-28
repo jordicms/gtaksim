@@ -40,6 +40,8 @@ export function configura(plan,map){
  const losa={color:'#dfcfb3',ink:'#b8745d',band:'#bf745e',step:4.08}
  for(const id of [bodolz,34379223,jutge,gual,castello,705754432,camp,carles,24020083,40850412,puerto,estadi,lateral,querol])
    runs.get(id).tiles=losa
+ // Carles Salvador: loseta roja con paños crema, en las fotos de noviembre de 2024.
+ for(const id of [24020083,40850412])runs.get(id).tiles={color:'#c98f80',ink:'#e7dcc6',step:4.6,tramo:1.9}
  runs.get(202962513).tiles={color:'#bfaf92'}
  runs.get(puente).deck=(x,z)=>cotaN(nacional.s(x,z))
  runs.get(via).deck=(x,z)=>cotaCV(ferrocarril.s(x,z))

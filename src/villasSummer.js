@@ -36,6 +36,29 @@ export function summer({local,letter,shadow,plants,plan},kind,p,orden=0){
      for(let j=0;j<7;j++)b(white,-1.37,0,1.56+j*.061,.046,.039,.84)
    }
    shade(4.51,5.16)
+ }else if(kind==='aseo'){
+   const azul='#2f6fc0',arena=p[0]-plan.road(p[1])>4
+   const rotulo=(text,x,z,y,w,h,rot)=>typeof document!=='undefined'&&letter(text,offset(p,x,z),y,w,h,rot,white,azul)
+   if(arena)for(let i=0;i<14;i++)b(i%3?'#9a7650':'#88663f',.1,(i-6.5)*.232,.06,2.6,.12,.21)
+   b(white,0,0,1.29,1.86,2.46,2.16)
+   b('#d9dcda',0,0,2.55,1.94,.09,2.24)
+   for(const k of [-1,1]){
+     // Rayas y escudo en los dos lados largos.
+     for(const x of [-.74,-.25,.25,.74])b(azul,x,k*1.085,Math.abs(x)>.5?1.29:.72,.22,Math.abs(x)>.5?2.4:1.26,.03)
+     draw(tube,azul,0,k*1.085,2.08,.21,.03,.21,0,half)
+     rotulo('Benicàssim',0,k*1.11,1.62,.86,.2,k>0?0:Math.PI)
+     b(azul,.935,k*.99,1.29,.03,2.4,.17)
+     b(azul,-.935,k*.55,1.29,.03,2.4,.5)
+   }
+   // La puerta mira al paseo o al mar.
+   b('#e9ebe8',.95,.28,1.1,.04,2.02,.98)
+   for(const z of [-.22,.78])b('#b9bfbf',.965,z,1.1,.035,2.02,.025)
+   b(iron,.99,-.12,1.04,.05,.05,.16)
+   rotulo('LAVABOS PÚBLICS',.985,.28,1.72,.66,.2,half)
+   b(azul,.945,-.58,1.29,.03,2.4,.44)
+   b('#9fb4bd',.965,-.58,2.2,.03,.24,.36)
+   draw(tube,white,.965,-.58,1.62,.17,.03,.17,0,0,half)
+   shade(2.7,3)
  }else if(kind==='post'){
    rod(white,0,0,1.265,.065,2.66)
    if(p[0]-plan.road(p[1])<24){

@@ -55,8 +55,10 @@ export const ensanches=[
 
 export const aparcamiento=[
  // Comín. Se interrumpe el cordón al acercarse a los pasos y a los giros.
- [23995945,1,-104,-172,2.2],[23995945,1,-194,-413,2.2],
- [23995945,-1,-117,-178,2],[23995945,-1,-194,-415,2],
+ // Los últimos metros antes del cruce de X −186 llevan el bordillo amarillo y van sin
+ // coches. En X −339, al norte, hay un contenedor. Fotos de noviembre de 2024.
+ [23995945,1,-104,-158,2.2],[23995945,1,-158,-172,2.2,'existing'],[23995945,1,-194,-335.5,2.2],[23995945,1,-335.5,-343,2.2,'existing'],[23995945,1,-343,-413,2.2],
+ [23995945,-1,-117,-156,2],[23995945,-1,-156,-178,2,'existing'],[23995945,-1,-194,-415,2],
  [23958841,-1,-499,-536,2.04],[23958841,-1,-566,-658,2.04],
  [71810116,-1,-728,-837,2.2],
  // Colòmbia. El tramo oriental no tiene línea de delimitación.

@@ -27,7 +27,8 @@ export function marcasLote(view){
      linea(at(s,d),at(Math.min(l,s+6),d),.12)
    }
    for(const b of r.bays){
-     const {k,lo,hi}=b,d=k*(w/2+.033)
+     // Una fila metida en la calzada lleva su raya con ella.
+   const {k,lo,hi}=b,d=k*(w/2+Math.min(0,b.inset||0)+.033)
      // Batería: una línea entre plazas, de la calzada al fondo.
      if(b.type==='across'){
        const n=Math.max(1,Math.round((hi-lo)/2.5))

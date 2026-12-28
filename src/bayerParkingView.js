@@ -1,4 +1,6 @@
 import {kit,white} from './hotelGardens.js'
+import {levante} from './bayerParking.js'
+import {offset} from './ratlla.js'
 
 export function paintCarPark(view,origin,plan){
  const road=kit({...view,paving:view.asphalt},origin)
@@ -31,6 +33,14 @@ export function paintCarPark(view,origin,plan){
      const a=j*.224
      floor(white,-.127+.57*Math.cos(a+.403),-.438-.57*Math.sin(a+.403),.142,.14,.046)
    }
+ }
+ // Césped con su bordillo bajo; se corta en los pasos de peatones y en la boca de Violant de Casalduch.
+ for(const [a,b] of [[-39,-7],[-7,14],[18.8,22.4],[30.2,47]])for(let x=a;x<b-.1;x+=4){
+   const w=Math.min(4,b-x),u=x+w/2
+   // Cada tramo toma la cota de su sitio: la calle cae un metro en este trecho.
+   const g=kit(view,offset(origin,u,levante(u)))
+   g.floor('#5f7440',0,0,w,.84,.075)
+   for(const k of [-1,1])g.b('#b3ada0',0,k*.47,.05,w,.13,.12)
  }
  const {floor}=kit({...view,paving:view.paint},origin)
  for(const [x,z] of [[-132.51,21.39],[-133.09,35.92],[-41.1,23.16],[-41.07,37.66]]){
