@@ -19,7 +19,7 @@ Encargos octavo y noveno, diciembre de 2026. El octavo compara otras cuarenta c�
 
 ### Noveno encargo
 
-- **Cierres sin finca:** `src/calleviva/sueltos.js`. Una línea que sigue el eje de cualquier calle, con su lado, sus metros y su estilo. Setos del camping en Andreus y Florida, tapia calada de Llimeres, malla de Mestre Penella, seto del Camí Vell y mallas de los naranjos de Termalisme. También los muretes de piedra en seco de Geranis, Alfons XIII, Mas de Ferrer, Mas del Puro y Senda del Retor, y el murete granate de Terrerola.
+- **Cierres sin finca:** `src/calleviva/sueltos.js`. Una línea que sigue el eje de cualquier calle, con su lado, sus metros y su estilo. Setos del camping en Andreus y Florida, tapia calada de Llimeres, malla de Mestre Penella, seto del Camí Vell y mallas de los naranjos de Termalisme. También los muretes de piedra en seco de Geranis, Alfons XIII, Mas de Ferrer, Mas del Puro y Senda del Retor, y el murete granate de Terrerola, donde se quita el seto que suponía el mapa. Ninguno pisa la acera ni repite el cierre de una finca.
 - **Mestre Penella:** firme de hormigón claro, un color y una cochera por casa, y dos adelfas enfrente.
 - **Plantas:** cuatro palmeras en Borriol, el falso pimentero de Moncofa y el ciprés de Margallons.
 - **Pinos:** la copa es un 30 % más ancha. En catorce ventanas de 110 m, los árboles del juego tapaban el 60 % del verde de la ortofoto; ahora, cerca del 80 %.

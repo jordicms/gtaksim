@@ -1,6 +1,6 @@
 import {box} from '../../art.js'
 import {move} from '../../geo.js'
-import {cortes} from '../carretera/vista.js'
+import {cortes,vista} from '../carretera/vista.js'
 import {franja} from '../carretera/calzada.js'
 import {muro} from '../carretera/muros.js'
 import {solidoLineal} from '../carretera/barreras.js'
@@ -17,7 +17,9 @@ export const solidosVia=()=>[planta(losa,L0,L1),planta(vigas,V0,V1),
 
 export function dibujaVia(v,pisa){
  const o=v.obra,alto=(x,z)=>v.height(x,z)
- for(const [a,b] of [[3408,BOCAS[0]-.02],[BOCAS[1]+.02,4012.8]])franja(v,v.gravel,ejeVia,{desde:viaEnZ(a),hasta:viaEnZ(b),de:-ANCHO-.05,a:ANCHO+.05,y:-.1,color:'#94897a',paso:5,tope:ANCHO-.1})
+ // Junto a las bocas, a la cota de la vía: el terreno de allí ya es el de la nacional.
+ const lecho=vista(v,(x,z)=>BOCAS.some(b=>Math.abs(z-b)<12)?cotaVia(z):v.height(x,z))
+ for(const [a,b] of [[3408,BOCAS[0]+1.6],[BOCAS[1]-1.6,4012.8]])franja(lecho,v.gravel,ejeVia,{desde:viaEnZ(a),hasta:viaEnZ(b),de:-ANCHO-.05,a:ANCHO+.05,y:-.1,color:'#94897a',paso:5,tope:ANCHO-.1})
  // Muros: suben hasta la tierra de fuera y un pretil de noventa centímetros.
  for(const [a,b] of MUROS)for(const k of [-1,1])muro(v,ejeVia,{desde:viaEnZ(a),hasta:viaEnZ(b),d:k*ANCHO,mira:-k,grueso:.4,obra:'hormigon',
    alto:(x,z)=>alto(...ejeVia.at(viaEnZ(Math.max(a+.3,Math.min(b-.3,z))),k*(ANCHO+.7)))+.9,pie:(x,z)=>cotaVia(z)})
@@ -57,5 +59,5 @@ export function dibujaVia(v,pisa){
  const pinos=(z0,z1,d,cada)=>{for(let s=nEnZ(z0),i=0;s<nEnZ(z1);s+=cada,i++){
    const p=ejeN.at(s+1.6*Math.sin(i*2.1),d+1.2*Math.sin(i*1.7));if(!pisa(...p,2)&&Math.abs(p[0]-xVia(p[1]))>ANCHO+3)v.planta('pino',...p,4.6+1.2*Math.sin(i*2.9))
  }}
- pinos(3745,3895,14,17);pinos(3640,3728,-13,24);pinos(3862,3900,-13,20);pinos(3940,4060,13,34)
+ pinos(3745,3895,14,25);pinos(3640,3728,-13,34);pinos(3862,3900,-13,20);pinos(3940,4060,13,42)
 }

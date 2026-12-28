@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {filasSueltas,sueltos} from '../src/calleviva/sueltos.js'
 import {porCasas} from '../src/parcelasC/casco/fachada.js'
-import {lineFrame,lotPlan} from '../src/parcelasA/parcelas.js'
+import {keepLine,lineFrame,lotPlan} from '../src/parcelasA/parcelas.js'
 import {trazado} from '../src/viario/carretera/trazado.js'
 import {segment} from '../src/geo.js'
 import {survey} from '../src/survey.js'
@@ -11,6 +11,8 @@ import {edge,outer} from '../src/viario/curbs.js'
 
 const map=JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url)))
 test('los cierres sin finca siguen su calle, abren hacia dentro y no pisan otra ni un muro del mapa',()=>{
+ // Los muros del mapa que siguen dibujados: sin los trozos que otro cierre ya sustituye.
+ const {cut}=lotPlan(map),muros=[...map.walls,...map.borders].flatMap(([,q])=>q.slice(1).flatMap((_,j)=>keepLine(cut,q,j)))
  const filas=filasSueltas(map)
  assert.equal(new Set(filas.map(f=>f.id)).size,filas.length)
  for(const [n,[id,k,desde,hasta,d]] of sueltos.entries()){
@@ -28,7 +30,7 @@ test('los cierres sin finca siguen su calle, abren hacia dentro y no pisan otra 
        assert.ok(eje.project(...r.point(u,1)).d>m.d,'el seto va hacia la finca')
        for(const v of map.roads)if(v.id!==id&&!/footway|path|steps|raceway/.test(v.kind))for(let i=1;i<v.p.length;i++)
          assert.ok(segment(...p,v.p[i-1],v.p[i]).d>v.w/2,f.id+' en '+v.id)
-       for(const [,q] of [...map.walls,...map.borders])for(let i=1;i<q.length;i++)assert.ok(segment(...p,q[i-1],q[i]).d>.6,f.id+' sobre un muro del mapa')
+       for(const [a,b] of muros)assert.ok(segment(...p,a,b).d>.6,f.id+' sobre un muro del mapa')
      }
    }
  }
