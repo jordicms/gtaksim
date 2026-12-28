@@ -8,6 +8,7 @@ import termalisme from './plantado/termalisme.js'
 import heliopolis from './plantado/heliopolis.js'
 import buganvillas from './plantado/buganvillas.js'
 import {palmeras} from './plantado/palmeras.js'
+import {arboles as alameda} from './plantado/alameda.js'
 
 // Árboles medidos uno a uno en la ortofoto, por casillas de 180 m. Donde los hay,
 // la ciudad no planta al azar.
@@ -47,6 +48,7 @@ export function arbolado(cx,cz,small){
 }
 // Plantas que se ven desde la calle y no salen en el arbolado medido: [x, z, especie, alto, copa].
 const sueltas=[
+ ...alameda,
  [-3092.2,2545.4,'cypress',7.5,1.2], // ciprés de Margallons, enfrente del depósito
  [474.3,3912.2,'naranjo',3.8,2.7],[483.1,3911.2,'naranjo',3.5,2.5], // adelfas de Mestre Penella
  // Ladera de matorral cerrado en la calle del convento.

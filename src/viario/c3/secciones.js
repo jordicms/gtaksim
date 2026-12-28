@@ -55,7 +55,7 @@ export const perfiles=new Map([
  // Santa Rita y el Raïm: de fachada a fachada
  [23977316,[5.2,0,0,'b1']],
  [67497964,[5,0,0,'b1']],
- [23977356,[4,0,0,'b1']],
+ [23977356,[4,4.2,3.8,'b1']],
  // La Sentinella: borde del casco, sin aceras
  [23977433,[4.4,0,0,'b1']],
  [586081106,[4,0,0,'b1']],

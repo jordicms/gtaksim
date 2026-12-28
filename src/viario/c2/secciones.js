@@ -69,7 +69,7 @@ export const perfiles=new Map([
  // Esquina oeste. Juan Carlos I y la Avinguda de Barcelona no entran en
  // el lote: ya tienen arbolado, setos y carril bici propios, que una
  // sección genérica borraba. L'Alameda: camino del parque.
- [23977352,[4,0,0,'b1']],
+ [23977352,[4,6.3,0,'b1']],
  [23977351,MOSCATELL]
 ])
 
