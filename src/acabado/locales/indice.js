@@ -85,7 +85,7 @@ export function deFondoAFrente(g){
 }
 
 export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}){
- const raiz=new T.Group(),mat=oficios(maps,small),letra=abecedario(small),locales=[],vistos=new WeakSet(),claves=new Set()
+ const raiz=new T.Group(),mat=oficios(maps,small,small?null:world?.environment),letra=abecedario(small),locales=[],vistos=new WeakSet(),claves=new Set()
  raiz.name='Locales en volumen';scene.add(raiz)
  mat.u.abecedario.value=letra.textura;mat.u.sol.value=new T.Vector3(0,1,0)
  let on=true,leidos=0,mallas,cuadro=0,cola=[],pmrem,propio,asentado=false

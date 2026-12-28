@@ -1,3 +1,4 @@
+import {mapasDeLuz,reflejoVivo} from '../../reflejoCerca.js'
 import * as T from 'three'
 import {relief} from '../../relief.js'
 
@@ -82,13 +83,13 @@ function comun(s,u){
    .replace('#include <lights_fragment_begin>',luces)
 }
 const reflejos=`
- #include <lights_fragment_maps>
+ ${mapasDeLuz}
  #if defined(RE_IndirectDiffuse)&&defined(USE_ENVMAP)
    irradiance=irradiance*.5+mix(vec3(dot(iblIrradiance,vec3(.3,.59,.11))),iblIrradiance,.3)*.5;
    iblIrradiance=irradiance*.32;
  #endif`
 
-export function oficios(maps,small){
+export function oficios(maps,small,viva=null){
  const u={sol:{value:new T.Vector3(0,1,0)},noche:{value:0},abecedario:{value:null}}
  const nuevo=(nombre,m,parche)=>{
    m.name='Locales · '+nombre
@@ -237,6 +238,7 @@ export function oficios(maps,small){
        reflectedLight.directDiffuse*=.85;`)
  })
  const vidrio=nuevo('vidrio',new T.MeshStandardMaterial({color:'#050809',roughness:0,transparent:true,depthWrite:false}),s=>{
+   reflejoVivo(s,viva)
    s.fragmentShader=s.fragmentShader
      .replace('diffuseColor.rgb=pow(vTono.rgb,vec3(2.2));','')
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=vOficio.x;')
