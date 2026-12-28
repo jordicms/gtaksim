@@ -1,9 +1,11 @@
+import * as THREE from 'three'
 import {box,tube,cone,ball,seto,label} from '../art.js'
+import {dibujaGlorietas} from '../viario/glorieta.js'
 import {move} from '../geo.js'
 import {centro} from '../viario/d1/islas.js'
 import {plantador} from '../viario/carretera/plantas.js'
 
-// Lo que se reconoce de cinco rotondas, visto en la calle (noviembre de 2024 y agosto de 2021):
+// Lo que se reconoce de siete rotondas, visto en la calle (noviembre de 2024 y agosto de 2021):
 // la llave de acero oxidado de la entrada del centro, el monumento al Día de las Paellas y, en
 // Jaume I, el árbol de mosaico, el bloque de árboles recortados y el jardín de Carles Sarthou.
 // Alturas sacadas de comparar con la distancia a la cámara (±15 %).
@@ -114,10 +116,49 @@ function jardinSarthou(v){
  }
 }
 
+// Barca de madera varada en la rotonda de Mohíno con Ribalta: sitio y rumbo de la foto aérea,
+// alturas de la foto de la calle. La proa mira al noroeste.
+const barca=[-397.8,3153],RB=Math.atan2(-.18,-.98)
+// [avance, media manga en la borda, media manga en el fondo, alto de la borda, alto del fondo]
+const cuadernas=[[-3.3,.86,.42,1.62,.55],[-1.9,1.12,.6,1.5,.42],[0,1.2,.62,1.5,.4],[1.6,1,.42,1.62,.42],[2.8,.5,.16,1.86,.55],[3.5,.07,.04,2.08,.95]]
+const casco=(()=>{
+ const p=[],cara=(...q)=>{
+   const [a,b,c]=q.map(v=>new THREE.Vector3(...v)),n=b.clone().sub(a).cross(c.clone().sub(a)),m=a.clone().add(b).add(c).divideScalar(3).sub(new THREE.Vector3(0,1.05,0))
+   for(const v of n.dot(m)<0?[a,c,b]:[a,b,c])p.push(v.x,v.y,v.z)
+ }
+ const pared=(a,b,c,d)=>{cara(a,b,c);cara(a,c,d)},anillo=([s,w,f,y,h])=>[[s,y,-w],[s,(y+h)/2,-(w*.62+f*.38)],[s,h,-f],[s,h,f],[s,(y+h)/2,w*.62+f*.38],[s,y,w]]
+ const r=cuadernas.map(anillo)
+ for(let i=1;i<r.length;i++)for(let j=0;j<6;j++){const k=(j+1)%6;pared(r[i-1][j],r[i][j],r[i][k],r[i-1][k])}
+ for(const a of [r[0],r.at(-1)])for(let j=2;j<6;j++)cara(a[0],a[j-1],a[j])
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(p.length/3*2),2));g.computeVertexNormals();return g
+})()
+function varada({batch,height}){
+ const [x,z]=barca,y=height(x,z)+.42,c=cos(RB),s=sin(RB)
+ const pon=(g,color,a,h,d,w,v,b,ry=0,rz=0)=>batch.add(g,color,x+a*c+d*s,y+h,z-a*s+d*c,w,v,b,RB+ry,0,rz)
+ pon(casco,'#8a6344',0,0,0,1,1,1)
+ // Regala roja, quilla, puntales, caseta clara y candelero.
+ for(let i=1;i<cuadernas.length;i++)for(const k of [-1,1]){
+   const [a,b]=[cuadernas[i-1],cuadernas[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),h=b[3]-a[3]
+   pon(box,'#9c3b34',(a[0]+b[0])/2,(a[3]+b[3])/2,k*(a[1]+b[1])/2,Math.hypot(l,h)+.05,.17,.1,-k*Math.atan2(b[1]-a[1],b[0]-a[0]),Math.atan2(h,l))
+ }
+ pon(box,'#5f4634',.1,.36,0,6,.2,.14)
+ for(const a of [-1.8,1.5])pon(box,'#6b5a47',a,.12,0,.28,.62,2)
+ pon(box,'#d9d6cc',-.9,2,0,1.5,1.05,1.3);pon(box,'#c5c1b5',-.9,2.56,0,1.7,.08,1.5)
+ for(const a of [.6,1.5,2.3])for(const k of [-1,1])pon(tube,'#cfd1cf',a,2,k*(a>2?.62:a>1?.92:1.08),.04,.72,.04)
+}
+
+// Rotonda junto al hotel del camino de la costa: corona roja, hierba y un olivo grande.
+export const hotel={c:[-1080.6,3649.6],isla:15.1,gorjal:15.1,fuera:21.7,bordillo:'bicolor',orla:1.5,orlaColor:'#b8705a',relleno:'#7d8f55',loma:.7,
+ plantas:[['olivo',-1080.2,3648.8,4.4,.4],['olivo',-1086.5,3645.5,2.6,1.7],['mata',-1075,3655,1.2,0],['mata',-1084,3657,1,1],['mata',-1073.5,3645,1.1,2]]}
+// Junto a una rotonda, los pinos de barrio sorteados caían en las isletas de entrada: en las
+// fotos de la calle ahí no hay ninguno.
+export const juntoRotonda=(viario,x,z)=>[hotel,...(viario?.lots||[]).flatMap(l=>l.rings||[])].some(r=>r.isla&&Math.hypot(x-r.c[0],z-r.c[1])<r.fuera+14)
+
 const rect=([x,z],g,w,d)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*w/2*cos(g)+j*d/2*sin(g),z-i*w/2*sin(g)+j*d/2*cos(g)])
 export const solidosRotondas=()=>[
  rect(centro,-T,3,1),rect(en(0,MURO),G,LARGO+1.2,.6),rect(en(0,0),G,2.4,2.4),
  ...corro.map(({p,g})=>rect(p,G-g,1.8,.45)),
+ rect(barca,RB,7,2.4),rect(hotel.plantas[0].slice(1,3),0,.6,.6),
  rect(mosaico,0,1.1,1.1),...troncos.map(p=>rect(p,0,.34,.34))
 ]
-export function dibujaRotondas(v){llave(v);paellas(v);arbol(v);copas(v);jardinSarthou(v)}
+export function dibujaRotondas(v){llave(v);paellas(v);arbol(v);copas(v);jardinSarthou(v);varada(v);dibujaGlorietas([hotel],v)}

@@ -112,6 +112,12 @@ export const enMediaTren=(x,z)=>!pasos.some(p=>(x-p.centro[0])**2+(z-p.centro[1]
 // El barranco pasa por debajo: su cauce no se pinta sobre el terraplén.
 export const cauceLibre=(x,z)=>!(cercaTren(x,z)&&!enViaducto(z)&&tramos.some(t=>{const h=t.eje.project(x,z);return h.d<13&&t.fuerza(h.s)>.3}))
 
+// Media anchura libre de un camino bajo la vía. Fuera de los pasos, sin límite.
+export const luzPaso=(x,z)=>{
+ for(const p of pasos)if((x-p.centro[0])**2+(z-p.centro[1])**2<484){const h=p.bajo.project(x,z);if(h.d<2)return p.ancho/2-.2}
+ return Infinity
+}
+
 const caja=(p,m=4)=>{const q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>p.at(i*(p.l/2+m),j*(p.semi+m)));return [Math.min(...q.map(v=>v[0])),Math.max(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1])),Math.max(...q.map(v=>v[1]))]}
 const nada=new Set()
 export const nivelesTren=pasos.map(({paso,via,nombre,fondo})=>({...paso,ids:nada,pretil:.3,rampas:nada,inferiores:new Set(via?[via]:[]),nombre,caja:caja(paso),bandas:[[-fondo,fondo]]}))

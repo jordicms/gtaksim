@@ -35,7 +35,7 @@ import {arbolado} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
 import {puentesVia,parreta,pilasVia} from './campo/puenteVia.js'
 import {libraNacional,barrancoVisto,enTrinchera,corta} from './viario/n340/via.js'
-import {cotaCarril,enTerraplen,cauceLibre} from './campo/via/nivel.js'
+import {cotaCarril,enTerraplen,cauceLibre,cercaTren} from './campo/via/nivel.js'
 import {pieles,piel,veteado} from './campo/roca.js'
 import {curvas,panelCurva} from './campo/curvas.js'
 import {rocas as cortes,piezas} from './campo/cunetas.js'
@@ -116,6 +116,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const a=r.p[i-1],b=r.p[i],w=r.w/2
   cover([a,b],w+9,cell=>{cell.roads.push([a,b,w]);if(conMatorral.has(r.id))cell.orla.push([a,b,w])})
  }
+ // Las vallas de las fincas se acaban al pie del terraplén del tren.
+ const alPie=(k,x,z)=>k==='fence'&&cercaTren(x,z)&&height.natural&&height(x,z)-height.natural(x,z)>.7
  for(const [k,p]of [...(map.walls||[]),...(map.tracks||[]),...(map.borders||[])])for(let i=1;i<p.length;i++){
   if(k==='river'){
     // A seasonal channel follows the actual facets, even where it crosses
@@ -131,7 +133,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     // toca otro tramo que llegue, es solo murete.
     const sigue=(q,j)=>j>0&&j<p.length&&keepLine(lots.cut,p,j-1).some(t=>dist(...t)>=1.2&&t.some(v=>dist(v,q)<.05))
     const resto=dist(a,b)<1.2&&!sigue(a,i-1)&&!sigue(b,i+1)
-    for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1),resto])
+    for(let j=0;j<n;j++)if(!alPie(k,...point(j))&&!alPie(k,...point(j+1)))at(...point(j+.5)).lines.push([k,point(j),point(j+1),resto])
   }
  }
  if(walls.lot){

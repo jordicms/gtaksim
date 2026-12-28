@@ -157,7 +157,7 @@ export function niveles(s,base,terreno){
      const u=Math.max(0,Math.min(g-defensasBajas[0],defensasBajas[1]-g)-.071)
      if(u*u+Math.max(0,w-p.ancho)**2<r*r)return false
    }
-   if(!p.muros&&g>p.desde+r*1.001&&g<p.hasta-r*1.001)return true
+   if(!p.muros&&g>p.desde+(p.aparta||0)+r*1.001&&g<p.hasta-(p.aparta||0)-r*1.001)return true
    return !(p.muros??p.estribos).some(m=>collides(m,...q,r))
  }
  return {...base,update,high,under,different,heightFor,routeHeight,matches,linkFor,allows,

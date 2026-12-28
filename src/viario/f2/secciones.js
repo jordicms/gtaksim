@@ -68,7 +68,7 @@ export const calles=new Map([
 ])
 export const ramales=[entraMohino,saleMohino,saleMar,entraMar,saleCami,entraCami,
  alOeste,delOeste,saleJaume,entraJaume,entraMohinoG,saleMohinoG,entraCastello,saleCastello]
-export const glorietas=[{c:[-396,3152.3],isla:13,gorjal:13,fuera:19.3,bordillo:'bicolor',relleno:'#b9ab8d',loma:.35,
+export const glorietas=[{c:[-396,3152.3],isla:13,gorjal:13,fuera:19.3,bordillo:'bicolor',orla:1.4,orlaColor:'#b0705c',relleno:'#c2b5a4',loma:.35,
  plantas:[['palmera',-407.5,3151,5.6,0],['palmera',-405,3144.6,4.6,1],['palmera',-406,3158.6,4.8,2],['olivo',-391,3146,3,0],['olivo',-390.4,3151.4,2.8,1]]},
  {c:[-886.3,3007.7],isla:14,gorjal:14,fuera:20.2,bordillo:'bicolor',relleno:'#6f8f4a',loma:.6,
  plantas:[['olivo',-888.4,3007.6,2.6,0],['olivo',-885,3008.6,2.4,1],['mata',-880,3003.5,.9,0],['mata',-892.5,3002.6,.9,1],['mata',-880.5,3012.8,.9,2],['mata',-892,3013,.9,3]]}]

@@ -98,7 +98,7 @@ export function dibujaTren(base){
    else marco(v,p.paso,{suelo:base.height,alto:p.alto,bajo:p.bajo,pie:p.pie,aleta:p.aleta,semi:p.semi,tierra:'#94897a'})
    if(p.arco)lomo(v,p,p.fondo)
    // Piso del camino: allí no se dibuja el terreno.
-   franja(v,v.gravel,p.bajo,{de:-w-.35,a:w+.35,y:-.09,color:p.via?'#b3a68f':'#a89d88',paso:2.5,tope:w-.25})
+   franja(v,v.gravel,p.bajo,{de:-w-.35,a:w+.35,y:-.12,color:p.via?'#b3a68f':'#a89d88',paso:2.5,tope:w-.25})
    if(!p.via)continue
    const seno=Math.max(.5,Math.abs(p.paso.portal(...p.paso.at(1,0))-p.paso.portal(...p.paso.at(0,0)))),l=w/seno+5
    if(p.id==='molinas'){
