@@ -31,7 +31,7 @@
   {"name":"Carrer de Pere el Ceremoniós","faces":18,"metres":156,"shops":4,"plates":2,"point":[-1105.72,357.1],"walk":[-1092.6,357.79],"look":1.6461},
   {"name":"Carrer de Ricardo de la Cierva","faces":5,"metres":132,"shops":2,"plates":2,"point":[-1229.79,345.63],"walk":[-1235.01,332.58],"look":-0.0489},
   {"name":"Carrer de Sant Antoni","faces":42,"metres":266,"shops":3,"plates":2,"point":[-955.12,-558.56],"walk":[-944.32,-555.26],"look":2.0371},
-  {"name":"Carrer de Santa Rita","faces":22,"metres":188,"shops":0,"plates":2,"point":[-961.42,-584.69],"walk":[-951.4,-593.46],"look":0.7237},
+  {"name":"Carrer de Santa Rita","faces":22,"metres":188,"shops":0,"plates":2,"point":[-940.95,-613.61],"walk":[-945.86,-601.29],"look":-2.6338},
   {"name":"Carrer de Santa Àgueda","faces":49,"metres":326,"shops":9,"plates":4,"point":[-972.8,-407.4],"walk":[-983.57,-415.5],"look":-0.5556},
   {"name":"Carrer de Teresa Tárrega García","faces":1,"metres":5,"shops":0,"plates":1,"point":[-1371.19,-58.63],"walk":[-1384.72,-65.07],"look":-0.6724},
   {"name":"Carrer de Terramar","faces":28,"metres":142,"shops":0,"plates":2,"point":[-705.33,-405.94],"walk":[-703.22,-416.73],"look":0.4866},
