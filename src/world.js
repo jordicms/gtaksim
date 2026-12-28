@@ -44,6 +44,8 @@ import {streetType,pavedLane} from './streets.js'
 import {eveningView} from './eveningView.js'
 import {buildPass} from './oliveresPassView.js'
 import {centre,centreRoad} from './centre.js'
+import {ejes,pasoRojo} from './viario/ejes.js'
+import {pintaCascoSur} from './viario/cascoSur.js'
 import {calzadas,cortando} from './cruces.js'
 import {townMap} from './townMap.js'
 import {station,lampSites} from './town.js'
@@ -80,6 +82,7 @@ import {pinar} from './pinar.js'
 import {blockStream} from './stream.js'
 import {palmeral} from './flora/palmeral.js'
 import {palmeras} from './flora/plantado/palmeras.js'
+import {oliverMetge} from './viario/oliverMetge.js'
 import {hileras,sueltos,medidas,orilla,muroMar,enElies} from './viario/hileras.js'
 import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
@@ -308,6 +311,7 @@ export function buildWorld(scene,map,height,props,options={}){
       strip(asphalt,a,b,w,0,0,'#ffffff',Math.min(w*.31,l*.3))
       // Una calzada de carretera con dos carriles en el mismo sentido también lleva
       // bordes y discontinua; una calle de un solo sentido, no.
+      if(ejes(road,a,b,strip,paint))continue
       if(w<5.7||road.one&&!(w>=6.6&&road.name.startsWith('Carretera ')))continue
       for(const side of [-1,1])strip(paint,a,b,.115,(w/2-.45)*side,.019,'#f9f3dd')
       const at=t=>[a[0]+dx*t/l,a[1]+dz*t/l]
@@ -348,11 +352,13 @@ export function buildWorld(scene,map,height,props,options={}){
     const a=nearRoad(main,-132,z,r=>!r.walk)
     for(let i=-3;i<=3;i++)block(white,a.x+i*cos(a.yaw),.035,a.z+i*sin(a.yaw),.45,.012,3.3,-a.yaw)
   }
+  if(town)pintaCascoSur(map,{strip,paint})
   for(const [x,z,a,w]of map.crossings||[]){
     if(lotRepainted(viario,x+','+z))continue
     if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a)||atCorteZebra(x,z))continue
     const span=Math.min(w,12),n=Math.max(4,Math.floor(span/.91))
     const across=d=>[x+cos(a)*d,z+sin(a)*d]
+    if(pasoRojo(x,z))strip(paint,across(-span/2),across(span/2),3.2,0,.032,'#8d6860')
     for(let i=0;i<n;i++){
       const d=(i+.5-n/2)*span/n
       strip(paint,across(d-.23),across(d+.23),3,0,.041,'#f3eddb')
@@ -380,6 +386,7 @@ export function buildWorld(scene,map,height,props,options={}){
     shoreSurface(streetView)
     localSignals=streetFurniture(streetView)
     hileras(streetView);sueltos(streetView)
+    if(town)oliverMetge(streetView)
     for(const lot of viario.lots){
       const lotView={...streetView,viario:lot}
       publicSurfaces(lotView)

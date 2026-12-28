@@ -1,3 +1,4 @@
+import {abreOblicuas} from '../g1/medidas.js'
 import {abreBocas} from '../lote.js'
 import {medidas} from './medidas.js'
 
@@ -168,29 +169,5 @@ const abre=abreBocas(perfiles,enF2)
 // recta. Se abre también cada tramo cuyo fondo pisa la calle vecina.
 export function bocas(runs,map,borde,trasdos){
  abre(runs,map,borde,trasdos)
- const vias=[...runs.values()].filter(r=>perfiles.has(r.id)),nuevas=[]
- const caja=r=>[0,1].flatMap(j=>[Math.min(...r.p.map(q=>q[j]))-12,Math.max(...r.p.map(q=>q[j]))+12])
- const cajas=new Map(vias.map(r=>[r,caja(r)]))
- for(const r of vias)for(const q of vias){
-   if(q===r)continue
-   const [a,b,c,d]=cajas.get(q),[e,f,g,h]=cajas.get(r)
-   // Las cajas llevan 12 m de más: si ni así se tocan, no hay nada que mirar.
-   if(e>b||f<a||g>d||h<c)continue
-   for(const k of [-1,1]){
-     let tramo
-     for(let s=.25;s<r.length;s+=.5){
-       const [x,z]=r.at(s)
-       if(x<a||x>b||z<c||z>d)continue
-       const lo=borde(r,s,k),hi=calles.get(r.id)[k<0?1:2]===0?0:fondo(r,s,k)
-       const pisa=hi>lo&&[0,.25,.5,.75,1].map(t=>lo+(hi-lo)*t).some(e=>{
-         const h=q.project(...r.at(s,k*e))
-         return h.s>.05&&h.s<q.length-.05&&h.d<borde(q,h.s,h.offset<0?-1:1)+.2
-       })
-       if(!pisa)continue
-       if(tramo&&s-tramo.hi<.8)tramo.hi=s+.5
-       else nuevas.push([r,tramo={k,lo:s-.5,hi:s+.5}])
-     }
-   }
- }
- for(const [r,o]of nuevas)r.openings.push(o)
+ abreOblicuas(runs,perfiles,borde,(r,s,k)=>calles.get(r.id)[k<0?1:2]===0?0:fondo(r,s,k))
 }

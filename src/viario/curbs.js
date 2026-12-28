@@ -1,6 +1,7 @@
 import {clamp,collides,dist,yaw,segment,move} from '../geo.js'
 import {lotPoint,inA} from './sections.js'
 import {pintada} from './mediana.js'
+import {resultado} from '../trazado/cinta.js'
 
 // Each interval is given by the easier coordinate to check on the ortho:
 // local X on transversal ways and local Z on longitudinal ones. Positive
@@ -240,13 +241,16 @@ export function curbs({runs,closures},map,setbacks,lot){
 // Use a small local index. This runs for every nearby person's feet.
 export function footHeight(runs,corners=[]){
  const tiles=new Map(),median=runs.has(1075174454)&&[lotPoint(-13.8,0),lotPoint(16.24,0)]
+ const fondos=resultado(()=>[...runs.values()].map(r=>{
+   let d=0
+   if(r.back)for(let s=0;s<=r.length;s+=.5)d=Math.max(d,outer(r,s,-1),outer(r,s,1))
+   return d
+ }))
+ let n=0
  for(const r of runs.values()){
    // Un trasdós variable puede alcanzar la siguiente cuadrícula en
    // una plaza o detrás de una fila de aparcamiento en batería.
-   let margin=Math.max(r.left,r.right,r.w/2,r.apron?.outer||0)+1
-   if(r.back)for(let s=0;s<=r.length;s+=.5){
-     margin=Math.max(margin,outer(r,s,-1)+1,outer(r,s,1)+1)
-   }
+   const margin=Math.max(r.left,r.right,r.w/2,r.apron?.outer||0,fondos[n++])+1
    for(let i=1;i<r.p.length;i++){
      const [x,z]=r.p[i-1],[u,v]=r.p[i]
      for(let j=Math.floor((Math.min(x,u)-margin)/24);j<=Math.floor((Math.max(x,u)+margin)/24);j++)

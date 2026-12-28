@@ -74,6 +74,16 @@ export function localesDe(bloque){
  return out
 }
 
+// De lejos, lo que está casi pegado empata en profundidad y se ve lo último que se
+// dibuja: primero lo de más adentro.
+export function deFondoAFrente(g){
+ const p=g.attributes.position,a=g.index.array,n=a.length/3,z=new Float32Array(n),antes=a.slice()
+ for(let i=0;i<n;i++)z[i]=p.getZ(a[i*3])+p.getZ(a[i*3+1])+p.getZ(a[i*3+2])
+ const orden=Array.from({length:n},(_,i)=>i).sort((i,j)=>z[i]-z[j]||i-j)
+ orden.forEach((k,i)=>{for(let j=0;j<3;j++)a[i*3+j]=antes[k*3+j]})
+ return g
+}
+
 export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}){
  const raiz=new T.Group(),mat=oficios(maps,small),letra=abecedario(small),locales=[],vistos=new WeakSet(),claves=new Set()
  raiz.name='Locales en volumen';scene.add(raiz)
@@ -102,7 +112,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      const g=new MallaViva(cuantos,v,i,mat.lote[clase])
      g.name='Locales · '+nombre;g.sortObjects=false
      g.castShadow=clase==='obra';g.receiveShadow=clase!=='letras'
-     g.renderOrder={obra:0,fondo:0,vidrio:2,letras:4}[clase]
+     g.renderOrder={obra:1,fondo:0,vidrio:2,letras:4}[clase]
      g.frustumCulled=false
      raiz.add(g);mallas[nombre]=g
    }
@@ -139,6 +149,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  // Pone la versión ligera entera o no pone nada.
  function entra(l,r){
    const puestas=[]
+   for(const n of ['fondo','obra'])if(r.geometrias[n])deFondoAFrente(r.geometrias[n])
    for(const [n,g] of [...Object.entries(r.geometrias),...r.cierre?[['cierre',r.cierre]]:[]]){
      const malla=n==='cierre'?'obra':n,id=meter(malla,g,l)
      if(id<0){for(const [m,i] of puestas)mallas[m].quitar(i);l.ids[0]={};l.cierre=undefined;return false}

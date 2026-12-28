@@ -1,4 +1,5 @@
 import {edge} from '../curbs.js'
+import {resultado} from '../../trazado/cinta.js'
 
 // Sección de una calle entre tapias, en metros desde el comienzo de cada vía.
 // Es la de ../f1/medidas.js para los lotes que se miden por recorrido: la
@@ -77,6 +78,9 @@ export function medidas(calles,linderos,fijos=[],minimos=new Map()){
 // En los cruces oblicuos la acera entra en la otra calzada antes de la boca recta.
 // Se abre también cada tramo cuyo fondo pisa la calle vecina. Como en F1.
 export function abreOblicuas(runs,perfiles,borde,trasdos){
+ for(const [id,k,lo,hi]of resultado(()=>oblicuas(runs,perfiles,borde,trasdos)))runs.get(id).openings.push({k,lo,hi})
+}
+export function oblicuas(runs,perfiles,borde,trasdos){
  const vias=[...runs.values()].filter(r=>perfiles.has(r.id)),nuevas=[]
  const caja=r=>[0,1].flatMap(j=>[Math.min(...r.p.map(q=>q[j]))-12,Math.max(...r.p.map(q=>q[j]))+12])
  const cajas=new Map(vias.map(r=>[r,caja(r)]))
@@ -103,5 +107,5 @@ export function abreOblicuas(runs,perfiles,borde,trasdos){
    }
   }
  }
- for(const [r,o]of nuevas)r.openings.push(o)
+ return nuevas.map(([r,o])=>[r.id,o.k,o.lo,o.hi])
 }

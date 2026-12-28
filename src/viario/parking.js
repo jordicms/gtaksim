@@ -8,6 +8,7 @@ import {arrimado,cierraElPaso} from '../calleviva/estrechos.js'
 import {trafficModel} from '../vehicles.js'
 import {edge} from './curbs.js'
 import {inA,lotPoint,lotAngle} from './sections.js'
+import {responde} from '../trazado/cinta.js'
 
 // Protect the prescribed arrivals, entrances and the full pedestrian sweep,
 // including the long crossing across the two carriageways of Peris.
@@ -25,16 +26,18 @@ export function reservations(map,obstacles,plan,fronts,inside=inA,local=o=>o.p.s
  }
  // Indoor visits have their own door coordinates, independent of trips.
  for(const {door} of venues)if(inA(...door))arrivals.push({p:rect(...door,2.46,2.46)})
- const solid=buildingIndex([...map.buildings.filter(local),...obstacles.filter(local),...fronts,...arrivals])
  const walks=plan.marks.map(m=>[move(m.p,m.a,0,-m.from),move(m.p,m.a,0,m.far)])
  const driveways=plan.gates.map(g=>[g.door,plan.runs.get(g.id).at(g.s),g.width/2])
  const pasos=[...walks.map(([a,b])=>({a,b,w:1.66,extra:0})),...driveways.map(([a,b,w])=>({a,b,w,extra:.16}))]
- return (p,r)=>{
-   if(!inA(...p)||solid(...p,r))return true
-   const x=p[0],z=p[1]
-   for(let i=0;i<pasos.length;i++){const o=pasos[i];if(roza(x,z,o.a,o.b,r+o.w+o.extra))return true}
-   return false
- }
+ const ocupado=responde(()=>{
+   const solid=buildingIndex([...map.buildings.filter(local),...obstacles.filter(local),...fronts,...arrivals])
+   return (x,z,r)=>{
+     if(!inA(x,z)||solid(x,z,r))return true
+     for(let i=0;i<pasos.length;i++){const o=pasos[i];if(roza(x,z,o.a,o.b,r+o.w+o.extra))return true}
+     return false
+   }
+ })
+ return (p,r)=>ocupado(p[0],p[1],r)
 }
 
 export function park(plan,map,parked,obstacles,reserved){
@@ -53,6 +56,19 @@ export function park(plan,map,parked,obstacles,reserved){
    parked.push({p,a,v:0,parked:true,viario:true,seed})
    obstacles.push({p:footprint([...p,-a],2*w,2*l),parked:true,viario:'parking'})
  }
+ // Si en `sitio` se puede aparcar.
+ let sitio
+ const vale=responde(()=>()=>{
+   const {r,k,s,p,a,oblique,across,visto,fila}=sitio
+   if(map.crossings.some(q=>Math.abs(p[0]-q[0])<4.5&&dist(p,q)<4.5))return false
+   const along=oblique?1.52:2.17
+   if([p,move(p,a,along),move(p,a,-along)].some(q=>reserved(q,.98)))return false
+   if(quedaLibre(r.id,k,s)||visto&&cierraElPaso(fila))return false
+   if(visto&&llegadas.some(q=>dist(p,q)<5&&roza(...q,move(p,a,2.1),move(p,a,-2.1),2.35)))return false
+   const hueco=oblique?2.89:across?2.3:5.31
+   if(parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))return false
+   return !r.cuts.some(c=>c.k===k&&Math.abs(c.s-s)<c.width/2+2.55)
+ })
  for(const r of plan.runs.values())for(const {lo,hi,width,k,type,inset=0} of r.bays){
    if(type==='existing'||type==='bus'||r.id===23911143)continue
    // 'across': batería a 90°, medida en lotes posteriores.
@@ -78,14 +94,8 @@ export function park(plan,map,parked,obstacles,reserved){
      const reverse=!map.roads.find(o=>o.id===r.id).one&&k<0
      const angle=oblique?(reverse?1:k)*.977:across?(reverse?-k:k)*Math.PI/2:0
      const a=axis+(reverse?Math.PI:0)+angle
-     if(map.crossings.some(q=>Math.abs(p[0]-q[0])<4.5&&dist(p,q)<4.5))continue
-     const along=oblique?1.52:2.17
-     if([p,move(p,a,along),move(p,a,-along)].some(q=>reserved(q,.98)))continue
-     if(quedaLibre(r.id,k,s)||visto&&cierraElPaso(fila))continue
-     if(visto&&llegadas.some(q=>dist(p,q)<5&&roza(...q,move(p,a,2.1),move(p,a,-2.1),2.35)))continue
-     const hueco=oblique?2.89:across?2.3:5.31
-     if(parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))continue
-     if(r.cuts.some(c=>c.k===k&&Math.abs(c.s-s)<c.width/2+2.55))continue
+     sitio={r,k,s,p,a,oblique,across,visto,fila}
+     if(!vale(p[0],p[1]))continue
      // A space must be usable even if it is empty in this session.
      record({id:r.id,p,a,s,k,axis,angle,width,step:(end-start)/n,...(type==='pmr'?{blue:true}:{})},oblique||across||width<1.98,type==='libre',visto)
    }

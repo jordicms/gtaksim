@@ -83,7 +83,7 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
      }
    }
    if(id===23911143||id===97410879){
-     for(let s=1;s<l-1.2;s+=2.87)if(!opening(r,s+.6,1))line(at(s,3.18),at(s+1.2,3.18),.107,yellow)
+     for(let s=1;s<l-1;s++)if(!opening(r,s+.5,1)&&!r.marks.some(m=>Math.abs(m.s-s-.5)<2.1))line(at(s,3.12),at(s+1,3.12),.13,'#dcae45')
      const [a,b]=id===23911143?[-223.44,-214.15]:[-325.7,-317.54]
      for(let s=chain(b);s<chain(a);s+=1.02)line(at(s,-3.4),at(s+.58,-5.11),.089)
      if(id===23911143)taper(at(chain(-230),-3.08),at(chain(-243.44),-3.11),at(chain(-243.44),-1.52))
