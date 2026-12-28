@@ -125,19 +125,20 @@ export function roofline({slab,quad,repeat,panel},a,f,tiles){
    }
  }
  if(f.lean){
-   const [d,rise,finish,top]=f.lean
+   // `liso`: faldón sin tejas, de color `top`, con los costados y el remate de ese otro color.
+   const [d,rise,finish,top,liso]=f.lean,canto=liso??tone
    const p=(u,v,h=0)=>point(at(u),height+rise*(1-v)+.104+h,-v*d)
-   for(const v of [0,1])quad(tone,point(at(0),height-.06,-v*d),point(at(1),height-.06,-v*d),p(1,v),p(0,v))
+   for(const v of [0,1])quad(canto,point(at(0),height-.06,-v*d),point(at(1),height-.06,-v*d),p(1,v),p(0,v))
    if(finish&&tiles)repeat(tone,0,height-.014,.019,a.length,rise+.103,finish,2.994)
-   for(const u of [0,1])quad(tone,point(at(u),height-.06,0),p(u,0),p(u,1),point(at(u),height-.06,-d))
+   for(const u of [0,1])quad(canto,point(at(u),height-.06,0),p(u,0),p(u,1),point(at(u),height-.06,-d))
    const n=Math.ceil(a.length/1.683)
    for(let i=0;i<n;i++){
      const l=i/n,u=(i+1)/n
      const pts=[p(l,1),p(u,1),p(u,0),p(l,0)]
-     if(tiles)tile(tiles,'tejas',...pts,top??'#f1d9b2')
-     else quad(red,...pts)
+     if(tiles&&!liso)tile(tiles,'tejas',...pts,top??'#f1d9b2')
+     else quad(liso?top:red,...pts)
    }
-   slab(flashing,0,height+rise+.064,a.length,.114,.057,-.211)
+   slab(liso??flashing,0,height+rise+.064,a.length,.114,.057,-.211)
  }
  // Three concentric gables of unequal width on the ochre house. Their
  // projecting eaves have real rakes, underside, fascia and a tiled top.
