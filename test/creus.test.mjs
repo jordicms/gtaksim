@@ -152,7 +152,7 @@ test('La guitarra, el agua y los juegos usan las mismas coordenadas que el parqu
  assert.ok(drops.geometry.boundingSphere.radius>0)
  const parts=[...batch.list.values()]
  const body=parts.find(b=>b.shape.type==='ExtrudeGeometry')
- const pos=body.items[0][0].elements
+ const pos=[...body.items][0][0].elements
  assert.equal(pos[12],guitar[0]-.129)
  assert.equal(pos[14],guitar[1])
  for(const {shape,items} of parts){
