@@ -413,6 +413,7 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  const api={guardaLejos,menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,guarda,aprieta,
    restored(){
      post.resize(false);aprieta?.restaura()
+     guarda?.perdida();guarda?.cerca(camera.position.x,camera.position.z,range*alivio.dibujo+15)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
      reflectionsAt.release()
      mirrors.reset()

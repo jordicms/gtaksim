@@ -1,3 +1,4 @@
+import {alSubir} from '../../guardado.js'
 import * as T from 'three'
 import {segment,buildingIndex,dist} from '../../geo.js'
 import {lotsOf} from '../../viario/lots.js'
@@ -241,8 +242,8 @@ export function* orientando(geometry,ejes,calzada=false){
    largo[i]=calle[i*4];resto[i*4]=corto(calle[i*4+1]);resto[i*4+1]=corto(borde[i*2]);resto[i*4+2]=corto(borde[i*2+1])
    resto[i*4+3]=Math.round((calle[i*4+2]*16+calle[i*4+3]+8)*junta)
  }
- geometry.setAttribute('calle',new T.BufferAttribute(largo,1))
- const b=new T.BufferAttribute(resto,4);geometry.setAttribute('borde',b)
+ geometry.setAttribute('calle',alSubir(new T.BufferAttribute(largo,1)))
+ const b=alSubir(new T.BufferAttribute(resto,4));geometry.setAttribute('borde',b)
 }
 
 // Lo que hay entre el fondo de la acera y las casas, que era tierra lisa: un

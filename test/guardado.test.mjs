@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferAttribute,Mesh,PlaneGeometry,MeshBasicMaterial} from 'three'
-import {guardado,guarda,saca,adelanta} from '../src/guardado.js'
+import {guardado,guarda,saca,adelanta,aLeer,leida} from '../src/guardado.js'
 
 const malla=x=>{const g=new PlaneGeometry(90,90,40,40).rotateX(-Math.PI/2).translate(x,0,0);g.computeBoundingSphere();return new Mesh(g,new MeshBasicMaterial())}
 test('Lo lejano se guarda comprimido y vuelve idéntico antes de verse',async()=>{
@@ -55,4 +55,46 @@ test('Lo que se guarda durante la carga vuelve idéntico, y nada más llegar si 
  assert.deepEqual([...g.falta],[1,0,1]);assert.deepEqual(todas(mallas[1]),copia[1])
  await g.antesDeEmpezar(6000,0,260);assert.deepEqual(todas(mallas[2]),copia[2])
  await g.antesDeEmpezar(0,0,260);assert.deepEqual(todas(mallas[0]),copia[0])
+})
+// Como Three: sube cada tabla una vez y avisa. Sin copia no hay nada que subir.
+const sube=g=>{for(const a of [...Object.values(g.attributes),g.index]){assert.ok(a.array.length,'se sube una tabla vacía');a.onUploadCallback()}}
+const cerca=()=>{
+ const mallas=[malla(0)],g=mallas[0].geometry,copia=[...Object.values(g.attributes),g.index].map(a=>a.array.slice()),pedidos=[]
+ const f=guardado(mallas,(op,r,listo)=>{pedidos.push(op);({guarda,saca})[op](structuredClone(r)).then(listo)},{empieza:0,asienta:0})
+ const hasta=async(x,vale)=>{for(let i=0;i<400&&!vale();i++){for(let k=0;k<16;k++)f.paso(x,0,260);await new Promise(l=>setTimeout(l,5))}assert.ok(vale())}
+ const vacia=()=>g.attributes.position.array.length===0,igual=()=>assert.deepEqual([...Object.values(g.attributes),g.index].map(a=>a.array),copia)
+ return {g,f,hasta,vacia,igual,pedidos,malla:mallas[0]}
+}
+test('Lo cercano solo se aligera cuando ya está en la gráfica, y se sigue dibujando',async()=>{
+ const {g,f,hasta,vacia,igual,pedidos}=cerca()
+ for(let k=0;k<64;k++)f.paso(0,0,260)
+ await new Promise(l=>setTimeout(l,30));assert.equal(pedidos.length,0)
+ sube(g);await hasta(0,vacia)
+ assert.equal(f.falta[0],0);assert.equal(f.estado.ligeras,1);assert.ok(f.estado.ahorro>20000)
+ // Al alejarse ya está comprimida: no se vuelve a pedir. Y al volver, vuelve entera.
+ await hasta(5000,()=>f.falta[0]===1);assert.deepEqual(pedidos,['guarda'])
+ await hasta(0,()=>!f.falta[0]);igual()
+ // Sin cambios vale el mismo paquete.
+ sube(g);await hasta(0,vacia);assert.deepEqual(pedidos,['guarda','saca'])
+})
+test('Una malla aligerada vuelve si se pierde la gráfica, si la tiran o si la van a leer',async()=>{
+ const {g,f,hasta,vacia,igual,malla:o}=cerca()
+ sube(g);await hasta(0,vacia)
+ f.perdida();assert.equal(f.falta[0],1);assert.equal(o.visible,false)
+ await hasta(0,()=>!f.falta[0]);igual()
+ sube(g);await hasta(0,vacia)
+ g.dispose();assert.equal(f.falta[0],1);await hasta(0,()=>!f.falta[0]);igual()
+ sube(g);await hasta(0,vacia)
+ // Para leerla: mientras llega se dibuja, y no se aligera hasta que se suelta.
+ assert.equal(aLeer(g),false);assert.equal(f.falta[0],0)
+ await hasta(0,()=>aLeer(g));igual()
+ for(let i=0;i<20;i++){f.paso(0,0,260);f.paso(5000,0,260)}
+ await new Promise(l=>setTimeout(l,30));igual()
+ leida(g);await hasta(0,vacia)
+})
+test('Si la tiran mientras vuelve, no se dibuja a medias',async()=>{
+ const {g,f,hasta,vacia,igual}=cerca()
+ sube(g);await hasta(0,vacia)
+ aLeer(g);g.dispose();assert.equal(f.falta[0],1)
+ await hasta(0,()=>!f.falta[0]);igual()
 })
