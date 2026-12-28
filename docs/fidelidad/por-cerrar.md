@@ -4,7 +4,8 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 
 ## Cerradas
 
-- **Casco:** Sant Tomàs, Gran Avinguda Jaume I, Avinguda de Barcelona, plaza de la iglesia, Mossèn Oliver con la Font del Senyor, Bayer, Els Dolors, Colón, Albéniz, el Clot, la Pau, Sant Antoni, la Sequiota, l'Estatut, les Creus, Plaça de l'Estació, Sentinella, Quatre Camins, Metge Segarra, Trinquet, Raïm, Alameda, la Vinya, Secretari Chornet, Josep Barberà, 25 d'Abril, Guitarrista Tárrega, Il·lustració, Pere el Cerimoniós, Bodolz, Jutge Manuel Gual, Bad Salzdetfurth y Carles Salvador.
+- **Casco:** Sant Tomàs, Gran Avinguda Jaume I, Avinguda de Barcelona, Passeig de Pérez Bayer, plaza de la iglesia, Mossèn Oliver con la Font del Senyor, Bayer, Els Dolors, Colón, Albéniz, el Clot, la Pau, Sant Antoni, la Sequiota, l'Estatut, les Creus, Plaça de l'Estació, Sentinella, Quatre Camins, Metge Segarra, Trinquet, Raïm, Alameda, la Vinya, Secretari Chornet, Josep Barberà, 25 d'Abril, Guitarrista Tárrega, Il·lustració, Pere el Cerimoniós, Bodolz, Jutge Manuel Gual, Bad Salzdetfurth y Carles Salvador.
+- **Paseo:** Bernat Artola.
 - **Villas:** Bisbe Serra, Baladres, la Pedrera, Sanchis Guarner, Mas de Sirera, el Puig fuera del club, Mas Vell, Maria Antònia de Oviedo, Vicent Andrés Estellés y Ràdio Castelló.
 - **Torre y Voramar:** Doctor Jorge Comín.
 
@@ -15,10 +16,8 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 | Avinguda de Castelló | 2 | Tapia blanca con celosía de teja del número 4, sus jardineras y tres balizas |
 | Ferrandis Salvador, de la Torre a l'Eurosol | 2 | Seto de hiedra sobre muro de piedra en la curva de la Corte y zigzag amarillo delante del 120 |
 | Ramón Muntaner | 2 | Confirmar si las farolas son altas y de brazo doble |
-| Passeig de Pérez Bayer | 2 | Plátanos más altos y abiertos |
 | Paseo de Pilar Coloma, de la Biblioteca a València | 2 | Situar la terraza de toldos crema junto a Villa Dàvalos |
-| Paseo de Pilar Coloma, de València al Voramar | 1 | La segunda; situar el aseo de rayas; la verja nueva de Villa Elisa ya está comprobada |
-| Paseo de Bernat Artola | 2 | La cabina azul de aseo |
+| Paseo de Pilar Coloma, de València al Voramar | 1 | La segunda; la verja nueva de Villa Elisa ya está comprobada |
 | Ajuntament | 2 | El monte arbolado de detrás y el pavimento rojo de botones del paso de Metge Segarra |
 | Plaza del Voramar | 1 | La segunda, con una foto posterior a 2018 |
 | Conde Bau | 2 | El poste de hormigón de (−141, −1270) |

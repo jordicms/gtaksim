@@ -25,7 +25,8 @@ const terrace=z=>Math.abs(z+528)<13
 const court=z=>z< -701&&z> -840
 const portico=z=>Math.abs(z+364)<10.3||Math.abs(z+827.9)<10.3||Math.abs(z+1601.3)<16.2
 // Pasos enlosados entre los arriates de Villa Isabel, medidos en la vista aérea.
-const enlosado=z=>z< -1105.9&&z> -1120.9||z< -1130.5&&z> -1144.7
+// Junto al aseo de Coloma 31 la losa sigue hasta la caseta.
+const enlosado=z=>z< -994.1&&z> -1000.6||z< -1105.9&&z> -1120.9||z< -1130.5&&z> -1144.7
 const arriate=z=>z< -156&&z> -1647&&!court(z)&&!terrace(z)&&!portico(z)&&!davalos(z)&&!news(z)&&
   gates.every(t=>Math.abs(t-z)>5.23)
 export const lawn=z=>arriate(z)&&!enlosado(z)
@@ -143,6 +144,8 @@ export function villasPlan(map,obstacles=[]){
  for(const z of [-891.8,-877.1,-868.4,-678.4,-653.4])place('palm',z,-4.18,.52,.52,6.91+rng()*1.41)
  // Seasonal installations and features observed on the two promenades.
  for(const [z,d] of [[-151,-3.54],[-1418,11.27]])place('hut',z,d,2.66,3.64)
+ // Aseos públicos de rayas: Artola 12, Coloma 31 y el adaptado, en la arena sobre su tarima.
+ for(const [z,d] of [[-554.9,-3.27],[-998.4,-3.9],[-834,6.05]])place('aseo',z,d,1.9,2.2)
  for(const z of [-1156.4,-1190.2])place('candelabra',z,shoreWall(z)-.73,.32)
  for(const z of [-186,-207])for(const d of [23,32])place('post',z,d,.128,.128,1,0)
  for(const z of [-1442,-1448,-1454])place('sail',z,17.4,2.14,5.1,1,-1.34)
