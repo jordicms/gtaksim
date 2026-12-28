@@ -138,6 +138,8 @@ export function boundary(row,kit){
        solid(cap,null,l,r,y,y+.086,0,thickness+.033,rise,ends)
        y+=.086
      }
+     // Travesaños corridos entre pilares, sin reja: [alto sobre el murete, canto, color].
+     for(const [v,h,c] of row.travesanos??[])solid(c,null,l,r,y+v,y+v+h,thickness*.46-.04,.08,rise,ends)
      if(row.louvres)louvres(row,l,r,painter)
      if(top){
        const [h,pattern,c=steel,unit=1.723]=top

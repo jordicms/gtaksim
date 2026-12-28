@@ -228,7 +228,10 @@ test('Las plazas quedan dentro de su bahía, lejos de bocas, vados y pasos',()=>
    assert.ok(!opening(r,slot.s,slot.k))
    assert.ok(!r.cuts.some(c=>c.k===slot.k&&Math.abs(c.s-slot.s)<c.width/2+2.5))
    const [,ancho]=trafficModel(car.seed).size,eje=Math.abs(r.project(...car.p).offset)
-   assert.ok(eje-ancho>=r.w/2-.02&&eje+ancho<=r.w/2+bay.width+.02,slot.id+' coche fuera de su bahía en '+car.p)
+   // En Querol la fila este se mete medio metro en la calzada del plano y deja 3 m libres.
+   const dentro=r.w/2+(bay.inset||0)
+   assert.ok(dentro+r.w/2>=3)
+   assert.ok(eje-ancho>=dentro-.02&&eje+ancho<=dentro+bay.width+.02,slot.id+' coche fuera de su bahía en '+car.p)
  }
  for(const [id,k,,,width] of aparcamiento)assert.ok(run(id).bays.some(q=>q.k===k&&q.width===width),id)
 })
@@ -312,7 +315,9 @@ test('Elíes, Peris, Querol, Jaume I y Gregal · cada portón queda libre en tod
  const plazas=id=>b.slots.filter(t=>t.id===id).length
  assert.ok(plazas(23957917)>=20&&plazas(246433480)>=14&&plazas(223025596)>=18)
  // Cada calle conserva el resto de su fila.
- assert.ok(plazas(24011190)===24&&plazas(169409386)===5&&plazas(24019527)===29)
+ // 24 y las doce que añade la segunda fila, vista en las fotos de 2024.
+ assert.equal(plazas(24011190),36)
+ assert.ok(plazas(169409386)===5&&plazas(24019527)===29)
  // Uso sin confirmar: Elíes 18 (obra) y el patio de Querol 24 no se reservan.
  for(const p of [[-756.001,68.612],[-868.311,49.007]])assert.ok(!portones.some(t=>dist(t.p[0],p)<9))
 })

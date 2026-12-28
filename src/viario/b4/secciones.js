@@ -113,8 +113,17 @@ export const glorietas=[
 export const aparcamiento=[
  // Leopoldo Querol: sigue el cordón oeste de A. Sin plazas ante el
  // local de la esquina de Tárrega, cuya llegada a pie cae en esa banda.
- [24011190,1,20,72,1.97],[24011190,1,98,148,1.97],[24011190,1,172,204,1.97],
- [24011190,1,232,266,1.97],[24011190,1,298,320,1.97],
+ [24011190,1,2,72,1.97],[24011190,1,98,148,1.97],[24011190,1,172,204,1.97],
+ [24011190,1,232,266,1.97],
+ // El zigzag amarillo ante la puerta de Z 302 va sin coches.
+ [24011190,1,298,305.2,1.97,'existing'],[24011190,1,305.9,320,1.97],
+ // La fila este, en las fotos de noviembre de 2024. El eje del plano va pegado a ese
+ // lado: la calzada se estrecha medio metro ahí para que la fila quepa hasta la acera.
+ // Entre Z 5 y 21 las casas del plano salen un metro y no cabe. Frente a la cochera
+ // del 34 se deja sitio para girar. Hasta Z 39 son el iglú y el contenedor; el corte de Z 60 es el vado del 25.
+ [24011190,-1,24.5,39.2,1.86,'existing',-.5],[24011190,-1,39.8,60,1.86,'parallel',-.5],
+ [24011190,-1,97,114,1.86,'parallel',-.5],[24011190,-1,168.5,185,1.86,'parallel',-.5],
+ [24011190,-1,298,320,1.9,'parallel',-.4],
  // Miquel Peris sur: las mismas bandas de A hasta el paso de la glorieta
  [24806992,-1,3,88,2.02],[246433480,1,8,80,4.65,'angle'],
  [223025593,-1,3,88,2.02],
@@ -152,7 +161,7 @@ const fondo=(...q)=>(r,s)=>{
 export const aceras=[[24019527,-1,(r,s)=>s>40&&s<150?8:3.2],[223025593,1,()=>0],[246433481,-1,()=>0],[24806992,1,()=>0],
  // Leopoldo Querol es más estrecha aquí que en A: las fachadas del este
  // quedan a 4 m del eje hasta Tárrega y a unos 3 m después.
- [24011190,-1,(r,s)=>s<22?3.1:s<187?3.9:s<216?2.55:s<265?3.3:s<277?2.4:4.85],
+ [24011190,-1,(r,s)=>s<22?3.1:s<86?4:s<104?3.85:s<124?4:s<187?3.9:s<216?2.55:s<265?3.3:s<277?2.4:4.85],
  [24011190,1,(r,s)=>s<104?4.35:4.85],
  // Miquel Peris norte: la acera oeste se cierra hacia la glorieta
  [223025596,1,(r,s)=>s<134?7.1:Math.max(3.2,7.1-(s-134)*.2)],

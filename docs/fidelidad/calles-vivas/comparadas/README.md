@@ -32,3 +32,31 @@ Casco centro y norte, Villas y el parque de Montemolino. Dos comparaciones por c
 - Metge Segarra: marquesinas y cipreses del aparcamiento del fondo, en duda.
 - Estellés: aparcamiento con cubierta de teja sobre pilares de piedra, en duda.
 - Espadilla: la vista pública cae en Conde Bau y el callejón no se ve.
+
+# Segunda comparación del centro
+
+Diciembre de 2026. Las calles del centro que solo tenían una comparación, miradas otra vez con la vista pública (casi todas las fotos, de noviembre de 2024) desde 39 puntos. Las fotos solo se han mirado. Alguna se veía borrosa: de esas solo se han tomado coches, aceras, árboles y colores.
+
+| Calle | Qué se ha visto | Qué se ha cambiado |
+|---|---|---|
+| Leopoldo Querol | Coches a los dos lados, zigzag amarillo en Z 302, paños rojos en la acera | Fila este donde cabe, más coches al oeste, zigzag, losas, una farola, el iglú y un contenedor |
+| Guitarrista Tárrega | Iglú, papel y envases seguidos; plaza de motos y vado | Los tres contenedores en su orden, la plaza y el vado |
+| Mestre Cubells | Tarima del mesón con barandilla negra y sillas apiladas | Tarima, barandilla y maceta. Se sube desde la acera |
+| García Sangüesa | Murete de bloque con alambre ante el solar | Murete y alambre; árboles y farola en su sitio |
+| Il·lustració | Dos isletas con árbol en la fila sur; filas casi llenas | Las isletas y más coches |
+| Pere el Cerimoniós y Bodolz | Filas casi llenas | Más coches; en el cruce, dos filas de cuadros del carril bici |
+| Jutge Manuel Gual | Bordillo amarillo en la esquina norte | El bordillo. Se recorta una losa que pisaba un metro de calzada |
+| Les Oliveres | Olivos, no pinos; línea amarilla discontinua; vado de los pilares rayados y plaza azul | Las cuatro cosas |
+| Bad Salzdetfurth | Tres árboles altos al norte y bolardos a los dos lados | Los tres árboles y los bolardos |
+| Desert | La casa de la esquina con Els Dolors, repintada: bajo azul muy oscuro y piso blanco; bolardos | Las dos cosas |
+| Carles Salvador | Losa roja con paños crema, zigzags amarillos, farola en el bordillo del paseo, dos hileras de árboles jóvenes, zona verde de contenedores | Todo ello |
+| Miquel Peris | Coincide salvo el eje y el carril bici | Nada |
+| Doctor Jorge Comín | Bordillos amarillos y sin coches antes del cruce de X −186; contenedor gris en X −339 | Las dos cosas |
+| València | Seto de tres metros a un lado; al otro, pilares de ladrillo con dos travesaños; lamas blancas en la esquina con Albufera | Los tres cierres |
+| Micalet | Seto silvestre alto sobre murete rosado en el lado norte | El seto, a tramos desiguales, y dos machones |
+
+**Estimado:** el sitio exacto de cada coche, el alto de los olivos (de 3,5 a 6 m), del murete de Sangüesa y del seto del Micalet, el largo de ese seto y todos los tonos.
+
+**Un coche no se pone** si tapa la llegada a un local, una cochera o un vado, aunque en la foto lo haya.
+
+**Pendiente:** lo que falta por calle está en [por-cerrar](../../por-cerrar.md).

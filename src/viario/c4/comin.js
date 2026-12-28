@@ -80,6 +80,7 @@ export function elementos({run,light,row,sign,place}){
  row(e,-1,.52,'lamp',[-137,-172,-216,-254,-287,-320,-353,-386,-420])
  row(c,-1,.51,'tree',[-502,-512,-523,-533,-549,-570,-582,-593,-605,-617,-630,-643,-655],'plane')
  row(c,-1,.53,'lamp',[-495,-529,-575,-610,-648])
+ place(e,-339,e.w/2+1.15,'container','gray')
  place(c,-614,-5.7,'litter')
  for(const k of [-1,1])row(w,k,.51,'tree',k<0?[-736,-748,-762,-774,-788,-802,-814,-830]:[-730,-745,-758,-771,-784,-797,-810,-824,-838],'plane')
  row(w,-1,.59,'lamp',[-741,-780,-820])
@@ -135,6 +136,12 @@ export function dibuja(view){
      arrow(point(n,z,-3.49),a,1)
      arrow(point(n,z,-.19),a)
    }
+ }
+ const e=run(este)
+ if(e){
+   // Bordillos amarillos antes del cruce de X −186.
+   for(const [d,a,b] of [[-e.w/2-1.92,-156.5,-172],[e.w/2+2.12,-159,-171]])line(point(e,a,d),point(e,b,d),.15,'#ecbb47')
+   axis(e,-156,-178,-e.w/2,-e.w/2,3.84)
  }
  if(h){
    double(h,-818.9,-877.1,0)
