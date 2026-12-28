@@ -39,9 +39,9 @@ export default {lado:8,alto:5.5,nombres:'1xfan3n 1593lvb v2482o 1deuife n51opv u
  '-561,72':'AgEABwgBAAFQEAUgEVT7fwCgiPMNDgrNvLMNaD7AzvfFH9K/5///47/+zZEjgP/////////////////////////////////////////////////7////////////////////+///////////////////////////////////////////fw=='
 },huellas:{
  '-559,62':'hmulk.iamo1m',
- '-558,62':'nhh682.nhh682',
- '-557,62':'zni42m.zni42m',
- '-559,63':'b9vg1z.b9vg1z',
+ '-558,62':'nhh682.dpejgb',
+ '-557,62':'zni42m.x3dc2b',
+ '-559,63':'b9vg1z.iqps5f',
  '-558,63':'1oa2zix.1oa2zix',
  '-557,63':'stk80l.stk80l',
  '-556,63':'l1txin.l1txin',
