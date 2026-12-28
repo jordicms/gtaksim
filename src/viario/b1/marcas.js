@@ -2,13 +2,15 @@ import {dist,move,yaw} from '../../geo.js'
 import {edge,opening} from '../curbs.js'
 import {marcasLote,carrilSobreAcera} from '../marcas.js'
 import {enB1} from './secciones.js'
+import {carrilVerde,reticula} from '../muntaner.js'
 
 // Marcas propias de B1, encima de las comunes.
 export function marcasB1(view){
  const {viario,map,strip,paint}=view
  marcasLote(view)
  // El carril bici de Muntaner va sobre la acera norte.
- carrilSobreAcera(view,32602189,25924252,1,enB1)
+ carrilSobreAcera(view,32602189,25924252,1,enB1,carrilVerde)
+ reticula(view)
  // Cuarter central: banda roja a cota de calzada en el lado oeste, entre
  // la plataforma clara y Muntaner (PNOA 2024-07). Uso sin confirmar.
  const cuarter=viario.runs.get(75746296)

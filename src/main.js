@@ -91,6 +91,7 @@ document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('inpu
 import {visits} from './visits.js'
 import {pieza} from './acabado/pieza.js'
 import {abre} from './trazado/abre.js'
+import {ponCaras} from './parcelasA/alzados.js'
 let panelYa=false
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
 try{
@@ -780,7 +781,7 @@ function pasa(ms){
  if(lost&&!flat)return
  const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens&&!view?.arrival
  if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
- view?.adapt(ms,measuring&&(policy!=='auto'||stage()===5))
+ view?.adapt(ms,measuring,policy==='auto'&&stage()!==5)
  if(!paused&&s.photos.lens){
    pictures.tick(dt)
    if(!pictures.paint())view.draw(dt,0,0,0)
@@ -900,7 +901,11 @@ async function boot(){
  // Si no ha llegado tres segundos después que el mapa, se calcula aquí.
  let conMapa
  const hecho=abre(()=>unpack('trazado'),new Promise(sigue=>{conMapa=()=>setTimeout(sigue,3000)}))
+ // Sin la tabla de caras no hay ciudad, como sin el mapa: se piden a la vez.
+ const caras=unpack('caras').then(r=>r.arrayBuffer())
+ caras.catch(()=>{})
  map=await (await unpack('pack')).json()
+ ponCaras(new Uint8Array(await caras),map.buildings)
  linkAirport(map);conMapa()
  const trazado=await hecho
  const classic=location.hash==='#terrazas'
@@ -945,8 +950,12 @@ async function boot(){
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s,coarse)
  // Some phones refuse the preferred context and accept a plain one.
- const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})||
-   $('view').getContext('webgl2',{antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
+ // Opaco: si no, sin suavizado, los bordes de hojas y rejas dejan ver la página de detrás.
+ // Los bordes se suavizan también en el móvil: con tan pocos puntos bailaban al acercarse.
+ // `suave=no` en la dirección lo quita, para comparar.
+ const suave=new URLSearchParams(location.search).get('suave')!=='no'
+ const gl=$('view').getContext('webgl2',{alpha:false,antialias:!coarse||suave,powerPreference:'high-performance'})||
+   $('view').getContext('webgl2',{alpha:false,antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
  if(!benchmarking)lifecycle($('view'))
  if(gl){
    diagnostic?.observe(gl)
@@ -972,7 +981,7 @@ async function boot(){
    // A half-initialised renderer cannot restore its scene. Keep the 2D game.
    if(!gl.isContextLost()){
      try{
-       view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,manifest:window.zones,base:document.baseURI})
+       view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,suave:gl.getContextAttributes()?.antialias,manifest:window.zones,base:document.baseURI})
        view.format=grain?'KTX2':'procedural'
      }catch(error){if(!gl.isContextLost())throw error}
    }
@@ -1067,7 +1076,7 @@ function keepOnDevice(){
    const registration=await sw.ready
    if(registration.scope!==registered.scope)return
    button.hidden=false
-   registration.active?.postMessage({prune:sectors,keep:['pack','trazado','levante','paseo','litoral','workerCode'].map(k=>window.zones[k]).filter(Boolean)})
+   registration.active?.postMessage({prune:sectors,keep:['pack','trazado','caras','levante','paseo','litoral','workerCode'].map(k=>window.zones[k]).filter(Boolean)})
    button.onclick=()=>{
      button.disabled=true;button.textContent='Preparando sectores…'
      registration.active?.postMessage({sectors})

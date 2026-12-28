@@ -152,7 +152,7 @@ export function dibuja(view){
    for(const k of id===vell?[-1]:[-1,1]){
      for(let s=.2;s<r.length-1;s+=1.32){
        const w=id===vell?(r.at(s)[1]< -943?5.02:2.28):Math.max(1.09,edge(r,s,k)-r.w/2)
-       if(!opening(r,s,k))banda(r,s,Math.min(s+1.34,r.length),k*(r.w/2+w/2),w,'#b7a283',.009,gravel)
+       if(!opening(r,s,k))banda(r,s,Math.min(s+1.34,r.length),k*(r.w/2+w/2),w,id===vell?'#8d857a':'#b7a283',.009,gravel)
      }
    }
  }

@@ -1,3 +1,4 @@
+import {mapasDeLuz,reflejoVivo} from '../../reflejoCerca.js'
 import * as T from 'three'
 import {relief} from '../../relief.js'
 
@@ -23,6 +24,15 @@ const fragmento=`
      vec3 h=vOjo+(vL-vOjo)*((${PLANO}-vOjo.z)/(vL.z-vOjo.z));
      if(vOjo.z<${PLANO}||abs(h.x)>vFicha.x||h.y<-.45||h.y>vFicha.y)discard;
    }
+ }
+ // La profundidad aplastada se calcula en cada punto. En los vértices arrastraba un
+ // error mayor que lo que separa una pared de su cuadro, y de lejos se turnaban: el
+ // escaparate parpadeaba. Así dos piezas pegadas empatan, y gana la última dibujada.
+ uniform mat4 projectionMatrix;
+ float hondura(float d){
+   if(vL.z>=${PLANO})return gl_FragCoord.z;
+   d*=mix((${PLANO}-vOjo.z)/(vL.z-vOjo.z),1.,${APLASTE});
+   return .5-.5*projectionMatrix[2][2]+.5*projectionMatrix[3][2]/d;
  }
  // Sol que entra por el hueco: la sombra del dintel y de las jambas.
  float solVano(){
@@ -68,18 +78,18 @@ function comun(s,u){
      #include <shadowmap_vertex>`)
  const luces=T.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );','getDirectionalLightInfo( directionalLight, directLight );directLight.color*=porHueco;')
  s.fragmentShader=fragmento+s.fragmentShader
-   .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n recorta();float porHueco=solVano();')
+   .replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n recorta();gl_FragDepth=hondura(vViewPosition.z);float porHueco=solVano();')
    .replace('#include <color_fragment>','diffuseColor.rgb=pow(vTono.rgb,vec3(2.2));')
    .replace('#include <lights_fragment_begin>',luces)
 }
 const reflejos=`
- #include <lights_fragment_maps>
+ ${mapasDeLuz}
  #if defined(RE_IndirectDiffuse)&&defined(USE_ENVMAP)
    irradiance=irradiance*.5+mix(vec3(dot(iblIrradiance,vec3(.3,.59,.11))),iblIrradiance,.3)*.5;
    iblIrradiance=irradiance*.32;
  #endif`
 
-export function oficios(maps,small){
+export function oficios(maps,small,viva=null){
  const u={sol:{value:new T.Vector3(0,1,0)},noche:{value:0},abecedario:{value:null}}
  const nuevo=(nombre,m,parche)=>{
    m.name='Locales · '+nombre
@@ -228,6 +238,7 @@ export function oficios(maps,small){
        reflectedLight.directDiffuse*=.85;`)
  })
  const vidrio=nuevo('vidrio',new T.MeshStandardMaterial({color:'#050809',roughness:0,transparent:true,depthWrite:false}),s=>{
+   reflejoVivo(s,viva)
    s.fragmentShader=s.fragmentShader
      .replace('diffuseColor.rgb=pow(vTono.rgb,vec3(2.2));','')
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=vOficio.x;')

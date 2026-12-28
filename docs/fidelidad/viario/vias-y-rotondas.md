@@ -37,7 +37,7 @@ Dos comparaciones con la ciudad real y ninguna diferencia segura sin arreglar.
 
 ## Pendiente
 
-- Abrir en talud los estribos de los dos puentes de la autopista. Hay que ensanchar el paso y rehacer su terreno.
+- Abrir en talud los estribos de los dos puentes de la autopista. En la ortofoto, el hueco de la mediana mide unos 63 m en la N-340 y 57 m en Juvellús; la parte en sombra, unos 42 y 32 m. La tierra asoma en los dos extremos, pero no se ve a qué altura arranca ni con qué pendiente. En la N-340 quedarían solo unos 3 m de talud a cada lado para salvar 6,5 m: quizá haya también un muro bajo. Hace falta una foto desde la calzada antes de ensanchar el paso y rehacer su terreno.
 - La isleta de Joan Fuster tiene una farola alta. No se ve bien dónde está y no se ha puesto.
 - La isleta de entrada de Jaume I a Mohíno es más estrecha en la calle. Dudoso.
 - Vistos en la calle y sin poner: el semáforo con báculo de Mohíno 10, la valla verde de Ricardo de la Cierva y los bolardos amarillos de Paellas.

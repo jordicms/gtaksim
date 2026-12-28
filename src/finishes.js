@@ -1,3 +1,4 @@
+import {deCerca} from './reflejoCerca.js'
 import * as T from 'three'
 import {random} from './geo.js'
 import {signStart,atlasSize} from './shopStyle.js'
@@ -45,7 +46,7 @@ const reflectionGLSL=`
     vec3 ambient=mix(vec3(.076,.112,.128),vec3(.39,.61,.82),smoothstep(-.075,.45,R.y));
     ambient*=1.-uLit*.92;
     vec3 city=textureCube(streetCube,R).rgb;
-    float nearField=1.-smoothstep(42.,105.,length(vViewPosition));
+    float nearField=${deCerca};
     return mix(ambient,city,streetStrength*nearField*.84);
  }
 `

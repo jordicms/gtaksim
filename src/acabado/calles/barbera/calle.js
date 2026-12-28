@@ -10,5 +10,5 @@ export default tramo({
  zona:[-984,-850,-95,-57],relleno:1.5,
  vias:[23957512],
  locales:{direccion:/Ceprià, (4|6|7|10|12|17|18|31)(?!\d)/},
- suelo:adoquinado
+ suelo:{...adoquinado,tono:'#ccb2a8'}
 })
