@@ -90,5 +90,5 @@ Dos comparaciones con la ciudad real y ninguna diferencia segura sin arreglar.
 | N-340, z 4200 a 4915 | Sí |
 | Carretera de Castelló, z 3310 a 4940 | Sí |
 | Carrerassa de la Parreta | No: una sola vista |
-| AP-7 | No: vistas sueltas |
+| AP-7 y pasos de la vía | Ver `vias-y-rotondas.md` |
 | CV-1502, avenida Mohíno, Jaume I | No: quedan diferencias en calles de otros agentes (cv3, cv4, mo2) |

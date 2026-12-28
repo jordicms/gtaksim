@@ -1,16 +1,16 @@
-import {Batch} from '../../art.js'
+import {Batch,tube} from '../../art.js'
 import {random} from '../../geo.js'
 import {vista,obraLarga,cortes} from '../carretera/vista.js'
 import {franja} from '../carretera/calzada.js'
 import {linea,paralela} from '../carretera/marcas.js'
-import {bionda,barrera} from '../carretera/barreras.js'
+import {bionda,barrera,barandilla} from '../carretera/barreras.js'
 import {tablero} from '../carretera/tablero.js'
 import {marco,enPaso,pisoDe,aletas} from '../carretera/marco.js'
 import {pasoSuperior} from '../carretera/pasoSuperior.js'
 import {hito} from '../carretera/senales.js'
 import {tramo} from '../d1/rasante.js'
 import {eje,cota,seccion as c} from './trazas.js'
-import {cotaAP,pasos,superiores,obraAP,vano} from './nivel.js'
+import {cotaAP,pasos,superiores,obraAP,vano,filasPilares,RP} from './nivel.js'
 import {biondas} from './defensas.js'
 import {dibujaVallas} from './vallado.js'
 
@@ -51,6 +51,17 @@ function puenteDoble(v,abajo,p){
    tablero(abajo,{paso:t,cota:sube,canto:1.1,vuelo:.1,suelo,pilas:[]})
    const recto=[-1,1].map(j=>enPaso(q,j*(w+1.4),k*8.95).slice(0,2)),s0=eje.project(...recto[0]).s,s1=eje.project(...recto[1]).s
    for(const d of [3.52,14.42])barrera(v,eje,{desde:Math.min(s0,s1),hasta:Math.max(s0,s1),d:k*d,alto:.85,recto:true,color:'#dcdad2',modulo:9})
+   barandilla(v,eje,{desde:Math.min(s0,s1),hasta:Math.max(s0,s1),d:k*14.5,alto:.75,base:.82,tubos:[.1,.75],balaustres:.5,paso:2.4})
+   // Vigas a la vista bajo la losa.
+   const bajo=([x,z],b)=>[x,cota(eje.project(x,z).s)-b,z]
+   for(const u of [-4.4,-2.2,0,2.2,4.4])abajo.barra(bajo(enPaso(q,-w,k*8.95+u),1.27),bajo(enPaso(q,w,k*8.95+u),1.27),.5,.34,'#a09c91')
+ }
+ // Filas de pilares redondos con su dintel.
+ for(const fila of filasPilares(p)){
+   const y=([x,z])=>cota(eje.project(x,z).s)-1.44
+   for(const [x,z] of fila){const s=suelo(x,z)-.3,h=y([x,z])-.6-s;abajo.batch.add(tube,cemento,x,s+h/2,z,RP,h,RP)}
+   const [a,b]=[fila[0],fila.at(-1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/l*.85,t=(b[1]-a[1])/l*.85
+   abajo.barra([a[0]-u,y(a)-.32,a[1]-t],[b[0]+u,y(b)-.32,b[1]+t],.95,.64,'#cbc7ba')
  }
  // Frentes de estribo donde no hay tablero encima: la mediana y las dos orillas.
  for(const g of [-w,w])for(const [a,b] of [[-p.fondo-1.2,-14.7],[-3.3,3.3],[14.7,p.fondo+1.2]]){
