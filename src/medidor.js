@@ -1,5 +1,6 @@
 import {alivio} from './alivio.js'
 import {distribution,geometryBytes} from './graphics/diagnostics/metrics.js'
+import {gpuSamples} from './graphics/diagnostics/timer.js'
 
 // Reparte todo el tiempo entre tareas. Cada instante cuenta para una sola: al
 // empezar otra se cierra la anterior. Lo que queda entre dos cuadros es espera:
@@ -84,6 +85,10 @@ export function medidor(ahora=()=>performance.now()){
  }
  return {
    pon,total,tramos,parones,visible,mando,
+   get dibujoGpu(){
+     const v=this.gpu?.values
+     return v?.length?{n:v.length,...distribution(v)}:null
+   },
    cuadro(empieza){
      pon(empieza?'resto':'espera')
      if(!empieza)return
@@ -112,6 +117,12 @@ export function enchufa(m,view,s){
  con(gl,'texImage2D texSubImage2D texStorage2D texImage3D texSubImage3D texStorage3D compressedTexImage2D compressedTexSubImage2D compressedTexSubImage3D generateMipmap bufferData bufferSubData','subidas')
  con(gl,'compileShader linkProgram getProgramParameter getShaderParameter getProgramInfoLog getShaderInfoLog getActiveUniform getActiveAttrib','sombreadores')
  const velo=document.getElementById('velo')
+ const dibujar=view.draw
+ m.gpu=gpuSamples(gl)
+ view.draw=function(...args){
+   const medir=!view.arrival&&!s.photos.lens&&!velo?.classList.contains('puesto')&&m.gpu.begin()
+   try{return dibujar.apply(this,args)}finally{if(medir)m.gpu.end()}
+ }
  m.mirar(()=>{const {info}=renderer,p=s.player(),q=view.stream.stats()
    return {sectores:q.created,urgentes:q.urgent,reserva:q.fallback,sombreadores:info.programs?.length??0,texturas:info.memory.textures,mallas:info.memory.geometries,
      viaje:!!velo?.classList.contains('puesto'),sitio:p.slice(0,2).map(Math.round)+(s.foot?' a pie':s.flight?' en vuelo':' a '+Math.round(Math.abs(s.speed)*3.6)+' km/h')}})
@@ -138,6 +149,8 @@ export function informe(m,{view,s,perfil,gpu,sesion,anterior,mallas}){
    'Últimos '+Math.min(900,v.n)+' cuadros visibles · p95 '+n1(cv.p95)+' ms · p99 '+n1(cv.p99)+' ms')
  const ultimo=tramos.at(-1)
  const r=m.mando.resumen
+ const g=m.dibujoGpu
+ if(g)l.push('Dibujo en GPU · '+g.n+' muestras · mediana '+n1(g.median)+' ms · p95 '+n1(g.p95)+' ms')
  if(r)l.push('Orden de movimiento → envío 3D · '+r.n+' muestras · mediana '+n1(r.total.median)+' ms · p95 '+n1(r.total.p95)+' ms',
    'p95 por fase · hasta leer '+n1(r.lectura.p95)+' ms · simulación '+n1(r.simulacion.p95)+' ms · dibujo '+n1(r.dibujo.p95)+' ms')
  if(ultimo?.n>10)l.push('',fila('Ahora, en '+ultimo.sitio,ultimo),reparto(ultimo.cuenta,ultimo.n))
