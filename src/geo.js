@@ -71,19 +71,64 @@ export function collides(p,x,z,r){
   }
   return inside
 }
+// Lo mismo, con las esquinas seguidas en una tabla: n esquinas desde la posición `en`.
+function dentro(d,en,n,x,z,r){
+  let inside=false
+  const fin=en+n*2,m=r+1e-6
+  for(let i=en,j=fin-2;i<fin;j=i,i+=2){
+    const ax=d[i],az=d[i+1],bx=d[j],bz=d[j+1]
+    if((az>z)!=(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)inside=!inside
+    if(!(r>0)||(ax<bx?x<ax-m||x>bx+m:x<bx-m||x>ax+m)||(az<bz?z<az-m||z>bz+m:z<bz-m||z>az+m))continue
+    const dx=bx-ax,dz=bz-az
+    const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1),0,1)
+    const u=x-(ax+dx*t),v=z-(az+dz*t)
+    if(Math.abs(u)<r&&Math.abs(v)<r&&Math.hypot(u,v)<r)return true
+  }
+  return inside
+}
+// Las esquinas de lo que hay en cada índice. El índice no guarda el polígono: así los
+// obstáculos del plano se pueden tirar al acabar la carga. Mientras se carga, la tabla es
+// una para todos, con cada polígono una vez (`abrePozo`); fuera de ahí, cada índice lleva
+// la suya.
+const TROZO=1<<16
+let comun=null
+const pozo=propio=>({trozos:[],libre:TROZO,donde:new WeakMap(),propio})
+export function abrePozo(){comun=pozo(false)}
+export function cierraPozo(){comun=null}
+function echa(a,p){
+  let en=a.donde.get(p)
+  if(en===undefined){
+    const n=p.length*2
+    if(a.libre+n>TROZO){a.trozos.push(a.propio?[]:new Float64Array(Math.max(TROZO,n)));a.libre=0}
+    const d=a.trozos.at(-1);en=(a.trozos.length-1)*TROZO+a.libre
+    for(let i=0;i<p.length;i++){d[a.libre+i*2]=p[i][0];d[a.libre+i*2+1]=p[i][1]}
+    a.libre+=n;a.donde.set(p,en)
+  }
+  return en
+}
+// Hay un centenar de índices, y casi todos repiten los mismos edificios. Con una ficha y
+// una lista por casilla pasaban de 40 MB en el teléfono: van en tablas seguidas.
+const VACIA=-2147483648
+const busca=(key,claves)=>{
+  let h=Math.imul(key,0x9e3779b1)>>>0&claves.length-1
+  while(claves[h]!==key&&claves[h]!==VACIA)h=h+1&claves.length-1
+  return h
+}
+const casillas=(p,item,apunta)=>{
+  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
+  for(const [x,z] of p){if(x<left)left=x;if(x>right)right=x;if(z<top)top=z;if(z>bottom)bottom=z}
+  for(let i=Math.floor(left/40);i<=Math.floor(right/40);i++)
+    for(let j=Math.floor(top/40);j<=Math.floor(bottom/40);j++)apunta(i+10000*j,item)
+  return [left,right,top,bottom]
+}
 export function buildingIndex(buildings){
-  const grid=new Map()
+  const huecos=new Map(),medidas=[],formas=[],donde=[],quien=[],agua=comun??pozo(true)
+  const apunta=(key,item)=>{donde.push(key);quien.push(item)}
   function insert(p,holes){
-    const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
-    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...zs),bottom=Math.max(...zs)
+    const item=formas.length/2,[left,right,top,bottom]=casillas(p,item,apunta)
+    formas.push(echa(agua,p),p.length);if(holes?.length)huecos.set(item,holes)
     // Caja por exceso, en metros enteros: ocupa mucho menos que con decimales.
-    const item={p,holes,left:Math.floor(left),right:Math.ceil(right),top:Math.floor(top),bottom:Math.ceil(bottom)}
-    for(let i=Math.floor(left/40);i<=Math.floor(right/40);i++)
-      for(let j=Math.floor(top/40);j<=Math.floor(bottom/40);j++){
-        const key=i+10000*j
-        if(!grid.has(key))grid.set(key,[])
-        grid.get(key).push(item)
-      }
+    medidas.push(Math.floor(left),Math.ceil(right),Math.floor(top),Math.ceil(bottom))
   }
   for(const building of buildings){
     if(suspended(building)||openCourt(building))continue
@@ -91,14 +136,34 @@ export function buildingIndex(buildings){
     if(wings)for(const p of wings)insert(p)
     else insert(groundFoot(building),building.holes)
   }
-  return (x,z,r=1.2)=>{
-    // Lo que queda más lejos que el radio no puede tocar. El margen absorbe el redondeo.
-    const reach=r+1e-6
-    for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)
-      for(let j=Math.floor((z-r)/40);j<=Math.floor((z+r)/40);j++)
-        if(grid.get(i+10000*j)?.some(({p,holes,left,right,top,bottom})=>x>=left-reach&&x<=right+reach&&z>=top-reach&&z<=bottom+reach&&collides(p,x,z,r)&&!holes?.some(h=>collides(h,x,z,0)&&h.every((v,k)=>segment(x,z,v,h[(k+1)%h.length]).d>r))))return true
-    return false
-  }
+  const cajas=Int32Array.from(medidas),n=donde.length
+  // Tabla de casillas: `orden` dice cuál hay en cada sitio, y `desde` y `hasta`, su trozo de `lista`.
+  let tam=8;while(tam<n*2)tam*=2
+  const claves=new Int32Array(tam).fill(VACIA),cuantas=new Uint32Array(tam)
+  let usadas=0
+  for(let k=0;k<n;k++){const h=busca(donde[k],claves);if(claves[h]===VACIA){claves[h]=donde[k];usadas++}cuantas[h]++}
+  // Muchos edificios comparten casilla: se deja del tamaño justo.
+  let justo=8;while(justo<usadas*2)justo*=2
+  const orden=new Int32Array(justo).fill(VACIA),desde=new Uint32Array(justo),hasta=new Uint32Array(justo),lista=new Uint32Array(n)
+  let en=0
+  for(let h=0;h<tam;h++)if(claves[h]!==VACIA){const q=busca(claves[h],orden);orden[q]=claves[h];desde[q]=hasta[q]=en;en+=cuantas[h]}
+  for(let k=0;k<n;k++)lista[hasta[busca(donde[k],orden)]++]=quien[k]
+  return pregunta(agua.propio?agua.trozos.map(d=>Float64Array.from(d)):agua.trozos,Uint32Array.from(formas),huecos.size?huecos:null,cajas,orden,desde,hasta,lista)
+}
+// Aparte, para que la respuesta no retenga las listas con que se hizo el índice.
+const pregunta=(trozos,formas,huecos,cajas,orden,desde,hasta,lista)=>(x,z,r=1.2)=>{
+  // Lo que queda más lejos que el radio no puede tocar. El margen absorbe el redondeo.
+  const reach=r+1e-6
+  for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)
+    for(let j=Math.floor((z-r)/40);j<=Math.floor((z+r)/40);j++){
+      const h=busca(i+10000*j,orden)
+      for(let q=desde[h];q<hasta[h];q++){
+        const k=lista[q],c=k*4
+        if(x>=cajas[c]-reach&&x<=cajas[c+1]+reach&&z>=cajas[c+2]-reach&&z<=cajas[c+3]+reach&&dentro(trozos[formas[k*2]>>>16],formas[k*2]&TROZO-1,formas[k*2+1],x,z,r)
+          &&!huecos?.get(k)?.some(o=>collides(o,x,z,0)&&o.every((v,e)=>segment(x,z,v,o[(e+1)%o.length]).d>r)))return true
+      }
+    }
+  return false
 }
 export const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 export const coast=[[-160,-2650],[-45,-1840],[25,-1690],[44,-1460],[46,-1160],[59,-780],[72,-645],[65,-310],[39,-115],[41,80],[62,245],[128,518],[180,810],[181,1080],[240,1460],[304,1820],[404,2110],[563,2560],[706,3010],[861,3440],[990,3920]]

@@ -21,6 +21,9 @@ import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
 import {castelloView} from './castelloView.js'
 import {packSurface} from './packSurface.js'
+import {Losas} from './sueloJunto.js'
+import {deUna} from './recoge.js'
+import {adelanta} from './guardado.js'
 import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
 import {nearStone,riprap} from './groynes.js'
@@ -92,7 +95,9 @@ import * as T from 'three'
 import {Batch,Surface,ball,box,seto,tube,cone,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
 import {lineX,random,rect,nearRoad,dist,segment,buildingIndex} from './geo.js'
 
-export function buildWorld(scene,map,height,props,options={}){
+// Por partes: en el teléfono se para entre una y otra para soltar basura.
+export const buildWorld=(...todo)=>deUna(mundoPorPartes(...todo))
+export function* mundoPorPartes(scene,map,height,props,options={}){
   const signs=options.small?signCache():null
   if(signs)sceneSigns.set(scene,signs)
   props.Bolardo=tube.clone().translate(0,.5,0)
@@ -136,20 +141,24 @@ export function buildWorld(scene,map,height,props,options={}){
     cells=new Map()
     cell(a){
       const k=Math.floor(a[0]/360)*1000+Math.floor(a[2]/360)
-      if(!this.cells.has(k))this.cells.set(k,new Surface())
+      if(!this.cells.has(k))this.cells.set(k,new Losas())
       return this.cells.get(k)
     }
     quad(a,...rest){this.cell(a).quad(a,...rest)}
     tri(a,...rest){this.cell(a).tri(a,...rest)}
-    flush(scene,tex,prepare){
-      for(const cell of this.cells.values()){
+    *flush(scene,tex,prepare){
+      let sueltas=[]
+      const guarda=()=>{const l=sueltas;sueltas=[];return ()=>options.desde&&adelanta(l,...options.desde)}
+      for(const [k,cell] of this.cells){
         const m=cell.flush(scene,tex)
         prepare?.(m)
         packSurface(m.geometry)
         m.geometry.computeBoundingSphere()
-        buildings.push(m)
+        buildings.push(m);sueltas.push(m)
+        this.cells.delete(k)
+        if(sueltas.length===32)yield guarda()
       }
-      this.cells.clear()
+      yield guarda()
     }
   }
   const edge=z=>lineX(map.shore,z)
@@ -220,6 +229,7 @@ export function buildWorld(scene,map,height,props,options={}){
   // Un seto de la avenida no cierra la calle que desemboca en ella.
   const bocas=map.roads.filter(r=>!r.walk&&!main.includes(r)&&r.p.some(p=>main.some(m=>m.p.some(q=>dist(p,q)<9)))).flatMap(r=>r.p.slice(1).map((q,i)=>[r.p[i],q,r.w/2+.55]))
   const tapaBoca=(x,z,u,v)=>[-4.5,-3,-1.5,0,1.5,3,4.5].some(t=>bocas.some(([a,b,m])=>segment(x+u*t,z+v*t,a,b).d<m))
+  yield 'costa'
   const cruzan=calzadas(map.roads)
   for(const road of map.roads){
     if(road.coastal||corridor?.route.has(road)||town?.kart&&road.kind==='raceway')continue
@@ -365,9 +375,11 @@ export function buildWorld(scene,map,height,props,options={}){
       strip(paint,across(d-.23),across(d+.23),3,0,.041,'#f3eddb')
     }
   }
+  yield 'calles'
   const mapIndex=buildingIndex(obstacles)
   const {fronts,buildings:originales,labels,surveyed}=cityBlocks(map,mapIndex)
   const volumes=volumenes(originales)
+  yield 'manzanas'
   // Survey coordinates only apply to the original cadastral polygons.
   for(let i=0;i<map.buildings.length;i++)if(volumes[i]!==map.buildings[i])delete volumes[i].roofRecord
   if(town)footwayEdges(surveyed,paving,strip)
@@ -378,6 +390,7 @@ export function buildWorld(scene,map,height,props,options={}){
   // Azar que gastaban los árboles quitados: el resto de la ciudad no cambia.
   const shoreView={pasa,scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   let localSignals
+  yield 'centro'
   if(viario){
     const streetView={...shoreView,viario,gravel,batch}
     solares(streetView)
@@ -388,7 +401,10 @@ export function buildWorld(scene,map,height,props,options={}){
     localSignals=streetFurniture(streetView)
     hileras(streetView);sueltos(streetView)
     if(town){oliverMetge(streetView);fontSenyor(streetView)}
-    for(const lot of viario.lots){
+    yield 'viario'
+    let ultima=performance.now()
+    for(const [i,lot] of viario.lots.entries()){
+      if(performance.now()-ultima>400){yield 'lote '+i;ultima=performance.now()}
       const lotView={...streetView,viario:lot}
       publicSurfaces(lotView)
       lot.draw?.(lotView)
@@ -396,6 +412,7 @@ export function buildWorld(scene,map,height,props,options={}){
     sueloCosturas(streetView,map.roads)
     singulares(streetView)
   }
+  yield 'singulares'
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})
   heliopolis(shoreView)
@@ -410,12 +427,14 @@ export function buildWorld(scene,map,height,props,options={}){
     pinar({...shoreView,gravel})
     marjaleria(shoreView)
   }
+  yield 'playas'
   const glow=streetGlow(lights),roadSurface=tarmac(glow)
-  asphalt.flush(scene,null,roadSurface)
+  yield* asphalt.flush(scene,null,roadSurface)
   if(corridor)mountainPass(scene,buildings,height,roadSurface,viario)
-  paint.flush(scene,grain('#e5e1d7',58),m=>{m.name='Marcas viales';planar(m,3)})
+  yield* paint.flush(scene,grain('#e5e1d7',58),m=>{m.name='Marcas viales';planar(m,3)})
+  yield 'calzadas'
   const tile=slabs(),pave=streetFinish(tile,'pavers',3.3,glow)
-  elevated.flush(scene,tile,m=>{
+  yield* elevated.flush(scene,tile,m=>{
     const {uv,color}=m.geometry.attributes
     for(let i=0;i<uv.count;i++){
       const side=uv.getY(i)
@@ -423,16 +442,18 @@ export function buildWorld(scene,map,height,props,options={}){
     }
     pave(m)
   })
-  paving.flush(scene,tile,pave)
+  yield* paving.flush(scene,tile,pave)
+  yield 'aceras'
   // Block geometry follows the actual outlines in data mode. Texture scale is per storey.
   const wallMap=residentialAtlas(options.small)
   if(corridor)highlands({scene,map,buildings,height,props,plants,solid:mapIndex,outcrop})
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
-  gravel.flush(scene,groundMap,m=>planar(m,2.4))
-  cesped.flush(scene,null,m=>{m.name='Césped';m.material=cespedDeSuelo()})
+  yield* gravel.flush(scene,groundMap,m=>planar(m,2.4))
+  yield* cesped.flush(scene,null,m=>{m.name='Césped';m.material=cespedDeSuelo()})
   const shopMap=storefrontAtlas(catalog,options.small)
   materials.extraFacades.value=storefrontAtlas(catalog,options.small,1)
+  yield 'monte'
   const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
   const poolAt=poolIndex(map)
   const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto,Flor:plants.Flor},soil,ocean.material.uniforms,poolAt,survey.trees,scene,options.small)
@@ -473,6 +494,7 @@ export function buildWorld(scene,map,height,props,options={}){
     if(options.small)packSurface(mountains.geometry)
     mountains.material.onBeforeCompile=shader=>landscape(shader,soil,true)
   }
+  yield 'relieve'
   // Local details. Put lamp heads and shop signs on the actual roadside.
   gardens(scene,props,plants,height,promenade,map,mapIndex)
   if(map.street)residential({scene,street:map.street,built:mapIndex,height,props,plants,pave,lights,materials})
@@ -542,7 +564,9 @@ export function buildWorld(scene,map,height,props,options={}){
   scene.add(bulbs)
   const updateBulbs=options.small?localBulbs(bulbs,lights):null
   if(town)for(const [x,z,h] of palmeras)palms.planta({x,y:height(x,z),z,h,talla:.8,vence:.02,giro:x,especie:'datilera'})
+  yield 'farolas'
   promenade.flush();batch.flush();palms.montar()
+  yield 'piezas'
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
   const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time);anochece(1-light)}
   const horizon=outerBlocks(scene,volumes,height,edge,stream,fronts)

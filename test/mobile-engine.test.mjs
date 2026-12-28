@@ -194,13 +194,16 @@ import {Object3D,Vector3} from 'three'
 test('Dos impactos consecutivos conservan escalas, orientación y reinicio independientes',()=>{
  const mesh=new InstancedMesh(box,undefined,2)
  const draw=[],released=[]
- const register=(kind,x,z,a,fn)=>{draw.push(fn);return ()=>released.push(x)}
+ const registro={
+   apunta:(kind,x,z,a,fn,i)=>{draw.push(o=>fn({kind,i,...o}));return x},
+   suelta:x=>released.push(x)
+ }
  const pose=new Object3D(),axis=new Vector3()
  for(let i=0;i<2;i++){
    pose.position.set(i,5,7);pose.scale.set(i+1,2.2,3)
    pose.rotation.set(.11*i,.125,.2);pose.updateMatrix()
    mesh.setMatrixAt(i,pose.matrix)
-   bindProp(mesh,i,pose.matrix.clone(),{register})
+   bindProp(mesh,i,pose.matrix.clone(),registro)
  }
  const before=mesh.instanceMatrix.array.slice()
  for(let i=0;i<2;i++){

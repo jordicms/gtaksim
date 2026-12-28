@@ -7,36 +7,38 @@ import {fittings} from './contact.js'
 const position=new T.Vector3(),rotation=new T.Quaternion(),scale=new T.Vector3()
 const axis=new T.Vector3(),tilt=new T.Quaternion(),pose=new T.Matrix4()
 // Lo que comparten las piezas de una malla: su postura de partida, en una sola tabla,
-// y el aviso de que se suelta. Una matriz y un aviso por pieza eran decenas de miles.
+// cómo se mueven y el aviso de que se suelta. Con lo suyo cada una, eran decenas de miles.
 const comunes=new WeakMap()
-function comun(mesh){
+function comun(mesh,registry){
  let c=comunes.get(mesh)
  if(!c){
-   c={posturas:new Float32Array(mesh.instanceMatrix.array.length),sueltan:[]}
+   const posturas=new Float32Array(mesh.instanceMatrix.array.length),puestas=[],mueve=o=>pinta(mesh,posturas,o)
+   c={posturas,puestas,mueve}
    comunes.set(mesh,c)
-   mesh.addEventListener('dispose',()=>{for(const f of c.sueltan)f()})
+   mesh.addEventListener('dispose',()=>puestas.forEach((o,i)=>registry.suelta(o,mueve,i)))
  }
  return c
 }
 const partida=new T.Matrix4()
+function pinta(mesh,posturas,o){
+  const {i,kind}=o
+  partida.fromArray(posturas,i*16)
+  if(!o.hit)mesh.setMatrixAt(i,partida)
+  else{
+    const lift=kind==='Boreal'?.39:kind==='Banco'?.33:kind==='Bolardo'?.08:.235
+    partida.decompose(position,rotation,scale)
+    position.set(o.p[0],o.broken?-500:position.y+lift*Math.sin(o.tilt),o.p[1])
+    axis.set(-Math.cos(o.dir),0,-Math.sin(o.dir))
+    tilt.setFromAxisAngle(axis,o.tilt).multiply(rotation)
+    mesh.setMatrixAt(i,pose.compose(position,tilt,scale))
+  }
+  mesh.instanceMatrix.needsUpdate=true
+  mesh.boundingSphere=null
+}
 export function bindProp(mesh,i,matrix,registry){
- const {12:x,14:z}=matrix.elements,{posturas,sueltan}=comun(mesh)
- const kind=mesh.geometry.name
+ const {12:x,14:z}=matrix.elements,{posturas,puestas,mueve}=comun(mesh,registry)
  posturas.set(matrix.elements,i*16)
- sueltan.push(registry.register(kind,x,z,Math.atan2(matrix.elements[8],matrix.elements[10]),o=>{
-   partida.fromArray(posturas,i*16)
-   if(!o.hit)mesh.setMatrixAt(i,partida)
-   else{
-     const lift=kind==='Boreal'?.39:kind==='Banco'?.33:kind==='Bolardo'?.08:.235
-     partida.decompose(position,rotation,scale)
-     position.set(o.p[0],o.broken?-500:position.y+lift*Math.sin(o.tilt),o.p[1])
-     axis.set(-Math.cos(o.dir),0,-Math.sin(o.dir))
-     tilt.setFromAxisAngle(axis,o.tilt).multiply(rotation)
-     mesh.setMatrixAt(i,pose.compose(position,tilt,scale))
-   }
-   mesh.instanceMatrix.needsUpdate=true
-   mesh.boundingSphere=null
- }))
+ puestas[i]=registry.apunta(mesh.geometry.name,x,z,Math.atan2(matrix.elements[8],matrix.elements[10]),mueve,i)
 }
 
 export function effects(scene,height){

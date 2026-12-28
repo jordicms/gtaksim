@@ -2,7 +2,8 @@ import {settings} from '../mobileQuality.js'
 import {loadQueue} from '../loadQueue.js'
 import {Vector3,Vector4} from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
-import {createView as gameView} from '../render.js'
+import {vistaPorPartes as gameView} from '../render.js'
+import {deUna} from '../recoge.js'
 import {presentation} from './assets/presentation.js'
 import {modelStore,modelSource,decodeModel} from './assets/models.js'
 import {library} from './assets/library.js'
@@ -18,10 +19,11 @@ import {pedido,piloto} from '../acabado/piloto/salida.js'
 
 // Use the original game view for the city, controls, simulation and cameras.
 // Only the visual presentation of existing batches changes.
-export function createView(canvas,map,s,mobile,car,models,options){
+export const createView=(...todo)=>deUna(vistaPorPartes(...todo))
+export function* vistaPorPartes(canvas,map,s,mobile,car,models,options){
  const pack=window.graphicsPack
  delete window.graphicsPack
- if(!pack)return gameView(canvas,map,s,mobile,car,models,options)
+ if(!pack)return yield* gameView(canvas,map,s,mobile,car,models,options)
  const highAssets=library(pack.assets),ecoAssets=highAssets.replace('street.bench',pack.ecoBench)
  const build=loadQueue(mobile?1:4)
  const source=modelSource({pack:pack.models})
@@ -77,7 +79,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
      showing=true
    }
  }
- const view=gameView(canvas,map,s,mobile,car,models,{...options,graphics,surfaces:facade.maps})
+ const view=yield* gameView(canvas,map,s,mobile,car,models,{...options,graphics,surfaces:facade.maps})
  const resize=view.resize,draw=view.draw
  function suspend(){
    if(!showing)return
