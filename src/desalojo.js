@@ -25,7 +25,7 @@ export function desalojo({ahora=()=>performance.now(),descanso=DESCANSO,porCuadr
      if(f){f.t=reloj;return}
      if(!mirada.has(g))mira(g)
      if(o.isInstancedMesh||o.isBatchedMesh||o.isSkinnedMesh||g.morphAttributes?.position)return
-     dentro.set(g,{t:reloj,o,sola:false});g.addEventListener('dispose',olvida)
+     dentro.set(g,{t:reloj,o,sola:0});g.addEventListener('dispose',olvida)
    },
    // Unas pocas por cuadro. Devuelve cuántas ha soltado.
    cuadro(){
@@ -36,8 +36,9 @@ export function desalojo({ahora=()=>performance.now(),descanso=DESCANSO,porCuadr
        const q=cola.next()
        if(q.done){cola=null;break}
        const [g,f]=q.value
-       if(f.sola||fijas.has(g))continue
-     if(suelta?.(f.o)){f.sola=true;continue}
+       if(f.sola===2||fijas.has(g))continue
+     f.sola=Math.max(f.sola,suelta?.(f.o)??0)
+     if(f.sola)continue
      if(reloj-f.t<descanso)continue
        g.dispose()
        if(++n>=porCuadro)break
