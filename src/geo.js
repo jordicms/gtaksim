@@ -71,19 +71,29 @@ export function collides(p,x,z,r){
   }
   return inside
 }
+// Hay un centenar de índices, y casi todos repiten los mismos edificios. Con una ficha y
+// una lista por casilla pasaban de 40 MB en el teléfono: van en tablas seguidas.
+const VACIA=-2147483648
+const busca=(key,claves)=>{
+  let h=Math.imul(key,0x9e3779b1)>>>0&claves.length-1
+  while(claves[h]!==key&&claves[h]!==VACIA)h=h+1&claves.length-1
+  return h
+}
+const casillas=(p,item,apunta)=>{
+  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
+  for(const [x,z] of p){if(x<left)left=x;if(x>right)right=x;if(z<top)top=z;if(z>bottom)bottom=z}
+  for(let i=Math.floor(left/40);i<=Math.floor(right/40);i++)
+    for(let j=Math.floor(top/40);j<=Math.floor(bottom/40);j++)apunta(i+10000*j,item)
+  return [left,right,top,bottom]
+}
 export function buildingIndex(buildings){
-  const grid=new Map()
+  const formas=[],huecos=new Map(),medidas=[],donde=[],quien=[]
+  const apunta=(key,item)=>{donde.push(key);quien.push(item)}
   function insert(p,holes){
-    const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
-    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...zs),bottom=Math.max(...zs)
+    const item=formas.length,[left,right,top,bottom]=casillas(p,item,apunta)
+    formas.push(p);if(holes?.length)huecos.set(item,holes)
     // Caja por exceso, en metros enteros: ocupa mucho menos que con decimales.
-    const item={p,holes,left:Math.floor(left),right:Math.ceil(right),top:Math.floor(top),bottom:Math.ceil(bottom)}
-    for(let i=Math.floor(left/40);i<=Math.floor(right/40);i++)
-      for(let j=Math.floor(top/40);j<=Math.floor(bottom/40);j++){
-        const key=i+10000*j
-        if(!grid.has(key))grid.set(key,[])
-        grid.get(key).push(item)
-      }
+    medidas.push(Math.floor(left),Math.ceil(right),Math.floor(top),Math.ceil(bottom))
   }
   for(const building of buildings){
     if(suspended(building)||openCourt(building))continue
@@ -91,14 +101,34 @@ export function buildingIndex(buildings){
     if(wings)for(const p of wings)insert(p)
     else insert(groundFoot(building),building.holes)
   }
-  return (x,z,r=1.2)=>{
-    // Lo que queda más lejos que el radio no puede tocar. El margen absorbe el redondeo.
-    const reach=r+1e-6
-    for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)
-      for(let j=Math.floor((z-r)/40);j<=Math.floor((z+r)/40);j++)
-        if(grid.get(i+10000*j)?.some(({p,holes,left,right,top,bottom})=>x>=left-reach&&x<=right+reach&&z>=top-reach&&z<=bottom+reach&&collides(p,x,z,r)&&!holes?.some(h=>collides(h,x,z,0)&&h.every((v,k)=>segment(x,z,v,h[(k+1)%h.length]).d>r))))return true
-    return false
-  }
+  const cajas=Int32Array.from(medidas),n=donde.length
+  // Tabla de casillas: `orden` dice cuál hay en cada sitio, y `desde` y `hasta`, su trozo de `lista`.
+  let tam=8;while(tam<n*2)tam*=2
+  const claves=new Int32Array(tam).fill(VACIA),cuantas=new Uint32Array(tam)
+  let usadas=0
+  for(let k=0;k<n;k++){const h=busca(donde[k],claves);if(claves[h]===VACIA){claves[h]=donde[k];usadas++}cuantas[h]++}
+  // Muchos edificios comparten casilla: se deja del tamaño justo.
+  let justo=8;while(justo<usadas*2)justo*=2
+  const orden=new Int32Array(justo).fill(VACIA),desde=new Uint32Array(justo),hasta=new Uint32Array(justo),lista=new Uint32Array(n)
+  let en=0
+  for(let h=0;h<tam;h++)if(claves[h]!==VACIA){const q=busca(claves[h],orden);orden[q]=claves[h];desde[q]=hasta[q]=en;en+=cuantas[h]}
+  for(let k=0;k<n;k++)lista[hasta[busca(donde[k],orden)]++]=quien[k]
+  return pregunta(formas,huecos.size?huecos:null,cajas,orden,desde,hasta,lista)
+}
+// Aparte, para que la respuesta no retenga las listas con que se hizo el índice.
+const pregunta=(formas,huecos,cajas,orden,desde,hasta,lista)=>(x,z,r=1.2)=>{
+  // Lo que queda más lejos que el radio no puede tocar. El margen absorbe el redondeo.
+  const reach=r+1e-6
+  for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)
+    for(let j=Math.floor((z-r)/40);j<=Math.floor((z+r)/40);j++){
+      const h=busca(i+10000*j,orden)
+      for(let q=desde[h];q<hasta[h];q++){
+        const k=lista[q],c=k*4
+        if(x>=cajas[c]-reach&&x<=cajas[c+1]+reach&&z>=cajas[c+2]-reach&&z<=cajas[c+3]+reach&&collides(formas[k],x,z,r)
+          &&!huecos?.get(k)?.some(o=>collides(o,x,z,0)&&o.every((v,e)=>segment(x,z,v,o[(e+1)%o.length]).d>r)))return true
+      }
+    }
+  return false
 }
 export const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 export const coast=[[-160,-2650],[-45,-1840],[25,-1690],[44,-1460],[46,-1160],[59,-780],[72,-645],[65,-310],[39,-115],[41,80],[62,245],[128,518],[180,810],[181,1080],[240,1460],[304,1820],[404,2110],[563,2560],[706,3010],[861,3440],[990,3920]]
