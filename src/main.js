@@ -93,6 +93,7 @@ import {visits} from './visits.js'
 import {pieza,FalloCarga} from './acabado/pieza.js'
 import {abre} from './trazado/abre.js'
 import {ponCaras} from './parcelasA/alzados.js'
+import {abrePozo,sueltaPlano} from './sueltaPlano.js'
 let panelYa=false
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
 try{
@@ -920,6 +921,7 @@ async function boot(){
  caras.catch(()=>{})
  map=await (await unpack('pack')).json()
  ponCaras(new Uint8Array(await caras),map.buildings)
+ abrePozo()
  linkAirport(map);conMapa()
  const trazado=await hecho
  // En el teléfono se suelta la basura entre etapas (recoge.js). En ordenador no hace falta.
@@ -1007,6 +1009,7 @@ async function boot(){
      try{
        view=await porPartes(vistaPorPartes($('view'),map,s,coarse,car,models,{source,grain,surfaces,suave:gl.getContextAttributes()?.antialias,manifest:window.zones,base:document.baseURI}),suelta)
        view.format=grain?'KTX2':'procedural'
+       sueltaPlano(map)
      }catch(error){if(!gl.isContextLost())throw error}
    }
    if(!view){flat=true;$('contextStatus').hidden=true;diagnostic?.event('fallback','arranque',true)}
@@ -1091,11 +1094,11 @@ async function boot(){
  keepOnDevice()
  if(coarse)trasLlegar()
 }
-// Los primeros cuadros y la llegada dejan mucha basura, y Safari no la recoge sola hasta
-// que se ha doblado. Se le ayuda en el primer minuto, a poquitos.
+// Los primeros cuadros y la llegada dejan mucha basura (160 MB en seis segundos), y Safari
+// no la recoge sola hasta que se ha doblado. Se le ayuda en el primer minuto, a poquitos.
 async function trasLlegar(){
- for(const espera of [3000,12000,20000]){
-   do await new Promise(sigue=>setTimeout(sigue,espera));while(view?.arrival)
+ for(const espera of [700,1200,1500,2000,3000,5000,8000,12000,15000]){
+   await new Promise(sigue=>setTimeout(sigue,espera))
    if(!document.hidden)await recoge(4)
  }
 }

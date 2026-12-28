@@ -71,6 +71,41 @@ export function collides(p,x,z,r){
   }
   return inside
 }
+// Lo mismo, con las esquinas seguidas en una tabla: n esquinas desde la posición `en`.
+function dentro(d,en,n,x,z,r){
+  let inside=false
+  const fin=en+n*2,m=r+1e-6
+  for(let i=en,j=fin-2;i<fin;j=i,i+=2){
+    const ax=d[i],az=d[i+1],bx=d[j],bz=d[j+1]
+    if((az>z)!=(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)inside=!inside
+    if(!(r>0)||(ax<bx?x<ax-m||x>bx+m:x<bx-m||x>ax+m)||(az<bz?z<az-m||z>bz+m:z<bz-m||z>az+m))continue
+    const dx=bx-ax,dz=bz-az
+    const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1),0,1)
+    const u=x-(ax+dx*t),v=z-(az+dz*t)
+    if(Math.abs(u)<r&&Math.abs(v)<r&&Math.hypot(u,v)<r)return true
+  }
+  return inside
+}
+// Las esquinas de lo que hay en cada índice. El índice no guarda el polígono: así los
+// obstáculos del plano se pueden tirar al acabar la carga. Mientras se carga, la tabla es
+// una para todos, con cada polígono una vez (`abrePozo`); fuera de ahí, cada índice lleva
+// la suya.
+const TROZO=1<<16
+let comun=null
+const pozo=propio=>({trozos:[],libre:TROZO,donde:new WeakMap(),propio})
+export function abrePozo(){comun=pozo(false)}
+export function cierraPozo(){comun=null}
+function echa(a,p){
+  let en=a.donde.get(p)
+  if(en===undefined){
+    const n=p.length*2
+    if(a.libre+n>TROZO){a.trozos.push(a.propio?[]:new Float64Array(Math.max(TROZO,n)));a.libre=0}
+    const d=a.trozos.at(-1);en=(a.trozos.length-1)*TROZO+a.libre
+    for(let i=0;i<p.length;i++){d[a.libre+i*2]=p[i][0];d[a.libre+i*2+1]=p[i][1]}
+    a.libre+=n;a.donde.set(p,en)
+  }
+  return en
+}
 // Hay un centenar de índices, y casi todos repiten los mismos edificios. Con una ficha y
 // una lista por casilla pasaban de 40 MB en el teléfono: van en tablas seguidas.
 const VACIA=-2147483648
@@ -87,11 +122,11 @@ const casillas=(p,item,apunta)=>{
   return [left,right,top,bottom]
 }
 export function buildingIndex(buildings){
-  const formas=[],huecos=new Map(),medidas=[],donde=[],quien=[]
+  const huecos=new Map(),medidas=[],formas=[],donde=[],quien=[],agua=comun??pozo(true)
   const apunta=(key,item)=>{donde.push(key);quien.push(item)}
   function insert(p,holes){
-    const item=formas.length,[left,right,top,bottom]=casillas(p,item,apunta)
-    formas.push(p);if(holes?.length)huecos.set(item,holes)
+    const item=formas.length/2,[left,right,top,bottom]=casillas(p,item,apunta)
+    formas.push(echa(agua,p),p.length);if(holes?.length)huecos.set(item,holes)
     // Caja por exceso, en metros enteros: ocupa mucho menos que con decimales.
     medidas.push(Math.floor(left),Math.ceil(right),Math.floor(top),Math.ceil(bottom))
   }
@@ -113,10 +148,10 @@ export function buildingIndex(buildings){
   let en=0
   for(let h=0;h<tam;h++)if(claves[h]!==VACIA){const q=busca(claves[h],orden);orden[q]=claves[h];desde[q]=hasta[q]=en;en+=cuantas[h]}
   for(let k=0;k<n;k++)lista[hasta[busca(donde[k],orden)]++]=quien[k]
-  return pregunta(formas,huecos.size?huecos:null,cajas,orden,desde,hasta,lista)
+  return pregunta(agua.propio?agua.trozos.map(d=>Float64Array.from(d)):agua.trozos,Uint32Array.from(formas),huecos.size?huecos:null,cajas,orden,desde,hasta,lista)
 }
 // Aparte, para que la respuesta no retenga las listas con que se hizo el índice.
-const pregunta=(formas,huecos,cajas,orden,desde,hasta,lista)=>(x,z,r=1.2)=>{
+const pregunta=(trozos,formas,huecos,cajas,orden,desde,hasta,lista)=>(x,z,r=1.2)=>{
   // Lo que queda más lejos que el radio no puede tocar. El margen absorbe el redondeo.
   const reach=r+1e-6
   for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)
@@ -124,7 +159,7 @@ const pregunta=(formas,huecos,cajas,orden,desde,hasta,lista)=>(x,z,r=1.2)=>{
       const h=busca(i+10000*j,orden)
       for(let q=desde[h];q<hasta[h];q++){
         const k=lista[q],c=k*4
-        if(x>=cajas[c]-reach&&x<=cajas[c+1]+reach&&z>=cajas[c+2]-reach&&z<=cajas[c+3]+reach&&collides(formas[k],x,z,r)
+        if(x>=cajas[c]-reach&&x<=cajas[c+1]+reach&&z>=cajas[c+2]-reach&&z<=cajas[c+3]+reach&&dentro(trozos[formas[k*2]>>>16],formas[k*2]&TROZO-1,formas[k*2+1],x,z,r)
           &&!huecos?.get(k)?.some(o=>collides(o,x,z,0)&&o.every((v,e)=>segment(x,z,v,o[(e+1)%o.length]).d>r)))return true
       }
     }
