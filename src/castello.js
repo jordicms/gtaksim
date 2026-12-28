@@ -19,6 +19,11 @@ export const pavements=[
  [287.7,343.2,15.3,16.9],[349.2,401.3,16.3,12.7],[401.3,406.5,0,12.7]
 ]
 export const laneHalf=z=>z>216.4&&z<284.5?4.95:3.3
+// Aparcamiento en línea de la acera de poniente, [desde, hasta]: vista de la calle de
+// noviembre de 2024. Los extremos son estimados: libran las esquinas y los pasos.
+export const bahias=[[87.5,141.5],[168.4,208.6]]
+// Lo que el aparcamiento mete el bordillo a cada lado de la calzada.
+export const bahia=(z,k)=>z>=287&&!(z>=349&&k<0)?2.75:k>0&&bahias.some(([a,b])=>z>a&&z<b)?2.1:0
 export function castelloPlan(map,obstacles=[],parked=[]){
  const axis=map.roads.filter(r=>castelloRoads.has(r.id)).flatMap(r=>r.p)
    .sort((a,b)=>a[1]-b[1]).filter((p,i,t)=>!i||t[i-1][1]!==p[1])
@@ -34,7 +39,7 @@ export function castelloPlan(map,obstacles=[],parked=[]){
    if(w)solid(type,where,w,d)
  }
  function turn([x,z,a],r){return [x,z,a+r]}
- const way=(z,k,d)=>at(z,k*(laneHalf(z)+d))
+ const way=(z,k,d)=>at(z,k*(laneHalf(z)+d+(z<285?bahia(z,k):0)))
  for(const [k,rows] of [[1,[27,49,71,91,117,138,169,194,221,249,277,309,332,357,382]],
                          [-1,[21,41,60,82,102,124,148,171,192,209,231,256,274,296,319,340,364,392]]]){
    for(const z of rows){
@@ -73,6 +78,12 @@ export function castelloPlan(map,obstacles=[],parked=[]){
    const v={p,a,v:0,parked:true,seed:((z*23+19)%97)/97}
    parking.push(v);parked.push(v)
    solid('car',[x,t,r],1.86,4.52)
+ }
+ // La fila de poniente, con algún hueco.
+ for(const z of [90.4,95.9,101.5,107.2,118.6,130,135.6,171.2,176.8,182.5,194,199.7,205.4]){
+   const [x,t,r]=at(z,laneHalf(z)+1.14),v={p:[x,t],a:Math.PI+r,v:0,parked:true,seed:((z*17+5)%97)/97}
+   parking.push(v);parked.push(v)
+   solid('car',[x,t,-r],1.8,4.3)
  }
  // Two palms within the enclosure at the start of the avenue.
  for(const k of [-1,1])fixture('palm',offset([-984.5,31.9,-1.636],k*8.15,1.87),.59,.59,{size:k===1?5.91:7.52})
