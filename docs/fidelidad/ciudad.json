@@ -1,22 +1,22 @@
 {
- "fecha": "28 de diciembre de 2026, 3:10",
+ "fecha": "28 de diciembre de 2026, 8:00",
  "nota": "Los colores de los edificios dicen su acabado. Los recuadros naranjas y morados, qué más se está mejorando: suelos, árboles, tapias y carreteras.",
  "suelo": [19364, 19365, 19369, 13368, 9, 15220, 0, 3, 7, 8, 10, 365, 366, 3411, 3456, 3479, 3543, 3544, 3566, 3569, 3575, 3614, 3619, 3670, 3672, 3686, 3689, 3778, 3908, 5408, 5751, 7556, 7557, 9384, 13381, 13382, 14267, 14268, 14706, 14963, 16138, 16147, 16160, 16935, 18578],
  "propios": {"acabado": [356, 21385, 21489, 21490, 21491, 21492, 21493, 4, 3695, 3697, 3805, 3806, 3807, 3809, 3861, 3862, 3863, 3866, 3868, 3915, 4512, 4787, 4790, 5312, 5313, 5319, 5352, 5355, 5364, 5367, 5725, 5726, 5727, 5728, 7809, 7812, 7815, 7818, 7821, 7824, 7827, 7830, 7833, 7836, 7839, 7842, 7846, 7849, 7852, 7857, 7860, 7863, 7867, 7868, 7871, 7874, 7877, 7880, 7883, 7886, 7891, 7892, 7898, 7901, 7905, 8491, 8606, 8623, 8628, 8633, 8656, 8659, 8662, 8667, 10717, 10720, 10723, 10726, 10729, 10732, 10735, 10737, 10740, 11245, 11390, 11392, 11405, 12875, 12880, 12893, 12900, 12913, 12920, 13073, 13386, 13390, 13392, 13708, 13875, 15221, 15222, 15223, 15241, 15242, 15243, 15249, 15414, 15418, 16136, 16140, 16169, 16176, 16181, 16191], "publicado": [356, 21385, 21489, 21490, 21491, 21492, 21493, 4, 3695, 3697, 3805, 3806, 3807, 3809, 3861, 3862, 3863, 3866, 3868, 3915, 4512, 4787, 4790, 5312, 5313, 5319, 5352, 5355, 5364, 5367, 5725, 5726, 5727, 5728, 7809, 7812, 7815, 7818, 7821, 7824, 7827, 7830, 7833, 7836, 7839, 7842, 7846, 7849, 7852, 7857, 7860, 7863, 7867, 7868, 7871, 7874, 7877, 7880, 7883, 7886, 7891, 7892, 7898, 7901, 7905, 8491, 8606, 8623, 8628, 8633, 8656, 8659, 8662, 8667, 10717, 10720, 10723, 10726, 10729, 10732, 10735, 10737, 10740, 11245, 11390, 11392, 11405, 12875, 12880, 12893, 12900, 12913, 12920, 13073, 13386, 13390, 13392, 13708, 13875, 15221, 15222, 15223, 15241, 15242, 15243, 15249, 15414, 15418, 16136, 16140, 16169, 16176, 16181, 16191]},
  "rotulos": [
-  ["Casco antiguo", "dos comparaciones; quedan retoques", -1000, -330, -190, -150, "publicado"],
+  ["Casco antiguo", "calle por calle, en marcha", -1000, -330, -190, -150, "marcha"],
   ["Pont de Ferro y túnel del tren", "publicado", -838, -585, 30, -190, "publicado"],
   ["Torre Sant Vicent", "rehecha: piedra, puerta y letras", -13, 24, 170, 30, "publicado"],
   ["De la Torre a Voramar", "publicado", -250, -1150, 120, -40, "publicado"],
-  ["Paseo, villas y playa", "segunda comparación en marcha", 241, 3075, 120, -60, "marcha"],
+  ["Paseo, villas y playa", "club de tenis hecho; en marcha", 241, 3075, 120, -60, "marcha"],
   ["Jaume I y Barcelona", "baldosa hasta el Voramar", -848, 2886, -215, 45, "publicado"],
-  ["Heliòpolis", "últimos arreglos en marcha", -150, 3000, 75, 105, "marcha"],
-  ["La Parreta y Montornés", "últimos arreglos en marcha", -2900, 3000, -60, -140, "marcha"],
+  ["Heliòpolis", "dos comparaciones; quedan retoques", -150, 3000, 75, 105, "publicado"],
+  ["La Parreta y Montornés", "dos comparaciones; quedan retoques", -2900, 3000, -60, -140, "publicado"],
   ["N-340 sobre la vía", "paneles, barreras y trincheras", -1238, 2114, -50, -115, "publicado"],
-  ["Rotondas y autopista", "segunda comparación en marcha", -1262, 3570, -350, 30, "marcha"],
+  ["Rotondas y autopista", "siete rotondas y tres puentes", -1262, 3570, -350, 30, "publicado"],
   ["Convento y carretera del Desert", "matorral y cortes de roca", -4577, 619, 40, 60, "publicado"],
-  ["El Refugi", "publicado", -4500, 2100, 30, -90, "ligeroPublicado"],
-  ["Montemolino", "publicado", -1850, 350, -250, -10, "publicado"],
-  ["Termalisme", "segunda comparación en marcha", -1000, -1880, 100, 10, "marcha"]
+  ["El Refugi", "segunda comparación hecha", -4500, 2100, 30, -90, "ligeroPublicado"],
+  ["Montemolino", "segunda comparación hecha", -1850, 350, -250, -10, "publicado"],
+  ["Termalisme", "segunda comparación hecha", -1000, -1880, 100, 10, "publicado"]
  ]
 }
