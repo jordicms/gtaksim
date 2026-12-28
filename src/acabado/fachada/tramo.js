@@ -7,6 +7,7 @@ import {estimado} from './estimado.js'
 import {MallaViva,Hojas,Lamina,compactar,trocear,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo,turnos} from '../piloto/obra.js'
+import {registroSectores,guardarTapado} from '../piloto/sectores.js'
 import {lejania as aCaja} from '../piloto/zona.js'
 import {preparar} from '../../programs.js'
 import {montadas} from './montadas.js'
@@ -159,7 +160,7 @@ export function fachadasDe(grupo){
  return out
 }
 
-export function tramo({scene,renderer,world,camera:camara},maps,small){
+export function tramo({scene,renderer,world,camera:camara},maps,small,registro=registroSectores()){
  const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no',lados=pide.get('lados')!=='no',enteras=!corta||pide.get('altas')==='no'
  const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
@@ -197,18 +198,9 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  // Un sector lleno de casas tarda decenas de milisegundos en darse de alta: se
  // apunta y se hace a ratos. Hasta acabar no se busca en mallas nuevas, porque
  // cada una se mira una sola vez y tienen que estar todas sus casas.
- const altas=[]
- function* alta(grupo){for(const casa of grupo){apuntar([casa]);yield}caduca=true}
+ const {altas,esperan,levantar,llama}=registro
  // Los sectores se cargan a cientos de metros, y aquí solo se levanta lo próximo:
  // el resto espera, con su caja, a que uno se acerque.
- const esperan=new Map()
- const levantar=grupo=>{
-   if(!grupo.length||esperan.has(grupo))return
-   const q={x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity}
-   for(const {p} of grupo)for(const [x,z] of p){q.x0=Math.min(q.x0,x);q.x1=Math.max(q.x1,x);q.z0=Math.min(q.z0,z);q.z1=Math.max(q.z1,z)}
-   esperan.set(grupo,q)
- }
- const llama=grupo=>{esperan.delete(grupo);altas.push(alta(grupo))}
  // Detrás del velo de un viaje se acaba primero lo que está al lado, mire donde mire
  // la cámara; luego, lo que puede verse. Lo demás, al levantar el velo.
  let ronda=0
@@ -425,12 +417,13 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    return !(v>.06&&c.salvo.some(([a,y,w,h])=>Math.abs(u-a)<w&&p.y>y-.07&&p.y<y+h+.07))
  }
  function* buscar(o,visto){
+   if(!o.parent)return
    visto.add(o)
    const {geometry:g}=o,pos=g.attributes.position,ind=g.index
    if(o.isInstancedMesh&&!o.userData.detail)return
    const n=o.isInstancedMesh?o.count:(ind?.count??pos.count)/3,m=new T.Matrix4(),v=[new T.Vector3(),new T.Vector3(),new T.Vector3()],nuevos=new Map()
    for(let i=0;i<n;i++){
-     if(i%500===499)yield
+     if(i%500===499){yield;if(!o.parent)return}
      let x,z,j=i*3
      if(o.isInstancedMesh){x=o.instanceMatrix.array[i*16+12];z=o.instanceMatrix.array[i*16+14]}
      else{const k=ind?ind.array[j]:j;x=pos.getX(k);z=pos.getZ(k)}
@@ -453,7 +446,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
    // Una lista por pieza eran millones de números sueltos: van en dos tablas seguidas.
    for(const [c,t] of nuevos){
      t.filas=Uint32Array.from(t.filas);t.datos=(t.ind?Uint32Array:Float32Array).from(t.datos)
-     c.tapados.set(o,t);if(c.nivel>=0)tapar(o,t,true)
+     guardarTapado(c.tapados,o,t);if(c.nivel>=0)tapar(o,t,true)
    }
  }
  const cero=new T.Matrix4().makeScale(0,0,0),suelta=new T.Matrix4()
@@ -482,7 +475,6 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
  }
  const vistos=new WeakSet(),cola=[]
  function repasar(){
-   for(const c of alrededor())for(const o of c.tapados.keys())if(!o.parent)c.tapados.delete(o)
    for(const s of scene.children)if(s.name.startsWith('Sector '))for(const o of s.children)if(o.isMesh&&!vistos.has(o)){
      const b=o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere
      if(b){
@@ -637,7 +629,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
        if(altas.length||busca||cola.length||obra||cuadro>=descansa)turnos.trabaja('fachadas',this.faltan||cola.length+altas.length>8?small?6:9:small?.8:1.2,ms=>{
          const fin=performance.now()+(ritmo.prisa?ronda?3:4:1)*ms
-         while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
+         if(registro.avanzar(fin,apuntar))caduca=true
          while((busca||cola.length)&&performance.now()<fin){
            busca??=buscar(cola.shift(),vistos)
            if(busca.next().done)busca=null

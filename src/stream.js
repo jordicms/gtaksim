@@ -57,6 +57,9 @@ export function blockStream(scene,buildings,build,zones,south=false){
      }
      if(!m.material.userData.sharedBlock)m.material.dispose()
    })
+   // Quitar la raíz de la escena no separa a sus hijos. El acabado escucha
+   // el evento removed de cada malla para soltar sus índices y posiciones.
+   c.root.clear()
    live.delete(c.id);released++
  }
  function schedule(x,z,r,speed,angle){

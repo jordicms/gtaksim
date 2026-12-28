@@ -107,7 +107,11 @@ test('con todo lleno, el local que se tiene delante le quita el sitio al más le
  const lienzo={getContext:()=>({measureText:()=>({actualBoundingBoxAscent:17,actualBoundingBoxDescent:5,actualBoundingBoxLeft:0,actualBoundingBoxRight:60}),fillText(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4).fill(255)})})}
  globalThis.document={createElement:()=>lienzo}
  const sun=new T.DirectionalLight(),camera=new T.PerspectiveCamera(),fin=locales.find(l=>/zaldivar/.test(l.panel)).o
- const m=montar({scene:new T.Scene(),camera,sun,maps:{},small:true,bloques:[bloques]}),anda=n=>{for(let i=0;i<n;i++){turnos.cuadro();m.actualizar({h:12,light:1},true)}}
+ const cola=[bloques],m=montar({scene:new T.Scene(),camera,sun,maps:{},small:true,bloques:cola}),anda=n=>{for(let i=0;i<n;i++){turnos.cuadro();m.actualizar({h:12,light:1},true)}}
+ assert.equal(cola.length,0)
+ const antes=m.locales.length
+ cola.push(bloques.slice());m.actualizar({h:12,light:1},false)
+ assert.equal(cola.length,0);assert.equal(m.locales.length,antes)
  // Se llega desde 120 m, con el sitio ya ocupado por lo de atrás.
  camera.position.set(fin[0],fin[1]+1.6,fin[2]-120);anda(400)
  camera.position.set(fin[0],fin[1]+1.6,fin[2]);anda(400)

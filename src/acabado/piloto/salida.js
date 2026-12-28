@@ -6,6 +6,7 @@ import {peso,lejania,enAlguna,vivero} from './zona.js'
 import {calles} from '../calles/indice.js'
 import {terreno} from './terreno.js'
 import {obras,ritmo,turnos} from './obra.js'
+import {registroSectores} from './sectores.js'
 import {tarjeta} from './recorte.js'
 import {prepararSombras,sombrasLejanas} from './luz.js'
 import {prepararFarolas,horas,farolas} from './horas.js'
@@ -37,8 +38,8 @@ export function piloto(map,maps){
  const survey=map.street||map.inland,altura=survey?.height||elevation(map)
  const mat=materiales(altura),previo=maps.extendRelief
  maps.extendRelief=shader=>{previo?.(shader);mat.pared(shader)}
- const grupos=[],bloques=[]
- vivero.levantar=g=>{bloques.push(g);casas?casas.levantar(g):grupos.push(g)}
+ const registro=registroSectores(),{bloques}=registro
+ vivero.levantar=registro.levantar
  // La tecla O, o `recorte=no` en la dirección, vuelven a dibujarlo todo para comparar.
  let recorta=new URLSearchParams(location.search).get('recorte')!=='no',tapa=true,oculto,fijas
  let casas,partes=[],reloj,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
@@ -83,14 +84,13 @@ export function piloto(map,maps){
      mat.repasar(ctx.scene)
      buscarBombillas(ctx.scene)
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
-     casas=tramo(ctx,maps,small)
+     casas=tramo(ctx,maps,small,registro)
      if(!small)fijas=sombrasFijas(ctx.scene,ctx.renderer,ctx.sun)
      oculto=recorte(ctx.scene,altura,ctx.renderer)
      if(comparar())addEventListener('keydown',e=>{
        if(e.code!=='KeyO'||e.repeat||e.metaKey||e.altKey||e.ctrlKey||e.target?.matches?.('input,textarea,select'))return
        recorta=!recorta;pantalla.aviso('Recorte · '+(recorta?'sí':'no'))
      })
-     for(const g of grupos.splice(0))casas.levantar(g)
      partes=[locales,suelo,gente,vida,coches,propio].map(f=>f({...ctx,map,maps,mat,s,small,bloques,obra}))
      reloj=horas(ctx,partes[0].locales)
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on,comparar())

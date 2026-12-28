@@ -59,7 +59,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
  const states=new Set()
  function sector(root,group,x,z,id){
    const spec=recipe(group,x,z,height,edge,fronts)
-   vivero.levantar?.(spec.group)
+   const soltar=vivero.levantar?.(spec.group,group)
    const state={lod:-1}
    states.add(state)
    let shellJob,detailJob,level,parts=[],extra=[],hasDetail=false
@@ -115,9 +115,10 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      else if(d>r.detail+94&&detailJob)clearDetail()
    }
    function retire(){
+     if(!states.delete(state))return
      shellJob?.abort()
      detailJob?.abort()
-     states.delete(state)
+     soltar?.()
    }
    return {update,retire,installed:()=>parts.length>0,
      // Las paredes puestas y, de cerca, también verjas y balcones.

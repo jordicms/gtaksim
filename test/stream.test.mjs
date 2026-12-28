@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {Scene,BoxGeometry,Mesh,MeshBasicMaterial,InstancedMesh} from 'three'
 import {blockStream,indexBlocks} from '../src/stream.js'
+import {guardarTapado,registroSectores} from '../src/acabado/piloto/sectores.js'
 
 const map=JSON.parse(read('data/benicassim.json'))
 test('Se indexan todos los edificios una sola vez',()=>{
@@ -38,6 +39,7 @@ test('La descarga libera los recursos propios y conserva los reutilizables',()=>
  const scene=new Scene(),shape=new BoxGeometry(),mat=new MeshBasicMaterial()
  mat.userData.sharedBlock=true
  let removed=0,shared=0
+ const local=new Map(),fachada=new Map()
  for(const x of [shape,mat])x.addEventListener('dispose',()=>shared++)
  const stream=blockStream(scene,[{p:[[0,0],[12,0],[4,12]]}],(root,items)=>{
    if(!items.length)return
@@ -45,12 +47,52 @@ test('La descarga libera los recursos propios y conserva los reutilizables',()=>
    const inst=new InstancedMesh(shape,mat,2)
    for(const x of [mesh.geometry,mesh.material,inst])x.addEventListener('dispose',()=>removed++)
    root.add(mesh,inst)
+   guardarTapado(local,mesh,mesh.geometry.attributes.position)
+   guardarTapado(fachada,mesh,mesh.geometry.index)
+   guardarTapado(fachada,inst,inst.instanceMatrix)
  })
  stream.update(0,0,true)
+ assert.deepEqual([local.size,fachada.size],[1,2])
  stream.update(-1300,3000,true)
+ assert.deepEqual([local.size,fachada.size],[0,0])
  assert.equal(removed,3)
  assert.equal(shared,0)
  assert.equal(scene.children.length,0)
+})
+
+test('treinta vueltas por los mismos sectores registran cada lista de parcelas una sola vez',()=>{
+ const r=registroSectores(),origen=Array.from({length:63},(_,i)=>[{p:[[i,i]]}])
+ let locales=0,fachadas=0
+ for(let ronda=0;ronda<30;ronda++){
+   const retirar=origen.map(lista=>r.levantar(structuredClone(lista),lista))
+   locales+=r.bloques.length;r.bloques.length=0
+   for(const g of r.esperan.keys())r.llama(g)
+   r.avanzar(Infinity,()=>fachadas++)
+   for(const f of retirar)f?.()
+   assert.deepEqual([locales,fachadas,r.esperan.size,r.altas.length],[63,63,0,0])
+ }
+ // Otro índice, aunque las coordenadas coincidan, se debe leer de nuevo.
+ const otro=structuredClone(origen[0])
+ r.levantar(otro,otro)
+ assert.deepEqual([r.bloques.length,r.esperan.size],[1,1])
+})
+test('si se sale antes de leer, en espera o durante el alta, se puede volver a entrar',t=>{
+ let ahora=0
+ t.mock.method(performance,'now',()=>ahora)
+ const r=registroSectores(),lista=[{p:[[2,1]]},{p:[[4,5]]}],visibles=new Set()
+ const anota=([b])=>{ahora++;visibles.add(b.p[0][0])}
+ const primer=r.levantar(structuredClone(lista),lista)
+ primer()
+ assert.deepEqual([r.bloques.length,r.esperan.size],[0,0])
+ const g=structuredClone(lista),segundo=r.levantar(g,lista)
+ assert.equal(r.bloques.length,1);r.bloques.length=0
+ r.llama(g);r.avanzar(1,anota);segundo()
+ assert.equal(r.altas.length,0);assert.equal(visibles.size,1)
+ const h=structuredClone(lista),ultimo=r.levantar(h,lista)
+ assert.equal(r.bloques.length,0)
+ r.llama(h);r.avanzar(Infinity,anota);ultimo()
+ assert.deepEqual([...visibles],[2,4])
+ assert.equal(r.levantar(structuredClone(lista),lista),undefined)
 })
 
 test('Un sector lejano se levanta a ratos, lo de cerca sale entero y lo empezado no se pierde',()=>{

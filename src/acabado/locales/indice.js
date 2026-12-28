@@ -12,6 +12,7 @@ import {calles} from '../calles/indice.js'
 import {MallaViva} from '../fachada/malla.js'
 import {falta} from '../piloto/zona.js'
 import {ritmo,turnos} from '../piloto/obra.js'
+import {guardarTapado} from '../piloto/sectores.js'
 import {RANURAS} from './ranuras.js'
 export {RANURAS}
 
@@ -78,12 +79,12 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  const raiz=new T.Group(),mat=oficios(maps,small),letra=abecedario(small),locales=[],vistos=new WeakSet(),claves=new Set()
  raiz.name='Locales en volumen';scene.add(raiz)
  mat.u.abecedario.value=letra.textura;mat.u.sol.value=new T.Vector3(0,1,0)
- let on=true,leidos=0,mallas,cuadro=0,cola=[],pmrem,propio,asentado=false
+ let on=true,mallas,cuadro=0,cola=[],pmrem,propio,asentado=false
  const p=new T.Vector3(),q=new T.Vector3(),m4=new T.Matrix4()
  const media=small?[0]:[0,1]
 
  function leer(){
-   for(;leidos<bloques.length;leidos++)for(const b of bloques[leidos])for(const l of localesDe(b)){
+   for(const grupo of bloques)for(const b of grupo)for(const l of localesDe(b)){
      if(claves.has(l.clave))continue
      claves.add(l.clave)
      const azar=azarDe(l.panel+'h'),k=locales.length
@@ -91,6 +92,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      l.matriz=new T.Matrix4().makeBasis(l.U,new T.Vector3(0,1,0),l.V).scale(new T.Vector3(.001,.001,.001)).setPosition(l.O)
      locales.push(l)
    }
+   bloques.length=0
  }
  // Seis mallas para todas las calles (cuatro en el móvil). La versión ligera
  // de cada local entra al acercarse y se suelta al irse; la de cerca ocupa una
@@ -280,14 +282,14 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const [salto,ix,iz]=o.isInstancedMesh?[16,12,14]:[9,0,2]
    // Por casillas de 8 m: cada triángulo solo mira los locales de su lado.
    for(let i=0;i<n;i++){
-     if(i%1000===999)yield
+     if(i%1000===999){yield;if(!o.parent)return}
      const lista=rejilla.get(Math.floor(a[(ind?ind[i*3]*3:i*salto)+ix]/8)*4096+Math.floor(a[(ind?ind[i*3]*3:i*salto)+iz]/8))
      if(!lista)continue
      if(o.isInstancedMesh){o.getMatrixAt(i,m4);q.setFromMatrixPosition(m4)}
      else{for(let j=0;j<3;j++)v[j].fromArray(a,ind?ind[i*3+j]*3:i*9+j*3);if(v[0].equals(v[1])&&v[1].equals(v[2]))continue}
      for(const l of lista){
        if(!(o.isInstancedMesh?dentro(l,q,true):v.every(x=>dentro(l,x,false))))continue
-       if(!l.tapados.has(o))l.tapados.set(o,o.isInstancedMesh?[]:Object.assign([],{pos,indice}))
+       if(!l.tapados.has(o))guardarTapado(l.tapados,o,o.isInstancedMesh?[]:Object.assign([],{pos,indice}))
        l.tapados.get(o).push(o.isInstancedMesh?[i,m4.clone()]:[i*3,ind?[ind[i*3],ind[i*3+1],ind[i*3+2]]:v.map(x=>x.toArray())])
        break
      }
@@ -356,7 +358,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    activar(v){on=v},
    actualizar(rhythm,viendo){
      const si=on&&viendo
-     if(leidos<bloques.length){const n=locales.length;leer();if(n!==locales.length)cuadricula()}
+     if(bloques.length){const n=locales.length;leer();if(n!==locales.length)cuadricula()}
      if(!locales.length)return
      if(si&&(cuadro%8===0||ritmo.prisa))residencia()
      if(si&&(cola.length||porMirar.length||mirando)){
@@ -368,7 +370,6 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      if(si&&!cola.length){if(!asentado){for(let i=0;i<6&&afinar(true);i++);asentado=true}else afinar(false)}
      letra.subir()
      if(cuadro%20===0||ritmo.prisa){
-       for(const l of locales)for(const o of l.tapados.keys())if(!o.parent)l.tapados.delete(o)
        for(const o of scene.children)if(o.name.startsWith('Sector '))for(const m of o.children)if(m.isMesh&&!vistos.has(m)){vistos.add(m);porMirar.push(m)}
        if(ritmo.prisa||cuadro<4)mirar(Infinity)
        reflejo()
