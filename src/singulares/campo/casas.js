@@ -62,3 +62,12 @@ finca(2799,F,{tone:'#a5614d',trim:'#8e5342',obra:'ladrillo',azotea:'#a9a69e',cub
 villa(2762,F,{tone:'#b9a98c',trim:'#a4967c',azotea:'#b3a184',w:'v1 A1.8#4b4844',v:'#4b4844',hoja:'carbon',liso:true})
 // Caseta de cemento junto a la nacional, sin sus pintadas. La torrecilla va en ../vista.js.
 finca(650,F,{tone:'#aaa598',trim:'#9b968a',azotea:'#c4c0b5',cubierta:true,liso:true,lados:ciego})
+// Casetas y naves que quedaban con el dibujo general, sin sus pintadas. La torre de la 637 va en ../vista.js.
+finca(637,F,{tone:'#d3cab8',trim:'#a8957f',azotea:'#c9bca8',cubierta:true,liso:true,lados:ciego})
+finca(1692,F,{tone:'#cbc4b4',trim:'#b9b1a0',azotea:'#c6a58c',cubierta:true,liso:true,lados:ciego})
+finca(957,F,{tone:'#b9ac98',trim:'#8a3f3c',azotea:'#dcdad4',cubierta:true,liso:true,v:'#5a5048',reja:NEGRO,lados:{...ciego,e:{b:'S2.2#c3d0d8 R1.3'}}})
+finca(2325,F,{tone:'#e9e4d8',trim:'#c9bfae',tejas:[5731],teja:'hip',caida:.45,alero:.3,barro:'#c07a55',liso:true,extra:{storeys:[1,2.2]},lados:{...ciego,n:{b:'v.5#4b4844'}}})
+finca(2422,F,{tone:'#938b80',trim:'#a59c90',azotea:'#d3d0c8',cubierta:true,liso:true,lados:{...ciego,n:{b:'v.7 v.7'}}})
+finca(751,F,{tone:BLANCO,azotea:'#e4e2da',cubierta:true,liso:true,lados:{...ciego,e:{b:'V1'}}})
+// 819: casa amarilla con esquinas de ladrillo blanco y su galería acristalada delante.
+finca(819,F,{tone:'#e3cf8c',trim:'#efeae0',azotea:'#c9a184',liso:true,v:'blanco',hoja:'vidrio',tejas:[3701],teja:'ridge',barro:TEJA,lados:{n:{b:'V1',a:''},s:{b:'V1',a:''},o:{b:'V1',a:'V1'},e:{b:'',a:'V1 V1'}},vol:{3699:{tone:'#efeae0',lados:lados(r=>({b:r.length>5?'H2 P1.1 H2':'H1.6'}))}}})

@@ -10,7 +10,7 @@ import {limitesCampo,cortesCampo} from '../src/singulares/campo/cierres.js'
 import {nichosVistos,tumbas,cipreses} from '../src/singulares/cementerio.js'
 import {casasCampo} from '../src/singulares/campo/vistas.js'
 import {alzadosAnexos} from '../src/singulares/anexos/alzados.js'
-import {abiertos,terrazas} from '../src/singulares/suelos.js'
+import {abiertos,terrazas,parejas} from '../src/singulares/suelos.js'
 import {sierra} from '../src/singulares/sierra.js'
 import {openCourt} from '../src/civic.js'
 import {naves} from '../src/singulares/naves.js'
@@ -33,8 +33,8 @@ test('Singulares · los contornos copiados de la fábrica son los del mapa',()=>
 test('Singulares · cada contorno que pasa a ser suelo existe y no se levanta',()=>{
  for(const k of abiertos){
    const l=data.buildings.filter(b=>b.p[0]+'/'+b.p.length===k)
-   assert.equal(l.length,1,k)
-   assert.ok(openCourt(l[0]),k)
+   assert.equal(l.length,parejas.includes(k)?2:1,k)
+   assert.ok(l.every(openCourt),k)
  }
 })
 test('Singulares · los volúmenes vistos no se pisan entre sí ni con el mapa',()=>{

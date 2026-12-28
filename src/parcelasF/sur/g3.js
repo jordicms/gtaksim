@@ -36,7 +36,7 @@ villa(3687,F,{tone:'#ead3a0',trim:'#b58c80',teja:'ridge',barro:TEJA,puerta:'s',v
 // Piedra gris y dos galerías curvas en la esquina.
 villa(3698,F,{tone:'#d6d3cb',obra:'mamposteria',trim:CREMA,teja:'ridge',barro:TEJA2,dentro:'#ead9b0',v:GRIS,hierro:NEGRO,puerta:'s',alta:'V1.1x1.4',
  lados:lados(r=>r.length>4?{b:'~R1.1',a:'~V1.1x1.4 V.8'}:r.length>2.4?{b:'N2',a:'T2',hondo:1.2}:{b:'',a:''})})
-villa(3700,F,{tone:'#f7f5ef',trim:TEJA,azotea:'#d8cbb8',puerta:'n'})
+villa(3700,F,{planas:[9765],tone:'#f7f5ef',trim:TEJA,azotea:'#d8cbb8',liso:true,extra:{storeys:[1,2.6]},lados:{...lados({b:''}),e:{b:'S.9#b9bdbe S.9#b9bdbe'}}})
 villa(3701,F,{tone:'#f7f5ef',teja:'ridge',barro:TEJA2,puerta:'n',porche:'A2.2',v:GRIS,zocalo:['#d8b9a4',.4]})
 villa(3702,F,{tone:'#e4c8c0',trim:'#cfa79f',teja:'ridge',barro:'#c79f8b',zocalo:PIEDRA,puerta:'n',v:'blanco',hoja:'mallorquina',hierro:PARDO})
 villa(3704,F,{tone:'#f5f1e4',trim:'#d9bd84',teja:'ridge',barro:TEJA,zocalo:PIEDRA,puerta:'n',v:'blanco',hierro:'blanco'})
