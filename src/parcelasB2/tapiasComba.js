@@ -42,7 +42,7 @@ const oeste=[
  {id:'montevideo-3-parque',plot:5655,source:'72m',a:[-1273.9,-285.446],b:[-1262.4,-282.7],wall:[1.013,.287,cal],top:[.813,'barras',grana,1.813],noRim:true}
 ]
 // CP 5436 · 25 d'Abril. Beige footing and green mesh, one grey leaf a house.
-const malla={wall:[.613,.213,'#d9cdb6'],top:[1.187,'simple','#5d6b60',2.013],mesh:['cana','#5c7359',.021,1.113,1.813],noRim:true,stiles:[2.438,'#5d6b60',.047]}
+const malla={wall:[.613,.213,'#d9cdb6'],top:[1.187,'simple','#46554b',2.013],mesh:['cana','#33483a',.021,1.113,1.813],noRim:true,stiles:[2.438,'#5d6b60',.047]}
 // Twelve inferred gardens stood behind this edge. One row replaces each of
 // them, so their panel and their collider go together. The 2024 orthophoto
 // shows one unbroken pavement: these are doors for people, with no dropped kerb.
