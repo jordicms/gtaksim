@@ -188,7 +188,7 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
  const nord=nordPlan(map,obstacles,parked,height)
  const plaza=plazaPlan(map,obstacles,eurosol?.surf,height)
  if(plaza)supermarket(obstacles,parked)
- const sports=playingFields(map,obstacles)
+ const sports=playingFields(map,obstacles,parked)
  const hotels=lodgingPlan(map,obstacles,parked)
  if(map.airfield)parked.push(...map.airfield.parked)
  const patios=terracedPlots(map,obstacles,parked)

@@ -1,3 +1,5 @@
+import {luzPaso} from './campo/via/nivel.js'
+import {juntoRotonda} from './singulares/rotondas.js'
 import {hunde} from './campo/sierra.js'
 import {bajoSierra,enPasoAP} from './viario/ap7/nivel.js'
 import {localBulbs} from './localLights.js'
@@ -77,6 +79,7 @@ import {marjaleria} from './marjaleria.js'
 import {pinar} from './pinar.js'
 import {blockStream} from './stream.js'
 import {palmeral} from './flora/palmeral.js'
+import {palmeras} from './flora/plantado/palmeras.js'
 import {hileras,sueltos,medidas,orilla,muroMar,enElies} from './viario/hileras.js'
 import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
@@ -205,7 +208,7 @@ export function buildWorld(scene,map,height,props,options={}){
       const m=[(a[0]+b[0])/2,(a[1]+b[1])/2]
       strip(s,a,m,w,offset,y,color,Math.min(.18,extend));strip(s,m,b,w,offset,y,color,Math.min(.18,extend));return
     }
-    const p=(t,d)=>atGround(a[0]+u*t-v*d,a[1]+v*t+u*d,y)
+    const luz=luzPaso((a[0]+b[0])/2,(a[1]+b[1])/2),p=(t,d)=>{d=Math.max(-luz,Math.min(luz,d));return atGround(a[0]+u*t-v*d,a[1]+v*t+u*d,y)}
     s.quad(p(-extend,offset-w/2),p(l+extend,offset-w/2),p(l+extend,offset+w/2),p(-extend,offset+w/2),color,l/6,1)
   }
   const main=map.roads.filter(r=>/Ferrandis|Avinguda de Barcelona/.test(r.name))
@@ -389,7 +392,7 @@ export function buildWorld(scene,map,height,props,options={}){
   if(town)eveningView({...shoreView,batch})
   heliopolis(shoreView)
   if(summer)summerView({...shoreView,batch,plan:summer})
-  terrersView(shoreView)
+  terrersView({...shoreView,gravel})
   corteView(shoreView)
   schoolView(shoreView)
   torreonView({...shoreView,gravel})
@@ -515,7 +518,7 @@ export function buildWorld(scene,map,height,props,options={}){
             if(tx< -595&&tx> -1440&&tz> -720&&tz<260){
               const yaw=rng()*6
               if(!replaced&&!enElies(tx,tz)){const [ox,oz]=aLaAcera(viario,tx,tz);add(props.Olivo,0xffffff,ox,-.16,oz,1.18,1.42,1.18,yaw)}
-            }else if(replaced){rng();rng();rng()}
+            }else if(replaced||juntoRotonda(viario,tx,tz)){rng();rng();rng()}
             else pine(...aLaAcera(viario,tx,tz),5+rng()*3)
           }
         }
@@ -530,6 +533,7 @@ export function buildWorld(scene,map,height,props,options={}){
   })
   scene.add(bulbs)
   const updateBulbs=options.small?localBulbs(bulbs,lights):null
+  if(town)for(const [x,z,h] of palmeras)palms.planta({x,y:height(x,z),z,h,talla:.8,vence:.02,giro:x,especie:'datilera'})
   promenade.flush();batch.flush();palms.montar()
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
   const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time);anochece(1-light)}

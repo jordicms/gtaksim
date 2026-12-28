@@ -35,7 +35,7 @@ export function gardens(scene,props,plants,height,avenue,map,solid){
   }
  }
  for(const i of [1,2,3]){
-  const [,dest,,p]=visits[i],x=p[0],z=dest[1],w=i===3?14:8
+  const [,dest,,p]=visits[i],elisa=i===3,x=p[0]-(elisa?3.4:0),z=dest[1],w=elisa?14:8
   const depth=i===3?12.4:10
   // Symmetric entrance planting and a clear central footpath.
   const length=x-dest[0]-depth-4.53
@@ -58,8 +58,10 @@ export function gardens(scene,props,plants,height,avenue,map,solid){
    plantsAt(x-6.46,z+s*5.22)
    if(i===3)for(let k=0;k<3;k++){
     const v=z+s*(8.1+2.1*k)
-    put(props.Cipres,0xffffff,x-14.73,v,-.17,1.42,1.91,1.42,k)
+    put(props.Cipres,0xffffff,p[0]-14.73,v,-.17,1.42,1.91,1.42,k)
    }
+   // La verja de Villa Elisa va con las de sus vecinas, en parcelasC/voramar/cercasPaseo.js.
+   if(elisa)continue
    block('#d3b797',x-4.5,z+s*(w+2.58)*.5,.27,.35,.76,w-2.58)
    block('#f1e2ca',x-4.5,z+s*(w+2.58)*.5,.69,.46,.115,w-2.58)
    for(let j=2.65;j<w;j+=.21)put(tube,'#364c45',x-4.5,z+s*j,1.01,.028,.79,.028)

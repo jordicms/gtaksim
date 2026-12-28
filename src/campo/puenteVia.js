@@ -1,5 +1,6 @@
 import {box,tube} from '../art.js'
 import {cercaVia} from '../viario/n340/via.js'
+import {cercaTren} from './via/nivel.js'
 
 // Los dos tramos de vía del cruce de la Parreta van por encima del camino: el mapa los
 // trae sueltos, y sin esto los carriles copiaban el fondo del paso inferior.
@@ -7,7 +8,7 @@ export function puentesVia(map,height){
  const puentes=[]
  for(const [k,p] of map.tracks||[]){
    // Bajo la N-340 la vía no salva nada: va por su trinchera.
-   if(k!=='rail'||p.length!==2||cercaVia(...p[0]))continue
+   if(k!=='rail'||p.length!==2||cercaVia(...p[0])||cercaTren(...p[0])||cercaTren(...p[1]))continue
    const [a,b]=p,l=Math.hypot(b[0]-a[0],b[1]-a[1]),ya=height(...a),yb=height(...b)
    if(l<20||l>90||(ya+yb)/2-height((a[0]+b[0])/2,(a[1]+b[1])/2)<2)continue
    puentes.push({a,b,l,ya,yb})

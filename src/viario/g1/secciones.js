@@ -61,6 +61,8 @@ export const explanadas=[[[-1927,176.2],[-1957,177.4],[-1957,185.8],[-1927,187.6
 
 // Resalto delante de la casa moderna, junto a la curva alta: dos rayas blancas de
 // tapia a tapia. No es un paso de peatones: no hay acera a la que llegar.
+// Paseo del parque, de firme gris: se abre junto al rellano y luego lleva unos cuatro metros.
+export const paseo=[[7,[[-1700.4,215.8],[-1686.7,224.1],[-1674,232.2]]],[4.2,[[-1674,232.2],[-1666,237.2],[-1612.5,243.6]]]]
 export const pasos=[],resaltos=[[avenida,253.3]]
 const coche=(id,k,s,n=1)=>fila(id,k,s-2.2*n,s+2.2*n)
 export const aparcamiento=[

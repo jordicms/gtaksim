@@ -100,7 +100,7 @@ pon(2083,'F',B,{...celosia(crema,granate,[granate,'barras',1.713])})
 pon(2084,'F',B,{...conReja(rojiza,cal),muro:[.913,.313,rojiza,'mamposteria']})
 
 // ── Mas del Puro, Safanoriero y Cantereres
-pon(2076,'E',N+'|'+S,piedra(rojiza,1.213,[granate,'liston',1.813]))
+pon(2076,'E',N+'|'+S,piedra(rojiza,1.213,[granate,'liston',1.813]),'p C',{frentes:Object.fromEntries([13,14,15,16].map(j=>[j,{muro:[.513,.213,'#e0d8c6'],reja:[.813,'brezo','#8a7663',1.413],hoja:[granate,'liston',1.813]}]))})
 pon(2077,'E',N+'|'+S,piedra(careada,1.313,[pardo,'liston',1.913]))
 pon(2078,'F',N+'|'+S,conReja(rojiza,cal))
 pon(2087,'F',N+'|'+S,{muro:[1.413,.213,'#c8694a'],pilar:[.413,1.813,'#c8694a',tapa,undefined,4.8],hoja:[cal,'lisa',1.913]})
