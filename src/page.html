@@ -2,6 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>Brisa · Benicàssim</title><!--APP--><style>/*STYLE*/</style></head>
 <body>
+<!--INICIO-->
 <!--LOADING-->
 <div id="gameUI" inert style="display:contents">
 <canvas id="view"></canvas><canvas id="aerial" hidden></canvas>
@@ -175,6 +176,8 @@
     <div class="row"><button id="tilt" aria-pressed="false" hidden>Inclinar el teléfono para girar la bici</button></div>
     <div class="row"><button id="cacheSectors" hidden>Guardar todos los sectores sin conexión</button></div>
     <div class="row"><button id="showMobileLog"></button></div>
+    <div class="row"><button id="avisosKey" hidden></button><small>Si algo falla, se envían a Sentry el tipo de fallo, el navegador, medidas del juego y tu sitio en el mapa. Sentry recibe tu IP.</small></div>
+    <p id="version"></p>
     <h2>Controles</h2>
     <p id="gestures">Usa la palanca izquierda para moverte. A pie, llévala al borde para correr. Con la derecha miras alrededor. En Vista alta a pie, baja la palanca derecha para ver los tejados.</p>
     <p>En bici, mantén un dedo en la escena para pedalear. Deslízalo a los lados para girar, hacia abajo para frenar y hacia arriba para ponerte de pie. Con el segundo miras alrededor. También puedes usar un mando.</p>

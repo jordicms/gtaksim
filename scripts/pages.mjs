@@ -1,7 +1,7 @@
 // Stage only files referenced by this build, excluding obsolete zone hashes.
 import {artwork} from './loading.mjs'
 import {imagenes} from './imagenes.mjs'
-const app=['sw.js','manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png']
+const app=['sw.js','version.json','manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png']
 import {createHash} from 'node:crypto'
 import {readFile,mkdir,writeFile,copyFile,readdir,unlink} from 'node:fs/promises'
 import {join,resolve} from 'node:path'

@@ -56,7 +56,8 @@ const compare=diagnosticParams.get('ensayo')==='comparar'
 const soak=diagnosticParams.get('ensayo')
 const testing=['breve','30','60'].includes(soak)
 let run
-const diagnostic=window.brisaTools?.diagnostics($('view'))
+const diagnostic=window.brisaTools?.diagnostics($('view')),avisos=window.brisaAvisos
+avisos?.etapa('programa')
 const compareFrame=compare&&diagnostic?window.brisaTools.comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
 const coarse=testing||compare||matchMedia('(pointer:coarse)').matches||
  (navigator.maxTouchPoints>1&&matchMedia('(any-pointer:coarse)').matches)
@@ -479,6 +480,13 @@ function controls(){
    location.assign(url)
  }
  $('showMobileLog').textContent=diagnostic?'Consultar diagnóstico':'Activar diagnóstico · reinicia el juego'
+ $('version').textContent=window.brisaVersion?.texto||''
+ $('avisosKey').parentElement.hidden=!avisos
+ if(avisos){
+   const pinta=()=>$('avisosKey').textContent='Avisos de fallos · '+(avisos.activos?'activados':'desactivados')
+   $('avisosKey').hidden=false;pinta()
+   $('avisosKey').onclick=()=>{avisos.cambia();pinta()}
+ }
  $('toDevice').onclick=()=>openTrafficTest(high)
  $('quality').onclick=()=>{high=!high;setPolicy('manual')}
  $('autoProfile').onclick=()=>setPolicy(policy==='auto'?'manual':'auto')
@@ -880,6 +888,7 @@ async function unpack(key){
  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
 }
 async function boot(){
+ avisos?.etapa('mapa')
  await brisaLoading.begun()
  // Se pide ya, mientras se traza la ciudad.
  const detalle=window.zones&&fetch('./detalle.ktx2')
@@ -920,7 +929,7 @@ async function boot(){
  s.onStamp=values=>{try{localStorage.setItem(stampsKey,JSON.stringify(values))}catch{}}
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
  text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Los materiales de los edificios proceden de Poly Haven (CC0). Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los '+trips.filter(t=>t.shop).length+' locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
- brisaLoading.step('Preparando la costa…')
+ brisaLoading.step('Preparando la costa…');avisos?.etapa('modelos')
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s,coarse)
  // Some phones refuse the preferred context and accept a plain one.
@@ -945,7 +954,7 @@ async function boot(){
      })
    ])
    window.ktx=null
-   brisaLoading.step('Iluminando las calles…')
+   brisaLoading.step('Iluminando las calles…');avisos?.etapa('ciudad')
    await new Promise(resolve=>requestAnimationFrame(resolve))
    // A GPU reset can also occur while decompressing the initial assets.
    // A half-initialised renderer cannot restore its scene. Keep the 2D game.
@@ -1006,7 +1015,7 @@ async function boot(){
  }
  if(params.get('fisica')==='rapier'){
    if(mission<0&&!place&&initial<0&&pin==null&&s.job>=0)s.free()
-   brisaLoading.step('Preparando el coche…')
+   brisaLoading.step('Preparando el coche…');avisos?.etapa('coche')
    await setContacts(true)
  }
  s.tick(.01);hud()
@@ -1021,6 +1030,12 @@ async function boot(){
      quality:mode=>{high=false;setPolicy(mode)},travel:id=>quick(trips.findIndex(t=>t.id===id)),finish:()=>menu('settings')})
  }
  if(view)diagnostic?.medir?.(reloj,view,s)
+ avisos?.etapa('bajada')
+ avisos?.mira(()=>{
+   if(!view?.arrival)avisos.etapa('jugando')
+   return {profile:profileName(),position:[...s.player()],dpr:devicePixelRatio,size:[$('view').width,$('view').height],
+     js:performance.memory?.usedJSHeapSize,...view?.renderer.info.memory,sectors:view?.stream.stats()}
+ })
  ready=true
  descent(!lost&&view,brisaLoading.flight(),$('hud'))
  if((!lost||flat)&&!document.hidden){
@@ -1036,7 +1051,7 @@ function keepOnDevice(){
  if(!sectors||!navigator.serviceWorker||!/^https?:$/.test(location.protocol)||diagnosticParams.has('sincache'))return
  const sw=navigator.serviceWorker,button=$('cacheSectors')
  sw.addEventListener('controllerchange',()=>diagnostic?.event('controllerchange'))
- sw.register(coarse?'./sw.js?movil':'./sw.js').then(async registered=>{
+ sw.register('./sw.js?'+(coarse?'movil&':'')+'v='+(window.brisaVersion?.id||'')).then(async registered=>{
    const registration=await sw.ready
    if(registration.scope!==registered.scope)return
    button.hidden=false
@@ -1054,7 +1069,7 @@ function keepOnDevice(){
    })
  }).catch(()=>diagnostic?.event('sw-unavailable'))
 }
-boot().catch(err=>{diagnostic?.event('startup-error',err?.name,true);console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
+boot().catch(err=>{diagnostic?.event('startup-error',err?.name,true);avisos?.event('startup-error',err);console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
 
 // Optional performance check for the current browser and display.
 let meter
