@@ -5,6 +5,7 @@ import {roadArrow,roadStop,roadCycle} from '../markings.js'
 import {dibujaSendas} from '../viaVerde.js'
 import {barcelona,baladres,bau,salida,lineaBaladres,radio,rambla} from './calle.js'
 import {cierres} from './cierres.js'
+import {edge,rise} from '../curbs.js'
 
 const blanco='#f5f2e7',amarillo='#efbd3e'
 export function dibuja(view){
@@ -99,4 +100,10 @@ export function dibuja(view){
    line(mar.at(t,-1.9),mar.at(t,-3.9))
  }
  banda(mar,7,mar.length-5,1.81,.086,amarillo)
+ // Bordillo amarillo del vado entre las dos filas, junto al número 9.
+ const nou=run(24030904),u0=nou.chain(-162.9),u1=nou.chain(-168.9)
+ for(let j=0;j<4;j++){
+   const s=u0+(u1-u0)*j/4,t=u0+(u1-u0)*(j+1)/4,q=v=>nou.at(v,-edge(nou,v,-1)-.09)
+   line(q(s),q(t),.16,amarillo,Math.max(rise(nou,s,-1),rise(nou,t,-1))+.012)
+ }
 }
