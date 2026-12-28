@@ -22,11 +22,13 @@ Dos comparaciones con la ciudad real y ninguna diferencia segura sin arreglar.
 
 | Sitio | Cumple |
 |---|---|
-| Rotondas del Desert, centro, hotel y Paellas | Sí |
-| Jaume I con Gimeno Tomás, con Pilar y con Mohíno; Mohíno con Ribalta; Heliòpolis; Salines; Barcelona | Sí |
-| Pont de Ferro, Carles Sarthou, Joan Fuster | Sí |
+| Rotondas del Desert y del hotel | Sí |
+| Rotondas del centro y de Paellas | No: faltan la valla verde de Ricardo de la Cierva y los bolardos amarillos |
+| Jaume I con Gimeno Tomás, con Pilar y con Mohíno; Mohíno con Ribalta; Heliòpolis; Salines; Barcelona | Sí, con una isleta dudosa en Mohíno |
+| Pont de Ferro, Carles Sarthou, Joan Fuster | Sí, con una farola dudosa en Joan Fuster |
 | Ausiàs March | Sí. En la calle es un cruce, no una rotonda |
-| Mohíno 10, Riu Millars, Pobla Tornesa, José Asín, Colombia | Sí. Son cruces normales |
+| Mohíno 10 | No: falta el semáforo con báculo. Es un cruce, no una rotonda |
+| Riu Millars, Pobla Tornesa, José Asín, Colombia | Sí. Son cruces normales |
 | Karts y Aquarama | Sí |
 | AP-7 sobre el Desert, la Parreta, la Ratlla y Montornés | Sí |
 | AP-7 sobre la N-340 y Juvellús | No: el estribo real es un talud abierto y aquí es un muro |
@@ -38,4 +40,4 @@ Dos comparaciones con la ciudad real y ninguna diferencia segura sin arreglar.
 - Abrir en talud los estribos de los dos puentes de la autopista. Hay que ensanchar el paso y rehacer su terreno.
 - La isleta de Joan Fuster tiene una farola alta. No se ve bien dónde está y no se ha puesto.
 - La isleta de entrada de Jaume I a Mohíno es más estrecha en la calle. Dudoso.
-- El semáforo con báculo de Mohíno 10. Dudoso.
+- Vistos en la calle y sin poner: el semáforo con báculo de Mohíno 10, la valla verde de Ricardo de la Cierva y los bolardos amarillos de Paellas.
