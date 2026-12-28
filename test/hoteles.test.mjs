@@ -67,14 +67,17 @@ test('Las mesas y el jardín dejan camino hasta la recepción y las marquesinas 
 
 test('Los recintos de Frares y las pistas de la ciudad siguen el contorno de OpenStreetMap sin duplicar redes',()=>{
  const {courts,fixtures}=sports
- assert.equal(courts.length,91)
+ // El Club Torremar no está en los datos: sus ocho pistas se miden aparte.
+ const torremar=new Set(courts.filter(c=>c.torremar).map(c=>c.way))
+ assert.equal(torremar.size,8)
+ assert.equal(courts.length-torremar.size,91)
  assert.equal(new Set(courts.map(q=>q.way)).size,courts.length)
  const club=courts.filter(c=>c.club)
  for(const [type,n] of Object.entries({tennis:8,padel:7,pickleball:1,pelota:2,futsal:2})){
    assert.equal(club.filter(c=>c.sport===type).length,n)
  }
  assert.equal(sports.golf.length,16)
- assert.equal(fixtures.filter(c=>c.kind==='net').length,71)
+ assert.equal(fixtures.filter(c=>c.kind==='net'&&!torremar.has(c.owner)).length,71)
  assert.equal(fixtures.filter(c=>c.kind==='rebound'&&club.some(q=>q.way===c.owner)).length,4)
  const reverse=playingFields({surfaces:map.surfaces.slice().reverse()})
  // The five new courts keep the same keys even though two parent

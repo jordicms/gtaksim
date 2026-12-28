@@ -54,6 +54,8 @@ export function elementos(f){
  row(a,1,.46,'lamp',[-945,-981.5])
  row(run(sur),1,.48,'lamp',[-917])
  sign(a,-969,3.98,'cross')
+ // Maceta blanca con yuca al pie del paso de tierra (noviembre de 2024).
+ place(c,-906.6,-2.1,'planter','yuca')
  sign(a,-972.8,-3.98,'cross',true)
  sign(a,-1012.2,3.97,'cross')
  place(a,-1010.2,4.76,'litter')
