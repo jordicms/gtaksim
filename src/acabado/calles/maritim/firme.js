@@ -28,6 +28,9 @@ const junta=(z,l)=>l.some(q=>Math.abs(q-z)<.004)
 export function* fondos({plan},z0,z1){
  const cerca=limites.filter(({a,b})=>a&&b&&[a,b].some(([x,z])=>z>z0-60&&z<z1+60&&x>plan.road(z)-14&&x<plan.road(z)+1))
  const paso=.5,n=Math.ceil((z1-z0+12)/paso),crudo=[]
+ // Donde sale un paso a pie la losa llega a los pilares de los dos lados.
+ const salidas=(plan.paths??[]).filter(r=>PASOS.includes(r.id)).map(r=>r.p.at(-1)[1])
+ const hueco=(a,b)=>salidas.some(z=>z>z0-6+a*paso&&z<z0-6+b*paso)?14:5.5
  for(let i=0;i<=n;i++){
    if(i%80===0)yield
    const z=z0-6+i*paso,x0=plan.road(z);let r
@@ -44,7 +47,7 @@ export function* fondos({plan},z0,z1){
    let a=i,b=i
    while(a>=0&&crudo[a]===undefined)a--
    while(b<crudo.length&&crudo[b]===undefined)b++
-   return a>=0&&b<crudo.length&&(b-a)*paso<5.5?crudo[a]+(crudo[b]-crudo[a])*(i-a)/(b-a):5.27
+   return a>=0&&b<crudo.length&&(b-a)*paso<hueco(a,b)?crudo[a]+(crudo[b]-crudo[a])*(i-a)/(b-a):5.27
  })
  return z=>{const u=Math.max(0,Math.min(n-.001,(z-z0+6)/paso)),i=Math.floor(u);return lleno[i]+(lleno[i+1]-lleno[i])*(u-i)}
 }

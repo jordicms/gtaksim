@@ -94,9 +94,9 @@ const jardin=[
  cerca('interior-1409',1409,'F1409',[-377.6,-816.1],[-230.5,-808.2],{muro:[.387,.187,cal],seto:[1.913,.787,verde]},[[8,5.013,1,negro,'abierta'],[52,4.013,1,negro,'abierta'],[78,1.813,1,negro,'abierta']]),
  ...contorno('sirera-1409',1409,'O',[[-218,-911.2],[-235.6,-910.1],[-246,-908.3]],{muro:[.387,.187,cal],reja:[2.413,'tenis','#5f7a5f',2.013]}),
  // CP 1410. Red-brown boards between white and stone piers, black gates.
- cerca('bau-1410-sur',1410,'F1410',[-180.2,-804.5],[-175.2,-847.2],{muro:[.587,.213,cal],reja:[.987,'lamas','#8a4b3a',2.313],pilar:[.487,1.787,'#e3dac6',tapa,undefined,5.6],seto:[2.013,.687,verde,.387]},[[36,4.013,1.587,negro],[32,1.187,1.587,negro]]),
- cerca('bau-1410',1410,'F1410',[-175.2,-847.2],[-171.44,-884.05],{muro:[.587,.213,cal],reja:[.987,'lamas','#8a4b3a',2.313],pilar:[.487,1.787,'#e3dac6',tapa,undefined,5.6],seto:[2.013,.687,verde,.387]},[[18,4.013,1.587,negro]],{parasols:[pino(9,5,11),pino(29,5,10.4)]}),
- cerca('bau-1410-norte',1410,'F1410',[-171.44,-884.05],[-168.59,-909.86],{muro:[.587,.213,cal],reja:[.987,'lamas','#8a4b3a',2.313],pilar:[.487,1.787,'#e3dac6',tapa,undefined,5.6],seto:[2.013,.687,verde,.387]},[[14,4.013,1.587,negro]]),
+ cerca('bau-1410-sur',1410,'F1410',[-180.2,-804.5],[-175.2,-847.2],{muro:[.587,.213,cal],reja:[.987,'lamas','#76584f',2.313],pilar:[.487,1.787,'#e3dac6',tapa,undefined,5.6],seto:[2.013,.687,verde,.387]},[[36,4.013,1.587,negro],[32,1.187,1.587,negro]]),
+ cerca('bau-1410',1410,'F1410',[-175.2,-847.2],[-171.44,-884.05],{muro:[.587,.213,cal],reja:[.987,'lamas','#76584f',2.313],pilar:[.487,1.787,'#e3dac6',tapa,undefined,5.6],seto:[2.013,.687,verde,.387]},[[18,4.013,1.587,negro]],{parasols:[pino(9,5,11),pino(29,5,10.4)]}),
+ cerca('bau-1410-norte',1410,'F1410',[-171.44,-884.05],[-168.59,-909.86],{muro:[.587,.213,cal],reja:[.987,'lamas','#76584f',2.313],pilar:[.487,1.787,'#e3dac6',tapa,undefined,5.6],seto:[2.013,.687,verde,.387]},[[14,4.013,1.587,negro]],{trees:[[24.4,1.7,7.2,'cypress',.95]]}),
  // CP 1411. Black bars and hedge; dark timber gates by Conde Bau.
  cerca('bau-1411',1411,'F1411',[-185.67,-757.22],[-181.5,-793.3],{muro:[.587,.213,'#cfc8bb'],reja:[1.187,'barras',negro,1.813],pilar:[.387,1.887,'#cfc8bb',undefined,undefined,5.4],seto:[1.913,.687,verde,.313]},[[12,4.413,1.813,'#5d3f33','lamas'],[16,1.187,1.813,'#5d3f33','lamas']]),
  cerca('comin-1411',1411,'F1411',[-232.47,-759.85],[-185.67,-757.22],{muro:[.587,.213,'#cfc8bb'],reja:[1.187,'barras',negro,1.813],pilar:[.387,1.887,'#cfc8bb',undefined,undefined,5.4],seto:[1.913,.687,verde,.313]}),

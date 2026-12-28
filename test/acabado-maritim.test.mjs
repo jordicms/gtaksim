@@ -32,8 +32,11 @@ test('el pavimento sigue la cota que se pisa y no pasa del murete',()=>{
 test('la losa llega al pie de las tapias medidas y no se mete en las calles',()=>{
  const f=saca(fondos({plan},-560,-480))
  for(const z of [-550,-540,-510,-490])assert.ok(f(z)>6&&f(z)<7.5,`${z}: ${f(z)}`)
- const g=saca(fondos({plan},-1000,-980))
- assert.ok(Math.abs(g(-990)-5.27)<.01,'en la bocacalle se queda en el borde del paseo')
+ // El jardín público 1529 tiene murete y puerta abierta: la losa llega a él.
+ const j=saca(fondos({plan},-1000,-980))
+ assert.ok(j(-990)>6&&j(-990)<9,`jardín: ${j(-990)}`)
+ const g=saca(fondos({plan},-1060,-1040))
+ assert.ok(Math.abs(g(-1051)-5.27)<.01,'en la bocacalle de Bisbe Serra se queda en el borde del paseo')
 })
 
 test('las fajas no se pisan y las de un paso caen fuera del césped',()=>{

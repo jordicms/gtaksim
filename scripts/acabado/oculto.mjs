@@ -59,10 +59,11 @@ function mapa(calle){
 // mientras quede alguna calle que la use.
 const mapas=new Map(elegidas.map(c=>[c.id,mapa(c)])),usos=new Map()
 for(const c of elegidas)for(const k of mapas.get(c.id).casillas)usos.set(k.join(),(usos.get(k.join())??0)+1)
-const extra="import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport {terreno} from './acabado/piloto/terreno.js'\nimport {ritmo} from './acabado/piloto/obra.js'\nObject.assign(window,{T3,F3,terreno,ritmo})\n"
+const extra="import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport * as H3 from '../scripts/acabado/huellas.mjs'\nimport {terreno} from './acabado/piloto/terreno.js'\nimport {ritmo} from './acabado/piloto/obra.js'\nObject.assign(window,{T3,F3,H3,terreno,ritmo})\n"
 // Dónde estaba cada cosa de un reparto al ponerlo en la escena: después las calles
-// con ficha quitan las suyas y las fachadas nuevas, las de la casa.
- +"const poner=T3.Object3D.prototype.add;window.sitios=new WeakMap()\nT3.Object3D.prototype.add=function(...a){for(const g of a)g?.traverse?.(o=>{if(!o.isInstancedMesh||sitios.has(o))return;const m=o.instanceMatrix.array,l=[];for(let i=0;i<o.count;i++){const k=i*16;if(m[k]||m[k+1]||m[k+2])l.push(m[k+12],m[k+13],m[k+14])}if(l.length)sitios.set(o,l)});return poner.apply(this,a)}\n"
+// con ficha quitan las suyas y las fachadas nuevas, las de la casa. Y los triángulos de
+// las piezas grandes, que en el móvil además se guardan y dejan de poder leerse.
+ +"const poner=T3.Object3D.prototype.add;window.sitios=new WeakMap();window.tablas=new WeakMap()\nT3.Object3D.prototype.add=function(...a){for(const g of a)g?.traverse?.(o=>{const q=o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&o.geometry.attributes.position;if(q?.array?.length&&q.itemSize===3&&!tablas.has(o.geometry))tablas.set(o.geometry,H3.tabla(q.array,o.geometry.index?.array));if(!o.isInstancedMesh||sitios.has(o))return;const m=o.instanceMatrix.array,l=[];for(let i=0;i<o.count;i++){const k=i*16;if(m[k]||m[k+1]||m[k+2])l.push(m[k+12],m[k+13],m[k+14])}if(l.length)sitios.set(o,l)});return poner.apply(this,a)}\n"
 const preparar=p=>p.evaluate(()=>{
  const T=T3,{renderer,scene}=__ctx,gl=renderer.getContext(),L=512
  acabadoPiloto.recorte.poner(false);ensayo.view.antelar.poner(false);ensayo.s.time=708
@@ -79,7 +80,7 @@ const preparar=p=>p.evaluate(()=>{
  // Muebles, árboles y demás repartos cuentan uno a uno por su sitio, estén en la
  // pieza que estén. Las fachadas nuevas no: van con cupo y no siempre están las mismas.
  window.__huella=(x,z,cerca)=>{
-   const e=new T.Sphere(),v=new T.Vector3(),hay=[],l=new Set();scene.updateMatrixWorld()
+   const e=new T.Sphere(),v=new T.Vector3(),hay=[],l=new Set();let trozos=0,suma=0;scene.updateMatrixWorld()
    const apunta=(o,a,b,c)=>{v.set(a,b,c).applyMatrix4(o.matrixWorld);if(Math.hypot(v.x-x,v.z-z)<cerca)l.add(v.x.toFixed(1)+' '+v.z.toFixed(1))}
    scene.traverseVisible(o=>{
      // La gente y los coches también van en lotes, pero no llevan esta tabla.
@@ -87,9 +88,12 @@ const preparar=p=>p.evaluate(()=>{
      if(!F3.vale(o)||!o.layers.isEnabled(0))return
      const n=F3.firma(o);hay.push(n)
      if(o.isInstancedMesh){const m=sitios.get(o)??[];for(let i=0;i<m.length;i+=3)apunta(o,m[i],m[i+1],m[i+2]);return}
+     const grande=tablas.get(o.geometry)
+     if(grande){const [n,s]=H3.cercanas(grande,o.matrixWorld.elements,x,z,cerca);trozos+=n;suma=suma+s|0;return}
      // Lo que mide menos de un metro es del vehículo o no tapa nada.
      e.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(e.radius>1&&Math.hypot(e.center.x-x,e.center.z-z)-e.radius<cerca)l.add(n)
    })
+   l.add('trozos '+trozos+' '+suma)
    let h=0x811c9dc5;for(const n of [...l].sort())for(let i=0;i<=n.length;i++){h^=n.charCodeAt(i)|0;h=Math.imul(h,0x01000193)}
    return {hay,huella:(h>>>0).toString(36)}
  }
