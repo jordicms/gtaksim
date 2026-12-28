@@ -1,4 +1,4 @@
-// Lo primero que corre en la página, antes que el resto del programa: qué
+// Lo primero que corre en la página, con la portada ya puesta: qué
 // versión es, si hay una más nueva y los avisos de fallos. Va aparte para
 // enterarse también de lo que falle mientras se carga lo demás.
 import {vigila} from './avisos.js'
