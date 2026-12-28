@@ -33,9 +33,9 @@ import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado,matasSueltas} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
-import {rocas as cortes,piezas,hoja} from './campo/cunetas.js'
+import {rocas as cortes,piezas} from './campo/cunetas.js'
 import {canar,enCanar} from './campo/canar.js'
-import {penya,bordillo,porton} from './campo/cunetasView.js'
+import {penya,bordillo} from './campo/cunetasView.js'
 import {weatheredStone} from './materials.js'
 import {urbanizacion} from './calleviva/tipos.js'
 import {puentesVia} from './campo/puenteVia.js'
@@ -169,7 +169,6 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const piedraViva=weatheredStone(soil,0)
  for(const t of cortes())at(t.x,t.z).cortes.push(t)
  for(const t of piezas())at(t.x,t.z).bordillos.push(t)
- at(...hoja().a).porton=hoja()
  for(const p of farolas)at(...p).features.push(['street_lamp',p])
  for(const p of bancos)at(...p).bancos.push(p)
  const enPuente=puentesVia(map,height)
@@ -400,7 +399,6 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(const p of cell.gomas)goma(b,p,apoyo)
   for(const t of cell.cortes)penya(b,piedraViva,t,apoyo,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.9))
   for(const t of cell.bordillos)bordillo(b,t,apoyo)
-  if(cell.porton)porton(b,cell.porton,apoyo)
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.
   for(const [x,z,h] of cell.crowns){

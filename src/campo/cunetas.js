@@ -15,7 +15,7 @@ export const cortes=[
  ['desert',-1,762,800,4.5,1.1,rodeno],['desert',-1,980,1008,4.5,1.5,rodeno],
  ['monasterio',1,84,106,3.7,2,caliza],['monasterio',1,160,220,3.7,2.3,caliza],
  ['montemolino',-1,300,348,3.9,1.7,caliza],['cerves',-1,134,194,5.5,1.5,caliza],
- ['andromeda',-1,184,203,4.8,1.3,rodeno]
+ ['andromeda',-1,184,203,4.8,1.1,['#a89a86','#97897a','#b5a894','#8b7f6f']]
 ]
 // [vía, lado, desde, hasta, del eje al centro, alto, ancho, ¿lleva alambrada?, color]
 export const bordillos=[
@@ -27,23 +27,12 @@ export const bordillos=[
 export const defensas=[[206,430],[470,610],[621,958]]
 const FUERA=4.05
 
-// El portón de la bajada al convento, abierto: una hoja verde de barrotes verdes y blancos,
-// recogida a la izquierda del camino. En la foto está cerrada; aquí no puede cortar el paso.
-// [vía, metro, del eje a la hoja, largo, alto]
-export const porton=['bajada',52,-3.3,4.7,1.5]
-export function hoja(){
- const [v,s,d,largo,alto]=porton
- return {a:eje[v].at(s,d),b:eje[v].at(s+largo,d),cierra:eje[v].at(s,-d-.1),largo,alto}
-}
-
 export const ejeDesert=eje.desert
 export const biondas=()=>defensas.map(([desde,hasta])=>[eje.desert,desde,hasta,FUERA,-1])
 export function solidos(){
  return [
    ...cortes.flatMap(([v,k,desde,hasta,d,alto])=>solidoLineal(eje[v],{desde:desde-.8,hasta:hasta+.8,d:k*(d+.45*alto),ancho:1.5+.6*alto,paso:3})),
    ...bordillos.filter(q=>q[7]).flatMap(([v,k,desde,hasta,d,,ancho])=>solidoLineal(eje[v],{desde,hasta,d:k*d,ancho})),
-   ...solidoLineal(eje[porton[0]],{desde:porton[1],hasta:porton[1]+porton[3],d:porton[2],ancho:.14}),
-   ...solidoLineal(eje[porton[0]],{desde:porton[1]-.1,hasta:porton[1]+.1,d:-porton[2]+.1,ancho:.2}),
    ...biondas().flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))
  ].map(p=>({p,cuneta:true}))
 }

@@ -85,6 +85,12 @@ function balustrade(f,{w,d,j}){
 
 function gate(f,{type,j,w,d}){
  const {b,o,t,instance}=f
+ // La verja de la bajada al convento no lleva pilares: un poste pardo y otro a franjas.
+ if(type==='pier'&&j>2){
+   if(j===3)b('#7d5a44',0,0,.9,w,1.8,d)
+   else for(let k=0;k<8;k++)b(k%2?white:enamel,0,0,.12+k*.22,w,.22,d)
+   return
+ }
  if(type==='pier'){
    const h=j===2?1.68:2.26
    b('#b69771',0,0,h/2-.157,w,h+.315,d)
