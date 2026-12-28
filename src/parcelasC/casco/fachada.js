@@ -217,7 +217,7 @@ function tejado(v,kind,opt={}){
      const d=ring.map(([x,z])=>(x-a[0])*nx+(z-a[1])*nz)
      return {i,l,d:Math.max(...d),low:Math.min(...d),m:v.kinds[i].c==='m'}
    }).filter(e=>e.m&&e.low>-.35&&e.d>.8).sort((a,b)=>b.l-a.l)[0]
-   if(wall&&v.area/(wall.l*wall.d)>.74&&v.area/(wall.l*wall.d)<1.2)return [[wall.i,{lean:[round(wall.d),round(Math.min(1.3,wall.d*(opt.caida??.17))),undefined,opt.barro??'#d7ad87']}]]
+   if(wall&&v.area/(wall.l*wall.d)>.74&&v.area/(wall.l*wall.d)<1.2)return [[wall.i,{lean:[round(wall.d),round(Math.min(opt.tope??1.3,wall.d*(opt.caida??.17))),undefined,opt.barro??'#d7ad87',...(opt.canto?[opt.canto]:[])]}]]
    kind='hip'
  }
  const {out,edges}=rectangulos(v.ring)

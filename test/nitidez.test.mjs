@@ -106,6 +106,14 @@ test('con la página al 75 % se pintan los mismos puntos que al 100 %',()=>{
  assert.equal(pageZoom({width:300,height:775,screen}),1)
  assert.equal(pageZoom({width:573,height:1033}),1)
 })
+test('el suavizado en Auto usa el ancho físico de pantalla incluso con zoom',()=>{
+ for(const zoom of [1,.75,.5])for(const high of [false,true]){
+   const opciones={width:390/zoom,height:844/zoom,high,suave:true,zoom}
+   const p=profile(opciones)
+   assert.equal(Math.floor(opciones.width*p.steps.at(-1)),526)
+   for(const mode of ['original','sharp'])assert.deepEqual(profile({...opciones,mode}),profile({...opciones,mode,suave:false}))
+ }
+})
 test('la nitidez recupera solo valores conocidos y funciona con almacenamiento bloqueado',()=>{
  for(const mode of ['sharp','original','auto','constructor','__proto__',null]){
    assert.equal(preferredResolution({getItem(key){assert.equal(key,resolutionKey);return mode}}),

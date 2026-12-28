@@ -6,7 +6,7 @@ import {reloj} from './reloj.js'
 export function jobs(source,makeWorker=url=>new Worker(url),junta=false){
  let worker,url,serial=0,current=null
  const queue=[]
- const counters={worker:0,generated:0,cancelled:0,fallback:0}
+ const counters={worker:0,generated:0,cancelled:0,fallback:0,urgent:0}
  function stop(){
    worker?.terminate();worker=null
    if(url)URL.revokeObjectURL(url)
@@ -25,8 +25,9 @@ export function jobs(source,makeWorker=url=>new Worker(url),junta=false){
    stop()
    if(current)finish({id:current.id,error:true})
  }
- function sync(j){
-   counters.fallback++
+ function sync(j,urgent=false){
+   if(urgent)counters.urgent++
+   else counters.fallback++
    // Lo que solo sabe hacer el trabajador vuelve vacío.
    j.ready(({shell,details,skyline})[j.op]?.(j.recipe)??null)
  }
@@ -50,7 +51,7 @@ export function jobs(source,makeWorker=url=>new Worker(url),junta=false){
  }catch{stop()}
  function run(op,recipe,signal,ready,urgent=false){
    const j={id:++serial,op,recipe,signal,ready}
-   if(urgent&&op==='shell')sync(j)
+   if(urgent&&op==='shell')sync(j,true)
    else{
      const abort=()=>{
        const i=queue.indexOf(j)

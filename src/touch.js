@@ -60,7 +60,7 @@ export function tapSequence(){
  }
 }
 
-export function touchControls(get,{active,context,look,action,depart,cycling=()=>false}){
+export function touchControls(get,{active,context,look,action,depart,cycling=()=>false,entrada}){
  const pointers=new Map(),buttons={},sticks={},taps=tapSequence()
  const thumb=bikeThumb(get('thumb'))
  let drag,press
@@ -104,6 +104,7 @@ export function touchControls(get,{active,context,look,action,depart,cycling=()=
      sticks[name]=axis
      if(name==='move'){
        sticks.wheel=pedals(dx/r,dy/r)
+       if(axis.value||sticks.wheel.value)entrada?.(e.timeStamp)
        if(axis.y>.43)depart()
      }
      thumb.style.transform='translate('+(ox+dx/scale)+'px,'+(oy-dy/scale)+'px)'
@@ -116,14 +117,14 @@ export function touchControls(get,{active,context,look,action,depart,cycling=()=
  }
  for(const el of get('touch').querySelectorAll('[data-key]')){
    const key=el.dataset.key
-   ends.set(el,hold(el,()=>buttons[key]=true,()=>delete buttons[key]))
+   ends.set(el,hold(el,e=>{buttons[key]=true;entrada?.(e.timeStamp)},()=>delete buttons[key]))
  }
  for(const canvas of [get('view'),get('aerial')]){
    canvas.onpointerdown=e=>{
      if(!active()||e.button!==0)return
      // En bici el primer dedo conduce y el segundo mira.
      if(cycling()&&e.pointerType!=='mouse'&&thumb.id==null){
-       canvas.setPointerCapture(e.pointerId);thumb.start(e)
+       canvas.setPointerCapture(e.pointerId);thumb.start(e);entrada?.(e.timeStamp)
        press={x:e.clientX,y:e.clientY,time:e.timeStamp,moved:false}
        return
      }
@@ -133,6 +134,7 @@ export function touchControls(get,{active,context,look,action,depart,cycling=()=
    }
    canvas.onpointermove=e=>{
      if(thumb.id===e.pointerId){
+       entrada?.(e.timeStamp)
        if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>9)press.moved=true
        return thumb.move(e)
      }

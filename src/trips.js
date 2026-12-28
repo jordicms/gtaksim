@@ -1099,6 +1099,11 @@ export function walkingPlace(p,current){
  }
  return t?.id==='amanecer'||t?.id==='orilla'?'Platja d’Heliòpolis':t?.name
 }
+// La visita libre no necesita iniciar una misión ni calcular su ruta.
+export function paseoLibre(s,coche){
+ if(!coche)s.own(true)
+ jump(s,trips[indexes.get('centro')])
+}
 export function jump(s,t){
  if(t.airport){
    s.free();s.time=t.time
