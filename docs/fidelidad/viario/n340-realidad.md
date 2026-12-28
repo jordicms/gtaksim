@@ -73,9 +73,7 @@ Texto y reparto leídos en la vista pública; el tamaño sale de comparar con el
 
 La nacional sube en terraplén y la vía baja a una trinchera con muros; al norte la tapa una losa de hormigón y al sur, vigas al aire. La planta sale del mapa y de la vista aérea. Las cotas son estimadas: el relieve público no trae ninguno de los dos desniveles.
 
-## Pendiente
-
-- El paso no se recorre por debajo: las bocas llevan un fondo oscuro.
+Por debajo solo van las dos vías, entre muros. El camino de tierra de levante sigue en paralelo y no cruza. Por eso el paso está cerrado y las bocas llevan un fondo oscuro. Visto desde el aire, a 175 y a 88 m.
 
 ## Criterio de cierre por tramos
 

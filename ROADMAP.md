@@ -2,7 +2,7 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
-**Ahora mismo** la prioridad es cerrar Benicàssim con fidelidad a la ciudad real. Lo que falta y lo que viene después está en [Pendiente](#pendiente-a-27-de-diciembre-de-2026).
+**Ahora mismo** la prioridad es cerrar Benicàssim con fidelidad a la ciudad real. Lo que falta y lo que viene después está en [Pendiente](#pendiente-a-28-de-diciembre-de-2026).
 
 ## Prioridades de desarrollo
 
@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 **Validación de cada entrega.** El área técnica 1, repositorio, se aplica a todas las prioridades. Consulta [cómo repetir las pruebas y publicar](#repetir-y-publicar), los [criterios técnicos](#objetivos-por-área) y los [límites de la recreación](#cobertura-pendiente).
 
-### Pendiente, a 27 de diciembre de 2026
+### Pendiente, a 28 de diciembre de 2026
 
 El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/ciudad.png)). Lo que queda se ordena en tres fases. **La 1 está en marcha y se termina antes de empezar otra.** Las misiones actuales quedan aparcadas: se probarán otras ideas de juego sobre la base.
 
@@ -32,12 +32,13 @@ El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/
 | | Trabajo | Estado |
 |---|---|---|
 | 1 | Publicar la ronda de comparación con la ciudad real: Pont de Ferro, túnel del tren, N-340, Torre, Jaume I, Barcelona, paseo y urbanizaciones | Publicada el 28 de diciembre (`621fb3db`) |
-| 2 | Rotondas, enlaces y pasos de la autopista: segunda comparación. Los paneles y taludes de la N-340 ya están | En marcha |
-| 3 | Urbanizaciones: cerrar Heliòpolis y La Parreta, y segunda comparación de Montornés, Les Palmes, Montemolino, El Refugi, La Bartola y Termalisme | En marcha |
-| 4 | Segunda comparación de las villas y el paseo. En el casco quedan cuatro calles sin referencia válida: Santa Àgueda, Mestre Segarra, la Constitució y Font del Senyor | En marcha |
-| 5 | Listas de lo que no se ve: faltan 108 de 130 calles por rehacer. Las urgentes ya están. Después, probar 17 calles de paso nuevas | En marcha |
-| 6 | Fluidez al llegar a un sitio y en el paseo largo | En marcha |
-| 7 | **Probarla en un teléfono real** | Falta la prueba en el iPhone |
+| 2 | Rotondas, enlaces y pasos de la autopista: siete rotondas con lo que distingue a cada una, la vía del tren por encima de los caminos y barandillas de los puentes. Falta el talud abierto de la AP-7 sobre la N-340 y Juvellús | Publicado el 28 de diciembre (`5021181d`); queda el talud |
+| 3 | Urbanizaciones: segunda comparación de Montornés, Les Palmes, Montemolino, El Refugi, La Bartola y Termalisme | Publicada (`5021181d`); quedan retoques |
+| 4 | Casco, villas y paseo: 17 calles cerradas, 23 a falta de algo y 29 sin comparar. [Lista calle por calle](docs/fidelidad/por-cerrar.md) | En marcha |
+| 5 | Edificios que siguen con el dibujo antiguo: el 5 % de lo construido, casi todo patios e interiores de manzana. Primero los 93 que dan a la calle en el casco y entre la Torre y el Voramar | En marcha |
+| 6 | Listas de lo que no se ve: rehacer las que faltan de las 130 calles y añadir 17 calles de paso | En marcha |
+| 7 | Fluidez al llegar a un sitio y en el paseo largo | En marcha |
+| 8 | **Probarla en un teléfono real** | Falta la prueba en el iPhone |
 
 **Se da por cerrada cuando** cada zona ha pasado dos comparaciones con la ciudad real y no le quedan diferencias seguras, pasan `npm run check` y los ocho recorridos, y se juegan 20 minutos seguidos en un iPhone y en un Android sin reinicio.
 
@@ -47,7 +48,7 @@ Repaso del 27 de diciembre de 2026, por orden de lo que se espera ganar. Son can
 
 | | Idea | Situación | Qué ayudaría |
 |---|---|---|---|
-| 1 | Trazado de calles ya calculado | **En marcha.** Se calcula al abrir el juego: 7,8 s en el Mac, medidos con carga. Entero pesaría 22 MB comprimido, así que va por zonas | Arranque |
+| 1 | Trazado de calles ya calculado | **Medido; entra en la próxima versión.** Se puede jugar a los 29,9 s en vez de a los 35,7 en modo móvil, y a los 8,7 en vez de a los 10,2 en ordenador, sin contar la descarga. Añade 51 KB y el resultado es idéntico | Arranque |
 | 2 | Fachadas ya montadas por zona | Hecho en Castelló: la calle termina de aparecer a los 8,0 s en vez de a los 11,1; en marcha va igual. No se amplía: en Heliòpolis serían 111 MB | Llegada a un sitio |
 | 3 | Ciudad sin tráfico | Hecho; vuelve con `?trafico`. Ahorra poco: de 0,1 a 0,2 ms de unos 3,5 por cuadro en móvil, y nada claro en Heliòpolis | Procesador del móvil |
 | 4 | Árboles y casas lejanos como láminas | Hay versiones ligeras: el árbol lejano lleva 494 triángulos | Ordenador y vuelo |
