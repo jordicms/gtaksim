@@ -36,6 +36,22 @@ Recorrido completo en coche, a unos 100 km/h, con y sin acabado en la misma tand
 
 Con el ordenador más cargado hubo tandas peores: hasta 46 ms de media con acabado y 23 sin él. **Hay que repetir la medida con el ordenador libre.** Los tirones más largos salen en los mismos puntos con y sin acabado: son palmeras y bancos del juego que se preparan al aparecer. De lo propio, el paso más largo medido es de 31 ms. Después de esa tabla se aligeraron los rótulos; la medida final se hizo con el ordenador saturado (22 a 26 ms sin, 29 a 36 ms con) y no demuestra mejora.
 
+## Fachadas ya montadas
+
+Las 541 fachadas de la calle se montan al compilar (`scripts/montadas.mjs`) y se descargan hechas, en 34 casillas de 48 m: 0,6 MB en móvil y 1,9 en ordenador. Con `?hechas=no` se construyen en el aparato, como en el resto de la ciudad.
+
+Medido el 28 de diciembre sobre `b41b6a8b`, en móvil simulado con el procesador ×4 y red de 25 Mb/s, llegando desde Montornés. Mediana de cuatro tomas de cada, alternadas y sin nada más en marcha:
+
+| | Montadas | `hechas=no` |
+|---|---|---|
+| Velo fuera | 3,5 s | 3,3 s |
+| Nada pendiente | 8,0 s | 11,1 s |
+| Juego por cuadro, en marcha | 11,5 ms | 11,6 ms |
+| El 1 % peor | 19,5 ms | 18,9 ms |
+| Cuadros de más de 25 ms | 0 | 0 |
+
+La calle termina de aparecer tres segundos antes y el velo tarda dos décimas más. En marcha no cambia nada, así que no se montan más calles. Heliòpolis, además, serían 111 MB.
+
 ## Estimado
 
 - Desgaste, manchas, cortinas, luces encendidas y horarios de los locales.
