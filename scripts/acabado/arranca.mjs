@@ -4,7 +4,7 @@
 import {unlink} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {pagina,exe} from './navegador.mjs'
-const vueltas=+process.argv[2]||3,file=await pagina('.','arranca'),filas={}
+const vueltas=+process.argv[2]||3,file=await pagina(process.cwd(),'arranca'),filas={}
 const args=['--enable-gpu','--use-angle=metal','--enable-precise-memory-info']
 for(const movil of [false,true])for(let v=0;v<vueltas;v++)for(const calcula of v%2?[true,false]:[false,true]){
  const b=await chromium.launch({executablePath:exe,headless:true,args})

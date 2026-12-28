@@ -176,6 +176,8 @@ Al abrir, el juego traza calles, aceras, plazas y mobiliario de todo el municipi
 - 224.156 respuestas, una por bit, y las listas cortas que cuestan de calcular (bocas de calle, carriles arrimados). En total 51 KB más de descarga, y lo mismo dentro de `Brisa.html`.
 - Las coordenadas se rehacen al abrir, con todos sus decimales. El trazado entero (4,58 millones de datos) tiene la misma huella antes, al grabar y al leer.
 - La cinta se rehace en cada compilación: no hay ningún archivo guardado que se quede viejo. El juego comprueba la cuenta y los sitios de las preguntas y, si no cuadran, avisa en la consola y calcula todo como antes. También si el archivo no llega.
+- Trazar (`survey` y `simulation`, en Node y con el Mac libre) pasa de 2,65 s a entre 0,55 y 0,62 s.
+- Hasta poder jugar, una sola pasada con el Mac muy cargado: ordenador 22,9 → 15,0 s; móvil ×4, 75 → 55 s. La memoria queda igual: 825 y 822 MB en ordenador, 642 y 638 en móvil. Falta repetirlo con el Mac libre.
 - `?trazado=calcula` vuelve al cálculo entero. `scripts/acabado/arranca.mjs` compara los dos.
 
 Para quien toque el trazado no cambia nada. Si una comprobación nueva tarda, se envuelve con `responde` (sí o no) o `resultado` (una lista de números) de `src/trazado/cinta.js`. Solo vale para lo que se pregunta mientras se traza, no jugando.
