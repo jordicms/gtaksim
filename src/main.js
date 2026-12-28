@@ -923,7 +923,7 @@ async function boot(){
  linkAirport(map);conMapa()
  const trazado=await hecho
  // En el teléfono se suelta la basura entre etapas (recoge.js). En ordenador no hace falta.
- const suelta=coarse?recoge:()=>{}
+ const suelta=coarse?paso=>typeof paso==='function'?paso():recoge():()=>{}
  await suelta()
  const classic=location.hash==='#terrazas'
  if(classic)map.inland=inlandPlan(map)
@@ -1062,7 +1062,8 @@ async function boot(){
    await setContacts(true)
  }
  s.tick(.01);hud()
- await suelta()
+ // Primero se guarda lo lejano, y luego se suelta lo que ha dejado.
+ await view?.guardaLejos();await suelta()
  if(!view)notice('Este navegador no ofrece WebGL 2 · Vista cenital')
  // Keep the illustration until the first frame is submitted, including in aerial mode.
  const now=await new Promise(resolve=>requestAnimationFrame(resolve))
@@ -1088,6 +1089,15 @@ async function boot(){
  }
  brisaLoading.done()
  keepOnDevice()
+ if(coarse)trasLlegar()
+}
+// Los primeros cuadros y la llegada dejan mucha basura, y Safari no la recoge sola hasta
+// que se ha doblado. Se le ayuda en el primer minuto, a poquitos.
+async function trasLlegar(){
+ for(const espera of [3000,12000,20000]){
+   do await new Promise(sigue=>setTimeout(sigue,espera));while(view?.arrival)
+   if(!document.hidden)await recoge(4)
+ }
 }
 // Local generation is available offline even without the optional sector pack.
 function keepOnDevice(){

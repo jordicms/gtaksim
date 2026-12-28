@@ -23,6 +23,7 @@ import {castelloView} from './castelloView.js'
 import {packSurface} from './packSurface.js'
 import {Losas} from './sueloJunto.js'
 import {deUna} from './recoge.js'
+import {adelanta} from './guardado.js'
 import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
 import {nearStone,riprap} from './groynes.js'
@@ -145,15 +146,19 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
     }
     quad(a,...rest){this.cell(a).quad(a,...rest)}
     tri(a,...rest){this.cell(a).tri(a,...rest)}
-    flush(scene,tex,prepare){
-      for(const cell of this.cells.values()){
+    *flush(scene,tex,prepare){
+      let sueltas=[]
+      const guarda=()=>{const l=sueltas;sueltas=[];return ()=>options.desde&&adelanta(l,...options.desde)}
+      for(const [k,cell] of this.cells){
         const m=cell.flush(scene,tex)
         prepare?.(m)
         packSurface(m.geometry)
         m.geometry.computeBoundingSphere()
-        buildings.push(m)
+        buildings.push(m);sueltas.push(m)
+        this.cells.delete(k)
+        if(sueltas.length===32)yield guarda()
       }
-      this.cells.clear()
+      yield guarda()
     }
   }
   const edge=z=>lineX(map.shore,z)
@@ -397,8 +402,9 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
     hileras(streetView);sueltos(streetView)
     if(town){oliverMetge(streetView);fontSenyor(streetView)}
     yield 'viario'
+    let ultima=performance.now()
     for(const [i,lot] of viario.lots.entries()){
-      if(i%4===3)yield 'lote '+i
+      if(performance.now()-ultima>400){yield 'lote '+i;ultima=performance.now()}
       const lotView={...streetView,viario:lot}
       publicSurfaces(lotView)
       lot.draw?.(lotView)
@@ -423,12 +429,12 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
   }
   yield 'playas'
   const glow=streetGlow(lights),roadSurface=tarmac(glow)
-  asphalt.flush(scene,null,roadSurface)
+  yield* asphalt.flush(scene,null,roadSurface)
   if(corridor)mountainPass(scene,buildings,height,roadSurface,viario)
-  paint.flush(scene,grain('#e5e1d7',58),m=>{m.name='Marcas viales';planar(m,3)})
+  yield* paint.flush(scene,grain('#e5e1d7',58),m=>{m.name='Marcas viales';planar(m,3)})
   yield 'calzadas'
   const tile=slabs(),pave=streetFinish(tile,'pavers',3.3,glow)
-  elevated.flush(scene,tile,m=>{
+  yield* elevated.flush(scene,tile,m=>{
     const {uv,color}=m.geometry.attributes
     for(let i=0;i<uv.count;i++){
       const side=uv.getY(i)
@@ -436,15 +442,15 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
     }
     pave(m)
   })
-  paving.flush(scene,tile,pave)
+  yield* paving.flush(scene,tile,pave)
   yield 'aceras'
   // Block geometry follows the actual outlines in data mode. Texture scale is per storey.
   const wallMap=residentialAtlas(options.small)
   if(corridor)highlands({scene,map,buildings,height,props,plants,solid:mapIndex,outcrop})
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
-  gravel.flush(scene,groundMap,m=>planar(m,2.4))
-  cesped.flush(scene,null,m=>{m.name='Césped';m.material=cespedDeSuelo()})
+  yield* gravel.flush(scene,groundMap,m=>planar(m,2.4))
+  yield* cesped.flush(scene,null,m=>{m.name='Césped';m.material=cespedDeSuelo()})
   const shopMap=storefrontAtlas(catalog,options.small)
   materials.extraFacades.value=storefrontAtlas(catalog,options.small,1)
   yield 'monte'
