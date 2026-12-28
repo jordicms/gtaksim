@@ -37,7 +37,8 @@ export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  park(plan,map,parked,obstacles,reserved)
  fittings(plan,parked,obstacles,reserved,torreon,corte)
  const local=o=>o.p.some(q=>inA(...q))
- const blocked=buildingIndex([...map.buildings.filter(local),...obstacles.filter(local),...fronts,{p:rect(.2,8,12.5,13)}])
+ let indice
+ const blocked=(x,z,r)=>(indice??=buildingIndex([...map.buildings.filter(local),...obstacles.filter(local),...fronts,{p:rect(.2,8,12.5,13)}]))(x,z,r)
  plan.walks=pedestrianLines(plan.runs,torreon,(x,z,r)=>blocked(x,z,r)||plan.closures(x,z,r),plan.closures)
  // B1 parks last, so every car, seed and obstacle of A stays as it was.
  plan.inside=inA

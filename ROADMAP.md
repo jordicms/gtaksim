@@ -54,6 +54,7 @@ Repaso del 27 de diciembre de 2026, por orden de lo que se espera ganar. Son can
 | 4 | Árboles y casas lejanos como láminas | Hay versiones ligeras: el árbol lejano lleva 494 triángulos | Ordenador y vuelo |
 | 5 | Sombra de rincones y aleros ya calculada | **La más prometedora en ordenador**, donde la gráfica tarda unas tres veces más que el juego. Hoy se calcula en cada cuadro, en ordenador y en Alta | Gráfica del ordenador |
 | 6 | Menos órdenes por dibujo | Las láminas grandes ya existen. Se estimaron 350 órdenes menos de 1.400, con riesgo | Procesador |
+| 7 | Sombras ya calculadas por momento del día | La hora ya no corre sola y solo hay nueve luces, así que el sol no obliga a rehacer sombras. Falta guardarlas hechas, empezando por las lejanas, si caben en la memoria del móvil. Un juego que quiera horas de verdad pone `s.reloj` | Gráfica y procesador |
 
 No compensan ahora: un mapa de choques (los choques cuestan unos 0,07 ms por cuadro y ya van por casillas de 40 m), más KTX2 (el móvil ya aprieta los rótulos) ni Draco (reduce la descarga, no el trabajo por cuadro). Las sombras de lo que no se mueve ya se guardan y se reutilizan.
 

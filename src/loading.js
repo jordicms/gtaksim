@@ -5,6 +5,7 @@ const root=byId('load'),poster=byId('brisaCover'),status=root.querySelector('[ro
 const gallery=byId('loadCard'),photo=byId('loadPhoto'),hold=byId('holdSlides')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let slides=BRISA_SLIDES
+if(window.brisaVersion)byId('loadVersion').textContent=window.brisaVersion.texto
 let timer,index=0,busy=false,paused=false,closed=false
 
 const preview=byId('loadLight'),frame=byId('posterFrame')

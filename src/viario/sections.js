@@ -101,7 +101,7 @@ function portion(a,b,{bounds,inside,merge,prestado}){
  return span
 }
 
-function alignment(p){
+export function alignment(p){
  const stations=[0],normals=[]
  for(let i=1;i<p.length;i++){
    const a=yaw(p[i-1],p[i])

@@ -67,3 +67,5 @@
 #load.aterriza{background:none;pointer-events:none}
 #load.aterriza :is(#loadFlight,#loadInfo){opacity:0;transition:opacity .42s ease}
 #load.aterriza :is(#loadLayout,#loadLight){visibility:hidden}
+
+#loadVersion{display:block;margin-top:8px;text-align:center;font:500 11px/1.2 system-ui;color:#fff;opacity:.72;text-shadow:0 1px 4px #041422}

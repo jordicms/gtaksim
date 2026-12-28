@@ -9,6 +9,9 @@ const south=[[-193,-141,21],[-128,-84,17],[-71,-46,10],[-36,-24,5]]
 const longitudinal=[[-186,-143,8],[-126,-115,2],[-103,-86,3],[-69,-45,4],[-34,-7,5],[2,13,2],[31,47,3]]
 const reserve=new Set(['0:-193:3','0:-71:9','0:-36:14','1:-193:0','2:-193:1'])
 
+// Dos visitas llegan a pie a este cordón: su plaza queda libre.
+const llegadas=[[-856.85,-370.1],[-853.07,-333.87]]
+
 export function carPark(sites,obstacles,parked){
  const bays=[],filled=[],rows=[]
  const origin=sites.paseo
@@ -27,7 +30,7 @@ export function carPark(sites,obstacles,parked){
        const accessible=reserve.has(key)
        const idle=accessible||((code*code*13+37*code+level*5)%109)>=density
        bays.push({q,step,depth,level,accessible,key})
-       if(idle||mapCrossing(q))continue
+       if(idle||mapCrossing(q)||llegadas.some(p=>dist(q,p)<3.6))continue
        const back=(code%3===0)!==(level===1)
        q[2]+=(parallel?Math.PI*.5:0)+(back?Math.PI:0)
        const vehicle={p:q.slice(0,2),a:-q[2],seed:((code*47+11)%107)/107,v:0,parked:true,perez:true}
@@ -46,6 +49,7 @@ export function carPark(sites,obstacles,parked){
  line(1,south,28.647,.01972,4.691,32)
  line(2,south,33.338,.01972,4.691,29)
  line(3,[[-21,19,15],[30,47,7]],30.44,.0046,4.82,46)
- line(4,longitudinal,14.205,.01985,2.053,36)
+ // En las fotos de 2024 el cordón junto al paseo está casi lleno.
+ line(4,longitudinal,14.205,.01985,2.053,74)
  return {rows,bays,filled}
 }

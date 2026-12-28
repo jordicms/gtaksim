@@ -1,3 +1,4 @@
+import {pregunta} from '../trazado/cinta.js'
 import {casco} from './casco.js'
 
 import {dolors} from './dolors.js'
@@ -258,8 +259,9 @@ export function validCorte(buildings){
 // A curved perimeter may include over a hundred very short chords.
 // Pin the whole ring to separated survey vertices before replacing any
 // edge, including in the collision plan of its open ground floor.
-export function matches(b,i,key,{whole}){
- if(!b||edgeId(b,i)!==key)return false
+export const matches=(b,i,key,spec)=>!!b&&pregunta(b.p[0][0],i,()=>coincide(b,i,key,spec))
+function coincide(b,i,key,{whole}){
+ if(edgeId(b,i)!==key)return false
  if(!whole)return true
  if(b.p.length!==whole[0])return false
  for(let j=1;j<whole.length;j+=3){

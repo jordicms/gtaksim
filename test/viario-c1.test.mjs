@@ -275,8 +275,11 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
  // Eje pintado solo en los dos tramos de dos carriles de la Gran Avinguda.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')
  assert.equal(conEje.length,2)
- // En la Gran Avinguda el eje es una doble línea continua, como en la calle real.
- const eje=lineas.filter(([p,q,w])=>w===.1&&conEje.some(r=>r.project(...p).d<.5))
+ // En la Gran Avinguda el eje es una doble línea continua, como en la calle real,
+ // también en el tramo ancho de l'Alameda, que se pinta en ../src/viario/casco.js.
+ const dobles=[...conEje,b.runs.get(467794296)]
+ const eje=lineas.filter(([p,q,w])=>w===.1&&dobles.some(r=>r.project(...p).d<.5))
  assert.ok(!lineas.some(([p,q,w])=>w===.112))
- assert.ok(eje.length>=10&&eje.every(([p,q])=>[p,q].every(v=>conEje.some(r=>Math.abs(r.project(...v).d-.13)<.01))))
+ assert.ok(eje.length>=10&&eje.every(([p,q])=>[p,q].every(v=>dobles.some(r=>Math.abs(r.project(...v).d-.13)<.01))))
+ for(const r of dobles)assert.ok(eje.some(([p,q])=>[p,q].every(v=>Math.abs(r.project(...v).d-.13)<.01)),r.id+' sin doble raya')
 })
