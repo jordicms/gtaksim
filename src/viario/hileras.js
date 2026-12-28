@@ -56,7 +56,23 @@ const murete=[[-1036,-412.4],[-1030.5,-412.9],[-1024.8,-413.6]]
 // Ferrandis: pinos y cipreses altos detrás del seto de poniente. La fila es
 // estimada: la copa se ve en la calle y el tronco no.
 const altos=[1712,1724,1737,1749,1762,1775,1788,1801,1814].map((z,i)=>[i%3===1?'Cipres':'Pino',-220.3-(z-1749)*.095,z])
-export function sueltos({batch,props,plants,height,strip,paving}){
+// Palmeras de abanico, con la copa pequeña de la datilera, y banderolas de obra leídas en la vista de la calle de noviembre
+// de 2024: cruce de Barcelona con Jorge Comín y jardín de Jaume I 66. [x, z, altura del tronco]
+const abanicos=[[-714.5,-771,7.8],[-718.8,-777,6.6],[-706.9,-785.9,7.6],[-701.6,-787.2,6.2],[-462.9,-326.1,6.7]]
+const banderolas=[[-708.4,-793],[-700.5,-801.3],[-698.4,-803.8],[-696.7,-805.2]]
+export function sueltos({batch,props,plants,height,strip,paving,paint}){
+ // Ferrandis: eje continuo junto al paso del 120, leído en la vista de 2024.
+ const eje=[[-188.06,1563],[-190.8,1588.5],[-192.18,1602]]
+ for(let i=1;i<eje.length;i++)strip(paint,eje[i-1],eje[i],.145,0,.023,'#f9f3dd')
+ for(const [x,z,h] of abanicos)props.palmeral?.planta({x,y:height(x,z),z,h,especie:'datilera',talla:.66,giro:x*3,vence:.03})
+ // Baldosa crema con cintas rojas entre el jardín de la esquina y la avenida.
+ const esquina=(t,d)=>[-711.2+.583*t-.812*d,-764.3-.812*t-.583*d]
+ for(const d of [6.2,8.6,11])strip(paving,esquina(-4.5,d),esquina(8,d),2.42,0,.022,'#d9d2c2')
+ for(const t of [-2.5,1,4.5])strip(paving,esquina(t,5),esquina(t,12.2),.34,0,.034,'#a5695a')
+ for(const [x,z] of banderolas){
+   const y=height(x,z);batch.add(box,'#b9b5ab',x,y+.15,z,.8,.3,.8,.62);batch.add(tube,'#dcdcd8',x,y+3.9,z,.045,7.6,.045)
+   batch.add(box,'#59617f',x+.33,y+5.6,z-.24,.78,3.9,.03,.62)
+ }
  // Carrer de la Mar: losa gris de fachada a fachada, como la vecina la Pau.
  strip(paving,[-867.5,-412.9],[-916.6,-408.1],3.02,0,.024,'#9ca5a6',.19)
  for(const [n,x,z,w,h] of sentinella)batch.add(props[n],0xffffff,x,height(x,z)-.05,z,w,h,w,z)

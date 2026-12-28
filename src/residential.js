@@ -1,10 +1,11 @@
 import * as T from 'three'
 import {Batch,Surface,box,seto,ball,tube,texture,grain,contactPatch,label,PI} from './art.js'
-import {access,dropped,junctions,lo,hi,returns} from './survey.js'
+import {tapia75,access,dropped,junctions,lo,hi,returns} from './survey.js'
 import {random} from './geo.js'
 import {medidoDSur} from './parcelasD/sur/ferrandis.js'
 import {planar} from './materials.js'
 import {streetFinish} from './pbr.js'
+import {materialDeCopa} from './flora/follaje.js'
 
 function crossingSign(){
  const map=texture((c,w)=>{
@@ -60,6 +61,11 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
      block(zebra?'#d18b78':'#c7beb0',z,k*5.58,(h-.105)*.5,.161,h+.105,end-a+.003)
    }
  }
+ // Andén de contenedores del 35: firme gastado y verdoso entre bordillos amarillos.
+ block('#7d8464',437.6,-4.5,.05,1.8,.12,8.6)
+ for(const d of [-3.55,-5.4])block('#d6bd78',437.6,d,.06,.16,.16,8.8)
+ for(const z of [433.2,442])block('#d6bd78',z,-4.48,.06,2,.16,.16)
+ stripe(433.2,442,-3.3,.1,'#e1ba5c')
  // The stop, the lay-by line and the yellow no-parking box.
  for(let z=949;z<973;z++)stripe(z,z+1,-3.8,.081,'#e1ba5c')
  for(const z of [949,973])stripe(z,z+.12,-4.64,1.76,'#e1ba5c')
@@ -162,13 +168,31 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
  for(const z of [881.9,889,900.6,909.3,916.7]){
    for(let j=0;j<14;j++)place(plants.Seto,'#819d57',z+j*.23,-7.95,-.01,.32,.28,.38,rng()*PI)
  }
- for(const z of [876.7,886,896.8,908.7,917]){
-   const d=-10-rng()*3.4
+ // Arces rojos con tres tutores, falso pimentero, palmera y bancos, situados en la
+ // vista de la calle; los del lado norte del jardín, sin foto, son estimados.
+ // La copa lleva nombre y material propios: la del seto se cambia de cerca por un modelo siempre verde.
+ const copa=plants.Seto.clone(),rojo=new T.Color(2.6,.2,1.6),pardo=new T.Color(.95,.24,1.4)
+ copa.name='Arce.Copa';copa.userData={finishMaterial:materialDeCopa('Seto')};copa.userData.finishMaterial.name='Copa · Arce'
+ for(const [i,[z,d,c]] of [[911.4,-13.5,pardo],[912.5,-19.7,pardo],[903.5,-13.3,pardo],[904.6,-19.8,rojo],[889.5,-12.9,rojo],[880.8,-13.6,pardo]].entries()){
+   rng()
    place(treeBed,'#a58a63',z,d,-.026,.62,1,.62)
-   place(props.Olivo,0xffffff,z,d,-.042,.42,.76,.42,z)
-   for(const k of [-1,1])place(tube,'#a8865c',z+.34*k,d,.72,.035,1.52,.035)
+   place(tube,'#6f5a4a',z,d,1.3,.04,2.7,.04)
+   for(const [u,y,r] of [[-.18,2.45,.72],[.16,2.8,.8],[0,3.3,.62]])place(copa,c,z+u,d+u*.7,y,r,r*.95,r,z+i+y)
+   for(let k=0;k<3;k++)place(tube,'#a8865c',z+.36*Math.cos(k*2.09),d+.36*Math.sin(k*2.09),.85,.035,1.76,.035)
  }
- for(const z of [883,913])place(props.Banco,0xffffff,z,-8.61,-.04,1,1,1,-PI/2)
+ // Falso pimentero: tronco delgado y ramas que cuelgan casi hasta el suelo.
+ place(tube,'#6f6048',899,-20.4,1.35,.19,2.8,.19,0,.1)
+ for(let i=0;i<13;i++){
+   const a=i*2.4,r=i<4?.8:2.3
+   place(plants.Seto,new T.Color(1.35,1.3,.8),899+r*Math.cos(a),-20.4+r*.8*Math.sin(a),i<4?5.2:3.1+.5*(i%3),1.5,i<4?1.7:2.5,1.5,a)
+ }
+ // Tapia blanca con lamas pardas entre el jardín y la piscina de Vila-real 1.
+ for(const [a,e] of tapia75){
+   block('#f1efe8',(a+e)/2,-22.5,.45,.2,1,e-a);block('#6b5140',(a+e)/2,-22.5,1.3,.08,.7,e-a)
+ }
+ {const [x,y,z]=point(897.6,-24.5,0);props.palmeral?.planta({x,y,z,h:10.6,especie:'datilera',talla:.72,giro:2,vence:.02})}
+ for(const [z,d] of [[902.4,-9],[880.9,-9.1],[908.3,-19.5],[890.3,-19.4]])place(props.Banco,0xffffff,z,d,-.04,1,1,1,-PI/2)
+ place(props.Papelera,0xffffff,912.4,-10.1,-.02,1,1,1)
  // Whitewashed side returns at the ends of the properties.
  for(const [z,k,l=8.14] of returns){
    const d=k*(7.34+l/2)

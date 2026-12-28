@@ -4,7 +4,7 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 
 ## Cerradas
 
-- **Casco:** Sant Tomàs, plaza de la iglesia, Mossèn Oliver con la Font del Senyor, Bayer, Els Dolors, Colón, Albéniz, el Clot, la Pau, Sant Antoni, la Sequiota, l'Estatut, les Creus, Plaça de l'Estació, Sentinella, Quatre Camins, Metge Segarra, Trinquet, Raïm, Alameda, la Vinya, Secretari Chornet, Josep Barberà y 25 d'Abril.
+- **Casco:** Sant Tomàs, Gran Avinguda Jaume I, Avinguda de Barcelona, plaza de la iglesia, Mossèn Oliver con la Font del Senyor, Bayer, Els Dolors, Colón, Albéniz, el Clot, la Pau, Sant Antoni, la Sequiota, l'Estatut, les Creus, Plaça de l'Estació, Sentinella, Quatre Camins, Metge Segarra, Trinquet, Raïm, Alameda, la Vinya, Secretari Chornet, Josep Barberà y 25 d'Abril.
 - **Villas:** Bisbe Serra, Baladres, la Pedrera, Sanchis Guarner, Mas de Sirera, el Puig fuera del club, Mas Vell, Maria Antònia de Oviedo, Vicent Andrés Estellés y Ràdio Castelló.
 
 ## Por cerrar, primero las más transitadas
@@ -12,9 +12,7 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 | Calle | Comparaciones | Lo que falta |
 |---|---|---|
 | Avinguda de Castelló | 2 | Tapia blanca con celosía de teja del número 4, sus jardineras y tres balizas |
-| Ferrandis Salvador, de la Torre a l'Eurosol | 2 | Seto alto de ciprés frente al 23, zona marcada de contenedores y eje continuo donde la foto lo enseña; en el 75, el bloque nuevo oscuro y los arbolitos rojos |
-| Gran Avinguda Jaume I | 2 | Situar las tres palmeras altas de (−455, −330) |
-| Avinguda de Barcelona | 2 | Palmeras y banderolas de la acera norte en (−714, −760) |
+| Ferrandis Salvador, de la Torre a l'Eurosol | 2 | Seto de hiedra sobre muro de piedra en la curva de la Corte y zigzag amarillo delante del 120 |
 | Ramón Muntaner | 2 | Confirmar si las farolas son altas y de brazo doble |
 | Passeig de Pérez Bayer | 2 | Plátanos más altos y abiertos |
 | Paseo de Pilar Coloma, de la Biblioteca a València | 2 | Situar la terraza de toldos crema junto a Villa Dàvalos |

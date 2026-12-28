@@ -88,10 +88,13 @@ export function survey(map){
    }
  }
  for(const [i,z] of [438,446,452,469,482,493,505,512,535,558,567,590,597,612,619,635,643,670,688,712,749,755.5,768,775,782,807,814,820,855,862,884,890,897,904,911,930,936,995,1002,1018].entries()){
+   // El primer sitio es el andén de contenedores del 35 (residential.js).
+   if(!i){area(437.6,-4.5,2,8.8);continue}
    const p=pos(z,-4.43)
    parked.push({p,a:angle(z)+Math.PI,v:0,parked:true,seed:((i*37+13)%101)/101})
    area(z,-4.43,1.88,4.52,true)
  }
+ for(const [a,e] of tapia75)area((a+e)/2,-22.5,.22,e-a)
  for(const [z,k,l=8.14] of returns)area(z,k*(7.34+l/2),l,.2)
  area(960,-7.07,.23,3.8)
  area(962.98,-6.14,.28,1.33)
@@ -162,6 +165,9 @@ function coastalYield(crossings,v,pedestrians){
 }
 
 // Switching the fictional promenade must not remove inland fixtures or barriers.
+// Tapia entre el jardín del 75 y la piscina de detrás, a los lados de sus casetas: [de, a].
+export const tapia75=[[880.2,884],[888.6,890],[893.8,918.4]]
+
 export function inlandPlan(map,obstacles=[],parked=[],families){
  const height=elevation(map),town=townPlan(map,obstacles,parked,height)
  const pass=oliveresPass(map,height,obstacles)

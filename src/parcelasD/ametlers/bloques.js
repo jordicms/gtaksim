@@ -66,8 +66,8 @@ finca(5158,F,{tone:'#a9afb2',trim:'#f1f2ef',franja:'#f1f2ef',azotea:'#b7b7b0',ba
  remate:['ático',.6,7,'#a9afb2'],lados:{e:testero,o:testero,n:largo,s:largo},
  vol:{17938:{remate:undefined,lados:{n:'v.7',s:'v.7',e:'v.7',o:'v.7'}},17936:{remate:undefined,lados:{n:'v.7',s:'v.7',e:'v.7',o:'v.7'}}}})
 
-// Vila-real 1: dos torres recientes, blancas con franjas de ventana pardas,
-// terrazas de vidrio y ático retranqueado
+// Vila-real 1: dos torres recientes de lamas pardas oscuras entre forjados crema,
+// con terrazas de vidrio y ático retranqueado
 const nueva=(r,v)=>v.levels>6?{a:'~H2.2#humo'}:r.length>6?{b:'~N3 V1.6#humo',a:'~H1.4#humo T3 V1.8x1.4#humo',hondo:1.5}:r.length>1.8?{b:vanos('N',r,3),a:vanos(fino(r,v)?'Q':'T',r,3.6,.3),hondo:1.3}:{b:'',a:''}
-finca(5104,F,{tone:'#f3f1ea',trim:'#dcd6c9',azotea:'#8b8d8f',baranda:'mate',hierro:'#c8d3d6',dentro:'#7d6a58',v:'humo',hoja:'vidrio',franja:'#7d6a58',
- lados:{n:nueva,s:nueva,e:nueva,o:nueva},vol:{17643:{franja:undefined,lados:{o:{b:'P1.2'}}},17644:{franja:undefined,lados:{o:{b:'P1.2'}}}}})
+finca(5104,F,{tone:'#8a6a54',trim:'#ddd1ba',bandas:['#ddd1ba',.42],azotea:'#8b8d8f',baranda:'mate',hierro:'#c8d3d6',dentro:'#6b5445',v:'humo',hoja:'vidrio',franja:'#6f5443',
+ lados:{n:nueva,s:nueva,e:nueva,o:nueva},vol:{17643:{tone:'#f3f1ea',bandas:undefined,franja:undefined,lados:{o:{b:'P1.2'}}},17644:{tone:'#f3f1ea',bandas:undefined,franja:undefined,lados:{o:{b:'P1.2'}}}}})
