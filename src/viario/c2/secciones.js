@@ -84,7 +84,7 @@ export const acceso=new Set([24019998,24019977,37853194,329262103,
 
 // Glorieta de la Gran Avinguda con Carles Sarthou: centro y radios
 // leídos en la ortofoto, ±0,5 m. Isleta ajardinada, sin gorjal.
-export const glorietas=[{c:[-469.3,-611.7],isla:15.2,gorjal:15.2,fuera:22,verde:true}]
+export const glorietas=[{c:[-469.3,-611.7],isla:15.2,gorjal:15.2,fuera:22,bordillo:'bicolor',relleno:'#8a7563'}]
 
 // [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
 // transversales y Z en las longitudinales, en el sentido almacenado.

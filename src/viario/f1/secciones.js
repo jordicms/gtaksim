@@ -64,8 +64,7 @@ export const calles=new Map([
 ])
 export const ramales=[entraSur,saleSurB,saleSur,cunaSur,entraNorte,saleNorte]
 export const jaumes=[jaumeA,jaumeB,jaumeC,jaumeD,jaumeE,jaumeF,jaumeG,jaumeH,jaumeI,jaumeJ,jaumeK]
-export const glorietas=[{c:[-1038.6,2657.2],isla:6.8,gorjal:6.8,fuera:12.2,bordillo:'bicolor',orla:1.4,orlaColor:'#d9d8d0',relleno:'#5f8a4c',loma:.3,
- plantas:[['mata',-1040.6,2658.6,.8,0],['mata',-1037.8,2658.2,.8,1],['mata',-1039.4,2655.4,.8,2]]}]
+export const glorietas=[{c:[-1038.6,2657.2],isla:6.8,gorjal:6.8,fuera:12.2,bordillo:'bicolor',orla:1.4,orlaColor:'#d9d8d0',relleno:'#5f8a4c',loma:.3}]
 // Isletas pintadas de verde con el borde blanco a trazos.
 export const isletas=[[[-1036.3,2669.6],[-1036.6,2672.5],[-1040.2,2677.6],[-1045.5,2680.8],[-1044.6,2676.8],[-1040.6,2671.9]]].map(p=>({p,alto:0,relleno:'#8fae97'}))
 // Asfalto entre los dos ramales de la entrada sur, por debajo de la isleta.
