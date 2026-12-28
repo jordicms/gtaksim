@@ -37,9 +37,13 @@ function viewpoint(s,{p,road},{plots,pool,fence,post}){
  const side=Math.sign((p[0]-axis.x)*Math.cos(axis.yaw)+(p[1]-axis.z)*Math.sin(axis.yaw))
  const margins=road.walk?[-road.w*.5,0,.7]:[.91,.56,.4,.7,1.3,1.85,2.4,3.15]
  let best
+ const cerca=[4.8,3.25,6.6,2.08,8.2,10.5,13]
+ // Si nada sirve a esas distancias, se busca más fino con las mismas exigencias.
+ for(const offsets of [cerca,Array.from({length:34},(_,i)=>+(2+i*.35).toFixed(2))]){
+ if(best)break
  // Work from the public edge of the road. A fixed distance from the
  // facade can put the player behind a hedge or even inside a pool.
- for(const margin of margins)for(const k of [1,-1])for(const offset of [4.8,3.25,6.6,2.08,8.2,10.5,13])for(const dir of [-1,1]){
+ for(const margin of margins)for(const k of [1,-1])for(const offset of offsets)for(const dir of [-1,1]){
    if(parkingStrip(road)&&margin<bayWidth(road,axis.z,side*k)+.35)continue
    const lateral=k*(road.w*.5+margin)
    const gap=axis.d-lateral
@@ -54,6 +58,7 @@ function viewpoint(s,{p,road},{plots,pool,fence,post}){
    if(!clear(pool,walk,look,-5.95,2.5,.55))continue
    if(!clear(post,walk,look,-5.95,-3.3,1.1)||!clear(s.blocked,walk,yaw(walk,p),0,dist(walk,p)-.75,.09))continue
    best={score,walk,look}
+ }
  }
  return best
 }
