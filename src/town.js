@@ -9,6 +9,7 @@ import {salaPlan} from './sala.js'
 import {kartPlan} from './kart.js'
 import {ocioPlan} from './ocio.js'
 import {navesPlan} from './naves.js'
+import {oliverMetgePlan} from './viario/oliverMetge.js'
 import {torresPlan} from './torres.js'
 import {gualPlan} from './gual.js'
 import {aquaticPlan} from './aquatic.js'
@@ -394,5 +395,6 @@ export function townPlan(map,obstacles,parked,height){
    fixtures.push({type:'tree',p:[x,z],kind:'albeniz',k:1,yaw:0,gap:.9,copa})
    obstacles.push({p:rect(x,z,.24,.24)})
  }
+ oliverMetgePlan(map,obstacles,parked)
  return {fixtures,streets,naves:navesPlan(map,obstacles,parked),ocio:ocioPlan(map,obstacles,parked),sala:salaPlan(map,obstacles,parked),parque:parquePlan(map,obstacles,parked),miradores:miradorPlan(map,obstacles,parked),montornes:montornesPlan(map,obstacles,parked,height),kart:kartPlan(map,obstacles,parked),torres:torresPlan(map,obstacles,parked),gual:gualPlan(map,obstacles,parked),aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
 }

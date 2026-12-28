@@ -8,11 +8,12 @@ import {bayWidth} from '../town.js'
 // derecha (1) o a la izquierda (-1) del sentido del plano.
 const azul='#4f86b8'
 const cubells=23970101,sanguesa=23957565,tarrega=24807449,ilustracio=23957833,pere=24020081,evian=374568960
+const oliveres=23958107,querol=24011190
 export function pintaCascoSur(map,{strip,paint}){
  const runs=new Map()
- for(const r of map.roads)if([cubells,sanguesa,tarrega,ilustracio,pere,evian].includes(r.id))
+ for(const r of map.roads)if([cubells,sanguesa,tarrega,ilustracio,pere,evian,oliveres,querol].includes(r.id))
    runs.set(r.id,{...alignment(r.p),w:r.w,r,marks:[],openings:[]})
- if(runs.size<6)return
+ if(runs.size<8)return
  const {linea,marca,barra,rumbo,zigzag,cebreado}=trazos({viario:{runs},strip,paint})
  // Bordes de la fila de coches: la calzada y el bordillo.
  const fila=(id,k,x)=>{const q=runs.get(id),[,z]=q.at(q.chain(x));return [k*q.w/2,k*(q.w/2+bayWidth(q.r,z,k))]}
@@ -38,5 +39,8 @@ export function pintaCascoSur(map,{strip,paint}){
  vado(ilustracio,1,-1029.5,-1041.5);espiga(ilustracio,1,-1032.6,-1037)
  for(const k of [-1,1])vado(pere,k,-1016.5,-1027)
  vado(evian,1,-992.5,-986.3)
+ // Placeta de juegos: bordillo amarillo hasta el paso de les Oliveres. Van en Z.
+ vado(oliveres,-1,-205,-187)
+ zigzag(querol,77,84,1.15,2.05,1.9)
  for(const giro of [-1,1])rumbo(evian,-988.5,0,giro)
 }
