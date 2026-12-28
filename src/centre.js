@@ -243,7 +243,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  const square=(a,b,w,shade)=>strip(paving,a,b,w,0,-.039,shade,.03)
  square([-963,-236],[-960,-262.6],13.4,'#eadac0')
  square([-990.6,-259.5],[-975.4,-258.2],10,'#ecddc6')
- square([-915.1,-226],[-918.4,-257.4],16.8,'#dfd6c2')
+ square([-915.1,-226],[-918.4,-257.4],16.8,'#c4c0b8')
  for(const [x,z] of plaza.palms){
    palm(x,z,6.85+rng()*2.2)
    block('#a57460',x,z,-.042,1.38,.127,1.38,-.09)
@@ -260,18 +260,6 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  for(const [x,z] of plaza.lamps)lamp(x,z,'tomas')
  terrazaVacachopo(block)
  piezasCasco({add,plants})
- // Stone basin and curved tile back at the western fountain.
- const [fx,fz]=plaza.fountain
- for(let i=-7;i<=7;i++){
-   const a=i*.14,x=fx-1.55+.98*Math.cos(a),z=fz+2.73*Math.sin(a)
-   const y=1.38+.53*Math.cos(a*2)
-   block('#c8c0ab',x,z,y/2,.27,y,.43,0)
-   block('#647e88',x+.066,z,y-.19,.28,.11,.44,0)
-   block(white,x,z,y+.025,.35,.08,.44,0)
- }
- block('#c4b8a0',fx,fz,.33,1.14,.72,4.14)
- block('#6a9c9b',fx+.01,fz,.72,.92,.032,3.86)
- for(const z of [fz-1,fz,fz+1])add(tube,bronze,fx-.3,z,1.15,.048,.42,.048,0,0,PI/2)
  // School sign and iron gates aligned with the actual long school boundary.
  const [gx,gz,gateYaw]=schoolGate,gy=height(gx,gz)
  const local=(u,d)=>[gx+Math.cos(gateYaw)*u+Math.sin(gateYaw)*d,gz-Math.sin(gateYaw)*u+Math.cos(gateYaw)*d]

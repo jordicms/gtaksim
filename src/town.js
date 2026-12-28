@@ -11,6 +11,7 @@ import {kartPlan} from './kart.js'
 import {ocioPlan} from './ocio.js'
 import {navesPlan} from './naves.js'
 import {oliverMetgePlan} from './viario/oliverMetge.js'
+import {fontSenyorPlan} from './viario/fontSenyor.js'
 import {torresPlan} from './torres.js'
 import {gualPlan} from './gual.js'
 import {aquaticPlan} from './aquatic.js'
@@ -46,11 +47,13 @@ export const core=(x,z)=>x> -871&&x< -816&&z>164&&z<170||
 // Shared by the visual model and the pedestrian/vehicle collision index.
 export const plaza={
  palms:[[-987.5,-257.6],[-987.1,-261],[-981.8,-257.1],[-981.4,-260.5]],
- benches:[[-985,-255.72,Math.PI-.09],[-984.6,-262.35,-.09],[-965,-244,Math.PI/2],[-964.5,-255,Math.PI/2],[-912.2,-246,-Math.PI/2]],
- // Bancos de ladrillo y palmeras del lado de Pérez Bayer, medidos en la foto.
- ladrillo:[[-920.38,-254.7,-.09],[-924.74,-252.7,-.09]],
+ benches:[[-985,-255.72,Math.PI-.09],[-984.3,-261.15,-.09],[-965,-244,Math.PI/2],[-964.5,-255,Math.PI/2],[-912.2,-246,-Math.PI/2]],
+ // Bancos de ladrillo y palmeras del lado de Pérez Bayer, medidos en la foto y en el mapa.
+ ladrillo:[[-919.8,-257,1.33],[-921.9,-254.9,1.33]],
+ // Pies del toldo de la tarima, en la vista aérea.
+ toldo:[[-930.51,-234.72],[-924.11,-248.47],[-915.97,-246.39],[-921.03,-234.68]],
  datileras:[[-917.3,-236.3,8.6],[-913.6,-242.3,7.4],[-917.2,-239.8,7],[-914.1,-248.2,6.6]],
- lamps:[[-981.4,-255.3],[-988.45,-262.7],[-965.75,-257],[-912.85,-237.9]],
+ lamps:[[-981.4,-255.3],[-988.75,-261.55],[-996.9,-252.7],[-965.75,-257],[-912.85,-237.9]],
  fountain:[-990.85,-259.6]
 }
 export const schoolGate=[-1413.84,-247.57,-Math.PI-Math.atan2(1.3,11)]
@@ -234,10 +237,10 @@ export function townPlan(map,obstacles,parked,height){
  for(const [x,z] of plaza.palms)obstacles.push({p:rect(x,z,.51,.51)})
  for(const [x,z] of plaza.datileras)obstacles.push({p:rect(x,z,.51,.51)})
  for(const b of plaza.ladrillo)obstacles.push({p:rotated(...b,2.1,.6)})
- for(const [x,z] of plaza.lamps)obstacles.push({p:rect(x,z,.18,.18)})
+ for(const [x,z] of [...plaza.lamps,...plaza.toldo])obstacles.push({p:rect(x,z,.18,.18)})
  for(const bench of plaza.benches)obstacles.push({p:rotated(...bench,1.87,.55)})
  const [x,z]=plaza.fountain
- obstacles.push({p:rect(x-.34,z,1.81,4.65)})
+ obstacles.push({p:rect(x-.99,z,3.12,3.75)})
  let indice
  const hit=(x,z,r)=>(indice??=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<422).concat({p:station})))(x,z,r)
  for(const r of map.roads){
@@ -399,5 +402,6 @@ export function townPlan(map,obstacles,parked,height){
    obstacles.push({p:rect(x,z,.24,.24)})
  }
  oliverMetgePlan(map,obstacles,parked)
+ fontSenyorPlan(obstacles)
  return {fixtures,streets,naves:navesPlan(map,obstacles,parked),ocio:ocioPlan(map,obstacles,parked),sala:salaPlan(map,obstacles,parked),parque:parquePlan(map,obstacles,parked),miradores:miradorPlan(map,obstacles,parked),montornes:montornesPlan(map,obstacles,parked,height),kart:kartPlan(map,obstacles,parked),torres:torresPlan(map,obstacles,parked),gual:gualPlan(map,obstacles,parked),aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
 }

@@ -25,14 +25,17 @@ const quita=(o,x,y,z,e,k)=>{
 }
 export default {
  id:'esglesia',nombre:'Plaza de la iglesia',marco,vista,
- suelo:{vias:[23946341],tramo:{x0:-960,x1:-912,z0:-272,z1:-226},acera:2.4,losa:'grande',tono:'#b5afa8',
+ suelo:{vias:[23946341],tramo:{x0:-960,x1:-912,z0:-272,z1:-226},acera:2.4,losa:'rojiza',tono:'#b5afa8',
    // Lo que los datos dejan en tierra a los dos lados del templo.
    explanadas:[
      {p:[[7.9,18.9],[7.9,-13],[12.2,-13],[12.2,18.9]].map(q=>alMundo(...q))},
-     {p:[[12.2,-12.6],[12.2,-26],[-13,-26],[-13,-12.6]].map(q=>alMundo(...q)),tono:'#a3a19e'},
+     // Adoquín gris azulado hasta la cinta de granito de la explanada del teatro.
+     {p:[[12.2,-12.6],[12.2,-26],[-15.1,-26],[-15.1,-9],[-13,-9],[-13,-12.6]].map(q=>alMundo(...q)),tono:'#868b90'},
+     // Hormigón gris delante del teatro y en el paso de la oficina de turismo.
+     {p:[[-15.3,-25],[-15.6,8.4],[-23,8.4],[-23,-12],[-28.6,-12],[-28.6,-25]].map(q=>alMundo(...q)),tono:'#c9cdd4',alto:.04},
      {p:[[-7.9,18.9],[-13,18.9],[-13,-13],[-7.9,-13]].map(q=>alMundo(...q))},
      // Un claro de tierra entre dos losas, delante del teatro.
-     {p:[[-924.2,-261.5],[-921.6,-261.5],[-921.6,-256.3],[-924.2,-256.3]],tono:'#dfd4c0',alto:.012}
+     {p:[[-924.2,-261.5],[-921.6,-261.5],[-921.6,-256.3],[-924.2,-256.3]],tono:'#c4c0b8',alto:.012}
    ]},
  montar:levantar({obra,nombres:['Sant Tomàs de Villanueva','Rellotge de Sant Tomàs'],marco,quita}),
  luces:()=>[...lucesPlaza(),...[-5.5,5.5].map(x=>{const [X,Z]=alMundo(x,15.5);return [X,24,Z,'terrace']})]
