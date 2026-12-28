@@ -62,7 +62,9 @@ export const oliveresNord=[
  ...f(5261,'#cfa878',{18438:{8:{cap:antepecho('#c39a68',.3)}}},{paso:3.75}),
  // Terracotta flats with a bowed glazed centre between two balcony stacks.
  ...f(5260,'#d3a78b',{
-   18435:{16:{trim:'#ecd9b8',belt:'#ecd9b8',ground:[],upper:[]},2:{trim:'#ecd9b8',belt:'#ecd9b8',ground:[garaje(.5,2.7,'#6c7073')],upper:[]}},
+   18435:{16:{trim:'#ecd9b8',belt:'#ecd9b8',ground:[],upper:[]},2:{trim:'#ecd9b8',belt:'#ecd9b8',ground:[garaje(.5,2.7,'#6c7073')],upper:[]},
+    // La medianera al solar: chapa beis con sus juntas sobre un muro gris, sin ventanas.
+    22:{finish:'chapaVertical',tone:'#d6c9a6',trim:'#d6c9a6',ground:[],upper:[],dado:['#aeaba4',4.2],patches:[7,9.8,12.6].map(y=>[.5,21.3,y,.05,'#b9ab86'])}},
    18433:{0:{trim:'#ecd9b8',belt:'#ecd9b8',ground:[puerta(.5,1,humo)],upper:[]}},
    18434:Object.fromEntries([2,3,4,5,6,7,8,9,10].map(i=>[i,{belt:'#ecd9b8',trim:'#ecd9b8',ground:[pane(.5,i===4?.3:.66,'luna',.55,2.6,'#4f5a62')],upper:[pane(.5,i===4?.3:.66,'luna',.55,2.6,'#4f5a62')]}])),
    18430:{0:{ground:[puerta(.5,1.7,negro,'luna',2.6)]}},

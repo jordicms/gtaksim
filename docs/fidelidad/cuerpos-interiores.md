@@ -28,17 +28,4 @@ El mapa busca cada edificio por el contorno del Catastro. Cuando el juego recort
 
 ## Lo que queda en el resto del municipio
 
-| | Edificios | m² |
-|---|---|---|
-| Dan a la calle | 262 | 3.328 |
-| Dentro de la parcela, dos o más plantas | 604 | 9.039 |
-| Planta baja en un patio | 714 | 9.966 |
-| Tapados | 217 | 2.923 |
-| **Total** | **1.797** | **25.256** |
-
-Eran 1.852. Otros 55 ya estaban hechos y ahora están apuntados.
-
-## Pendiente
-
-- Carrer de les Oliveres, 41 (18434): el costado es una chapa beis sin ventanas sobre un muro gris. En el juego es de ladrillo y con ventanas.
-- Jaume I, parcela 1200: el cuerpo inclinado es de pizarra oscura. En el juego sale gris claro.
+Primero se contaron 1.797, pero 290 tienen dibujo propio y no se habían reconocido. Quedaban 1.507: 89 de calle y 1.418 en parcelas y patios. De esos 1.507, 1.426 tienen todas sus caras medidas y con color; les falta el acabado de cerca. El trabajo sigue por tandas en [edificios-de-calle.md](edificios-de-calle.md), donde también están ya hechos el costado de les Oliveres, 41, y la cuña de pizarra de la parcela 1200.
