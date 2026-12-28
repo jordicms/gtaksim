@@ -158,7 +158,9 @@ export const jobs=[
  {id:'torre',tower:true,title:'Postales de la torre',intro:'Baja del coche en Farcha y cruza el puente. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Cruza el puente de Farcha y ve al parque',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]},
  ...stages,uphill,album
 ]
-export function simulation(map,notify=()=>{},records={},garage={}){
+// El anfitrión elige el punto de partida una vez creada la red. Sin indicación
+// explícita se conserva la primera misión para los recorridos y juegos antiguos.
+export function simulation(map,notify=()=>{},records={},garage={},colocar=s=>s.start(0)){
  const street=map.street,inland=street||map.inland
  const viario=inland?.viario
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
@@ -1006,6 +1008,6 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  s.culture=culture(s,jobs,notify,advanceJob,stage,yaw)
  s.photos=photos(s,map,jobs,standAt,target,advanceJob,yaw)
  neighbours(s,move,sites)
- start(0);ritmo()
+ colocar(s);ritmo()
  return s
 }

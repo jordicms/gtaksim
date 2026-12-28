@@ -24,7 +24,7 @@ import {garageUI} from './garageUI.js'
 import {labControls,loadPhysics} from './labUI.js'
 import {frameCounter,meterLabel} from './meter.js'
 import {reloj} from './reloj.js'
-import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
+import {trips,jump,paseoLibre,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
 import {survey,inlandPlan} from './survey.js'
 import {prepareSurfaces} from './surfaceMaps.js'
 import {surfaceMap} from './texture.js'
@@ -914,11 +914,15 @@ async function boot(){
  }
  let garage={}
  try{garage=JSON.parse(localStorage.getItem(profileKey))||{}}catch{}
- const selectedCar=byId(new URLSearchParams(location.search).get('coche'))
- const onBike=new URLSearchParams(location.search).get('coche')===bike.id
+ const params=diagnosticParams,selectedCar=byId(params.get('coche'))
+ const onBike=params.get('coche')===bike.id
  if(selectedCar)garage={...garage,id:selectedCar.id}
- const benchmarking=new URLSearchParams(location.search).get('medir')==='trafico'
- const empieza=()=>benchmarking?simulation(map):simulation(map,notice,records,garage)
+ const benchmarking=params.get('medir')==='trafico'
+ // Los enlaces se resuelven abajo con sus controles. La entrada normal ya
+ // puede colocar al jugador antes de preparar el mapa y la primera vista.
+ const libre=!benchmarkStart(params)&&!['vista','punto','destino','mision','interior','suceso','ruta'].some(k=>params.has(k))
+ const colocar=libre?partida=>paseoLibre(partida,selectedCar):undefined
+ const empieza=()=>benchmarking?simulation(map):simulation(map,notice,records,garage,colocar)
  s=classic?empieza():trazado.juego(empieza)
  // La ciudad va sin tráfico por ahora. Con `?trafico` vuelven los coches en marcha.
  s.circula=benchmarking||new URLSearchParams(location.search).has('trafico')
@@ -1003,9 +1007,8 @@ async function boot(){
  controls()
  if(['auto','stable'].includes(diagnosticParams.get('perfil')))setPolicy(diagnosticParams.get('perfil'))
  else resize()
- const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
- const params=new URLSearchParams(location.search)
- if(onBike)s.own(true)
+ const initial=tripIndex(location.search),pin=mapLink(params,s)
+ if(onBike&&!libre)s.own(true)
  const mission=jobs.findIndex(j=>j.id===params.get('mision')),place=venue(params.get('interior'))
  if(mission>=0)story(mission,params.get('reto')==='oro')
  else if(place)indoors(place)
@@ -1023,10 +1026,9 @@ async function boot(){
  }
  else if(pin!=null){selected=pin;mapTravel()}
  else if(!benchmarkStart(params)){
-   // A plain visit opens on Carrer Sant Tomàs. Missions wait in the menu.
-   // La bici es el primer vehículo, salvo que el enlace pida un coche.
-   if(!selectedCar)s.own(true)
-   jump(s,trips.find(t=>t.id==='centro'));resetCamera()
+   // Un enlace desconocido también abre el paseo.
+   if(!libre)paseoLibre(s,selectedCar)
+   resetCamera()
  }
  if(params.get('fisica')==='rapier'){
    if(mission<0&&!place&&initial<0&&pin==null&&s.job>=0)s.free()

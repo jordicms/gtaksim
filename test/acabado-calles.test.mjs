@@ -185,6 +185,18 @@ test('las huellas no se pisan y las obras se reparten',()=>{
  for(const q of h)l.soltar(q);assert.ok(l.tiras.every(t=>!t.sitio.ocupado))
  const o=obras();let n=0;o.poner(function*(){while(n<5){n++;yield}}());o.trabajar(0);assert.equal(n,0);o.acabar();assert.equal(n,5);assert.equal(o.pendientes,0)
 })
+test('la calle próxima va primero y un salto descarta solo lo que no se ha empezado',t=>{
+ let ahora=0
+ t.mock.method(performance,'now',()=>ahora)
+ const o=obras(),hecho=[]
+ function* calle(id){hecho.push(id);ahora++;yield;hecho.push(-id)}
+ o.poner(calle(1),160,'sur');o.poner(calle(2),60,'norte');o.poner(calle(3),0,'norte')
+ assert.equal(o.cerca,2)
+ o.trabajar(1);assert.deepEqual(hecho,[3])
+ o.cancelar('norte');o.poner(calle(4),0,'oeste')
+ assert.equal(o.pendientes,3)
+ o.acabar();assert.deepEqual(hecho,[3,-3,4,-4,1,-1])
+})
 test('una pieza que no cabe en su hoja se parte entre dos caras sin perder ninguna',()=>{
  const caras=11,g=new T.BufferGeometry(),ind=[]
  for(let c=0;c<caras;c++)ind.push(...[0,1,2,0,2,3].map(e=>c*4+e))

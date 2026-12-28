@@ -1,5 +1,5 @@
 // Trabajos largos repartidos entre cuadros. Cada uno es un generador que para
-// a menudo; al arrancar la partida se acaban de golpe, antes de jugar.
+// a menudo. También la primera visita pasa por los turnos de montaje.
 // Milisegundos por cuadro mientras se llega de un viaje, detrás del velo. Con
 // cero, cada parte lleva su propio paso.
 export const ritmo={prisa:0}
@@ -60,16 +60,25 @@ const AQUI=70
 export function obras(){
  const cola=[]
  function trabajar(hasta){
-   while(cola.length&&performance.now()<hasta)if(cola[0].g.next().done)cola.shift()
+   while(cola.length&&performance.now()<hasta){
+     const tarea=cola[0]
+     tarea.empezada=true
+     if(tarea.g.next().done)cola.shift()
+   }
    return !cola.length
  }
  // `lejos`: a cuántos metros cae. Lo más próximo va antes, pero lo empezado se acaba.
- function poner(g,lejos=0){
+ function poner(g,lejos=0,calle){
    if(!g?.next)return
    let i=cola.length
-   while(i>1&&cola[i-1].lejos>lejos)i--
-   cola.splice(i,0,{g,lejos})
+   while(i&&!cola[i-1].empezada&&cola[i-1].lejos>lejos)i--
+   cola.splice(i,0,{g,lejos,calle,empezada:false})
  }
- return {trabajar,poner,acabar(){trabajar(Infinity)},get pendientes(){return cola.length},
+ // Una obra a medias sabe soltar sus mallas al terminar. Una sin empezar
+ // no debe dar de alta una calle que ya se ha dejado atrás.
+ function cancelar(calle){
+   for(let i=cola.length-1;i>=0;i--)if(cola[i].calle===calle&&!cola[i].empezada)cola.splice(i,1)
+ }
+ return {trabajar,poner,cancelar,acabar(){trabajar(Infinity)},get pendientes(){return cola.length},
    get cerca(){let n=0;for(const o of cola)if(o.lejos<AQUI)n++;return n}}
 }

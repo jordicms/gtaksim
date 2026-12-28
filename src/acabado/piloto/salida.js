@@ -47,8 +47,11 @@ export function piloto(map,maps){
  function residencia({x,z}){
    for(const c of calles){
      const d=lejania(x,z,c.marco)
-     if(d<ENTRA&&!dentro.has(c)){dentro.add(c);for(const p of partes)if(p.entrar)obra.poner(p.entrar(c),d)}
-     else if(d>SALE&&dentro.delete(c))for(const p of partes)p.salir?.(c)
+     if(d<ENTRA&&!dentro.has(c)){dentro.add(c);for(const p of partes)if(p.entrar)obra.poner(p.entrar(c),d,c)}
+     else if(d>SALE&&dentro.delete(c)){
+       obra.cancelar(c)
+       for(const p of partes)p.salir?.(c)
+     }
    }
  }
  // Miles de bombillas de 80 caras repartidas por toda la ciudad. De día y a más
@@ -90,9 +93,6 @@ export function piloto(map,maps){
      for(const g of grupos.splice(0))casas.levantar(g)
      partes=[locales,suelo,gente,vida,coches,propio].map(f=>f({...ctx,map,maps,mat,s,small,bloques,obra}))
      reloj=horas(ctx,partes[0].locales)
-     // Al arrancar se acaba de golpe lo que rodea al jugador, antes de jugar.
-     const [x,z]=s.player()
-     terreno.ventana.seguir(x,z,1e4);residencia({x,z});obra.acabar()
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on,comparar())
      aplicar()
      window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},tapar(v){tapa=v},repartir(v){oculto.repartir(v);fijas?.repartir(v)},get estado(){return {tapadas:oculto.tapadas,lista:oculto.lista,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes+oculto.pendiente},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
@@ -105,8 +105,16 @@ export function piloto(map,maps){
      copas.actualizar(s.t,camera)
      if(q){
        const {x,z}=camera.position
-       terreno.ventana.seguir(x,z,ritmo.prisa||.6,'cota')
-       if(turno++%20===0||ritmo.prisa)residencia(camera.position)
+       // En el primer dibujo ya están resueltos los enlaces y la partida.
+       // Preparar el suelo donde se juega, incluso si aún baja la cámara.
+       if(!turno){
+         terreno.ventana.seguir(p[0],p[1],1e4)
+         residencia({x:p[0],z:p[1]})
+       }else{
+         terreno.ventana.seguir(x,z,ritmo.prisa||.6,'cota')
+         if(turno%20===0||ritmo.prisa)residencia(camera.position)
+       }
+       turno++
        // De camino, a ratos; si se llega de golpe, deprisa.
        if(obra.pendientes)turnos.trabaja('calles',enAlguna(x,z,60)?ligero?6:8:ligero?.8:1.2,ms=>obra.trabajar(performance.now()+ms))
      }
