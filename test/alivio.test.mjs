@@ -43,3 +43,20 @@ test('menos puntos a petición, sin volver a subir enseguida',()=>{
  let t=1;for(;t<30000;t+=16.7)r.frame(t)
  assert.equal(r.value,.85);for(;t<90000;t+=16.7)r.frame(t);assert.equal(r.value,1.2)
 })
+test('con el procesador al límite no baja los puntos, que no arreglan nada',()=>{
+ limpio();let puntos=0
+ corre(vigia({menosPuntos:()=>!!++puntos}),90,()=>[43,38])
+ assert.equal(alivio.paso,ultimo);assert.equal(puntos,0);limpio()
+})
+test('en automático recupera los puntos perdidos y nunca los baja por su cuenta',()=>{
+ const r=adaptiveScale({steps:[.85,1,1.2],start:1});let t=1
+ const anda=(s,ms)=>{const fin=t+s*1000;while(t<fin)r.frame(t+=ms,true,true,false,true)}
+ anda(40,45);assert.equal(r.value,1)
+ assert.equal(r.baja(),true);assert.equal(r.value,.85)
+ anda(40,16.7);assert.equal(r.value,.85);anda(60,16.7);assert.equal(r.value,1.2)
+ // Si al subir deja de ir bien, vuelve atrás.
+ const q=adaptiveScale({steps:[1,1.2],start:0});t=1
+ while(t<60000&&q.value<1.2)q.frame(t+=16.7,true,true,false,true)
+ assert.equal(q.value,1.2);const fin=t+6000;while(t<fin)q.frame(t+=25,true,true,false,true)
+ assert.equal(q.value,1)
+})

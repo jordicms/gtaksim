@@ -59,7 +59,8 @@ export function adaptiveScale(profile){
  }
  // `monta`: hay cosas a medio montar. Si entonces sale mal, no es por los puntos: se
  // vuelve a probar enseguida, sin castigo.
- function frame(now,active=true,sobra=true,monta=false){
+ // `sube`: solo recupera lo perdido. De bajar ya se encarga el vigía (alivio.js).
+ function frame(now,active=true,sobra=true,monta=false,sube=false){
    if(steps.length===1)return false
    if(!active){suspend();return false}
    const previous=stamp,dt=now-previous
@@ -83,6 +84,7 @@ export function adaptiveScale(profile){
    let next=index
    if(locked)good=0
    else if(typical>34||share>.41){
+     if(sube&&!prueba){good=0;return false}
      next=Math.max(0,index-(typical>48?2:1))
      good=prueba=0;hold=18000
    }else if(prueba&&typical>PEOR){
