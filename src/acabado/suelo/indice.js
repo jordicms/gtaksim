@@ -1,7 +1,6 @@
 import {ejesDe,toca,orientando,rellenando,lamina,edificios} from './plano.js'
 import {mobiliario} from './mobiliario.js'
 import {ritmo} from '../piloto/obra.js'
-import {aLeer,leida} from '../../guardado.js'
 import * as T from 'three'
 
 // Suelo, bordillos, mobiliario y solares. Se quita con ?acabado=no.
@@ -27,16 +26,16 @@ export function montar(ctx){
  const usos=lamina(map,ejes,small)
  uniforms.sueloPlano.value=usos.textura;uniforms.sueloSitio.value=usos.sitio
  const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0)
- function* medir(q){yield* orientando(q.g,ejes,q.calzada);leida(q.g);if(!q.medido)soltar(q)}
+ function* medir(q){yield* orientando(q.g,ejes,q.calzada);if(!q.medido)soltar(q)}
  function soltar({g}){
    // Al tirarla, Three libera también lo añadido; lo demás vuelve a subir solo.
-   leida(g);g.dispose();g.deleteAttribute('calle');g.deleteAttribute('borde')
+   g.dispose();g.deleteAttribute('calle');g.deleteAttribute('borde')
  }
  function sectoresCerca({x,z}){
    for(const q of sectores){
      const {min,max}=q.caja,d=Math.hypot(Math.max(0,min.x-x,x-max.x),Math.max(0,min.z-z,z-max.z))
      // Vacía: en el móvil está guardada y aún no ha vuelto. Se mide a la próxima.
-     if(!q.medido&&d<MIDE){if(!aLeer(q.g))continue;q.medido=true;obra.poner(medir(q),d)}
+     if(!q.medido&&d<MIDE){if(!q.g.attributes.position.array.length)continue;q.medido=true;obra.poner(medir(q),d)}
      else if(q.medido&&d>SUELTA){q.medido=false;if(q.g.attributes.calle)soltar(q)}
    }
  }
