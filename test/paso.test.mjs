@@ -131,7 +131,7 @@ test('Piedra, intradós, arcenes y pintura tienen caras válidas y el pavimento 
    assert.ok(shape&&color&&args.every(Number.isFinite))
    assert.ok(args.slice(3,6).every(x=>x>0))
  }}
- embankment(pass,height,{asphalt,paint},batch,rock,{Pino:{}},{Seto:{}},new Surface())
+ embankment(pass,height,{asphalt,paint},batch,rock,{Pino:{},Olivo:{}},{Seto:{}},new Surface())
  vault(pass,height,batch,rock,shell,lamps)
  for(const surface of surfaces){
    assert.ok(surface.p.length>0&&surface.p.every(Number.isFinite))
@@ -148,7 +148,7 @@ test('Piedra, intradós, arcenes y pintura tienen caras válidas y el pavimento 
 test('Todos los grupos del paso tienen esfera de recorte desde el primer fotograma',()=>{
  const scene=new Scene(),buildings=[],shape=new BoxGeometry()
  const material=()=>{}
- buildPass(scene,pass,height,{asphalt:new Surface(),paint:new Surface()},{Pino:shape},{Seto:shape},buildings,material)
+ buildPass(scene,pass,height,{asphalt:new Surface(),paint:new Surface()},{Pino:shape,Olivo:shape},{Seto:shape},buildings,material)
  for(const [i,ids] of [[0,[2,5]],[1,[0,5]],[3,[2,5]],[4,[5]]]){
    const {geometry,material:mat}=buildings[i],{uv}=geometry.attributes
    assert.equal(mat.onBeforeCompile,material)

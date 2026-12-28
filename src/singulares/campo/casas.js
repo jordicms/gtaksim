@@ -60,3 +60,5 @@ villa(3522,F,{tone:BLANCO,teja:'hip',barro:TEJA,w:'V1.2',alta:'V1.1',v:'verde',h
 // transformador de hormigón con su torrecilla (en ./vistas.js).
 finca(2799,F,{tone:'#a5614d',trim:'#8e5342',obra:'ladrillo',azotea:'#a9a69e',cubierta:true,liso:true,...caseta('P1','G2#4f7a52'),vol:{7129:{tone:'#b3b0a8',trim:'#a09d95',obra:undefined,v:'#8d9193'}}})
 villa(2762,F,{tone:'#b9a98c',trim:'#a4967c',azotea:'#b3a184',w:'v1 A1.8#4b4844',v:'#4b4844',hoja:'carbon',liso:true})
+// Caseta de cemento junto a la nacional, sin sus pintadas. La torrecilla va en ../vista.js.
+finca(650,F,{tone:'#aaa598',trim:'#9b968a',azotea:'#c4c0b5',cubierta:true,liso:true,lados:ciego})

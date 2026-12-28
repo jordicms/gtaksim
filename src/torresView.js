@@ -27,6 +27,7 @@ function paving(view){
  }
  corners(view)
 }
+const amarillo='#d9a93a'
 const mix=([x,z],[u,v],a)=>[x+(u-x)*a,z+(v-z)*a]
 // Between a kerb and a changing building line, interpolate both sides.
 // Sampling each row on the road's elevation prevents a long sloping
@@ -46,13 +47,13 @@ function apron({height,paving},edges,esplanade=false){
      const band=(l,r,col)=>paving.quad(pt(0,l),pt(0,r),pt(1,r),pt(1,l),col)
      band(0,.044,'#ebe2cc')
      if(esplanade){
-       band(.044,.109,'#c38474')
-       band(.109,.13,'#72846e')
-       band(.13,.236,cream)
-       band(.236,.768,row%2?'#e1aaa0':'#d89b89')
-       band(.768,.874,cream)
-       band(.874,.893,'#778769')
-       band(.893,.972,pink)
+       // Loseta roja con un paño crema cada tres filas, entre las dos líneas verdes.
+       const rojo=row%2?'#d09a8c':'#c98f80'
+       band(.044,.18,rojo)
+       band(.18,.194,'#72846e')
+       band(.194,.86,row%3===2?cream:rojo)
+       band(.86,.874,'#778769')
+       band(.874,.972,rojo)
        band(.972,1,cream)
      }else{
        band(.044,.21,pale)
@@ -97,6 +98,18 @@ function corners(view){
    const {q}=kit(view,byBlock[i].start)
    strip(paint,q(x-2.59,-2.337),q(x+2.59,-2.337),.083,0,.052,white)
    for(const u of [x-3.15,x+3.15])strip(paint,q(u,-4.18),q(u,-2.35),.086,0,.053,white)
+ }
+ // La fila empieza con un zigzag amarillo, que el primer coche pisa en parte.
+ {
+   const {q}=kit(view,byBlock[0].start),picos=[[1.7,-2.42],[2.9,-4.1],[4.6,-2.42],[5.8,-4.1],[7.5,-2.42]]
+   for(let j=1;j<picos.length;j++)strip(paint,q(...picos[j-1]),q(...picos[j]),.13,0,.054,amarillo)
+ }
+ // Esquina con Évian: los contenedores están sobre una zona verde con el canto a
+ // bloques blancos y negros. El sitio sale de la foto; el tamaño es estimado.
+ strip(paint,[-814.5,337.35],[-814.9,343.9],3.1,0,.056,'#5f9c74')
+ for(let j=0;j<8;j++){
+   const [a,b]=[j,j+1].map(n=>[-816.05+n*.4,337.2])
+   strip(paint,a,b,.3,0,.062,j%2?'#2b2d2c':white)
  }
  // Same cross section on both sides of the elbow. Pin one side to
  // the rail so the border never wanders into the channel.

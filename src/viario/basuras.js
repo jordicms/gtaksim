@@ -20,13 +20,20 @@ export const basuras={
   // Les Oliveres, en la batería del olivar.
   ['container',-1166.1,17.75,.238,'gray'],
   ['container',-1166.6,19.6,.238,'gray'],
-  // Guitarrista Tárrega, en la fila de los pares. En la foto hay cuatro: los dos
-  // grises quedarían delante de las entradas de la frutería y del local vecino.
-  ['container',-976.4,213.75,-1.571,'yellow'],
-  ['container',-974.6,213.75,-1.571,'green'],
+  // Guitarrista Tárrega, en la fila de los pares: el iglú del vidrio, el del papel y
+  // el de envases, seguidos, en la foto de noviembre de 2024.
+  ['recycle',-972.7,213.75,-1.571],
+  ['container',-974.45,213.75,-1.571,'blue'],
+  ['container',-976.1,213.75,-1.571,'yellow'],
   // Músic Albéniz, antes del paso de peatones.
   ['container',-901.41,281.41,-1.504,'blue'],
   ['litter',-1095.96,85.66,.178],
+ ],
+ b4:[
+  // Leopoldo Querol, en la fila este: el iglú del vidrio y un contenedor gris,
+  // que va unos metros antes que en la foto para no tapar la puerta del 18.
+  ['recycle',-858.03,27,-.1],
+  ['container',-858.33,30,-.1,'gray'],
  ],
  c1:[
   // Passeig de Pérez Bayer: el iglú del vidrio y la papelera de una farola.

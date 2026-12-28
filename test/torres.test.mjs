@@ -125,7 +125,8 @@ test('El paseo queda abierto al doblar el canal y las dos aceras permiten accede
  assert.equal(of('rental').length,3)
  assert.equal(of('container').length,3)
  assert.equal(of('bench').length,6)
- assert.equal(of('sapling').length,5)
+ // Cinco junto a la baranda y cinco en el bordillo, como en la foto de 2024.
+ assert.equal(of('sapling').length,10)
  assert.equal(of('globe').length,6)
  const length=waterEdge.slice(1).reduce((sum,p,i)=>sum+dist(p,waterEdge[i]),0)
  assert.ok(Math.abs(of('rail').reduce((n,t)=>n+t.w,0)-length)<.001)

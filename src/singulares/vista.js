@@ -125,4 +125,9 @@ export function singulares(view){
  tablas(v)
  // La torrecilla del transformador de la Ratlla (finca 2799).
  for(const [w,y,h]of [[2.3,4.6,3.2],[2.7,6.3,.2]])v.batch.add(box,'#b3b0a8',50.9,v.height(50.9,4620.2)+y,4620.2,w,h,w,.41)
+ // La de la caseta de cemento junto a la nacional (finca 650), con sus huecos arriba.
+ const y=v.height(-1086.6,-1176.1),giro=-.194
+ v.batch.add(box,'#aaa598',-1086.6,y+5.3,-1176.1,2.26,3.8,2.26,giro)
+ v.batch.add(box,'#4b4844',-1086.6,y+6.6,-1176.1,2.3,.6,1.5,giro)
+ v.batch.add(box,'#4b4844',-1086.6,y+6.6,-1176.1,1.5,.6,2.3,giro)
 }

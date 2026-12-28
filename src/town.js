@@ -116,7 +116,8 @@ function frontageRow(r,a,k){
  if(bySanguesa(r)){
    if(r.id===170564754)return k>0?
      {cars:[],trees:[],lamps:[]}:
-     {cars:[11.2,17.05,23.2,31.7,38.23,44.22,55.47,61.92],trees:[8,23,36,51,63.26,73.5],lamps:[]}
+     // Ante el solar de la nave, entre X -1111 y -1143, no hay árboles; sí una farola.
+     {cars:[11.2,17.05,23.2,31.7,38.23,44.22,55.47,61.92],trees:[8,63.26,73.5],lamps:[18]}
    const cars=a[0]!==-1008.4?[]:k>0?[12.43,18.3,32.24,39.13,55.1]:[18.7,25.24,31.27,37.82,54.1]
    return {cars,trees:[],lamps:[]}
  }
@@ -147,7 +148,8 @@ function frontageRow(r,a,k){
      a[0]===-879.6?(k>0?[22.12,28.46,36.23,42.4]:[18.5,24.2,32,39.6]):
      a[0]===-804.6?(k>0?[9.6,16.3,25.9,31.78,44.13,56.94,63.85]:[10.5,22.5,28.66,35.88,47.78,53.42,61.31]):[]
    const posts=a[0]===-879.6&&k<0?[6.64,8.33,10.06]:a[0]===-931.1&&k<0?[49.91,51.58]:[]
-   return {cars,trees:[],lamps:[],posts}
+   // Los hitos que parten las plazas de moto, dentro de la banda.
+   return {cars,trees:[],lamps:[],posts,hitos:a[0]===-931.1&&k<0?[36,38.1,40.2]:[]}
  }
  // No parking on the through road at Desert. Leave the outdoor room
  // of La Barbacoa and the bookends of the glass shop visible on foot.
@@ -196,7 +198,7 @@ function frontageRow(r,a,k){
  }
  if(r.id===23957833&&a[0]===-1025.3)return k>0?
    {trees:[9.4,18.3,36.86,49,61.7,70.2],lamps:[14.8,53],cars:[19.2,48,66.2]}:
-   {trees:[9,17,28.17,36.35,48.2,59.7,66.32],lamps:[13.4,43.32],cars:[12]}
+   {trees:[9,17,28.17,36.35,48.2,59.7,66.32],lamps:[13.4,43.32],cars:[12],isletas:[32,40]}
  if(r.id===23957833&&a[0]===-1121.5)return k>0?
    {trees:[10,22,39,48],lamps:[17.78,45.4],cars:[14,44]}:
    {trees:[12,29,44],lamps:[21.4],cars:[16.84,40.4]}
@@ -336,6 +338,8 @@ export function townPlan(map,obstacles,parked,height){
      for(const q of suyos??[])if(q.k===k)add('tree',q.s,kind==='bayer'?.6:kind==='shared'?.87:.94,kind==='bayer'?.5:.9,q.copa)
      if(row){
        for(const t of row.posts||[])add('post',t,.18,.16)
+       for(const t of row.isletas||[])add('tree',t,-.98,.9)
+       for(const t of row.hitos||[])add('post',t,-.95,.16)
        for(const t of row.trees)add('tree',t,.83,1.04)
        for(const t of row.lamps)add('lamp',t,.66,.37)
        for(const t of row.benches||[])add('bench',t,.85,1.03)

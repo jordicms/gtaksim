@@ -10,6 +10,8 @@ const palma=(u,d,h,s=.913)=>[u,d,h,s],pino=(u,d,h,w=5.4)=>[u,d,h,w]
 const blanca={muro:[1.587,.213,cal],jamba:[.387,1.813,cal,tapa]}
 const conSeto={muro:[.987,.213,cal],seto:[1.913,.687,verde],jamba:[.387,1.813,cal,tapa]}
 const coche=(u,c=pardo,leaf='lamas')=>[u,2.813,1.713,c,leaf],pie=(u,c=pardo,leaf='lamas')=>[u,1.013,1.713,c,leaf]
+// Esquina con Albufera: lamas blancas anchas sobre un zócalo gris, en la foto de noviembre de 2024.
+const lamasBlancas={muro:[.713,.213,'#b5b1a8'],reja:[1.087,'lamasBlancas',cal,1.813],jamba:[.387,1.813,cal,tapa]}
 const valencia=[
  cerca('valencia-1495',1495,'F1495',[-304.56,-1190.38],[-323.92,-1183.28],conSeto,[pie(9),coche(13)]),
  cerca('oviedo-1495',1495,'O',[-324.85,-1182.23],[-328.7,-1168.88],conSeto),
@@ -21,8 +23,8 @@ const valencia=[
  cerca('valencia-1498',1498,'F1498',[-274.1,-1192.5],[-282.5,-1194.8],blanca,[pie(1.6),coche(5)]),
  cerca('albufera-1498',1498,'E',[-269,-1165.2],[-272.07,-1190.68],conSeto),
  cerca('albufera-1501',1501,'F1501',[-266.54,-1190.21],[-264.12,-1169.74],conSeto,[pie(4)]),
- cerca('valencia-1501-a',1501,'E',[-263.08,-1192.53],[-266.54,-1190.21],blanca),
- cerca('valencia-1501',1501,'E',[-254.6,-1191.6],[-263.08,-1192.53],blanca,[coche(4)]),
+ cerca('valencia-1501-a',1501,'E',[-263.08,-1192.53],[-266.54,-1190.21],lamasBlancas),
+ cerca('valencia-1501',1501,'E',[-254.6,-1191.6],[-263.08,-1192.53],blanca,[coche(4,cal,'lisa')]),
  cerca('valencia-1502',1502,'F1502',[-245.7,-1190.6],[-254.6,-1191.6],{muro:[.487,.213,cal],reja:[1.213,'brezo','#a58a6a',1.813],jamba:[.387,1.813,cal,tapa]},[coche(3.4),pie(7)]),
  cerca('valencia-1503-a',1503,'E',[-239,-1188.7],[-243.3,-1188.6],blanca),
  cerca('valencia-1503',1503,'F1503',[-234.38,-1190.61],[-239,-1188.7],{muro:[.487,.213,cal],reja:[1.213,'brezo','#a58a6a',1.813],jamba:[.387,1.813,cal,tapa]},[coche(2.6)]),
@@ -55,17 +57,29 @@ const albufera=[
  cerca('serra-1511',1511,'V2024',[-233.67,-1086.75],[-155.98,-1073.64],{muro:[.713,.213,'#b7a18e','ladrillo'],pilar:[.487,1.613,'#a98a70',undefined,undefined,5.6],seto:[2.113,.913,verde,.187]},[[14,4.013,1.513,negro],[20,1.413,1.513,negro]],{parasols:[pino(30,5,11),pino(58,5,12)]}),
  cerca('bau-1511',1511,'E',[-149.56,-1077.77],[-145.34,-1119.91],{muro:[.587,.213,beige],reja:[.913,'barras','#5f6466',1.813],pilar:[.487,1.613,beige,tapa,undefined,4.1],seto:[1.687,.687,verde,.313]},[],{parasols:[pino(30,5,11)]}),
  cerca('bau-1511-norte',1511,'E',[-145.34,-1119.91],[-144.62,-1132.28],{muro:[.587,.213,beige],reja:[.913,'barras','#5f6466',1.813],pilar:[.487,1.613,beige,tapa,undefined,4.1]},[[6.6,4.013,1.513,negro]]),
- // CP 1512. Cream wall with a grey railing and a cypress hedge behind.
+ // CP 1512. En València el seto llega al borde de la acera, mide unos tres metros y tapa la valla (foto de 2024).
+ // Cream wall with a grey railing and a cypress hedge behind.
  ...contorno('residencia-1512',1512,'F1512',[[-399.5,-1185.1],[-404.7,-1178.4],[-421.36,-1155.34],[-443.56,-1124.95],[-442.29,-1123.45],[-388.33,-1114.29]],{muro:[1.013,.213,crema],reja:[.913,'barras','#9aa0a2',1.613],seto:[2.413,.787,verde,.313]},{},{2:{fans:[palma(10,5,7),palma(24,6,7.6)]}}),
  cerca('serra-1512',1512,'E',[-371.95,-1111.5],[-358.4,-1109.3],{muro:[.613,.213,crema],jamba:[.413,1.613,crema]},[[4,5.013,1.6,negro,'abierta'],[10,1.813,1.6,negro,'abierta']]),
  ...contorno('oviedo-1512',1512,'F1512',[[-353.06,-1121.93],[-338.7,-1162.5],[-333.9,-1176.4]],{muro:[1.013,.213,crema],reja:[.913,'barras','#85898d',1.613],jamba:[.413,1.987,crema]},{0:[[18,1.613,1.813,'#8f9698'],[24,4.013,1.813,'#8f9698']]}),
- ...contorno('valencia-1512',1512,'F1512',[[-336.22,-1181.21],[-345.92,-1182.39],[-364.66,-1184.86],[-396.8,-1188.7]],{muro:[1.013,.213,crema],reja:[.913,'barras','#9aa0a2',1.613],seto:[2.413,.787,verde,.313]})
+ ...contorno('valencia-1512',1512,'F1512',[[-336.22,-1181.21],[-345.92,-1182.39],[-364.66,-1184.86],[-396.8,-1188.7]],{muro:[.313,.213,crema],seto:[2.987,.913,verde,.053]})
 ]
 function granate(){return '#8d4a3c'}
 // CP 1635. Black slats before the hedge; CP 1636, white wall; CP 1638, brick
 // piers with railings.
 const lamasNegras={muro:[.313,.213,cal],reja:[1.487,'barras',negro,1.413],seto:[1.813,.687,verde,.313],jamba:[.387,1.987,cal]}
 const pilares={muro:[.587,.213,'#b7a18e','ladrillo'],reja:[.913,'barras','#5f6466',1.813],pilar:[.487,1.613,'#c9a585',tapa,undefined,4],seto:[1.687,.687,verde,.313]}
+// Seto del Micalet, a tramos de distinto alto y tono para que no parezca recortado.
+const micalet=[2.587,3.013,2.713,3.287,2.887,2.487,3.113,2.787,3.187,2.613].map((h,j,q)=>{
+ const en=i=>[-280.4+66.4*i/q.length,-1348.15+20.8*i/q.length].map(v=>+v.toFixed(2)),machon=j===0?[[.27,.487,1.413,'#a98468']]:j===5?[[.3,.413,1.187,cal]]:undefined
+ const r=cerca('micalet-norte-'+j,1639,'V2019',en(j),en(j+1),{muro:[.487,.213,'#d9b5a4'],seto:[h,.913+j%3*.2,['#c3cc96','#d0c998','#b4c48a'][j%3],.113+j%2*.12]},[],machon?{piers:machon}:{})
+ // Sin hueco entre un tramo y el siguiente.
+ for(const s of [r.clipped[0],r.solids[0]]){s[0]=0;s[1]=6.95}
+ return r
+})
+// En València, sin seto ni reja: pilares de ladrillo y dos travesaños ocres (foto de 2024).
+const pilaresVigas={muro:[.487,.213,'#a98468','ladrillo'],pilar:[.487,1.513,'#a98468',undefined,undefined,4]}
+const vigas=[[.187,.147,'#c9a36c'],[.613,.147,'#c9a36c']]
 const puig=[
  cerca('valencia-1635',1635,'F1635',[-197.42,-1192.56],[-144.5,-1186.85],lamasNegras,[[8,4.013,1.813,negro],[13.4,1.213,1.813,negro]]),
  // El brezo y el machón del farol, de la vista de 2024 en la esquina de València.
@@ -77,7 +91,10 @@ const puig=[
  cerca('valencia-1636-a',1636,'E',[-254.38,-1196.85],[-238.4,-1195.2],{muro:[1.187,.213,'#dccfb6'],seto:[1.987,.687,verde]}),
  ...contorno('puig-1636',1636,'O',[[-236.68,-1243.41],[-254.61,-1224.36],[-274.88,-1204.91]],{muro:[1.187,.213,'#dccfb6'],seto:[1.987,.687,verde]}),
  cerca('barcelona-1638',1638,'F1638',[-352.8,-1249.6],[-388.17,-1201.18],pilares,[[14,4.013,1.513,negro],[26,4.813,1.5,negro,'abierta'],[36,1.413,1.513,negro]]),
- ...contorno('valencia-1638',1638,'F1638',[[-388.45,-1195.17],[-357.55,-1191.19],[-331.6,-1188.2],[-320.42,-1192.66],[-280.72,-1207.98]],pilares,{3:[[34,1.413,1.513,negro]]})
+ ...contorno('valencia-1638',1638,'V2024',[[-388.45,-1195.17],[-357.55,-1191.19],[-331.6,-1188.2],[-320.42,-1192.66],[-280.72,-1207.98]],pilaresVigas,{3:[[34,1.413,1.513,negro]]},[0,1,2,3].map(()=>({travesanos:vigas}))),
+ // Micalet, lado norte: seto silvestre alto sobre un murete rosado, con un machón de ladrillo
+ // en la esquina de Barcelona. Fotos de 2019 y 2024; el alto y el final son estimados.
+ ...micalet
 ]
 // Vilaroig, by the north of Joan Fuster.
 const malla={muro:[.287,.187,'#cfc8bb'],reja:[1.413,'alambre','#6e7f6a',2.313],montantes:[2.413,'#6e7f6a',.047]}
