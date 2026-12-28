@@ -60,3 +60,21 @@ Diciembre de 2026. Las calles del centro que solo tenían una comparación, mira
 **Un coche no se pone** si tapa la llegada a un local, una cochera o un vado, aunque en la foto lo haya.
 
 **Pendiente:** lo que falta por calle está en [por-cerrar](../../por-cerrar.md).
+
+# Tercera comparación del centro
+
+28 de diciembre de 2026. Las ocho calles con algo pendiente y las tres que solo tenían una comparación. Se han mirado la ortofoto PNOA y las fotos de calle de noviembre de 2024.
+
+| Calle | Qué se ha visto | Qué se ha cambiado |
+|---|---|---|
+| Leopoldo Querol | Terraza del Fuit vallada en blanco sobre la fila oeste, Z 57 a 64; cochera del bloque 19827 libre; un coche ante la puerta verde del 19585 | La valla y el hueco en la fila. La cochera queda libre. El coche del 19585 se deja |
+| Desert y Bodolz | Isleta rayada con balizas amarillas y coches detrás | Isleta, siete balizas y un coche |
+| Les Oliveres | Coches al oeste, al norte del cruce; acera roja ante los garajes | Fila de coches con su ensanche y dos paños rojos |
+| Miquel Peris | Entre la calzada este y la batería hay una raya blanca, no una acera | Fuera la acera de 1,3 m al norte de Z 0; raya continua y, donde acaba la batería, a trazos |
+| Micalet | Poste blanco de hormigón junto al pádel y otro al fondo | Los dos postes |
+| Évian-les-Bains | Fila de coches junto a la plaza de les Corts, con raya a trazos | Doce coches, la raya y el ensanche del lado sur |
+| La Comba, colegio | Ladrillo con zócalo blanco, como en el juego; acera a paños rojizos y crema; cebreado blanco en la entrada | Los paños, las rayas a trazos y el cebreado. Farolas y árboles pasan de la calzada a la acera |
+| Plaza del Voramar | Isleta con farola clásica, semáforo de brazo y paso ancho, como en el juego | Nada |
+| Mestre Cubells, García Sangüesa y València | Lo que faltaba no cabe o no se ve | Nada |
+
+**Estimado:** el sitio exacto de cada coche, el alto de la valla y de los postes, y todos los tonos. Lo que se da por cerrado sin hacerlo está en [por-cerrar](../../por-cerrar.md).

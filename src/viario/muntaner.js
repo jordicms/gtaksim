@@ -2,7 +2,9 @@
 // de alineación. Los troncos se han leído en la ortofoto PNOA; la especie es estimada.
 export const carrilVerde='#7d9a7a'
 const vias=[25924252,25924254]
-export const aceras=({runs})=>{for(const id of vias)if(runs.has(id))runs.get(id).tiles={color:'#c9a599',ink:'#e7dfcf',step:3.6,tramo:2.2}}
+// La Comba lleva paños rojizos sobre la losa crema solo ante el colegio.
+export const aceras=({runs})=>{const comba=runs.get(23970425);if(comba?.p.some(p=>p[0]<-1400))comba.tiles={ink:'#c4988b',step:3.6,tramo:1.8,entre:[-1486,-1375]}
+ for(const id of vias)if(runs.has(id))runs.get(id).tiles={color:'#c9a599',ink:'#e7dfcf',step:3.6,tramo:2.2}}
 const norte=[-1224.4,-1234,-1243.6,-1253.8,-1263.4,-1292.6,-1302.4,-1311.4,-1321.8,-1350.6,-1361.2,-1369.6]
 const sur=[-1225,-1236.4,-1247.2,-1256.2,-1266.4,-1274.8,-1284.6,-1294.6,-1303.4,-1314.4,-1324,-1334.2,-1343.4,-1352.2,-1363,-1372.6,-1408.8,-1418.2]
 // La calle va repartida entre dos lotes: cada uno planta lo suyo.
