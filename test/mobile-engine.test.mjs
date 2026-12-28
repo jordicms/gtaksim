@@ -37,6 +37,15 @@ test('Un solo RAF tras visibilidad, pageshow y restauraciones repetidas',()=>{
  assert.equal(frames,100)
 })
 
+test('Un cuadro que falla deja constancia, pero el siguiente se pide igual',()=>{
+ let pide=null,n=0
+ const clock=frameLoop(()=>{if(++n===1)throw Error('uno')},fn=>{pide=fn;return n},()=>{pide=null})
+ clock.start();let fn=pide;pide=null;assert.throws(()=>fn(0),/uno/)
+ fn=pide;assert.ok(fn);pide=null;fn(1);assert.equal(n,2);assert.ok(pide)
+ // Si el fallo lo para, no vuelve a pedirse.
+ clock.stop();assert.equal(pide,null)
+})
+
 test('La recuperación valida coordenadas, antigüedad y cámara y parte con velocidad cero',()=>{
  const data={car:[12,10],foot:[1,2],at:Date.now(),cam:3,time:410,angle:0,parkAngle:1.2}
  assert.ok(validCheckpoint(data,data.at))

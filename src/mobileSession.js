@@ -48,8 +48,8 @@ export function frameLoop(draw,raf=requestAnimationFrame,cancel=cancelAnimationF
  function next(now){
    pending=null
    if(!running)return
-   draw(now)
-   schedule()
+   // Un fallo en un cuadro sale en los avisos, pero no deja el juego parado para siempre.
+   try{draw(now)}finally{schedule()}
  }
  function schedule(){if(running&&pending===null)pending=raf(next)}
  function stop(){running=false;if(pending!==null)cancel(pending);pending=null}

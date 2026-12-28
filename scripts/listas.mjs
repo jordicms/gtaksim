@@ -4,7 +4,7 @@
 // juntas y comprimidas. El juego las pide en src/acabado/vista/oculto.js.
 import {readFile} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
-import {bucles} from './programa.mjs'
+import {bucles,posiciones} from './programa.mjs'
 import {junta} from '../src/acabado/vista/junta.js'
 
 // De paso, los bucles sueltos van cada uno en su función (programa.mjs).
@@ -16,7 +16,7 @@ export const sinListas={name:'sin-listas',setup(b){
  // main.js se deja: el suyo da tres vueltas y las herramientas lo retocan.
  b.onLoad({filter:/[\\/]src[\\/].*\.js$/},async({path})=>{
   if(/node_modules|[\\/]src[\\/]main\.js$/.test(path))return null
-  const texto=await readFile(path,'utf8'),contents=bucles(texto)
+  const texto=await readFile(path,'utf8'),contents=posiciones(bucles(texto))
   return contents===texto?null:{contents,loader:'js'}
  })
 }}
