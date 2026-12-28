@@ -8,7 +8,7 @@ import {pinar,corona} from './isla.js'
 const gran=866472329,sur=343272066,barcelona=625615133,bau=24030582
 const vell=24030683,sirera=329262084,patio=329262086,serra=600436503,mar=694118969
 const crema={color:'#f0dfc6',ink:'#b26456',step:4.7}
-const rojo='#b66a58',blanco='#fffdf2',ocre='#f1c12d'
+const rojo='#95696a',blanco='#fffdf2',ocre='#f1c12d'
 
 // En las dos bajadas se enlaza con la plataforma ya existente de
 // villas.js, a 5,27 m de su eje. La senda termina al encontrar la acera.
@@ -20,7 +20,7 @@ function enlaces(map){
    if(bisbe)recorta(0,1,5.36)
    else recorta(0,1,5.15)
    if(!bisbe&&!arena)recorta(p.length-1,p.length-2,5.36)
-   return {id:t.id,p,arena,bisbe,w:arena?1.87:bisbe?3.12:2.72}
+   return {id:t.id,p,arena,bisbe,w:arena?1.87:bisbe?7.1:2.72}
  })
 }
 

@@ -74,7 +74,8 @@ export function elementos({run,light,row,sign,place}){
  row(h,-1,.56,'lamp',[-853,-892.5])
  // Fuste estimado bajo copa. Se reservan los vados y las bocas antes
  // de colocar cada árbol. La distancia varía con el tramo descubierto.
- row(e,1,.51,'tree',[-116,-128,-138,-148,-159,-170,-201,-212,-226,-246,-257,-269,-280,-290,-300,-312,-323,-334,-344,-355,-365,-377,-388,-399,-410],'plane')
+ // En la acera norte no hay plátanos hasta pasado Conde Bau (vista aérea y V2024).
+ row(e,1,.51,'tree',[-226,-246,-257,-269,-280,-290,-300,-312,-323,-334,-344,-355,-365,-377,-388,-399,-410],'plane')
  row(e,-1,.51,'tree',[-120,-133,-144,-155,-166,-178,-197,-207,-231,-250,-262,-272,-283,-294,-303,-314,-325,-337,-348,-359,-369,-381,-391,-403,-414],'plane')
  row(e,-1,.52,'lamp',[-137,-172,-216,-254,-287,-320,-353,-386,-420])
  row(c,-1,.51,'tree',[-502,-512,-523,-533,-549,-570,-582,-593,-605,-617,-630,-643,-655],'plane')

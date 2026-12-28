@@ -51,7 +51,7 @@ const albufera=[
  // CP 1500. Brick base and piers with blue slats.
  cerca('albufera-1500',1500,'F1500',[-249.19,-1169.37],[-252.21,-1147.69],{muro:[.813,.253,'#b9614a','ladrillo'],reja:[.887,'lamas','#46598a',1.813],pilar:[.487,1.813,'#b5744f','#c98f6e',undefined,3.2]},[[6,1.213,1.687,'#46598a','lamas'],[17,3.613,1.687,'#46598a','lamas']]),
  // CP 1511. Beige piers and railings; the arcades stay open to the street.
- cerca('serra-1511',1511,'F1511',[-233.67,-1086.75],[-155.98,-1073.64],{muro:[.587,.213,beige],reja:[.913,'barras','#5f6466',1.813],pilar:[.487,1.613,beige,tapa,undefined,4.1],seto:[1.687,.687,verde,.313]},[[14,4.013,1.513,negro],[20,1.413,1.513,negro]],{parasols:[pino(30,5,11),pino(58,5,12)]}),
+ cerca('serra-1511',1511,'V2024',[-233.67,-1086.75],[-155.98,-1073.64],{muro:[.713,.213,'#b7a18e','ladrillo'],pilar:[.487,1.613,'#a98a70',undefined,undefined,5.6],seto:[2.113,.913,verde,.187]},[[14,4.013,1.513,negro],[20,1.413,1.513,negro]],{parasols:[pino(30,5,11),pino(58,5,12)]}),
  cerca('bau-1511',1511,'E',[-149.56,-1077.77],[-145.34,-1119.91],{muro:[.587,.213,beige],reja:[.913,'barras','#5f6466',1.813],pilar:[.487,1.613,beige,tapa,undefined,4.1],seto:[1.687,.687,verde,.313]},[],{parasols:[pino(30,5,11)]}),
  cerca('bau-1511-norte',1511,'E',[-145.34,-1119.91],[-144.62,-1132.28],{muro:[.587,.213,beige],reja:[.913,'barras','#5f6466',1.813],pilar:[.487,1.613,beige,tapa,undefined,4.1]},[[6.6,4.013,1.513,negro]]),
  // CP 1512. Cream wall with a grey railing and a cypress hedge behind.
@@ -67,7 +67,10 @@ const lamasNegras={muro:[.313,.213,cal],reja:[1.487,'barras',negro,1.413],seto:[
 const pilares={muro:[.587,.213,'#b7a18e','ladrillo'],reja:[.913,'barras','#5f6466',1.813],pilar:[.487,1.613,'#c9a585',tapa,undefined,4],seto:[1.687,.687,verde,.313]}
 const puig=[
  cerca('valencia-1635',1635,'F1635',[-197.42,-1192.56],[-144.5,-1186.85],lamasNegras,[[8,4.013,1.813,negro],[13.4,1.213,1.813,negro]]),
- ...contorno('bau-1635',1635,'E',[[-144.5,-1186.85],[-147.82,-1226.3],[-146.86,-1255.6]],lamasNegras,{0:[[24,4.013,1.813,negro]],1:[[14,1.213,1.813,negro]]}),
+ // El brezo y el machón del farol, de la vista de 2024 en la esquina de València.
+ cerca('bau-1635-0',1635,'V2024',[-144.5,-1186.85],[-146.18,-1206.78],{muro:[.387,.213,cal],reja:[1.287,'chapaVertical','#a3917a',1.213]},[],{piers:[[.27,.413,1.787,cal,tapa,'farol']]}),
+ cerca('bau-1635-0-norte',1635,'E',[-146.18,-1206.78],[-147.82,-1226.3],lamasNegras,[[4,4.013,1.813,negro]]),
+ cerca('bau-1635-1',1635,'E',[-147.82,-1226.3],[-146.86,-1255.6],lamasNegras,[[14,1.213,1.813,negro]]),
  cerca('puig-1635',1635,'E',[-220.81,-1259.89],[-234.62,-1246.53],lamasNegras,[[7,4.013,1.813,negro]]),
  cerca('valencia-1636',1636,'E',[-271.61,-1198.41],[-254.38,-1196.85],{muro:[1.187,.213,'#dccfb6'],seto:[1.987,.687,verde],jamba:[.413,1.813,'#dccfb6',tapa]},[[8,1.013,1.613,pardo,'lisa'],[11.4,2.813,1.613,pardo,'lisa']],{yard:3297}),
  cerca('valencia-1636-a',1636,'E',[-254.38,-1196.85],[-238.4,-1195.2],{muro:[1.187,.213,'#dccfb6'],seto:[1.987,.687,verde]}),

@@ -23,7 +23,7 @@ export function configura(plan){
  for(const r of runs.values()){
    if(![24883584,24883581,1122043821,24030819,329262092,24883526,222650001].includes(r.id))r.lit=true
    if(fuster.includes(r.id)||[juan,vuelta,751103984,751103976,tirado].includes(r.id))r.tiles=acera
-   else if(bisbe.includes(r.id))r.tiles={color:'#b16c5d'}
+   else if(bisbe.includes(r.id))r.tiles={color:'#95696a'}
    else if(r.id===barcelona)r.tiles={...claro,band:'#b5765f'}
    else r.tiles={color:'#cecbc4'}
    if(r.id===bajada)r.turn={node:[-643.9,-1135.5],only:bajada}

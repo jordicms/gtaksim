@@ -58,11 +58,14 @@ const blanca=[
  cerca('serra-1537',1537,paseo,[-59.7,-1057.57],[-44,-1055.3],{muro:[.813,.213,'#e9e9e4'],reja:[.813,'barras',negro,1.813],seto:[1.613,.713,'#bccd94']}),
  cerca('serra-1537-fondo',1537,paseo,[-89.7,-1062.1],[-83.1,-1060.93],{muro:[1.813,.213,'#e9e9e4']})
 ]
-// CP 1529 is a public garden, open at both ends. CP 1528. Pale stone blocks under a clipped hedge.
+// CP 1529 is a public garden, open at both ends, with rubble piers and an
+// open gate on the paseo. CP 1528. Pale stone blocks under a clipped hedge.
 const sillares={muro:[.713,.287,'#d9ccb0','sillar'],seto:[1.313,.913,verde,.213]}
 const pinar=[
+ cerca('coloma-1529',1529,paseo,[-52.9,-985.8],[-51.2,-1001],{muro:[.413,.287,'#ddd0b4','tosca'],reja:[.887,'barras',negro,1.413],pilar:[.487,1.587,'#b5a88f',undefined,undefined,2.3]},[[4.5,2.813,1.287,negro,'abierta']]),
  cerca('coloma-1528',1528,paseo,[-51.2,-1001],[-46.4,-1044.6],sillares,[[26.3,1.387,1.313,negro]],{fans:[palma(8,5,8),palma(19,6,9)],parasols:[[13.5,7,10.4,5.72],[33.5,8,9.6,5.2]]}),
- cerca('serra-1528',1528,'V2024',[-46.4,-1044.6],[-138.9,-1060.2],{muro:[.813,.213,cal],seto:[1.413,.813,verde,.313],jamba:[.387,1.413,cal]},[[70.4,3.813,1.413,cal,'abierta'],[74.6,1.187,1.413,negro]]),
+ // La tapia sigue el borde del pavimento rojo de la vista aérea, no la parcela.
+ ...contorno('serra-1528',1528,'V2024',[[-46.4,-1044.6],[-48.85,-1048.34],[-104.29,-1056.27],[-138.9,-1060.2]],{muro:[.813,.213,cal],seto:[1.413,.813,verde,.313],jamba:[.387,1.413,cal]},{2:[[11.43,3.813,1.413,cal,'abierta'],[15.63,1.187,1.413,negro]]}),
  cerca('bau-1528',1528,bau,[-141,-1058.8],[-146,-1015.3],{muro:[.313,.287,'#b9ad97','mamposteria'],seto:[1.513,.913,verde,.187]},[],{parasols:[[13,2.6,9.6,5.72],[27,2.8,10.4,6.24]]}),
 ]
 // CP 1478. White piers and brown timber panels with a wavy head under a
@@ -77,7 +80,7 @@ const cala=[
 // a tennis court and lamp-topped piers on Conde Bau.
 const faro=[
  cerca('coloma-1479',1479,paseo,[-61.3,-909.8],[-58.1,-939.2],{muro:[.487,.213,cal],reja:[.887,'barras',negro,1.813],montantes:[2.413,negro,.047],jamba:[.413,1.613,cal,tapa]},[[4.2,1.413,1.313,negro]],{araucarias:[[8.4,6,14,3.3]],fans:[palma(13,4,7),palma(22,7,8)],parasols:[[27,9,9,5.2]]}),
- cerca('bau-1479-pista',1479,bau,[-153.5,-949.5],[-155,-936.4],{muro:[.913,.213,'#5c8a63'],reja:[2.413,'tenis','#4e6b55',2.013]}),
+ cerca('bau-1479-pista',1479,bau,[-153.5,-949.5],[-155,-936.4],{muro:[3.313,.213,'#6d9a78']}),
  cerca('bau-1479',1479,bau,[-155,-936.4],[-156.9,-919.6],{muro:[.913,.213,cal],pilar:[.413,1.687,cal,tapa,'farol',5.6],seto:[1.687,.613,verde]},[[1.6,1.087,1.613,negro],[6.1,3.413,1.613,negro]],{parasols:[[9.6,3.2,9,5.72],[13.4,3.4,9.6,5.72]]})
 ]
 // CP 1480. White wall that steps up at the gate, clipped hedge above.
@@ -88,8 +91,13 @@ const acero=[
 // CP 1484. Black railing before the restored villa; bluish slats with a
 // tall hedge behind on Conde Bau.
 const lamas={muro:[.387,.213,'#ecebe6'],reja:[1.413,'chapaVertical','#66737c',2.013],seto:[2.313,.713,verde,.287]}
+const villa84={muro:[.313,.213,cal],reja:[1.513,'barras',negro,1.413],montantes:[2.413,negro,.053],jamba:[.487,1.913,cal,tapa]}
 const vila=[
- cerca('coloma-1484',1484,paseo,[-69.7,-835.1],[-64.3,-883.3],{muro:[.313,.213,cal],reja:[1.513,'barras',negro,1.413],montantes:[2.413,negro,.053],jamba:[.487,1.913,cal,tapa]},[[8.3,1.613,1.813,negro],[34.4,3.413,1.813,negro]],{fans:[palma(5,5,8.4),palma(15.4,4.4,7.6),palma(21,5,9),palma(29.5,6,8)]}),
+ cerca('coloma-1484',1484,paseo,[-69.7,-835.1],[-66.26,-865.81],villa84,[[8.3,1.613,1.813,negro]],{fans:[palma(5,5,8.4),palma(15.4,4.4,7.6),palma(21,5,9),palma(29.5,6,8)]}),
+ // Portada de piedra con dintel blanco y tejadillo, de la panorámica de 2018.
+ cerca('coloma-1484-portada',1484,paseo,[-66.26,-865.81],[-65.48,-872.76],villa84,[[3.5,4.087,1.787,negro]],{pierFinish:'tosca',piers:[[.987,.913,2.687,'#ddd0b4'],[6.013,.913,2.687,'#ddd0b4']],
+   beams:[[3.5,5.987,2.93,.487,.46,.93,cal],[3.5,6.687,3.217,.087,.46,1.71,cal],[3.5,6.613,3.317,.113,.46,1.59,'#a3917b'],[3.5,6.487,3.427,.107,.46,1.03,'#97866f'],[3.5,6.387,3.527,.093,.46,.45,'#a3917b']]}),
+ cerca('coloma-1484-norte',1484,paseo,[-65.48,-872.76],[-64.3,-883.3],villa84),
  cerca('bau-1484',1484,bau,[-159.9,-893.5],[-163.3,-862.4],lamas),
  cerca('bau-1484-sur',1484,bau,[-163.3,-862.4],[-167.08,-825.88],lamas,[[4.8,1.613,1.813,'#66737c','chapaVertical'],[33.4,3.613,1.813,'#66737c','chapaVertical']])
 ]
