@@ -32,7 +32,7 @@ Sin diferencias claras: la Pedrera, Sanchis Guarner, Baladres junto al paseo y C
 
 - El [Club de Tenis Torremar](club-tenis-torremar.md) está levantado.
 - Bisbe Serra (−199, −1077): quitado el ensanche rojo entre los dos grupos de coches.
-- Villa Elisa, extremo norte del paseo: murete, verja, machones de piedra, cancela y la hilera de adelfas al sur de la puerta. El largo de la hilera es estimado.
+- Villa Elisa, extremo norte del paseo: murete, verja, machones de piedra, cancela y la hilera de adelfas al sur de la puerta. El largo de la hilera es estimado. La verja se interrumpe en los dos pasos del paseo y se ha quitado la entrada antigua, que lo cruzaba.
 - Conde Bau 51: tres macetas blancas con yuca. Una cuarta no cabe entre los coches aparcados.
 - València: la hoja blanca del paso privado, abierta contra la tapia de la esquina.
 

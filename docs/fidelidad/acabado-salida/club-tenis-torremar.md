@@ -13,6 +13,10 @@ Entre el Puig y el Micalet, parcela 1637. Antes era una explanada con la casa y 
 
 Se ha comprobado a pie, por cálculo, que desde el Micalet se llega a las ocho pistas.
 
+## Mirado en el juego
+
+Vista aérea, una pista de tierra, el Puig por los dos lados y el Micalet. En la primera tanda los coches pisaban las pistas, la tierra tenía juntas de ladrillo y la malla asomaba entre las hojas del seto del Puig. Corregido y vuelto a mirar.
+
 ## Estimado
 
 - Alturas de vallas y focos, y el sitio exacto de mesas y sombrillas.
