@@ -85,8 +85,13 @@ export function castelloPlan(map,obstacles=[],parked=[]){
    parking.push(v);parked.push(v)
    solid('car',[x,t,-r],1.8,4.3)
  }
- // Two palms within the enclosure at the start of the avenue.
- for(const k of [-1,1])fixture('palm',offset([-984.5,31.9,-1.636],k*8.15,1.87),.59,.59,{size:k===1?5.91:7.52})
+ // Two palms inside the patio at the start of the avenue: the wall stops people.
+ for(const k of [-1,1])fixture('palm',offset([-984.5,31.9,-1.636],k*8.15,-1.6),0,0,{size:k===1?5.91:7.52})
+ // Seven yellow posts round the corner of Sequiota and, after them, the white
+ // troughs along the kerb. Public street view, November 2024; the troughs
+ // leave the way to the door open.
+ for(let z=16.6;z<23;z+=1)fixture('post',way(z,-1,.36),.12)
+ for(const z of [23.9,25.1,26.3,27.5,31.7,32.9,34.1])fixture('trough',way(z,-1,.44),.46,1.06)
  // Slatted canopy at the clipped corner of the sushi restaurant.
  const canopy=[-1025.25,335.88,.086]
  fixture('canopy',canopy,0,0,{span:4.75,length:6.14})

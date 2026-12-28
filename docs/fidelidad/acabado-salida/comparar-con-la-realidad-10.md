@@ -19,11 +19,14 @@ Referencia: vista pública de la calle de Google, tomas de noviembre de 2024 (Me
 | Ferrandis 75 | Las dos torres de Vila-real 1, de lamas pardas oscuras con forjados crema; eran blancas |
 | Ferrandis 75 | Arbolitos rojos con tutores, falso pimentero, palmera alta, bancos, papelera y tapia blanca con lamas donde los enseña la foto |
 | Ferrandis 35 | Andén bajo de contenedores con bordillo amarillo; había un coche aparcado |
-| Ferrandis 120 | Eje continuo de Z 1563 a 1602 |
+| Ferrandis 120 | Eje continuo de Z 1563 a 1602 y zigzag amarillo de no aparcar delante, sin el coche que caía encima. Zócalo de piedra clara, lamas verdes y la puerta en el extremo norte |
+| Ferrandis, curva de la Corte | La piedra del muro bajo el seto recortado, de tono arena; era rojiza |
+| Castelló 4 (Nibu) | Una sola planta: detrás de la tapia hay un patio con toldos, y el juego levantaba dos. La galería de la baranda larga pasa al edificio de detrás. A Sequiota, tapia blanca lisa con tablas pardas encima en lugar de cocheras |
+| Castelló 4 (Nibu) | Siete balizas amarillas en la esquina y jardineras blancas junto al bordillo; las dos palmeras, dentro del patio |
 | Pérez Bayer, de Correus al Pont de Ferro | Los plátanos de poniente, de más de ocho metros y copa abierta; medían menos de seis. A levante, la franja de césped entre el cordón y el aparcamiento y sus dieciséis plátanos |
 | Artola 12, Coloma 31 y pórtico de Coloma | Los tres aseos públicos blancos de rayas azules; el tercero, sobre tarima en la arena |
 
-Miradas en el juego, ya corregidas: Pérez Bayer desde la calzada de Z −430, hacia los puestos y hacia las copas; el paseo a la altura de Jimena; y los tres aseos. De cerca, las copas de los plátanos se cambiaban por el modelo de seto, con ramitas rojas: ahora tienen pieza y material propios.
+Miradas en el juego, ya corregidas: Pérez Bayer desde la calzada de Z −430, hacia los puestos y hacia las copas; el paseo a la altura de Jimena; y los tres aseos. De cerca, las copas de los plátanos se cambiaban por el modelo de seto, con ramitas rojas: ahora tienen pieza y material propios. Castelló 4 desde la calzada de Z 20, la curva de la Corte desde Z 357 y Ferrandis 120 desde Z 1585: con la mampostería, los muros salían naranjas aunque se aclarara el tinte; ahora llevan la laja, que tiene la junta clara. También Castelló 4 desde Sequiota y desde el sur: las balizas, las jardineras y la tapia, en su sitio.
 
 ## Estimado
 
@@ -34,13 +37,12 @@ Miradas en el juego, ya corregidas: Pérez Bayer desde la calzada de Z −430, h
 - Pérez Bayer: altura de los plátanos y ancho de la franja (un metro, el que queda entre los coches; la real es más ancha). El reparto sale de la vista aérea.
 - Aseos: el de Artola está medido sobre una foto de abril de 2015, movido un par de metros para no cortar el paso; los otros dos, con la chincheta del mapa y fotos de visitantes. Las puertas de los dos últimos, a la misma mano que la primera.
 - Principio y fin del aparcamiento de Castelló y qué coches hay.
+- La terraza de toldos crema junto a Villa Dàvalos se da por buena donde está: desde Z −684, la de Jimena tiene pérgola verde con lamas crema y ninguna foto deja asegurar que sea la misma.
+- Castelló 4: el cierre del patio sigue siendo un volumen de una planta con techo, no un patio abierto. Número y paso de las balizas (un metro), y largo de la fila de jardineras, interrumpida frente a la puerta.
 
 ## Pendiente
 
-- El seto de hiedra sobre muro de piedra de la curva de la Corte y el zigzag amarillo de Ferrandis 120.
 - El aseo que el mapa pone en Pilar Coloma 40: ninguna foto lo enseña.
-- La terraza de toldos crema junto a Villa Dàvalos: vista desde Z −684, la de Jimena tiene pérgola verde con lamas crema y no se puede asegurar que sea la misma.
 - Una palmera de abanico para todo el juego.
 - El cartel grande de la promoción en Barcelona.
-- Tapia blanca con celosía de teja roja, portal, jardineras blancas y tres balizas en Castelló 4.
 - El resto, en [por-cerrar.md](../por-cerrar.md).
