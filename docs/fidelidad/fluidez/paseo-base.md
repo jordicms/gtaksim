@@ -9,6 +9,7 @@ Abrir la misma compilación dos veces. En la primera, dejar que se vea el vuelo.
 3. Viajar por Sant Tomàs, Torreón, Gran Avinguda 217 y Voramar. Al volver, comprobar que cada escaparate se ve una sola vez. Comparar varias vueltas tras dejar acabar el montaje.
 4. En móvil, repetir con ahorro de batería y con la página al 75 % y al 100 %. Tras un tramo lento observar la recuperación de nitidez. Probar también Original y Nítida.
 5. En ordenador, comparar Alta y Automático en ventana y pantalla completa. El tamaño real de la escena aparece en Ajustes al activar Automático. Revisar barandillas, letras y hojas con la cámara quieta y al girar.
+6. Con el diagnóstico, comprobar en vertical y horizontal que se pueden tocar la pausa, Viajes y la misión. El contador debe dejar sitio a las tres ayudas de la bici. En un teléfono estrecho muestra las imágenes por segundo y el tiempo del juego en dos líneas.
 
 ## Cómo funciona
 
