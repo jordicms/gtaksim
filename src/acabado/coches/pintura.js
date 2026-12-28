@@ -1,3 +1,4 @@
+import {deCerca} from '../../reflejoCerca.js'
 import * as T from 'three'
 
 // Pintura, lunas, faros, llantas y matrículas en un solo material. El mapa trae
@@ -55,7 +56,7 @@ export function materialCoches(uniforms){
          vec3 suelo=vec3(.12,.113,.10)*(1.-night*.88),casas=vec3(.36,.32,.27)*(1.-night*.9);
          vec3 f=mix(suelo,casas,smoothstep(-.05-borroso,.03+borroso,r.y));
          f=mix(f,cielo,smoothstep(.16-borroso,.36+borroso,r.y));
-         return sheen>0.?mix(f,textureCube(street,r).rgb,sheen):f;
+         return sheen>0.?mix(f,textureCube(street,r).rgb,sheen*${deCerca}):f;
        }`)
        .replace('#include <color_fragment>',`
          int claseC=int(vClase+.5);

@@ -1,3 +1,4 @@
+import {mapasDeLuz,reflejoVivo} from '../../reflejoCerca.js'
 import * as T from 'three'
 import {random} from '../../geo.js'
 import {texture} from '../../art.js'
@@ -49,7 +50,7 @@ function base(s,nombre,compacta){
  s.fragmentShader=cabezaF+s.fragmentShader
    .replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb*=vTono.rgb;')
    .replace('#include <lights_fragment_maps>',`
-     #include <lights_fragment_maps>
+     ${mapasDeLuz}
      #if defined(RE_IndirectDiffuse)&&defined(USE_ENVMAP)
        irradiance=irradiance*.5+mix(vec3(dot(iblIrradiance,vec3(.3,.59,.11))),iblIrradiance,.3)*RELLENO;
        iblIrradiance=irradiance*.32;
@@ -135,7 +136,7 @@ const dibujos=`
 `
 // Un juego de materiales para todas las casas. `huellas` es una pila de mapas,
 // uno por fachada; cada muro lleva escrito el número del suyo.
-export function oficios(maps,compacta=false,corta=false){
+export function oficios(maps,compacta=false,corta=false,viva=null){
  const noche={value:0},rastro={value:null},vetas=maderas()
  const nuevo=(nombre,opciones,parche)=>{
    const m=new T.MeshStandardMaterial({roughness:.9,...opciones})
@@ -274,7 +275,7 @@ export function oficios(maps,compacta=false,corta=false){
      #include <opaque_fragment>
    `)
  }
- const vidrio=nuevo('vidrio',{color:'#050809',roughness:0,transparent:true,forceSinglePass:true,depthWrite:false,side:T.DoubleSide},cristal('.3','4.6'))
+ const vidrio=nuevo('vidrio',{color:'#050809',roughness:0,transparent:true,forceSinglePass:true,depthWrite:false,side:T.DoubleSide},s=>{cristal('.3','4.6')(s);reflejoVivo(s,viva)})
  const mate=nuevo('mate',{roughness:.12,transparent:true,forceSinglePass:true,depthWrite:false,side:T.DoubleSide},cristal('.62','1.6'))
  // Hierro y calados: el plano lleva el patrón y cada píxel calcula cuánto de
  // él tapa cada barrote, así que ni parpadean ni se pierden de lejos. El
