@@ -37,7 +37,8 @@ export const reparto={
  '1,25':[2762,2799],
  '-6,25':[2107],
  '-6,9':[4548],
- '-1,19':[3522]
+ '-1,19':[3522],
+ '-7,-7':[650]
 }
 export const celdas=new Map(Object.entries(reparto).flatMap(([c,l])=>l.map(cp=>[cp,c])))
 const fincas=[...celdas.keys()]

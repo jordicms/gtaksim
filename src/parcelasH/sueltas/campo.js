@@ -43,6 +43,7 @@ villa(941,F,{tone:'#d1b48c',azotea:'#c98f74',liso:true,p:'#c9d3da',...de('e')})
 villa(954,F,{tone:'#cfc3ad',teja:'ridge',barro:ROJA,w:'R1.2',puerta:'s',reja:PARDO,v:PARDO,vol:{3771:{teja:'lean',barro:ROJA,baranda:'celosia',...porche}},tejas:[3771]})
 // La caseta de ladrillo junto a la nacional, sin sus pintadas.
 villa(974,F,{tone:'#c98a66',teja:'ridge',barro:ROJA,obra:'ladrillo',zocalo:['#a65a3c',.6,'ladrillo'],liso:true,p:PARDO,...de('o',{b:'v.6'})})
-villa(1003,F,{tone:'#cdbb98',azotea:'#a99b84',liso:true,puerta:'',lados:lados({b:'v.7'})})
+// Caseta de bloque: ventanuco al camino y la puerta al costado.
+villa(1003,F,{planas:[3774],tone:'#cdbb98',azotea:'#a99b84',liso:true,p:PARDO,puerta:'',lados:{...lados({b:''}),e:{b:'v.7'},s:{b:'P.9'}}})
 villa(1007,F,{tone:'#e6c97c',trim:nieve,teja:'ridge',barro:TEJA,w:'R1.3',alta:'R1.3',reja:PARDO,v:PARDO,baranda:'balaustre',hierro:'blanco',puerta:'s',tejas:[3775],vol:{3777:{azotea:'#d9a98c',...porche},3775:{lados:lados(r=>({b:r.length>5?'~W3':'v.8'}))}}})
 villa(1009,F,{tone:'#efe7d4',azotea:'#b9b4ab',w:'R1',puerta:'e',reja:GRIS,p:GRIS})

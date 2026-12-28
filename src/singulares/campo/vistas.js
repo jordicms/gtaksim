@@ -25,5 +25,7 @@ export const casasCampo=observa([
  // 510: dos cuerpos de teja y la terraza blanca.
  {plot:510,source:O,p:[[-1976.2,-3202.2],[-1969.7,-3205.2],[-1966.9,-3199],[-1973.4,-3196]],levels:1,h:3.5,caras:'fmfm',acabado:{tone:cal,trim:'#dcd8cc',b:'V1.2 P1 V1.2',bb:'V1.2',teja:'ridge',barro:'#96695a'}},
  {plot:510,source:O,p:[[-1979.5,-3199.6],[-1975.9,-3201.3],[-1973.5,-3196.2],[-1977.1,-3194.5]],levels:1,h:3,caras:'fmff',acabado:{tone:cal,trim:'#dcd8cc',b:'V1.2',bb:'V1',teja:'hip',barro:'#b5533f'}},
- {plot:510,source:O,p:[[-1969.4,-3205.1],[-1964.6,-3207.2],[-1962,-3201],[-1966.7,-3198.8]],levels:1,h:3.1,caras:'fffm',acabado:{tone:cal,trim:'#dcd8cc',b:'V1.2 P1',bb:'V1.2',azotea:'#ecebe8'}}
+ {plot:510,source:O,p:[[-1969.4,-3205.1],[-1964.6,-3207.2],[-1962,-3201],[-1966.7,-3198.8]],levels:1,h:3.1,caras:'fffm',acabado:{tone:cal,trim:'#dcd8cc',b:'V1.2 P1',bb:'V1.2',azotea:'#ecebe8'}},
+ // 1016: caseta blanca del Camí Vell, con su tejado rojo muy inclinado.
+ {plot:1016,source:F,p:[[-1234.4,4785.7],[-1230.5,4789.3],[-1232.6,4791.8],[-1236.4,4788.3]],levels:1,h:2.1,acabado:{tone:cal,trim:'#a9564a',b:'',bb:'v.5',teja:'ridge',caida:.75,alero:.12,barro:'#b5695c'}}
 ])

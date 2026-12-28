@@ -84,3 +84,5 @@ villa(3780,F,{tone:'#a08670',trim:'#8a6e5a',obra:'ladrillo',teja:'hip',alero:.9,
 villa(3861,F,{tone:'#f3f3ef',zocalo:['#7d7f82',1,'mamposteria'],teja:'ridge',barro:'#b5674d',hoja:'mallorquina',puerta:'o',w:'V1.3'})
 villa(3862,F,{tone:'#f3ecda',teja:'ridge',alero:.5,barro:TEJA,v:PARDO,hoja:'mallorquina',puerta:'o',w:'V1.2 A1.8'})
 villa(3880,F,{tone:'#e0a83c',zocalo:['#b7a68c',1.2,'mamposteria'],teja:'ridge',alero:.5,barro:TEJA,v:'#c09a7c',hoja:'mallorquina',puerta:'s',w:'R1.4',alta:'V1.4 V1.2'})
+// El transformador de l'Alcora: paneles beis, tapa roja y dos puertas de chapa a la calle.
+villa(4009,F,{planas:[11887],tone:'#d8cda6',trim:'#a8443c',azotea:'#a8443c',liso:true,puerta:'e',extra:{storeys:[1,2.6]},lados:{...lados({b:'',a:''}),e:{b:'S.8#a9aeb0 S1.1#a9aeb0',a:''}}})
