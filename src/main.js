@@ -547,7 +547,7 @@ function resize(){
  const w=flat?(s.photos.lens?900:innerWidth):1,h=flat?(s.photos.lens?600:innerHeight):1
  if($('aerial').width!==w)$('aerial').width=w
  if($('aerial').height!==h)$('aerial').height=h
- if(!lost)view?.resize(high,clarity,stage())
+ if(!lost)view?.resize(high,clarity,stage(),policy==='auto')
  $('autoProfile').setAttribute('aria-pressed',String(policy==='auto'))
  $('stableProfile').setAttribute('aria-pressed',String(policy==='stable'))
  $('extraProfiles').hidden=!view||flat||!!s.photos.lens
@@ -780,7 +780,7 @@ function pasa(ms){
  if(lost&&!flat)return
  const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens&&!view?.arrival
  if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
- view?.adapt(ms,measuring&&(policy!=='auto'||stage()===5))
+ view?.adapt(ms,measuring)
  if(!paused&&s.photos.lens){
    pictures.tick(dt)
    if(!pictures.paint())view.draw(dt,0,0,0)

@@ -49,8 +49,11 @@ function profileFor({width,height,dpr,high,mobile,mode='auto'}){
 // Solo sube si va a 60 y nadie está aligerando el juego (`sobra`). Si al subir
 // deja de ir a 60, vuelve atrás y espera cada vez más para probar otra vez.
 const FLUIDO=17.6,PEOR=18.4
-export function adaptiveScale(profile){
+export function adaptiveScale(profile,{soloRecuperar=false}={}){
  const {steps,start}=profile
+ // En el perfil Auto del móvil manda el vigía. Después de una bajada
+ // permitimos recuperar lo que quitó, sin subir por encima del perfil.
+ const techo=soloRecuperar?start:steps.length-1
  let index=start,stamp=0,elapsed=0,frames=0,slow=0,capped=0,good=0,hold=0,warm=1100,prueba=0,castigo=60000
  const clear=()=>{elapsed=frames=slow=capped=0}
  const suspend=()=>{
@@ -60,7 +63,7 @@ export function adaptiveScale(profile){
  // `monta`: hay cosas a medio montar. Si entonces sale mal, no es por los puntos: se
  // vuelve a probar enseguida, sin castigo.
  function frame(now,active=true,sobra=true,monta=false){
-   if(steps.length===1)return false
+   if(steps.length===1||soloRecuperar&&index===techo&&!prueba)return false
    if(!active){suspend();return false}
    const previous=stamp,dt=now-previous
    stamp=now
@@ -82,7 +85,7 @@ export function adaptiveScale(profile){
    clear()
    let next=index
    if(locked)good=0
-   else if(typical>34||share>.41){
+   else if(!soloRecuperar&&(typical>34||share>.41)){
      next=Math.max(0,index-(typical>48?2:1))
      good=prueba=0;hold=18000
    }else if(prueba&&typical>PEOR){
@@ -91,7 +94,7 @@ export function adaptiveScale(profile){
      else{hold=castigo;castigo=Math.min(480000,castigo*2)}
    }else if(!hold&&sobra&&typical<FLUIDO&&share<.04){
      if(prueba)prueba--
-     if(++good>=2){next=Math.min(steps.length-1,index+1);good=0;if(next>index)prueba=3}
+     if(++good>=2){next=Math.min(techo,index+1);good=0;if(next>index)prueba=3}
    }else good=0
    if(next===index)return false
    index=next;warm=610

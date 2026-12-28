@@ -96,7 +96,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    canvas.dataset.graphics=enabled?'mejorados':'originales'
  }
  let previousStage
- view.resize=(high,clarity,stage=high?0:4)=>{
+ view.resize=(high,clarity,stage=high?0:4,automatic=false)=>{
    if(stage!==previousStage){
      previousStage=stage
      const config=settings(stage,mobile)
@@ -116,7 +116,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
        onError(asset){notify(asset.label+' · Modelo de reserva')}})
      configure()
    }
-   resize(high,clarity)
+   resize(high,clarity,stage,automatic)
  }
  view.draw=(...args)=>{
    if(s.flight||s.room)suspend()
