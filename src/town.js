@@ -79,9 +79,8 @@ export function bayWidth(r,z,side){
  if(bySanguesa(r))return r.id===170564754&&side>0?0:1.93
  if(byOliveres(r)){
    // Al sur del paso inferior la batería sigue por todo el borde del olivar.
-   if(side>0)return z> -118.8&&z< -64.3||z> -57.4?4.8:0
    // Al norte del cruce los coches van en línea al oeste (ortofoto del PNOA).
-   if(side>0&&z> -160&&z< -146)return 1.9
+   if(side>0)return z> -118.8&&z< -64.3||z> -57.4?4.8:z> -160&&z< -146?1.9:0
    return z>=-118.8?1.96:0
  }
  if(byTarrega(r))return 1.93
@@ -99,6 +98,8 @@ export function bayWidth(r,z,side){
  if(r.id===23911143&&z> -230&&side<0)return 2.08
  if(r.id===23970425&&side<0&&z< -242)return 2.06
  if(r.id===46581987&&side<0&&z> -615)return 1.99
+ // Évian, junto a la plaza de les Corts: fila en línea al sur (ortofoto del PNOA).
+ if(r.id===374568960&&side>0&&z>336&&z<343)return 2.05
  return 0
 }
 

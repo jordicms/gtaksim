@@ -8,17 +8,27 @@ const tramos=[
 ]
 // Pasos de peatones: ahí la franja se interrumpe.
 const pasos=[[-9.5,-2.5],[153,161],[206,214]]
+// Entre la calzada este y el pasillo de la batería tampoco hay bordillo ni acera.
+const calzada=223025593,pasillo=246433481,sinAcera=[-57.74,0]
 export function pintada(r,s,k){
- if(k>0)return false
  const z=r.at(s,0)[1]
+ if(r.id===calzada&&k>0||r.id===pasillo&&k<0)return z>=sinAcera[0]&&z<=sinAcera[1]
+ if(k>0)return false
  return tramos.some(([o,e,a,b])=>(r.id===o||r.id===e)&&z>=a&&z<b)
 }
 // Raya continua entre la calzada este y el pasillo de la batería. Donde acaba la
 // batería pasa a trazos, como eje de los dos carriles. Leída en la ortofoto (PNOA).
-function pintaRaya(runs,layer,ground){
- const r=runs.get(223025593)
- if(!r)return
+function pintaRaya(runs,borde,layer,ground){
+ const r=runs.get(calzada),o=runs.get(pasillo)
+ if(!r||!o)return
  const zs=r.p.map(p=>p[1]),d=1.78
+ const lado=(v,z,k)=>{const s=v.chain(z);return ground(v.at(s,k*borde(v,s,k)),.008)}
+ const lo=Math.max(sinAcera[0],...[r,o].map(v=>Math.min(...v.p.map(p=>p[1]))))
+ const hi=Math.min(56,...[r,o].map(v=>Math.max(...v.p.map(p=>p[1])))),n=Math.ceil((hi-lo)/2)
+ for(let i=0;i<n;i++){
+   const a=lo+(hi-lo)*i/n,b=lo+(hi-lo)*(i+1)/n
+   layer.quad(lado(r,a,1),lado(o,a,-1),lado(o,b,-1),lado(r,b,1),'#e0dfd9')
+ }
  const trazo=(a,b)=>{
    if(a<Math.min(...zs)||b>Math.max(...zs)||pasos.some(([p,q])=>b>p&&a<q))return
    const en=(z,e)=>ground(r.at(r.chain(z),d+e),.02)
@@ -29,7 +39,7 @@ function pintaRaya(runs,layer,ground){
 }
 // Asfalto de bordillo a bordillo y la franja verde en medio.
 export function pintaMediana(runs,borde,layer,ground){
- pintaRaya(runs,layer,ground)
+ pintaRaya(runs,borde,layer,ground)
  for(const [o,e,a,b,punta] of tramos){
    const oeste=runs.get(o),este=runs.get(e)
    if(!oeste||!este)continue

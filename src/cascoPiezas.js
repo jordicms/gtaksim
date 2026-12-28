@@ -25,11 +25,11 @@ export const macetas=[[-1141.9,148.1]]
 
 // Terraza del Fuit, en la fila de coches de Querol: valla blanca calada por los tres
 // lados de la calzada, abierta a la acera. Foto de noviembre de 2024. [x, z, giro, largo]
-export const vallas=[[-865.7,60.8,PI/2+.1,6.3],[-866.42,57.75,.1,1.6],[-867.05,64,.1,1.6]]
+export const vallas=[[-865.77,60.7,PI/2-.1,6.3],[-866.25,57.49,-.1,1.6],[-866.88,63.75,-.1,1.6]]
 // Macetón redondo con palmera, en la acera de enfrente.
 export const macetones=[[-862,68.6]]
 // Balizas amarillas de la isleta de Desert con Bodolz.
-export const balizas=[[-1115.5,221.8],[-1115.87,223],[-1116.23,224.2],[-1116.6,225.4],[-1116.95,226.6],[-1116.9,222.6],[-1117.9,225.9]]
+export const balizas=[[-1115.5,221.8],[-1115.87,223],[-1116.23,224.2],[-1116.6,225.4],[-1116.95,226.6],[-1116.35,222.7],[-1117.4,226.1]]
 
 export const chocanCasco=()=>[
  ...vallas.map(([x,z,a,l])=>girado(x,z,a,l,.1)),

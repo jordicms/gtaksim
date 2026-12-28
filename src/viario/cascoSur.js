@@ -10,7 +10,7 @@ import {isletas} from './filasCasco.js'
 const azul='#4f86b8'
 const cubells=23970101,sanguesa=23957565,tarrega=24807449,ilustracio=23957833,pere=24020081,evian=374568960
 const oliveres=23958107,olivar=586081335,querol=24011190
-export function pintaCascoSur(map,{strip,paint}){
+export function pintaCascoSur(map,{strip,paint,asphalt}){
  const runs=new Map()
  for(const r of map.roads)if([cubells,sanguesa,tarrega,ilustracio,pere,evian,oliveres,olivar,querol].includes(r.id))
    runs.set(r.id,{...alignment(r.p),w:r.w,r,marks:[],openings:[]})
@@ -52,6 +52,13 @@ export function pintaCascoSur(map,{strip,paint}){
  }
  for(const k of [-1,1])vado(pere,k,-1016.5,-1027)
  vado(evian,1,-992.5,-986.3)
+ // La fila de la plaza de les Corts va a la cota de la calle, con raya a trazos.
+ for(const [a,b] of [[-984.2,-948.4],[-937,-912.4]]){
+   const q=runs.get(evian),[d,e]=fila(evian,1,a),l=q.chain(a),u=q.chain(b),[i,f]=[Math.min(l,u),Math.max(l,u)]
+   for(let s=i;s<f;s+=4){const v=Math.min(f,s+4);strip(asphalt,q.at(s,(d+e)/2),q.at(v,(d+e)/2),e-d,0,.021,'#dcd8cc')}
+   for(let s=i+.6;s<f-1;s+=4.2)linea(q.at(s,d-.09),q.at(Math.min(f,s+2.35),d-.09),.09)
+   linea(q.at(i,e+.07),q.at(f,e+.07),.15,'#dedcd0',.035)
+ }
  // Placeta de juegos: bordillo amarillo hasta el paso de les Oliveres. Van en Z.
  vado(oliveres,-1,-205,-187)
  // Bordillo y raya amarilla a trazos ante las cocheras del 5, hasta el paso. Más al

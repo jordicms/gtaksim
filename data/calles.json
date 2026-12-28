@@ -23,7 +23,7 @@
   {"name":"Carrer de García Sangüesa","faces":26,"metres":213,"shops":3,"plates":3,"point":[-1162.98,59.77],"walk":[-1151.4,60],"look":-1.2874},
   {"name":"Carrer de Germà Colom","faces":18,"metres":92,"shops":0,"plates":2,"point":[-1316.62,-209.92],"walk":[-1311.2,-219.02],"look":0.8066},
   {"name":"Carrer de José Asín Osés","faces":4,"metres":19,"shops":0,"plates":1,"point":[-701.05,-260.21],"walk":[-690.86,-266.22],"look":0.9004},
-  {"name":"Carrer de Leopoldo Querol","faces":81,"metres":457,"shops":9,"plates":4,"point":[-863.24,55.04],"walk":[-861.63,70.12],"look":-3.0726},
+  {"name":"Carrer de Leopoldo Querol","faces":81,"metres":457,"shops":9,"plates":4,"point":[-866.86,90.24],"walk":[-862.59,79.67],"look":0.1315},
   {"name":"Carrer de Miquel Peris i Segarra","faces":44,"metres":233,"shops":1,"plates":6,"point":[-802.4,254.82],"walk":[-806.08,268.58],"look":-3.0431},
   {"name":"Carrer de Montevideo","faces":6,"metres":39,"shops":0,"plates":1,"point":[-1265.66,-263.76],"walk":[-1259.34,-275.34],"look":0.3397},
   {"name":"Carrer de Mossén Elíes","faces":18,"metres":113,"shops":1,"plates":3,"point":[-758.3,-76.82],"walk":[-763.29,-85.76],"look":-0.5508},
