@@ -41,7 +41,10 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      ring(0,.224,.269,.485,'#ddd8c6')
      ring(0,.435,.301,.104,'#faf6e9')
      ring(0,.489,.262,.015,'#64452f')
-     part(plants.Seto,'#91b369',0,.76,0,.81,.76,.81)
+     if(detail==='yuca')for(let i=0;i<14;i++){
+       const a=2.399*i,v=.07+.06*(i%4)
+       part(ball,i%3?'#7f9a4c':'#a3b563',v*Math.sin(a),.93+.07*(3-i%4),v*Math.cos(a),.035,.36,.07,a,v*3)
+     }else part(plants.Seto,'#91b369',0,.76,0,.81,.76,.81)
    }else if(kind==='tree'){
      if(huerto&&pesoPropio(x,z)>.5){lote=aparte;huerto.puestos.push({p:[x,y,z],kind,ancho:detail==='small'?.7:1.25,alto:detail==='small'?.86:1.45})}
      const plane=detail==='plane',size=detail==='small'?.71:plane?1.12:1

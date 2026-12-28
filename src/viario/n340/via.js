@@ -30,7 +30,7 @@ export const enMediaVia=(x,z)=>(z<3715||z>3870)&&!obraVia.cerca(x,z)?.some(h=>h.
 // Ni árboles ni matas en la trinchera ni sobre las losas.
 export const enTrinchera=(x,z,r=0)=>z>3450&&z<3965&&Math.abs(x-xVia(z))<ANCHO+1.2+r
 // Lo que se ve de los carriles y del barranco: se cortan donde pasan por debajo.
-const corta=(a,b,dentro)=>{
+export const corta=(a,b,dentro)=>{
  const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*4)),en=t=>[a[0]+(b[0]-a[0])*t/n,a[1]+(b[1]-a[1])*t/n],o=[];let d
  for(let i=0;i<=n;i++){const si=!dentro(...en(i));if(si)d??=i;if(d!==undefined&&(!si||i===n)){const f=si?i:i-1;if(f>d)o.push([en(d),en(f)]);d=undefined}}
  return o

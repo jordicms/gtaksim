@@ -13,7 +13,7 @@ const vias=data.roads.filter(r=>r.p?.length>1&&r.kind!=='raceway')
 const aVia=(x,z)=>Math.min(...vias.map(r=>{let d=1e9;for(let i=1;i<r.p.length;i++)d=Math.min(d,segment(x,z,r.p[i-1],r.p[i]).d);return d-r.w/2}))
 
 test('los ejes son los del plano',()=>{
- const id={desert:1546806267,monasterio:822687918,montemolino:33181252,cerves:24272884,acacies:24272328,norte:32815604,este:871703520,bajada:24280180}
+ const id={desert:1546806267,monasterio:822687918,montemolino:33181252,cerves:24272884,acacies:24272328,norte:32815604,este:871703520,bajada:24280180,andromeda:24271364}
  for(const k in ejes)assert.deepEqual(ejes[k],data.roads.find(r=>r.id===id[k]).p,k)
 })
 test('ni la roca ni el quitamiedos pisan una calzada, una casa, una puerta o una visita',()=>{

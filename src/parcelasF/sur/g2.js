@@ -1,4 +1,4 @@
-import {bloque,villa,vanos,entre,lados,hilera,corto,mar,torre,por,F} from './taller.js'
+import {bloque,villa,vanos,entre,lados,hilera,corto,mar,torre,por,rumbo,F} from './taller.js'
 // Grupo 2 · franja del mar, de Rafael Balaguer a la Ratlla.
 const BLANCO='#f5f3ec',CREMA='#ecdfc0',HUESO='#efe8d6',PARDO='#6b4430',GRIS='#8d9193',TEJA='#cfae96'
 
@@ -39,7 +39,16 @@ bloque(3445,F,{tone:'#d6a48c',obra:'ladrillo',trim:BLANCO,franja:undefined,azote
 // largos del Catastro son varias casas seguidas: se repite una puerta por casa.
 const casas={tone:'#f3ecd9',trim:'#f3ecd9',teja:'ridge',caida:.24,barro:'#cbb4a3',v:PARDO,hoja:'persiana',hierro:'#4a4038',alero:.35,
  lados:lados(r=>r.length>14?{b:'~P1#6b4430 R1.4',a:'~B1.6 V.9'}:r.length>4?{b:'P1#6b4430 R1.4',a:'B1.6 V.9'}:r.length>2.6?{b:'R1',a:'V.9'}:{b:'',a:''})}
-villa(3593,F,{...casas,tejas:por(3593,()=>true)})
+// La hilera de Mestre Penella: cada casa con su color y una cochera ancha a la calle.
+// Los colores salen de la vista pública, de poniente a levante; el reparto es estimado.
+const penella=['#e2cfa6/#7d828c','#e8dcc0/#8a8d92','#c08a6e/#5a4034','#a8b8cf/#4c4f55','#b3b2ba/#66707f','#eeece5/#4a3a30','#dfc592/#5a4034','#e8dcc0/#7d828c','#d9b583/#4c4f55','#eeece5/#5a4034','#c9a08a/#66707f','#e2cfa6/#8a8d92','#e8dcc0/#4a3a30']
+const deColores=(desde,n)=>{
+ // Desde la acera de enfrente se leen al revés: levante queda a la izquierda.
+ const l=penella.slice(desde,desde+n).reverse().map(t=>t.split('/')),centro=k=>((k+.5)/n).toFixed(4)
+ return lados(r=>rumbo(r.mira)==='n'&&r.length>14?{casas:l.map(([c])=>c),b:l.map(([,g],k)=>`G2.7#${g}@${centro(k)}`).join(' '),a:l.map((_,k)=>`V1x1.2#4a3a30@${((k+.27)/n).toFixed(4)} V1x1.2#4a3a30@${((k+.73)/n).toFixed(4)}`).join(' ')}
+  :casas.lados.s(r))
+}
+villa(3593,F,{...casas,tejas:por(3593,()=>true),vol:{8756:{lados:deColores(0,7)},8760:{lados:deColores(7,6)}}})
 // Catorce casas de José Serrano ya tenían su diseño y lo conservan.
 const serrano=[8722,8723,8724,8725,8726,8728,8729,8730,8731,8732,8733,8735,8736,8737]
 villa(3592,F,{...casas,tejas:por(3592,v=>!serrano.includes(v.bu)),salta:serrano})

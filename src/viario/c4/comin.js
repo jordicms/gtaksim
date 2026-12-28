@@ -88,6 +88,8 @@ export function elementos({run,light,row,sign,place}){
  row(col,-1,.48,'tree',[-799,-787,-776,-765,-754,-743,-731,-720,-709,-698,-687,-677,-665],'small')
  row(col,1,.52,'lamp',[-810,-768,-723,-680])
  row(run(24030582),1,.58,'lamp',[-783,-817,-848,-881])
+ // Macetas blancas con yuca junto al bordillo (Conde Bau 51, noviembre de 2024).
+ for(const [z,d]of [[-811.3,-3.22],[-821.4,2.05]])place(run(24030582),z,d,'planter','yuca')
  if(r){
    row(r,-1,.22,'peg',[-732.1,-733.75,-735.4,-737.05,-738.7,-740.35])
    row(r,1,1.26,'container',[-731,-732.75,-734.5])

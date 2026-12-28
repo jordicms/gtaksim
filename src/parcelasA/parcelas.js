@@ -33,6 +33,7 @@ import {cortesHEste} from '../parcelasH/este/cierres.js'
 import {cortesHSueltas} from '../parcelasH/sueltas/cierres.js'
 import {afinaCierre} from '../calleviva/tipos.js'
 import {cortesPortones} from '../calleviva/portones.js'
+import {filasSueltas} from '../calleviva/sueltos.js'
 import {cortesGrandes} from '../singulares/cierres.js'
 import {cortesCampo} from '../singulares/campo/cierres.js'
 import {cortesCosturas} from '../costuras/cierres.js'
@@ -529,7 +530,7 @@ export function lotPlan(map){
  const rows=[],obstacles=[...observedFronts(map)],joined=validCorte(map.buildings||[])
  // Never install the real town on a small training/test map.
  if(map.buildings?.[20861]?.p[0].join()==='-1007.7,-242'){
-   for(const spec of frontsA){
+   for(const spec of [...frontsA,...filasSueltas(map)]){
      const row=afinaCierre(lineFrame(spec))
      if(row.deck52&&!joined)row.deck52=false
      if(row.deck52)for(const p of kerbs52())obstacles.push({p,lot:row.id,part:'guard'})

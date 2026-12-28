@@ -11,6 +11,8 @@ import {ejeNorte} from './trazas.js'
 import {ejeRoca} from '../../campo/roca.js'
 import {dibujaAquarama} from './aquarama.js'
 import {dibujaVia,solidosVia} from './viaVista.js'
+import {dibujaTren,solidosTren} from '../../campo/via/vista.js'
+import {dibujaRotondas,solidosRotondas} from '../../singulares/rotondas.js'
 import {baliza} from '../carretera/senales.js'
 import {dibujaSenales} from './senales.js'
 import {fustes} from './carteles.js'
@@ -66,7 +68,7 @@ const barreras=run=>Object.entries(hormigon).flatMap(([n,l])=>{
 })
 // Muro bajo de piedra suelta, a poniente de los carriles laterales de Heliòpolis.
 const piedra=[[-1372.6,3297],[-1370.4,3262],[-1368.2,3228]]
-export const solidosTramos=plan=>[...fustes(),...cuerpos(isletas),...solidosHospital(),...solidosVia(),
+export const solidosTramos=plan=>[...fustes(),...cuerpos(isletas),...solidosHospital(),...solidosVia(),...solidosTren(),...solidosRotondas(),
  ...[...biondas(id=>plan.runs.get(id)),...enPuente(id=>plan.runs.get(id)),...barreras(id=>plan.runs.get(id)),[ejeNorte,...murete],...tapias.map(t=>[ejeRoca,...t])].flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
 
 export function dibujaTramos(base){
@@ -95,6 +97,8 @@ export function dibujaTramos(base){
  }
  dibujaAquarama(v,pisa)
  dibujaVia(v,pisa)
+ dibujaTren(base)
+ dibujaRotondas(v)
  barrera(v,trazado(piedra),{alto:.55,recto:true,paso:4,modulo:2.4,color:'#a59a88'})
  // Cuneta de hormigón de la finca de naranjos y balizas en la nariz de la gasolinera del polígono.
  franja(v,v.paving,sur,{desde:enZ(sur,2522),hasta:enZ(sur,2597),de:6.9,a:8.5,y:.02,color:'#c9c1b2',paso:6})

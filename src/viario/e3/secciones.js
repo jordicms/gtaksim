@@ -50,7 +50,7 @@ export const ejes=new Map([
  [garaje,[puerta,salidaGaraje]],
  [1207121864,[salidaGaraje,[-422.7,1788.2],[-421.7,1784.9],[-414.3,1759.9],[-410.4,1758.8]]]
 ])
-export const glorietas=[{c:[-461.4,1699.4],isla:4.6,gorjal:6.4,fuera:12.3,verde:true}]
+export const glorietas=[{c:[-461.4,1699.4],isla:4.6,gorjal:6.4,fuera:12.3,verde:true,losa:'#cbb592',relleno:'#6a9445'}]
 
 export const pasos=[[jaumeNorte,1663.6],[jaumeSur,1731.8],[gimenoHotel,-549.5],[gimenoHotel,-483],
  [llegaEste,-436.6,5.29,1.95,saleEste]]

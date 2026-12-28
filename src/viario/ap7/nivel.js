@@ -1,6 +1,6 @@
 import {trazado,perfil} from '../carretera/trazado.js'
 import {explanacion} from '../carretera/explanacion.js'
-import {pasoMarco} from '../carretera/marco.js'
+import {pasoMarco,enPaso} from '../carretera/marco.js'
 import {tramo} from '../d1/rasante.js'
 import {ejeNorte,cotaNorte,ejeNorte2,cotaNorte2} from '../n340/trazas.js'
 import {carrerassa,enVano as enCarrerassa} from '../h1/nivel.js'
@@ -95,11 +95,16 @@ for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++)if(obraAP.cerca(X0+(i+.5)*L,Z0+(j+.5)*
 const en=(x,z)=>{const i=Math.floor((x-X0)/L),j=Math.floor((z-Z0)/L);return i>=0&&j>=0&&i<NX&&j<NZ&&trama[i+j*NX]===1}
 export const cercaAP=(x,z,r=0)=>en(x,z)||r>0&&(en(x-r,z)||en(x+r,z)||en(x,z-r)||en(x,z+r))
 
+// Pilares redondos de los dos puentes de vigas: una fila a cada lado del camino, bajo cada
+// tablero. Vistos en la calle; el número y el sitio exacto son estimados.
+export const RP=.38,SEPARA={n340:1.3,juvellus:1.02}
+export const filasPilares=p=>[-1,1].flatMap(k=>[-1,1].map(j=>[-4.2,-1.4,1.4,4.2].map(u=>enPaso(p.paso,j*(p.ancho/2-SEPARA[p.id]),k*8.95+u).slice(0,2))))
+const estribosAP=p=>p.luz?{estribos:[...(p.paso.estribos||[]),...filasPilares(p).flat().map(([x,z])=>[[x-RP,z-RP],[x+RP,z-RP],[x+RP,z+RP],[x-RP,z+RP]])],aparta:SEPARA[p.id]+RP}:{}
 // Tabla para d1/niveles.js: quién va por arriba y quién por debajo en cada cruce.
 const caja=(p,m=4)=>{const q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>p.at(i*(p.l/2+m),j*(p.semi+m)));return [Math.min(...q.map(v=>v[0])),Math.max(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1])),Math.max(...q.map(v=>v[1]))]}
 const vias=new Set(autopista),nada=new Set()
 export const niveles=[
- ...pasos.map(({paso,via,nombre,luz,fondo})=>({...paso,ids:vias,pretil:.3,rampas:nada,inferiores:new Set(via?[via]:[]),nombre,caja:caja(paso),
+ ...pasos.map(({paso,via,nombre,luz,fondo,id,ancho})=>({...paso,...estribosAP({paso,luz,id,ancho}),ids:vias,pretil:.3,rampas:nada,inferiores:new Set(via?[via]:[]),nombre,caja:caja(paso),
    // Entre defensa y defensa. En un puente de vigas tampoco se pisa el hueco de la mediana.
    bandas:luz?[[-14.6,-3.4],[3.4,14.6]]:[[-fondo,-14.33],[-14.07,-2.83],[-2.57,2.57],[2.83,14.07],[14.33,fondo]]})),
  ...superiores.map(({paso,id,cota,nombre,rampas})=>({...paso,ids:new Set([id]),id,cota,pretil:.36,rampas:new Set(rampas),inferiores:vias,nombre,caja:caja(paso)}))

@@ -64,7 +64,8 @@ export const aparcamiento=[
  [329262086,1,-255,-292,4.98,'angle'],[329262086,1,-305,-338,2,'unpainted'],
  // Bisbe Serra. El último grupo en espiga termina junto a la pista.
  [600436503,1,-222.5,-217.4,4.98,'existing'],[600436503,1,-217.4,-209,4.98,'angle'],[600436503,-1,-219,-198,1.98],
- [600436503,-1,-194,-162,1.98]
+ // Entre los dos grupos el bordillo sigue atrás: no hay oreja en la acera.
+ [600436503,-1,-198,-194,1.98,'existing'],[600436503,-1,-194,-162,1.98]
 ]
 export const aceras=[
  [24030582,-1,(r,s)=>r.at(s)[1]< -1037&&r.at(s)[1]> -1064||Math.abs(r.at(s)[1]+1004)<4?4.22:r.left],

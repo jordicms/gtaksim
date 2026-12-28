@@ -79,9 +79,9 @@ export function tramosAleta(p,bajo,pie){
  }
  return r
 }
-export function aletas(v,p,{bajo,pie,suelo}){
+export function aletas(v,p,{bajo,pie,suelo,obra='hormigon'}){
  const cota=(k,extra)=>(x,z)=>{const h=bajo.project(x,z);return suelo(...bajo.at(h.s))+extra(h.s,k)}
  for(const [k,desde,hasta] of tramosAleta(p,bajo,pie))
-   muro(v,bajo,{desde,hasta,d:k*(p.hasta-.05),mira:-k,grueso:.32,obra:'hormigon',alto:cota(k,(s,k)=>pie(s,k)+.12),pie:cota(k,()=>0)})
+   muro(v,bajo,{desde,hasta,d:k*(p.hasta-.05),mira:-k,grueso:.32,obra,alto:cota(k,(s,k)=>pie(s,k)+.12),pie:cota(k,()=>0)})
 }
 export const solidosAletas=(p,bajo,pie)=>tramosAleta(p,bajo,pie).flatMap(([k,desde,hasta])=>solidoLineal(bajo,{desde,hasta,d:k*(p.hasta+.2),ancho:.36,paso:3}))

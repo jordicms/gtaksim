@@ -18,7 +18,7 @@ export const apostol=24037703,flemingN=24872963,flemingC=468909341,flemingB1=468
  bellido=24757469,enlace=24757567,ribera=24757562,riberaMar=586081118,vega=586081214,vegaMar=24758225,calderon=24758224,calderonMar=1553629388,blaumar=24758050,palmeral=24746931,
  // Hacia la Ratlla, por el lado de tierra del Serradal.
  serradalS=55378194,turina=24870548,sarasate=586081203,falla=586081198,granados=586081194,maza=586081200,torroba=223151941,tenerife=586081205,servicio=586081204,
- murillo=24869434,soler=24869436,zuloaga=24869437,cati=24870817,calig=24870820,orpesa=24870821,montanejos=24870823,costur=24870825,sorita=400292210,
+ penella=24870438,murillo=24869434,soler=24869436,zuloaga=24869437,cati=24870817,calig=24870820,orpesa=24870821,montanejos=24870823,costur=24870825,sorita=400292210,
  // Alrededor de Blaumar y los Tamarits.
  blaumarN=586081212,calderonE=1185849410,tamaritsN=24748734,tamarits=1553629394,tamaritsS=24757468,camaron=24757565,riberaN=24884458,moroD=586081213,
  peman=24758051,pemanO=1553629392,blasco=24758052,neruda=24758053,azorin=24758221,azorinE=1553629391,miro=24758222,miroE=1553629390,
@@ -66,6 +66,8 @@ export const calles=new Map([
  // El Serradal hacia el sur: dos carriles con línea de borde y arcén de 2 m a la derecha.
  [serradalS,[5.2,0,0,'b1',[2.7,5.2]]],[turina,[4.8,0,0,'b1',[2.4,3.2]]],[sarasate,[4.2,0,.9,'b1',[2.1,2.7]]],[falla,[5,0,0,'b1',[2.5,3.2]]],
  [granados,[4.6,0,0,'b1',[2.3,2.6]]],[maza,[4.4,0,0,'b1',[2.2,2.5]]],[torroba,[3.2,0,0,'b1',[1.6,2]]],[tenerife,[2,0,0,'b1',[2.3,1]]],[servicio,[3,0,0,'b1',[1.5,1.5]]],
+ // Penella: hormigón claro de las casas a la valla del solar, medido en la ortofoto.
+ [penella,[4.8,0,0,'b1-hormigon',[2.4,2.9]]],
  [murillo,[4.4,0,0,'b1-hormigon',[2.6,2.4]]],[soler,[3.4,0,0,'b1',[2.2,1.8]]],[zuloaga,[3.6,0,0,'b1',[2.8,2]]],[cati,[4.2,0,0,'b1',[2.4,2.1]]],[calig,[3.2,0,0,'b1',[2.3,1.6]]],
  [orpesa,[2.8,0,0,'b1',[1.4,1.9]]],[montanejos,[5,0,0,'b1',[2.6,2.5]]],[costur,[2.6,0,0,'b1',[2.3,1.3]]],[sorita,[2.4,0,0,'b1',[1.8,1.2]]],
  // Las de tierra llevan el firme de grava.

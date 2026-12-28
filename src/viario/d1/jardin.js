@@ -28,14 +28,7 @@ export function glorieta({height,paving,strip,plants,batch}){
    }
  }
  const talla=(p,h,w,v,b,t=0,c='#91704e',rx=0)=>batch.add(box,c,...punto(p,h),w,v,b,-t,rx)
- talla(centro,1.41,1.64,.37,1.48,.5,'#c7c1af')
- talla(centro,5.17,.23,7.53,.21,.53,'#79614c')
- for(const k of [-1,1]){
-   const t=k>0?1.32:1.32+Math.PI
-   talla(move(centro,t,1.54),7.89,.15,.23,3.04,t)
-   talla(move(centro,t,3.01),7.57,.17,.77,.17,t)
-   talla(move(centro,t,2.77),7.22,.16,.15,.59,t)
- }
+ // La llave de acero va en src/singulares/rotondas.js.
  // Detalle del seto recortado al pie de la pieza. Cada trazo
  // corresponde a un frente blanco sobre follaje, paralelo al arco.
  const letras={
