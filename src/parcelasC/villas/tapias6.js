@@ -38,7 +38,7 @@ const sirera=[
  cerca('serra-1474',1474,'F1474',[-347.2,-1097.3],[-409.7,-1107.7],{muro:[.587,.213,cal],reja:[1.013,'barras','#c9ccd0',1.813],pilar:[.387,1.687,cal,tapa,undefined,6.2]},[[28,3.013,1.613,negro,'abierta']],{fans:[palma(10,6,6.4),palma(20,6,6.8),palma(48,6,6)]}),
  ...contorno('vell-1474',1474,'F1474',[[-355.7,-1043.8],[-350.7,-1066.1],[-344.8,-1092.7]],{muro:[.587,.213,cal],reja:[1.013,'barras','#c9ccd0',1.813]},{0:[[10,4.013,1.613,'#c9ccd0']]}),
  // CP 1475. Stone base with black iron.
- cerca('vell-1475',1475,'F1475',[-366.3,-997.1],[-357.5,-1036.1],{muro:[.687,.253,'#b9a688','mamposteria'],reja:[.987,'barras',negro,1.813],jamba:[.413,1.813,'#b9a688']},[[11,5.013,1.613,negro],[15.6,1.413,1.613,negro]],{parasols:[pino(5,5,12),pino(27,5,11)],fans:[palma(21,4,6.4)]}),
+ cerca('vell-1475',1475,'F1475',[-366.3,-997.1],[-357.5,-1036.1],{muro:[.687,.253,'#d9cfb8','mamposteria'],reja:[.987,'barras',negro,1.813],jamba:[.413,1.813,'#d9cfb8']},[[11,5.013,1.613,negro],[15.6,1.413,1.613,negro]],{parasols:[pino(5,5,12),pino(27,5,11)],fans:[palma(21,4,6.4)]}),
  // CP 1476. Pale stone kerb, black bars before a hedge and a yellow door.
  cerca('vell-1476',1476,'F1476',[-373,-967.5],[-367,-993.8],{muro:[.587,.213,'#cfc8bb'],reja:[1.187,'barras',negro,1.413],seto:[1.713,.687,verde,.313],jamba:[.287,2.187,'#8f9294']},[[7,4.013,1.813,negro,'chapaVertical'],[17,2.413,1.987,'#e0b13c','lisa']],{numbers:[[15.5,1.613,12,.213,'#8f9294',cal]]}),
  cerca('jaume-1476',1476,'O',[-463.6,-1001.8],[-464.2,-995.9],{muro:[1.587,.213,'#cfc8bb']},[[3,1.387,1.587,negro]])
@@ -49,7 +49,9 @@ const sirera=[
 // entrances by Mas Vell, Mas de Sirera, Bisbe Serra and Conde Bau.
 const parque={muro:[.313,.187,'#d9d5ca'],seto:[1.687,.913,verde,.113],jamba:[.387,1.713,cal]}
 const olivos=[
- cerca('vell-1488',1488,'F1488',[-332.62,-1089.45],[-371.04,-918.48],parque,[[20,4.013,1.587,'#4d6a52'],[66,1.813,1.6,negro,'abierta'],[125,4.013,1.587,'#4d6a52'],[152,1.813,1.6,negro,'abierta']],{parasols:[pino(12,5,11),pino(44,6,12),pino(80,6,11),pino(166,6,11)]}),
+ // Vista de noviembre de 2024: al norte, malla con seto artificial delante del pinar.
+ cerca('vell-1488',1488,'V2024',[-332.62,-1089.45],[-352.791,-999.688],{muro:[.187,.187,'#c9c5ba'],reja:[1.513,'brezo','#3d6a43',2.413],montantes:[1.787,'#4d6a52',.047]},[[20,4.013,1.587,'#4d6a52'],[66,1.813,1.6,negro,'abierta']],{parasols:[pino(6,5,12),pino(12,5,11),pino(26,5,13),pino(34,7,12),pino(44,6,12),pino(54,5,13),pino(72,5,12),pino(80,6,11)]}),
+ cerca('vell-1488-sur',1488,'V2024',[-352.791,-999.688],[-371.04,-918.48],{...parque,seto:[2.013,.913,verde,.113]},[[33,4.013,1.587,'#4d6a52'],[60,1.813,1.6,negro,'abierta']],{parasols:[pino(74,6,11)]}),
  cerca('bau-1488',1488,'V2024',[-157.32,-1007.76],[-156.59,-1020.03],{muro:[1.387,.213,cal],jamba:[.387,1.713,cal]},[[4.4,1.413,1.613,negro],[8.6,3.613,1.613,negro]]),
  // CP 1491. White ramp wall and brick piers by the granite steps.
  cerca('bau-1491',1491,'F1491',[-156.59,-1020.03],[-152.94,-1044.85],{muro:[.913,.213,cal],pilar:[.487,1.587,'#c69a76',undefined,undefined,6.2],seto:[1.713,.687,verde,.313]},[[2.9,3.613,1.487,negro],[18.5,2.813,1.487,negro]]),
