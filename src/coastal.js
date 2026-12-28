@@ -131,7 +131,7 @@ function adelfas({plan,plants,local}){
  }
  fila([[-31.6,-1175.9],[-37.3,-1244.5]],1655,1.6,Infinity,34.3,1.86,1)
  // Villa Elisa: la hilera al sur de la verja, tan alta como el porche.
- fila([[-42.9,-1565],[-34.6,-1637.6]],1663,5,32.5,-9,2.25,1.35)
+ fila([[-42.9,-1565],[-34.6,-1637.6]],1663,6.5,32.5,-9,2.25,1.35)
 }
 
 function furniture(frame){
