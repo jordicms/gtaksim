@@ -16,7 +16,8 @@ villa(124,F,{tone:'#ece8df',azotea:'#a9adad',w:'R1',puerta:'o',reja:NEGRO,p:NEGR
 villa(155,F,{tone:'#c4a987',azotea:'#b9a68c',w:'',liso:true,zocalo:['#b39a7c',.4],...de('n',{b:''},'v.9')})
 
 // ── Entre naranjos, de la Ralla a la Torre
-villa(126,F,{tone:'#cd9d6e',azotea:'#d5cbbd',liso:true,p:GRIS,...de('o')})
+// Las casetas de menos de 22 m² van en `planas`: si no, salen como un porche abierto.
+villa(126,F,{planas:[3408],tone:'#cd9d6e',trim:'#b9694a',azotea:'#d5cbbd',liso:true,extra:{storeys:[1,2.5]},...de('s',{b:''},'S.9#8d9193')})
 // Caseta tapada por la hiedra.
 villa(129,F,{tone:'#64793f',azotea:'#5d713c',liso:true,puerta:'',...lisa})
 villa(130,F,{tone:nieve,azotea:'#b0aeae',w:'V1.2',puerta:'s',p:NEGRO,v:NEGRO,alero:.3})
@@ -28,7 +29,8 @@ villa(886,F,{tone:'#b98a6b',azotea:'#b5aca0',w:'v.7',puerta:'e',p:PARDO,liso:tru
 villa(887,F,{tone:nieve,azotea:'#d2cdc4',w:'R1.2',puerta:'n',reja:NEGRO,vol:{3730:{azotea:'#d2cdc4',...porche},3732:{tone:'#d8cdb8',azotea:'#cbbfae',lados:lados({b:'P.8'})}}})
 villa(888,F,{tone:cemento,azotea:losa,w:'v.8',puerta:'e',p:PARDO,liso:true})
 villa(894,F,{tone:'#dccbab',teja:'ridge',barro:PARDA,w:'v.7',alta:'V.8',v:PARDO,p:PARDO,puerta:'s',zocalo:mamp('#c39a72',.6),tejas:[3734]})
-villa(898,F,{tone:'#ab9a80',teja:'shed',barro:PARDA,w:'v.7',puerta:'e',p:GRIS,zocalo:['#b3b0a8',1.6]})
+// Alta por delante: un solo faldón que cae hacia el camino.
+villa(898,F,{planas:[3736],puerta:'e',tone:'#ab9a80',trim:'#a08f76',liso:true,zocalo:['#b3b0a8',2.6],lados:{...lados({b:'',a:''}),e:{b:'S.9#a9b0b3 v.6#8a5a44',extra:{storeys:[1,4.5],lean:[4,1.2,undefined,PARDA]}}},extra:{storeys:[1,4.5]}})
 villa(903,F,{tone:'#d3a98a',azotea:'#b5a99c',w:'V1',puerta:'e',p:PARDO})
 // Pabellones blancos con franja verde y, al lado de la nacional, la casa roja.
 villa(905,F,{tone:nieve,azotea:'#d8c1ad',w:'V1.6',alta:'V1.6',hoja:'vidrio',puerta:'e',v:GRIS,p:'#2f7a4d',zocalo:['#7fb08a',.9],vol:{
@@ -42,7 +44,7 @@ villa(938,F,{tone:'#7a5548',teja:'shed',barro:TEJA,w:'',liso:true,p:PARDO,...de(
 villa(941,F,{tone:'#d1b48c',azotea:'#c98f74',liso:true,p:'#c9d3da',...de('e')})
 villa(954,F,{tone:'#cfc3ad',teja:'ridge',barro:ROJA,w:'R1.2',puerta:'s',reja:PARDO,v:PARDO,vol:{3771:{teja:'lean',barro:ROJA,baranda:'celosia',...porche}},tejas:[3771]})
 // La caseta de ladrillo junto a la nacional, sin sus pintadas.
-villa(974,F,{tone:'#c98a66',teja:'ridge',barro:ROJA,obra:'ladrillo',zocalo:['#a65a3c',.6,'ladrillo'],liso:true,p:PARDO,...de('o',{b:'v.6'})})
+villa(974,F,{planas:[3773],tejas:[3773],tone:'#c98a66',teja:'ridge',barro:ROJA,obra:'ladrillo',zocalo:['#a65a3c',.6,'ladrillo'],liso:true,p:PARDO,...de('o',{b:'v.6'})})
 // Caseta de bloque: ventanuco al camino y la puerta al costado.
 villa(1003,F,{planas:[3774],tone:'#cdbb98',azotea:'#a99b84',liso:true,p:PARDO,puerta:'',lados:{...lados({b:''}),e:{b:'v.7'},s:{b:'P.9'}}})
 villa(1007,F,{tone:'#e6c97c',trim:nieve,teja:'ridge',barro:TEJA,w:'R1.3',alta:'R1.3',reja:PARDO,v:PARDO,baranda:'balaustre',hierro:'blanco',puerta:'s',tejas:[3775],vol:{3777:{azotea:'#d9a98c',...porche},3775:{lados:lados(r=>({b:r.length>5?'~W3':'v.8'}))}}})

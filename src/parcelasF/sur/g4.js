@@ -33,7 +33,7 @@ villa(3723,F,{tone:'#ecdcaa',teja:'ridge',barro:TEJA,zocalo:['#efe7d8',2.4,'mamp
 villa(3742,F,{tone:'#ecdfc4',teja:'hip',barro:TEJA,zocalo:['#efe7d8',2.4,'mamposteria'],puerta:'s',porche:'N3',v:PARDO,baranda:'balaustre',hierro:PARDO,alta:'K3 V1.2'})
 villa(3743,F,{tone:'#ecdcaa',teja:'hip',barro:TEJA,zocalo:PIEDRA,puerta:'s',porche:'N3',v:PARDO,hoja:'mallorquina',hierro:PARDO,alta:'K3 V1.2'})
 villa(3745,F,{tone:'#d9c6a8',obra:'ladrillo',trim:'#c4a890',teja:'hip',barro:'#b9998a',puerta:'s',v:NEGRO,cocheras:[9920]})
-villa(3746,F,{tone:'#efe2c0',trim:'#a65a5e',azotea:'#a65a5e',puerta:'s'})
+villa(3746,F,{planas:[9924],tone:'#efe2c0',trim:'#a65a5e',azotea:'#a65a5e',liso:true,extra:{storeys:[1,2.7]},lados:{...lados({b:''}),s:{b:'v.5 S.9#eceae4'}}})
 villa(3747,F,{tone:BLANCO,trim:'#d8d2c6',azotea:'#cfc7ba',puerta:'s',v:'blanco',hoja:'rejilla'})
 villa(3748,F,{tone:BLANCO,teja:'ridge',barro:TEJA,puerta:'s',v:'blanco',w:'H1.2'})
 villa(3749,F,{tone:'#ecd9a0',trim:BLANCO,teja:'ridge',barro:'#cfa78c',puerta:'s',v:NEGRO,hoja:'mallorquina'})

@@ -2,6 +2,7 @@ import {observa} from '../observados.js'
 // Casas de campo que el mapa pone fuera de sitio o mezcla con su patio. Contornos leídos
 // en la ortofoto PNOA de 2024 (±0,4 m). Las fachadas, de la foto del Catastro si la hay.
 const O='Ortofoto PNOA. Fachada estimada',F='Catastro, foto de fachada, y ortofoto PNOA'
+const V='Vista de calle de noviembre de 2024 y ortofoto PNOA'
 const cal='#f3f1ea',piedra='#b9a98c'
 export const casasCampo=observa([
  // 615: caseta gris de piñón escalonado y su aljibe alto.
@@ -27,5 +28,11 @@ export const casasCampo=observa([
  {plot:510,source:O,p:[[-1979.5,-3199.6],[-1975.9,-3201.3],[-1973.5,-3196.2],[-1977.1,-3194.5]],levels:1,h:3,caras:'fmff',acabado:{tone:cal,trim:'#dcd8cc',b:'V1.2',bb:'V1',teja:'hip',barro:'#b5533f'}},
  {plot:510,source:O,p:[[-1969.4,-3205.1],[-1964.6,-3207.2],[-1962,-3201],[-1966.7,-3198.8]],levels:1,h:3.1,caras:'fffm',acabado:{tone:cal,trim:'#dcd8cc',b:'V1.2 P1',bb:'V1.2',azotea:'#ecebe8'}},
  // 1016: caseta blanca del Camí Vell, con su tejado rojo muy inclinado.
- {plot:1016,source:F,p:[[-1234.4,4785.7],[-1230.5,4789.3],[-1232.6,4791.8],[-1236.4,4788.3]],levels:1,h:2.1,acabado:{tone:cal,trim:'#a9564a',b:'',bb:'v.5',teja:'ridge',caida:.75,alero:.12,barro:'#b5695c'}}
+ {plot:1016,source:F,p:[[-1234.4,4785.7],[-1230.5,4789.3],[-1232.6,4791.8],[-1236.4,4788.3]],levels:1,h:2.1,acabado:{tone:cal,trim:'#a9564a',b:'',bb:'v.5',teja:'ridge',caida:.75,alero:.12,barro:'#b5695c'}},
+ // Camí de Juvellús: la casa enlucida con su balcón y, a su lado, la de piedra y la de cal, ya sin tejado.
+ {plot:606,source:V,p:[[-1281,-1287],[-1271,-1287],[-1271,-1282.7],[-1281,-1282.7]],levels:2,h:6.2,caras:'ffmf',acabado:{mira:90,tone:'#cfc6b4',trim:'#a9a092',zocalo:['#a39a8b',.7],b:'N1.1@.28',a:'B1.2@.28',bb:'',aa:'',v:'#5a5048',hierro:'#34383a',teja:'ridge',hilera:90,caida:.35,barro:'#b98468'}},
+ {plot:16,source:V,p:[[-1279,-1282.6],[-1271,-1282.7],[-1271,-1278.2],[-1279,-1278.2]],levels:2,h:5.9,caras:'mfmf',acabado:{mira:90,tone:'#b98f74',trim:'#a07a62',obra:'mamposteria',b:'',a:'v.6x.9#4b4844',bb:'',aa:'',azotea:'#6b5648'}},
+ {plot:15,source:V,p:[[-1286.3,-1278.2],[-1271.1,-1278.2],[-1270.8,-1269.1],[-1286.3,-1269]],levels:2,h:5.5,caras:'mfff',acabado:{mira:90,tone:'#ddd0bf',trim:'#b5896c',obra:'pelado',b:'',a:'v.7x1#4b4844 v.7x1#4b4844',bb:'v.6#4b4844',aa:'v.6x.9#4b4844',azotea:'#6b5648'}},
+ // 751: casa blanca de dos plantas con un porche de dos huecos en cada una. La foto del Catastro es de la ruina que había.
+ {plot:751,source:V,p:[[-1568.4,1971.1],[-1559.4,1973.1],[-1561.1,1981],[-1570,1979]],levels:2,h:5.8,caras:'fffp',acabado:{mira:102,tone:cal,trim:'#dcd8cc',b:'T3.6 T3.6',a:'T3.6 T3.6',bb:'',aa:'',hondo:2,peto:.95,v:'#6b4a36',teja:'ridge',hilera:102,caida:.2,barro:'#b5704f'}}
 ])

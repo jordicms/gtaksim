@@ -130,4 +130,6 @@ export function singulares(view){
  v.batch.add(box,'#aaa598',-1086.6,y+5.3,-1176.1,2.26,3.8,2.26,giro)
  v.batch.add(box,'#4b4844',-1086.6,y+6.6,-1176.1,2.3,.6,1.5,giro)
  v.batch.add(box,'#4b4844',-1086.6,y+6.6,-1176.1,1.5,.6,2.3,giro)
+ // La del transformador de la finca 637, con su losa.
+ for(const [c,w,y,h]of [['#d3cab8',2,4.95,4.1],['#a8957f',2.6,7.1,.22]])v.batch.add(box,c,-745.2,v.height(-745.2,-2000.1)+y,-2000.1,w,h,w,.21)
 }
