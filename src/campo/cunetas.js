@@ -13,7 +13,7 @@ const rodeno=['#a67b6a','#94685a','#b08a7a','#875b4e'],caliza=['#e6dfd2','#cfc8b
 export const cortes=[
  ['desert',-1,206,256,4.5,1.5,rodeno],['desert',-1,326,406,4.5,3,rodeno],['desert',-1,476,604,4.5,2.5,rodeno],
  ['desert',-1,762,800,4.5,1.1,rodeno],['desert',-1,980,1008,4.5,1.5,rodeno],
- ['monasterio',1,84,106,3.7,2,caliza],['monasterio',1,160,220,3.7,2.3,caliza],
+ ['monasterio',1,84,106,3.7,2,caliza],
  ['montemolino',-1,300,348,3.9,1.7,caliza],['cerves',-1,134,194,5.5,1.5,caliza],
  ['andromeda',-1,184,203,4.8,1.1,['#a89a86','#97897a','#b5a894','#8b7f6f']]
 ]

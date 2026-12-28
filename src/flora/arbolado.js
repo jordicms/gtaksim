@@ -48,7 +48,9 @@ export function arbolado(cx,cz,small){
 // Plantas que se ven desde la calle y no salen en el arbolado medido: [x, z, especie, alto, copa].
 const sueltas=[
  [-3092.2,2545.4,'cypress',7.5,1.2], // ciprés de Margallons, enfrente del depósito
- [474.3,3912.2,'naranjo',3.8,2.7],[483.1,3911.2,'naranjo',3.5,2.5] // adelfas de Mestre Penella
+ [474.3,3912.2,'naranjo',3.8,2.7],[483.1,3911.2,'naranjo',3.5,2.5], // adelfas de Mestre Penella
+ // Ladera de matorral cerrado en la calle del convento.
+ [-4611.6,631.5,'scrub',1.7,1.5],[-4607.7,632.3,'scrub',2.8,1.9],[-4603.8,633.1,'scrub',2.4,1.7],[-4600.3,631.1,'scrub',2,1.5],[-4596.7,631.8,'scrub',1.7,1.9],[-4592.6,632.5,'scrub',2.8,1.7],[-4588.9,630.1,'scrub',2.4,1.5],[-4584.9,629.8,'scrub',2,1.9],[-4581.2,629.7,'scrub',1.7,1.7],[-4578.1,626.9,'scrub',2.8,1.5],[-4573.8,626.6,'scrub',2.4,1.9],[-4569.9,625.2,'scrub',2,1.7],[-4567.5,621.7,'scrub',1.7,1.5],[-4564,620.5,'scrub',2.8,1.9],[-4560.5,619.4,'scrub',2.4,1.7],[-4558.4,615.9,'scrub',2,1.5]
 ]
 export const matasSueltas=(cx,cz)=>sueltas.filter(([x,z])=>casilla(x,z)===casilla(cx,cz)).map(([x,z,kind,h,r])=>({x,z,h,r,kind,width:ancho(kind,r,h)}))
 export const casillasMedidas=()=>Object.keys(medido)
