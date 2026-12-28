@@ -5,7 +5,7 @@ import {carrilClot,ensancheClot} from './c1/secciones.js'
 
 // Pintura de las calles del casco, vista en las fotos de 2023 y 2024. Cada vía se
 // pinta en el lote que la dibuja. La coordenada es la larga de la vía.
-const clot=71810138,antoni=23912427,baix=468723581,estacio=23920891,dolors=23976870
+const clot=71810138,antoni=23912427,baix=468723581,estacio=23920891,dolors=23976870,jaume=467794296,cruce=169409385
 
 // Carrer del Clot: doble raya blanca junto a la acera y, contra el aparcamiento,
 // una isleta de pintura verdosa entre dos filas de bordillos blancos y negros.
@@ -51,10 +51,26 @@ export function rayaColon({strip,paint},[a,b],ancho){
  const p=x=>[x-ancho*(b[1]-a[1])/l,a[1]+(x-a[0])/(b[0]-a[0])*(b[1]-a[1])+ancho*(b[0]-a[0])/l]
  for(let x=lo;x<hi-.1;x+=2.5)strip(paint,p(x),p(Math.min(hi,x+2.5)),.12,0,.045,amarillo)
 }
+// Passeig de Pérez Bayer: losa clara con una cuadrícula de bandas grises.
+export const losasBayer=plan=>{
+ const r=plan.runs.get(316359130)
+ if(r)r.tiles={color:'#d6d0c4',ink:'#8b8d8e',band:'#8b8d8e',step:5.8,tramo:.55,desde:3,franjas:[[.27,.35],[.7,.78]]}
+}
 export function marcasCasco(view){
  const {viario:v}=view,tiene=id=>v.runs.has(id),t=trazos(view)
  const orilla=(id,k,a,b)=>{const r=v.runs.get(id);t.marca(id,k*(edge(r,(r.chain(a)+r.chain(b))/2,k)-.2),{a,b,corta:k,c:amarillo})}
  if(tiene(clot))pintaClot(t,view)
+ // Gran Avinguda Jaume I ante l'Alameda: doble raya, un carril por sentido, el hueco
+ // de aparcar a cada lado y la flecha de quien baja, de frente y a la izquierda.
+ if(tiene(jaume)){
+   for(const d of [-.13,.13])t.marca(jaume,d,{w:.1})
+   for(const d of [-3.4,3.4])t.marca(jaume,d,{trazo:1.9,paso:3.8,w:.1})
+   for(const giro of [0,-1])t.rumbo(jaume,-468,-1.7,giro,true)
+   const z=[-459,-447],r=v.runs.get(jaume),[fin,inicio]=z.map(q=>r.chain(q)),fondo=s=>-3.4-1.3*Math.max(0,Math.min(1,(s-inicio)/(fin-inicio)))
+   t.cebreado(jaume,z[0],z[1],-3.4,fondo,{paso:1.7})
+ }
+ // Más al sur la doble raya no se corta en el cruce de z 143.
+ if(tiene(cruce))for(const d of [-.13,.13]){t.marca(cruce,d,{w:.1});t.marca(169409386,d,{w:.1,a:125.8,b:117})}
  // Sant Antoni: la orilla de los vados en amarillo y, al llegar a Sant Tomàs, dos
  // carriles con sus flechas.
  if(tiene(antoni)){

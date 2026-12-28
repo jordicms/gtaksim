@@ -11,14 +11,14 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 
 | Calle | Comparaciones | Lo que falta |
 |---|---|---|
-| Sant Tomàs | 1 | La segunda |
-| Avinguda de Castelló | 1 | La segunda; la tapia de arcos del número 4 está en duda |
+| Sant Tomàs | 2 | Aclarar los balizones amarillos de Z −315, que en la foto no se ven |
+| Avinguda de Castelló | 2 | Fila de coches a poniente al sur de Z 90, zona de carga amarilla de Z 320, paso de bicis de Z 470 y farolas de brazo al sur de les Corts; la tapia de arcos del número 4 está en duda |
 | Ferrandis Salvador, de la Torre a l'Eurosol | 1 | La segunda; en el 75, el bloque nuevo oscuro y los arbolitos rojos |
-| Gran Avinguda Jaume I | 1 | La segunda; situar las tres palmeras altas de (−455, −330) |
-| Avinguda de Barcelona | 1 | La segunda |
-| Passeig de Pérez Bayer | 1 | La segunda, con los 17 plátanos ya puestos |
+| Gran Avinguda Jaume I | 2 | Situar las tres palmeras altas de (−455, −330) |
+| Avinguda de Barcelona | 2 | Palmeras y banderolas de la acera norte en (−714, −760) |
+| Passeig de Pérez Bayer | 2 | Fila de coches en línea junto al aparcamiento entre Z −495 y −360 y plátanos más altos y abiertos |
 | Paseo de Pilar Coloma, de la Biblioteca a València | 2 | Situar la terraza de toldos crema junto a Villa Dàvalos |
-| Paseo de Pilar Coloma, de València al Voramar | 1 | La segunda; situar el aseo de rayas; comprobar la verja nueva de Villa Elisa |
+| Paseo de Pilar Coloma, de València al Voramar | 1 | La segunda; situar el aseo de rayas; la verja nueva de Villa Elisa ya está comprobada |
 | Paseo de Bernat Artola | 1 | La segunda |
 | Plaza de la iglesia | 1 | La segunda |
 | Ajuntament | 1 | La segunda; el monte arbolado de detrás |

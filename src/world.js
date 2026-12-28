@@ -44,6 +44,7 @@ import {streetType,pavedLane} from './streets.js'
 import {eveningView} from './eveningView.js'
 import {buildPass} from './oliveresPassView.js'
 import {centre,centreRoad} from './centre.js'
+import {ejes,pasoRojo} from './viario/ejes.js'
 import {calzadas,cortando} from './cruces.js'
 import {townMap} from './townMap.js'
 import {station,lampSites} from './town.js'
@@ -308,6 +309,7 @@ export function buildWorld(scene,map,height,props,options={}){
       strip(asphalt,a,b,w,0,0,'#ffffff',Math.min(w*.31,l*.3))
       // Una calzada de carretera con dos carriles en el mismo sentido también lleva
       // bordes y discontinua; una calle de un solo sentido, no.
+      if(ejes(road,a,b,strip,paint))continue
       if(w<5.7||road.one&&!(w>=6.6&&road.name.startsWith('Carretera ')))continue
       for(const side of [-1,1])strip(paint,a,b,.115,(w/2-.45)*side,.019,'#f9f3dd')
       const at=t=>[a[0]+dx*t/l,a[1]+dz*t/l]
@@ -353,6 +355,7 @@ export function buildWorld(scene,map,height,props,options={}){
     if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a)||atCorteZebra(x,z))continue
     const span=Math.min(w,12),n=Math.max(4,Math.floor(span/.91))
     const across=d=>[x+cos(a)*d,z+sin(a)*d]
+    if(pasoRojo(x,z))strip(paint,across(-span/2),across(span/2),3.2,0,.032,'#8d6860')
     for(let i=0;i<n;i++){
       const d=(i+.5-n/2)*span/n
       strip(paint,across(d-.23),across(d+.23),3,0,.041,'#f3eddb')

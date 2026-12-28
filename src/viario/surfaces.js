@@ -116,7 +116,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
          walk(0,1,tile)
          const lip=Math.min(.59,.157/(outside-d))
          walk(0,lip,'#f3f0de',.008)
-         if(r.tiles?.band&&outside-d>(r.tiles.desde??1.1)&&(!r.tiles.lado||r.tiles.lado===k))walk(.45,.61,r.tiles.band,.009)
+         if(r.tiles?.band&&outside-d>(r.tiles.desde??1.1)&&(!r.tiles.lado||r.tiles.lado===k))for(const [x,y]of r.tiles.franjas??[[.45,.61]])walk(x,y,r.tiles.band,.009)
          if(kind==='corte')walk(.45,.65,'#bf7667',.009)
          if(old){
            walk(.12,.2,'#ac6b5c',.01)

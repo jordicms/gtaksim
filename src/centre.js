@@ -22,6 +22,7 @@ import {mestreDetails} from './mestreDetails.js'
 import {civicCentre} from './civicView.js'
 import {vivero,pesoPropio} from './acabado/piloto/zona.js'
 import {rayaColon} from './viario/casco.js'
+import {ejes} from './viario/ejes.js'
 import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 
 // Pavements are measured from the running lane. Keep the centre of the
@@ -121,7 +122,7 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,gravel,strip,paint}){
    if(bay&&kind!=='sequiota')for(let i=1;i<l-.5;i+=4.2)if(!(kind==='colon'&&k<0&&point(i)[0]>-848&&point(i)[0]<-826))strip(paint,point(i),point(Math.min(l,i+2.35)),.09,k*(w*.5-.09),.02,'#fff7e2')
  }
  if(kind==='oliveres')oliveresMarks(road,a,point,strip,paint)
- if(!road.one&&w>=6)for(let i=2;i<l-.5;i+=7.5)strip(paint,point(i),point(Math.min(l,i+3.1)),.108,0,.022,'#fff6df')
+ if(!ejes(road,a,b,strip,paint)&&!road.one&&w>=6)for(let i=2;i<l-.5;i+=7.5)strip(paint,point(i),point(Math.min(l,i+3.1)),.108,0,.022,'#fff6df')
 }
 function brick(){
  return texture((c,w,h)=>{
