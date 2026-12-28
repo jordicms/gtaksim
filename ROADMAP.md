@@ -31,11 +31,11 @@ El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/
 
 | | Trabajo | Estado |
 |---|---|---|
-| 1 | Publicar la ronda de comparación con la ciudad real: Pont de Ferro, túnel del tren, N-340, Torre, Jaume I, Barcelona, paseo y urbanizaciones | Unida, en pruebas |
-| 2 | Paneles de dirección, taludes y accesos de las carreteras | En marcha |
-| 3 | Segunda comparación de urbanizaciones: Heliòpolis, La Bartola, Termalisme y el alto de La Parreta | En marcha |
-| 4 | Segunda comparación del casco, las villas y el paseo, con vistas que no se hayan usado | Por empezar |
-| 5 | Listas de lo que no se ve: rehacer las que cambien y probar 17 calles de paso nuevas | Al cerrar cada ronda |
+| 1 | Publicar la ronda de comparación con la ciudad real: Pont de Ferro, túnel del tren, N-340, Torre, Jaume I, Barcelona, paseo y urbanizaciones | Publicada el 28 de diciembre (`621fb3db`) |
+| 2 | Rotondas, enlaces y pasos de la autopista: segunda comparación. Los paneles y taludes de la N-340 ya están | En marcha |
+| 3 | Urbanizaciones: cerrar Heliòpolis y La Parreta, y segunda comparación de Montornés, Les Palmes, Montemolino, El Refugi, La Bartola y Termalisme | En marcha |
+| 4 | Segunda comparación de las villas y el paseo. En el casco quedan cuatro calles sin referencia válida: Santa Àgueda, Mestre Segarra, la Constitució y Font del Senyor | En marcha |
+| 5 | Listas de lo que no se ve: faltan 108 de 130 calles por rehacer. Las urgentes ya están. Después, probar 17 calles de paso nuevas | En marcha |
 | 6 | Fluidez al llegar a un sitio y en el paseo largo | En marcha |
 | 7 | **Probarla en un teléfono real** | Falta la prueba en el iPhone |
 
@@ -48,10 +48,10 @@ Repaso del 27 de diciembre de 2026, por orden de lo que se espera ganar. Son can
 | | Idea | Situación | Qué ayudaría |
 |---|---|---|---|
 | 1 | Trazado de calles ya calculado | **En marcha.** Se calcula al abrir el juego: 7,8 s en el Mac, medidos con carga. Entero pesaría 22 MB comprimido, así que va por zonas | Arranque |
-| 2 | Fachadas y tiendas ya montadas por zona | **En marcha.** Se construyen en el teléfono al acercarse | Tirones al llegar |
-| 3 | Ciudad sin tráfico | Hecho: los coches en marcha se han quitado y vuelven con `?trafico`. Eran el 73 % de las reglas, con la gente: unos 0,45 de 0,6 ms por cuadro en el Mac | Procesador del móvil |
+| 2 | Fachadas ya montadas por zona | Hecho en Castelló: la calle termina de aparecer a los 8,0 s en vez de a los 11,1; en marcha va igual. No se amplía: en Heliòpolis serían 111 MB | Llegada a un sitio |
+| 3 | Ciudad sin tráfico | Hecho; vuelve con `?trafico`. Ahorra poco: de 0,1 a 0,2 ms de unos 3,5 por cuadro en móvil, y nada claro en Heliòpolis | Procesador del móvil |
 | 4 | Árboles y casas lejanos como láminas | Hay versiones ligeras: el árbol lejano lleva 494 triángulos | Ordenador y vuelo |
-| 5 | Sombra de rincones y aleros ya calculada | Hoy se calcula en cada cuadro, en ordenador y en Alta | Gráfica del ordenador |
+| 5 | Sombra de rincones y aleros ya calculada | **La más prometedora en ordenador**, donde la gráfica tarda unas tres veces más que el juego. Hoy se calcula en cada cuadro, en ordenador y en Alta | Gráfica del ordenador |
 | 6 | Menos órdenes por dibujo | Las láminas grandes ya existen. Se estimaron 350 órdenes menos de 1.400, con riesgo | Procesador |
 
 No compensan ahora: un mapa de choques (los choques cuestan unos 0,07 ms por cuadro y ya van por casillas de 40 m), más KTX2 (el móvil ya aprieta los rótulos) ni Draco (reduce la descarga, no el trabajo por cuadro). Las sombras de lo que no se mueve ya se guardan y se reutilizan.
