@@ -22,8 +22,10 @@ const guion=async o=>(await build({...base,...o})).outputFiles[0].text.replace(/
 const aparte=async dir=>existsSync(join(dir,'scripts/listas.mjs'))?[(await import(pathToFileURL(resolve(dir,'scripts/listas.mjs')))).sinListas]:[]
 // `cambios` retoca archivos solo en la página de medida: [[/ruta$/,texto=>texto]].
 const retoque=cambios=>({name:'retoque',setup(b){for(const [filter,f] of cambios)b.onLoad({filter},async a=>({loader:'js',contents:f(await readFile(a.path,'utf8'))}))}})
-const gancho={name:'camara',setup(b){b.onLoad({filter:/piloto\/salida\.js$/},async a=>({loader:'js',contents:(await readFile(a.path,'utf8'))
- .replace('luz(rhythm,s){','luz(rhythm,s){window.__ctx=ctx;if(window.__vista){const v=__vista,c=ctx.camera;c.position.set(v[0],v[1],v[2]);c.lookAt(v[3],v[4],v[5]);if(v[7]){c.fov=v[7];c.updateProjectionMatrix()}c.updateMatrixWorld()}')}))}}
+const LUZ=/\bluz\(rhythm,s[^)]*\)\{/
+const enganchar=texto=>{if(!LUZ.test(texto))throw Error('La cámara de medida no encuentra «luz» en piloto/salida.js');return texto}
+const gancho={name:'camara',setup(b){b.onLoad({filter:/piloto\/salida\.js$/},async a=>({loader:'js',contents:enganchar(await readFile(a.path,'utf8'))
+ .replace(LUZ,firma=>firma+'window.__ctx=ctx;if(window.__vista){const v=__vista,c=ctx.camera;c.position.set(v[0],v[1],v[2]);c.lookAt(v[3],v[4],v[5]);if(v[7]){c.fov=v[7];c.updateProjectionMatrix()}c.updateMatrixWorld()}')}))}}
 // La página de otra versión del juego, en su carpeta, sin ganchos: solo deja `ensayo` a mano.
 export async function pagina(dir,nombre,legible=false){
  const html=await readFile(join(dir,'Brisa.html'),'utf8'),plugins=await aparte(dir),en=o=>guion({absWorkingDir:dir,plugins,...o}),actual=await en({entryPoints:['src/main.js']})
