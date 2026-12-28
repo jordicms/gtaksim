@@ -9,7 +9,7 @@ import {lateral,aquarama,frares,urbana,mar,tren,salida,ramal,bici,pasillo,vents,
 import {detenciones,cedas} from './calle.js'
 import {redondea} from './trazas.js'
 
-const blanco='#f4f1e4',verde='#5f9a72',teja='#b46c56'
+const blanco='#f4f1e4',verde='#5f9a72',gris='#8d9092'
 export function dibuja(view){
  const {viario:v,asphalt,paint,strip,paving,gravel,height,batch,plants}=view
  const run=id=>v.runs.get(id)
@@ -61,6 +61,8 @@ export function dibuja(view){
  marca(frares,-3.47,{a:-1052,b:-719})
  marca(frares,3.47,{a:-1044,b:-850,corta:1})
  marca(frares,3.47,{a:-782,b:-719,corta:1})
+ // Ante la explanada de la nave el borde norte va a trazos.
+ marca(frares,3.47,{a:-850,b:-782,trazo:1.8,paso:3.6})
  // V28. Dos pares de bandas de aviso en el carril que llega al cruce.
  const f=run(frares)
  for(const x of [-752.4,-751.2,-744.9,-743.7]){
@@ -178,7 +180,7 @@ function setoCentral({c},{height,batch}){
  }
 }
 
-// Verde en el cruce y teja en el tramo recto. V29–34.
+// Verde en el cruce y asfalto gris, sin eje, en el tramo recto. V29–34.
 function cicleta({v,view,linea,cicla,flecha,alto}){
  const {strip,paint}=view,camino=v.footpaths.get(bici)
  if(!camino)return
@@ -191,14 +193,14 @@ function cicleta({v,view,linea,cicla,flecha,alto}){
  for(const [a,,l,g] of tramos)for(let s=0,n=Math.ceil(l/1.2);s<n;s++)eje.push(move(a,g,l*s/n))
  eje.push(p.at(-1))
  ribbon(eje,3,99,(q,i)=>{
-   const [x,z]=eje[i],color=z<986?verde:teja
+   const [x,z]=eje[i],recto=z>=986,color=recto?gris:verde
    const en=(s,d,h)=>{const [a,b]=q(s,d);return [a,view.height(a,b)+h,b]}
    const banda=(a,b,h,c)=>paint.quad(en(0,a,h),en(1,a,h),en(1,b,h),en(0,b,h),c)
    banda(-1,1,.031,color)
    // En la calzada de Frares no hay borde continuo, solo cuadros.
    const cruza=Math.abs(v.runs.get(224867479).project(x,z).offset)<3.65&&x>-712&&x<-704
    if(!cruza||i%2)for(const k of [-1,1])banda(k*.94,k*1.0,.044,blanco)
-   if(i%3===0)banda(-.026,.026,.044,blanco)
+   if(!recto&&i%3===0)banda(-.026,.026,.044,blanco)
  })
  for(const [z,ida] of [[1050,1],[1010,1],[975.5,1],[926.6,1]]){
    let k=0

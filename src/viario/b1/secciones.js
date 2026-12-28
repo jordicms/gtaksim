@@ -19,7 +19,7 @@ export function enB1(x,z){
 export const perfiles=new Map([
  // Avinguda de la Mediterrània, de norte a sur
  [1553629398,[6.7,0,0,'b1-arcen']],
- [24883037,[6.4,5,4.7,'b1-eje']],
+ [24883037,[6.4,5,4.7,'b1']],
  [586081317,[6.4,0,0,'b1-arcen']],
  [97410882,[6.4,0,0,'b1-arcen']],
  // Teresa Tárrega, Vallejo y Muntaner

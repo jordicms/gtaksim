@@ -15,6 +15,7 @@ import {shoreSurface} from './viario/shore.js'
 import {inA} from './viario/sections.js'
 import {aLaAcera,enCalzada} from './viario/arrimo.js'
 import {lejosDePuertas} from './viario/farolas.js'
+import {tonoBici} from './viario/tonosBici.js'
 import {lotPlan} from './parcelasA/parcelas.js'
 import {lotAt,lotRemainder,lotRepainted} from './viario/lots.js'
 import {summerView} from './summerView.js'
@@ -290,7 +291,7 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
         const trail=/path|steps|track/.test(road.kind)
         const cycle=road.kind==='cycleway'
         if(!cycle||!map.street||!road.name.includes('Ferrandis')||a[1]>1045||a[1]<396)
-          strip(paving,a,b,w,0,cycle?.008:trail?-.06:-.085,cycle?road.id===67497960?'#8fae8c':'#b46c56':trail?'#c3a475':'#dfd0b6',.4)
+          strip(paving,a,b,w,0,cycle?.008:trail?-.06:-.085,cycle?tonoBici(road.id):trail?'#c3a475':'#dfd0b6',.4)
       }else if(road.sidewalk!=='no'&&!/motorway|trunk/.test(road.kind))
         strip(paving,a,b,w+3.1,0,-.085,'#dbd2bd',.65)
       if(walk)continue

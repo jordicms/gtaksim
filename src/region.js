@@ -77,6 +77,8 @@ export function landColour(k,p){
  if(k!=='water')return green[k]
  if(p.some(([x,z])=>x===-803.4&&z===355.5))return '#d5c9b0'
  if(p.some(([x,z])=>x===-1386.7&&z===455))return '#c7ac8e'
+ // De Romerets a la playa, en la ortofoto: tierra y matas, sin agua.
+ if(p.some(([x,z])=>x===-741.6&&z===142.1))return '#c7ac8e'
  return green[k]
 }
 function terrainFog(shader){

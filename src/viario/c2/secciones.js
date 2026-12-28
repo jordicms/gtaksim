@@ -120,8 +120,14 @@ export const ensanches=[[169409381,-1,-720,-540,1.5,4.6],
  [467794307,-1,-706.9,-720,.58],
  [597036557,-1,-698.4,-706.9,2.23],[597036557,1,-698.4,-706.9,1.65]]
 
+// El seto de la mediana de Carles Sarthou, en X. Se dibuja en mediana.js.
+export const setos=[[-793.5,-721],[-707.5,-697.6],[-691.5,-670.5],[-657.7,-569.9],[-564.3,-561.5],[-549.6,-503]]
+// Donde hay seto la mediana no es acera: solo queda el bordillo, también al pie de la farola de cada punta.
+const mediana=(r,s)=>{const x=r.at(s)[0];return setos.some(([a,b])=>x>a-2&&x<b+2)?2.9:3.2}
+
 // Dos edificios asoman a la acera de Carles Sarthou.
 export const aceras=[
+ [23958842,-1,mediana],[37524041,-1,mediana],
  // L'Alameda: en la curva del final las casas salen a la acera.
  [23977352,-1,(r,s)=>s>60.5?4.3:s>55?5.9:6.3],
  // Almadrava: el pilar de la esquina con la Corte deja 0,6 m de acera.

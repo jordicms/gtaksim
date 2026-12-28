@@ -28,6 +28,10 @@ export const basuras={
   // Músic Albéniz, antes del paso de peatones.
   ['container',-901.41,281.41,-1.504,'blue'],
   ['litter',-1095.96,85.66,.178],
+  // Ausiàs March, en dos plazas de la batería de poniente.
+  ['container',-1183.62,-188.9,.226,'yellow'],
+  ['container',-1183.24,-190.54,.226,'green'],
+  ['container',-1182.86,-192.18,.226,'blue'],
  ],
  b4:[
   // Leopoldo Querol, en la fila este: el iglú del vidrio y un contenedor gris,
