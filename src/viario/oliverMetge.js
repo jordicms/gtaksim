@@ -17,7 +17,7 @@ const postes=m=>Array.from({length:Math.floor(m.n/2)+1},(_,i)=>offset(m.p,(i-m.n
 
 // Árboles de la placeta: [x, z, copa]. Los olivos grandes, aparte.
 const platanos=[[-1098.3,-216.2,3.9],[-1098.2,-205.5,1.6],[-1104.3,-190.1,3.6],[-1097.4,-195.4,3.6]]
-const olivos=[[-1083.6,-206.4,2.6],[-1077.2,-217.5,2.6],[-1068.3,-218.8,2.5]]
+const olivos=[[-1083.6,-206.4,1.7],[-1077.2,-217.5,1.7],[-1068.3,-218.8,1.6]]
 const placeta=[[-1095.2,-220.6],[-1062.5,-224.6],[-1103.2,-189.5]]
 const recinto=[-1092,-208.4,.06],largo=8.2,ancho=6.8
 // La valla azul deja un hueco a levante, junto a la fuente.
@@ -61,10 +61,10 @@ export function oliverMetge({batch,props,plants,height,strip,paving,asphalt,pain
      const [u,v]=offset([x,z,a],0,m.fondo/2);batch.add(box,'#c9cccb',u,height(u,v)+2.55,v,.07,.08,m.fondo,a)
    }
  }
- // Losa rosada de la placeta, por franjas paralelas a Mossén Oliver.
- const [A,B,C]=placeta,entre=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),n=26
+ // Losa rosada de la placeta, por franjas; se mete bajo la acera de Mossén Oliver.
+ const [A,B,C]=placeta,entre=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),n=26,vuelo=[2.4,-.3]
  for(let i=0;i<n;i++){
-   const t=(i+.5)/n,p=entre(C,A,t),q=entre(C,B,t),alto=Math.hypot(A[0]-C[0],A[1]-C[1])/n
+   const t=(i+.5)/n,p=entre(C,A,t),q=entre(C,B,t).map((v,k)=>v+vuelo[k]),alto=Math.hypot(A[0]-C[0],A[1]-C[1])/n
    if(Math.hypot(p[0]-q[0],p[1]-q[1])>1)strip(paving,p,q,alto*1.05,0,.02,i%5?'#cdb5a8':'#c39a8b')
  }
  const suelo=(x,z,w,l,c)=>{const a=offset(recinto,x,z-l/2),b=offset(recinto,x,z+l/2);strip(paving,a,b,w,0,.034,c)}
