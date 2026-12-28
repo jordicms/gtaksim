@@ -1,4 +1,4 @@
-// Only bundled in the separate phone trial. No SDK, tracing or session replay.
+// Qué se envía a Sentry y cómo. No SDK, tracing or session replay.
 const names={
  error:'Error JavaScript',unhandledrejection:'Promesa rechazada sin manejar',
  'startup-error':'Fallo al arrancar',contextlost:'Pérdida de contexto WebGL',
@@ -7,6 +7,7 @@ const names={
 }
 const allowed=new Set([...Object.keys(names),'boot','contextrestored','pagehide','pageshow','resize',
  'visibilitychange','freeze','resume','orientationchange','fallback','controllerchange','profile','sw-unavailable'])
+const etapas=new Set(['página','programa','mapa','modelos','ciudad','coche','bajada','jugando'])
 const finite=v=>Number.isFinite(v)?v:null
 const fields=(obj,keys)=>Object.fromEntries(keys.split(' ').map(k=>[k,finite(obj?.[k])]))
 export function endpoint(dsn){
@@ -34,7 +35,8 @@ export function payload(kind,s,id,now,detail={}){
  const row=s.samples?.at(-1),profile=row?.profile
  const tags={...environment(s.userAgent),tipo:kind,modo:s.standalone?'PWA':'web'}
  if(/^(?:(?:Auto · )?(?:alto|sin efectos|medio|eco amplio|eco|estable)|Eco|Alta|Cenital)$/.test(profile))tags.perfil=profile
- const extra={...fields(s,'losses restores'),ultimoGuardado:finite(s.saved),
+ if(etapas.has(s.etapa))tags.etapa=s.etapa
+ const extra={...fields(s,'losses restores'),ultimoGuardado:finite(s.saved),segundos:finite(Math.round((s.saved-s.start)/1000)),
    eventos:(s.events||[]).slice(-12).filter(e=>allowed.has(e[1])).map(([at,t])=>[finite(at-s.start),t])}
  if(row)Object.assign(extra,fields(row,'at fps p50 p95 p99 js calls triangles geometries textures dpr'),{
    gpuBytesEstimados:finite(row.gpu?.total),resolucion:row.size?.slice(0,2).map(finite),
@@ -45,13 +47,20 @@ export function payload(kind,s,id,now,detail={}){
    if(/^HTTP \d{3}$|^Sector incorrecto$|^Presupuesto de sector$/.test(detail.error?.message))extra.fallo=detail.error.message
  }
  if(kind==='error')Object.assign(extra,fields(detail,'lineno colno'))
+ if(['error','unhandledrejection','startup-error'].includes(kind)){
+   // Del fallo sale su clase y si es de falta de memoria, nunca el texto.
+   const fallo=detail?.error??detail?.reason??detail
+   if(/^[A-Za-z]{1,40}$/.test(fallo?.name))extra.clase=fallo.name
+   extra.memoria=/out of memory|allocation failed|invalid (typed )?array length/i.test(String(fallo?.message??''))
+ }
+ if(kind==='restart'||kind==='discarded')extra.seguidas=finite(detail.seguidas)
  if(kind==='restart'||kind==='discarded')extra.navegacion=['navigate','reload'].includes(detail.nav)?detail.nav:'otra'
- return {event_id:id,timestamp:now/1000,platform:'javascript',release:'brisa@102023a',environment:'prueba-movil',
+ return {event_id:id,timestamp:now/1000,platform:'javascript',release:'brisa@'+(/^[a-f0-9]{8}$/.test(s.version)?s.version:'local'),environment:'produccion',
    level:kind==='restart'||kind==='sector'?'warning':'error',message:'Brisa · '+names[kind],
-   fingerprint:['brisa-102023a',kind],tags,extra}
+   fingerprint:['brisa',kind,tags.etapa||''],tags,extra}
 }
 export function transport(store,dsn,request=fetch,now=Date.now){
- const url=endpoint(dsn),key='brisa-avisos-102023a-queue'
+ const url=endpoint(dsn),key='brisa-avisos-cola-1'
  let state={queue:[],seen:{},until:0},busy=false,stopped=false
  try{
    const saved=JSON.parse(store.getItem(key))

@@ -124,7 +124,7 @@ test('PWA sin descarga masiva al visitar, caché verificada, sin duplicados y na
  const self={registration:{scope},addEventListener:(k,fn)=>handlers[k]=fn}
  const cache={keys:async()=>[...storage.keys()].map(url=>({url})),delete:async k=>storage.delete(k),
    put:async(k,v)=>storage.set(k,v),match:async k=>storage.get(k)?.clone()}
- runInNewContext(read('src/sw.js','utf8'),{self,crypto,caches:{open:async()=>cache},URL,Response,
+ runInNewContext(read('src/sw.js','utf8'),{self,URLSearchParams,crypto,caches:{open:async()=>cache},URL,Response,
    setTimeout,clearTimeout,fetch:async()=>{if(offline)throw Error('offline');downloads++;return new Response(bytes)}})
  const send=async data=>{
    const pending=[]
@@ -252,7 +252,7 @@ test('SW entrega el HTML antes de terminar de guardarlo y soporta una cuota agot
  const self={registration:{scope},addEventListener:(k,fn)=>handlers[k]=fn}
  let rejectWrite,finished=false
  const cache={match:async()=>null,put:()=>new Promise((resolve,reject)=>{rejectWrite=reject})}
- runInNewContext(read('src/sw.js','utf8'),{self,caches:{open:async()=>cache},URL,Response,
+ runInNewContext(read('src/sw.js','utf8'),{self,URLSearchParams,caches:{open:async()=>cache},URL,Response,
    setTimeout,clearTimeout,fetch:async()=>new Response('lista')})
  let reply,pending
  handlers.fetch({request:{url:scope,method:'GET',mode:'navigate',headers:new Headers()},
@@ -268,15 +268,21 @@ test('SW entrega el HTML antes de terminar de guardarlo y soporta una cuota agot
 test('SW aprovecha lo que la página ya se ha bajado, sin otra descarga',async()=>{
  const handlers={},scope='https://example.test/brisa/',pedidos=[],guardado=new Map(),bytes=new TextEncoder().encode('mapa')
  const hash=createHash('sha256').update(bytes).digest('hex'),pieza=scope+'zones/'+hash+'.gz'
- const self={registration:{scope},skipWaiting(){},addEventListener:(k,fn)=>handlers[k]=fn,clients:{matchAll:async()=>[{url:scope+'?coche=gt#x'}]}}
+ const self={registration:{scope},location:{search:'?movil&v=BRISA_VERSION'},skipWaiting(){},addEventListener:(k,fn)=>handlers[k]=fn,clients:{matchAll:async()=>[{url:scope+'?coche=gt#x'}]}}
  const cache={match:async k=>guardado.get(k),put:async(k,v)=>guardado.set(k,v),add:async()=>{},keys:async()=>[],delete:async()=>{}}
- runInNewContext(read('src/sw.js','utf8'),{self,crypto,caches:{open:async()=>cache},URL,Response,setTimeout,clearTimeout,
+ runInNewContext(read('src/sw.js','utf8'),{self,URLSearchParams,crypto,caches:{open:async()=>cache},URL,Response,setTimeout,clearTimeout,
    fetch:async(url,{cache}={})=>{pedidos.push([url,cache]);return new Response(url===pieza?bytes:'juego')}})
  let pasa;const waitUntil=p=>pasa=p
  handlers.install({waitUntil});await pasa
  assert.deepEqual(pedidos,[[scope+'?coche=gt','force-cache']]);assert.equal(await guardado.get(scope+'index.html').text(),'juego')
  handlers.message({data:{prune:[hash],keep:[hash]},waitUntil});await pasa
  assert.deepEqual(pedidos[1],[pieza,'force-cache']);assert.ok(guardado.has(pieza))
+ // Si la página abierta es de otra versión, se guarda la nueva y no la suya.
+ self.location.search='?movil&v=otra'
+ runInNewContext(read('src/sw.js','utf8'),{self,crypto,URLSearchParams,caches:{open:async()=>cache},URL,Response,setTimeout,clearTimeout,
+   fetch:async(url,{cache}={})=>{pedidos.push([url,cache]);return new Response('nueva')}})
+ handlers.install({waitUntil});await pasa
+ assert.equal(pedidos.at(-1)[1],'reload');assert.equal(await guardado.get(scope+'index.html').text(),'nueva')
 })
 
 test('El móvil guarda las fotos a su tamaño y suelta las grandes',async()=>{
@@ -285,7 +291,7 @@ test('El móvil guarda las fotos a su tamaño y suelta las grandes',async()=>{
    const handlers={},guardado=new Set(no.map(n=>scope+n))
    const self={registration:{scope},location:{search},skipWaiting(){},addEventListener:(k,fn)=>handlers[k]=fn,clients:{claim:async()=>{},matchAll:async()=>[]}}
    const cache={put:async()=>{},add:async url=>guardado.add(url),delete:async url=>guardado.delete(url)}
-   runInNewContext(read('src/sw.js','utf8'),{self,caches:{open:async()=>cache},URL,Response,fetch:async()=>new Response('juego')})
+   runInNewContext(read('src/sw.js','utf8'),{self,URLSearchParams,caches:{open:async()=>cache},URL,Response,fetch:async()=>new Response('juego')})
    for(const paso of ['install','activate']){let pasa;handlers[paso]({waitUntil:p=>pasa=p});await pasa}
    for(const n of si)assert.ok(guardado.has(scope+n),n)
    for(const n of no)assert.ok(!guardado.has(scope+n),n)

@@ -19,7 +19,7 @@ export function checkpoint(){
    }
    last=now
    if(s.job>=0||s.race||s.lab||s.room||s.flight||s.tour||s.borrowed||s.underpass||s.dialog||s.photos.lens)return
-   const data={at:now,car:s.car,foot:s.foot,angle:s.angle,parkAngle:s.parkAngle,time:s.time,cam,vehicle:s.vehicle.id}
+   const data={at:now,car:s.car,foot:s.foot,angle:s.angle,parkAngle:s.parkAngle,time:s.time,cam,vehicle:s.vehicle.id,fija:!s.reloj}
    try{localStorage.setItem(key,JSON.stringify(data))}catch{}
  }
  function recover(s){
@@ -32,7 +32,9 @@ export function checkpoint(){
    s.parkAngle=saved.parkAngle
    if(saved.foot&&s.walkable(saved.foot))s.foot=saved.foot.slice()
    s.angle=s.foot||!saved.foot?saved.angle:saved.parkAngle
-   s.time=saved.time;accepted=true;last=0
+   // Una hora de cuando el reloj corría solo puede ser cualquiera, también de noche.
+   if(s.reloj||saved.fija)s.time=saved.time
+   accepted=true;last=0
    s.near=s.net.snap(s.player())
    s.tick(.01)
    return saved.cam
