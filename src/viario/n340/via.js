@@ -25,8 +25,8 @@ export const obraVia=explanacion([
    pie:s=>{const z=ejeVia.at(s)[1];return z>MUROS[0][0]&&z<MUROS[1][1]?90:z>3500&&z<=MUROS[0][0]?Math.max(0,3-(MUROS[0][0]-z)*.15):0}}
 ])
 export const cercaVia=(x,z,r=0)=>x> -1592-r&&x< -1358+r&&z>3420-r&&z<4125+r
-// Lejos del cruce la malla del borde de la carretera va a doble paso.
-export const enMediaVia=(x,z)=>(z<3715||z>3870)&&!obraVia.cerca(x,z)?.some(h=>h.c.nombre==='vía'&&h.e<4)
+// La malla del borde va a doble paso, menos junto a las bocas, donde se juntan muros y calzada.
+export const enMediaVia=(x,z)=>!BOCAS.some(b=>Math.abs(z-b)<12&&Math.abs(x-xVia(b))<18)
 // Ni árboles ni matas en la trinchera ni sobre las losas.
 export const enTrinchera=(x,z,r=0)=>z>3450&&z<3965&&Math.abs(x-xVia(z))<ANCHO+1.2+r
 // Lo que se ve de los carriles y del barranco: se cortan donde pasan por debajo.

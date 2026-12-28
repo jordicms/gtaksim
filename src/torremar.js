@@ -65,7 +65,11 @@ export function torremar(obstacles,parked){
  pon('toldo',en(-48.3,-6),6.6,7,2.9)
  for(const [v,u]of [[-40.6,-2.6],[-55.6,-12.6]])pon('brezo',en(v,u),3.6,3.6,2.5)
  for(const [i,[v,u]]of [[-45.4,-4],[-45.6,-7.8],[-50.6,-4.6],[-50.8,-8.2],[-57.4,-11.4],[-55,-14.6]].entries())pon('velador',en(v,u,i*.7),1.5,.8,.75)
- for(const [i,[v,u]]of coches.entries())parked?.push({p:en(v,u).slice(0,2),a:marco[2]+Math.PI/2+(i%3===1?Math.PI:0),v:0,parked:true,club:true,seed:((i*29+11)%97)/97})
+ for(const [i,[v,u]]of coches.entries()){
+   const p=en(v,u,Math.PI/2)
+   parked?.push({p:p.slice(0,2),a:Math.PI-p[2]+(i%3===1?Math.PI:0),v:0,parked:true,club:true,seed:((i*29+11)%97)/97})
+   obstacles.push({p:footprint(p,1.88,4.29),parked:true,torremar:'coche'})
+ }
  return {canchas,fixtures,reservas}
 }
 // Suelos: color, centro, medidas y altura sobre el terreno.
