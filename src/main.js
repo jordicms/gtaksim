@@ -277,6 +277,7 @@ async function setContacts(value){
  }catch{}
 }
 function controls(){
+ const entrada=diagnostic?t=>diagnostic.crono?.mando.entrada(t):undefined
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
  function command(code,target){
   // Lo que dice el panel cambia ya, sin esperar a su turno.
@@ -357,12 +358,13 @@ function controls(){
      }
      return
    }
-   if(!paused&&controls[e.code]){e.preventDefault();keys[controls[e.code]]=true}
+   if(!paused&&controls[e.code]){e.preventDefault();keys[controls[e.code]]=true;if(!e.repeat)entrada?.(e.timeStamp)}
    if(!e.repeat)command(e.code)
  })
  addEventListener('keyup',e=>{pictures.release(e.code);if(controls[e.code])keys[controls[e.code]]=false})
  addEventListener('blur',()=>{keys={};touch?.clear();if(s.photos.lens)return pictures.clear();if(!s.dialog&&!paused&&s.t>2)menu('jobs')})
  touch=touchControls($,{
+   entrada,
    active:()=>!paused&&!s.dialog&&!s.photos.lens,
    depart(){if(s.flight)s.pilot.depart()},
    cycling:()=>s.riding()&&!s.foot&&!s.flight&&!s.room,
@@ -798,6 +800,8 @@ function pasa(ms){
      const turn=tilt.turn()
      input=blend(input,{left:Math.max(0,-turn),right:Math.max(0,turn)})
    }
+   const mando=diagnostic?.crono?.mando
+   mando?.leer(input,measuring&&!!dt&&!testInput)
    tips.update(s,dt,input,pad.used,!!s.dialog||s.goldRun)
    if(input.lookX||input.lookY){
      if(s.room)s.room.show=false
@@ -811,6 +815,7 @@ function pasa(ms){
    // el segundo, de una fracción de milisegundo, costaba lo mismo que el primero.
    const pasos=dt?Math.max(1,Math.ceil(dt*60-.3)):0
    for(let i=0;i<pasos;i++)s.tick(dt/pasos,input)
+   mando?.simular()
    if(!touch.looking&&Math.abs(s.speed)>.3){
      const glance=s.tour?.galleries?galleryGlance:s.tour?.evening?streetGlance:null
      const scenic=s.tour?.walk&&!s.tour.airport&&!s.tour.streets&&!reduceMotion.matches&&(cam===0||glance&&cam===3)
@@ -823,6 +828,7 @@ function pasa(ms){
    if(flat)atlas.draw($('aerial'),false,-1,true)
    else{
      view.draw(frameTime?dt:0,cam,orbit,lift)
+     mando?.enviar()
      if(photoPending){photoPending=false;$('view').toBlob(savePhoto)}
    }
    if(panelYa||!frameTime||ms-frameTime>alivio.panel){panelYa=false;const era=reloj.pon?.('panel');hud();frameTime=ms;reloj.pon?.(era)}

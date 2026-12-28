@@ -32,6 +32,26 @@ test('un parón guarda qué se hacía, y una pausa no cuenta',()=>{
  assert.equal(m.parones.length,1);assert.ok(m.total.ms<200)
 })
 test('sin diagnóstico no hay marcas',()=>assert.deepEqual(reloj,{pon:null,cuadro:null}))
+test('el diagnóstico mide la primera orden de un cuadro hasta el envío 3D y excluye pausas',()=>{
+ let t=100
+ const m=medidor(()=>t),r=m.mando
+ const cuadro=(activo=true,input={up:1})=>{
+   t+=5;r.leer(input,activo)
+   t+=2;r.simular()
+   t+=9;r.enviar()
+ }
+ cuadro();r.entrada(t);cuadro(false)
+ r.entrada(t);cuadro(true,{})
+ r.entrada(t);m.reset();t+=5000;cuadro()
+ assert.equal(r.resumen,null)
+ r.entrada(t-3);r.entrada(t-1);cuadro()
+ const q=r.resumen
+ assert.deepEqual([q.n,q.lectura.p95,q.simulacion.p95,q.dibujo.p95,q.total.p95],[1,8,2,9,19])
+ // Origen del reloj distinto, sin extender el historial indefinidamente.
+ for(let i=0;i<130;i++){r.entrada(Date.now());cuadro()}
+ assert.equal(r.resumen.n,120)
+ assert.equal(r.resumen.total.max,16)
+})
 test('el diagnóstico separa los parones visibles del velo y el montaje urgente del fallo del trabajador',()=>{
  let t=1,viaje=false,urgentes=0,reserva=0
  const m=medidor(()=>t)

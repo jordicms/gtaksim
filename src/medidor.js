@@ -13,10 +13,43 @@ const n1=v=>v.toLocaleString('es-ES',{maximumFractionDigits:1,minimumFractionDig
 // De más a menos, sin lo que no llega a `desde` milisegundos.
 export const reparto=(cuenta,entre=1,desde=.05)=>Object.entries(cuenta).filter(([k,v])=>k!=='espera'&&v/entre>=desde).sort((a,b)=>b[1]-a[1]).map(([k,v])=>tareas[k]+' '+n1(v/entre)).join(' · ')
 
+// Desde la primera orden de movimiento pendiente hasta el envío del cuadro.
+// No se fuerza a la GPU a terminar, ni se guardan teclas o coordenadas.
+function respuesta(ahora){
+ const muestras=[]
+ let inicio,leido,simulado,n=0
+ function limpia(){inicio=leido=simulado=undefined}
+ return {
+   entrada(t){
+     if(inicio!==undefined)return
+     const a=ahora()
+     inicio=t>0&&t<=a?t:a // algunos navegadores dan la fecha en vez de tiempo desde la apertura
+   },
+   leer(input,activo){
+     if(inicio===undefined)return
+     if(!activo||!(input.up||input.down||input.left||input.right||input.brake))return limpia()
+     leido=ahora()
+   },
+   simular(){if(leido!==undefined)simulado=ahora()},
+   enviar(){
+     if(simulado===undefined)return
+     const fin=ahora()
+     muestras[n++%120]={lectura:leido-inicio,simulacion:simulado-leido,dibujo:fin-simulado,total:fin-inicio}
+     limpia()
+   },
+   limpia,
+   get resumen(){
+     if(!muestras.length)return null
+     const medir=k=>distribution(muestras.map(q=>q[k]))
+     return {n:muestras.length,lectura:medir('lectura'),simulacion:medir('simulacion'),dibujo:medir('dibujo'),total:medir('total')}
+   }
+ }
+}
+
 export function medidor(ahora=()=>performance.now()){
  let tarea='espera',desde=ahora(),inicio=0,cuenta=vacia(),antes=null,mira=()=>({})
  const total={ms:0,n:0,parones:0,cuenta:vacia()},tramos=[],parones=[],ms=[]
- const visible={ms:0,n:0,parones:0,graves:0,peor:0,racha:0},vistos=[]
+ const visible={ms:0,n:0,parones:0,graves:0,peor:0,racha:0},vistos=[],mando=respuesta(ahora)
  let va=0,seguidos=0
  // En Safari este reloj va de milisegundo en milisegundo: un cuadro suelto sale
  // redondeado, pero la media de muchos es buena.
@@ -50,7 +83,7 @@ export function medidor(ahora=()=>performance.now()){
    antes=ve
  }
  return {
-   pon,total,tramos,parones,visible,
+   pon,total,tramos,parones,visible,mando,
    cuadro(empieza){
      pon(empieza?'resto':'espera')
      if(!empieza)return
@@ -58,7 +91,7 @@ export function medidor(ahora=()=>performance.now()){
      inicio=desde;cuenta=vacia()
    },
    // Tras una pausa o con la pestaña escondida, el hueco no es de nadie.
-   reset(){inicio=0;antes=null;seguidos=0;cuenta=vacia();desde=ahora()},
+   reset(){inicio=0;antes=null;seguidos=0;cuenta=vacia();desde=ahora();mando.limpia()},
    mirar(f){mira=f},
    get cadenciaVisible(){return vistos.length?distribution(vistos):null},
    get cadencia(){return ms.length?distribution(ms):null}
@@ -104,6 +137,9 @@ export function informe(m,{view,s,perfil,gpu,sesion,anterior,mallas}){
  if(cv&&v.ms)l.push('A la vista · '+n0(v.ms/1000)+' s · más de 50 ms '+v.parones+' ('+n1(60000*v.parones/v.ms)+'/min) · más de 100 ms '+v.graves+' · seguidos '+v.racha+' · máximo '+n0(v.peor)+' ms',
    'Últimos '+Math.min(900,v.n)+' cuadros visibles · p95 '+n1(cv.p95)+' ms · p99 '+n1(cv.p99)+' ms')
  const ultimo=tramos.at(-1)
+ const r=m.mando.resumen
+ if(r)l.push('Orden de movimiento → envío 3D · '+r.n+' muestras · mediana '+n1(r.total.median)+' ms · p95 '+n1(r.total.p95)+' ms',
+   'p95 por fase · hasta leer '+n1(r.lectura.p95)+' ms · simulación '+n1(r.simulacion.p95)+' ms · dibujo '+n1(r.dibujo.p95)+' ms')
  if(ultimo?.n>10)l.push('',fila('Ahora, en '+ultimo.sitio,ultimo),reparto(ultimo.cuenta,ultimo.n))
  const malos=tramos.filter(t=>t.n>10&&t!==ultimo).sort((a,b)=>b.ms/b.n-a.ms/a.n).slice(0,3)
  if(malos.length){l.push('','Los ratos más lentos');for(const t of malos)l.push(fila(t.sitio,t)+' · '+reparto(t.cuenta,t.n,.8))}

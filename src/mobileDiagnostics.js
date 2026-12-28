@@ -133,13 +133,19 @@ export function diagnostics(canvas){
  function sample(view,s,profile){
    const q=view.stream.stats(),assets=view.graphicsStats?.()
    return {at:Date.now(),...cadence(frames),...session.draw,...view.renderer.info.memory,
+     visibles:crono&&{...crono.visible,intervalos:crono.cadenciaVisible},respuesta:crono?.mando.resumen,
      js:performance.memory?.usedJSHeapSize??null,gpu:storageBytes?.(),sectors:q,signs:view.signs?.stats(),
      models:assets&&{active:assets.active,bytes:assets.bytes,pending:assets.pending,limit:assets.limit},
      position:[...s.player()],profile,dpr:devicePixelRatio,viewport:[innerWidth,innerHeight],size:[canvas.width,canvas.height]}
  }
+ let ancho,alto
  function frame(now,active,view,s,profile){
    perfil=profile
    if(!view||!active){stamp=0;return}
+   if(ancho!==canvas.width||alto!==canvas.height){
+     ancho=canvas.width;alto=canvas.height
+     event('buffer',[ancho,alto,profile])
+   }
    // La bajada del principio no es juego.
    if(view.arrival)crono?.reset()
    if(info!==view.renderer.info){
