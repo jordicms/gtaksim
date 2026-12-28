@@ -55,7 +55,8 @@ test('El enlace de la costa sigue los ejes, las veinte cebras y las siete parada
 test('Ambas aceras, los carriles de circulación y el carril bici quedan libres',()=>{
  const s=simulation(map)
  const occupied=plan.bays.filter(t=>t.occupied)
- assert.equal(occupied.length,70)
+ // Eran 70: uno caía sobre el zigzag amarillo del 120.
+ assert.equal(occupied.length,69)
  // Dos tapaban un portón: uno se quitó y el otro se corrió dentro de su hueco.
  const hay=p=>s.parked.some(v=>dist(v.p,p)<.05),movidos=[]
  for(const {z,d} of occupied){
