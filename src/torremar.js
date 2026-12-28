@@ -36,6 +36,9 @@ for(const [v,o,u,t]of [[-34.1,-32.2,-.8,'bajo'],[-17.7,-32.2,-.8,'bajo'],[-1.3,-
 tramo(-.8,-34.1,-1.3,false,'medio',[-26,-9.5]);tramo(-.8,.8,17,false,'medio',[8.9])
 tramo(1.4,-17.7,-1.4,false,'medio',[-9.5]);tramo(1.4,.8,17,false,'medio',[8.9])
 const altos={fondo:3.9,medio:3.1,bajo:2.7}
+// Postes blancos de hormigón en la acera del Micalet, junto al pádel. El primero sale de
+// la foto; el segundo se ve al fondo y su sitio es estimado. Van a 2,1 m del eje.
+const postes=[[27.92,-20.43],[32.7,-54]]
 // Coches vistos en la fila del Micalet, de norte a sur; los del final se
 // arriman a la pista porque ahí el camino del juego pasa más cerca.
 const coches=[[20.6,-9],[20.4,-6.3],[20.5,-3.2],[20.9,8.8],[20.8,11.4],[20.7,13.8],[20.5,16.9],[20.3,19.7],[20.1,23.6],[20,26.5]]
@@ -65,6 +68,7 @@ export function torremar(obstacles,parked){
  pon('toldo',en(-48.3,-6),6.6,7,2.9)
  for(const [v,u]of [[-40.6,-2.6],[-55.6,-12.6]])pon('brezo',en(v,u),3.6,3.6,2.5)
  for(const [i,[v,u]]of [[-45.4,-4],[-45.6,-7.8],[-50.6,-4.6],[-50.8,-8.2],[-57.4,-11.4],[-55,-14.6]].entries())pon('velador',en(v,u,i*.7),1.5,.8,.75)
+ for(const [v,u]of postes)pon('hormigon',en(v,u),.26,.26,8.2)
  for(const [i,[v,u]]of coches.entries()){
    const p=en(v,u,Math.PI/2)
    parked?.push({p:p.slice(0,2),a:Math.PI-p[2]+(i%3===1?Math.PI:0),v:0,parked:true,club:true,seed:((i*29+11)%97)/97})
@@ -104,6 +108,8 @@ export function pieza(view,{kind,p,w,l,top:h,owner},{kit}){
  }else if(kind==='brezo'){
    t('#5d4a39',0,0,h/2,.09,h,.09)
    b('#6d5a48',0,0,h,w,.16,l,.2)
+ }else if(kind==='hormigon'){
+   b('#dedad0',0,0,h/2,w,h,l);b('#b9b5ab',0,0,h-.45,.9,.08,.08)
  }else if(kind==='velador'){
    b('#efede6',0,0,h,.75,.04,.75);t('#a6abab',0,0,h/2,.03,h,.03)
    for(const k of [-1,1]){b('#30363a',k*.72,0,.44,.44,.05,.44);b('#30363a',k*.95,0,.68,.05,.46,.44);b('#b3b7b6',k*.72,0,.21,.36,.42,.36)}

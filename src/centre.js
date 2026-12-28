@@ -259,7 +259,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  }
  for(const [x,z] of plaza.lamps)lamp(x,z,'tomas')
  terrazaVacachopo(block)
- piezasCasco({add,plants})
+ piezasCasco({add,plants,palm})
  // School sign and iron gates aligned with the actual long school boundary.
  const [gx,gz,gateYaw]=schoolGate,gy=height(gx,gz)
  const local=(u,d)=>[gx+Math.cos(gateYaw)*u+Math.sin(gateYaw)*d,gz-Math.sin(gateYaw)*u+Math.cos(gateYaw)*d]

@@ -16,7 +16,7 @@ export const filas=[
  [24020081,-1,0,[-1165,-1153,-1147,-1141,-1128,-1088,-1069.5,-1058]],
  // Bodolz, entre Desert y Pere el Ceremoniós
  [24020082,1,1,[249,255,261,267,273,279,285,323,329,335]],
- [24020082,-1,1,[249,255,261,267,273,279,285]]
+ [24020082,-1,1,[231.6,236.8,249,255,261,267,273,279,285]]
 ]
 // Isletas con un árbol en la fila sur de la Il·lustració, seguidas, vistas en la foto.
 export const isletas=[32,40]

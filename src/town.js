@@ -80,6 +80,8 @@ export function bayWidth(r,z,side){
  if(byOliveres(r)){
    // Al sur del paso inferior la batería sigue por todo el borde del olivar.
    if(side>0)return z> -118.8&&z< -64.3||z> -57.4?4.8:0
+   // Al norte del cruce los coches van en línea al oeste (ortofoto del PNOA).
+   if(side>0&&z> -160&&z< -146)return 1.9
    return z>=-118.8?1.96:0
  }
  if(byTarrega(r))return 1.93
@@ -91,7 +93,7 @@ export function bayWidth(r,z,side){
  if(bySequiota(r))return Math.sign(side)===(r.id===23957522?1:-1)?1.96:0
  if(byBodolz(r)){
    // Entre Desert e Il·lustració se aparca a los dos lados.
-   if(r.id===24020082)return z>252&&z<353&&(side>0||z<297)?2.03:0
+   if(r.id===24020082)return side<0&&z>228&&z<242?2.03:z>252&&z<353&&(side>0||z<297)?2.03:0
    return 2.03
  }
  if(r.id===23911143&&z> -230&&side<0)return 2.08
@@ -128,6 +130,7 @@ function frontageRow(r,a,k){
    if(a[0]===-1142.9)return k>0?
      {cars:olivar(0,40,[4,26,27]),across:true,trees:[],lamps:[32.74,63.31,102.2],benches:[11.85,43.12,82.08],posts:[4.8,6.52,8.24]}:
      {cars:[8.13,27.73,39.03,48.94,62.45,69.92,88.39,94.08,101.89],trees:[],lamps:[25,66.58,108.13]}
+   if(a[0]===-1111.5&&k>0)return {cars:[7.6,12.9,18.2,23.4,28.6],trees:[],lamps:[]}
    if(a[0]===-1170.9)return {cars:k>0?olivar(0,27):[27,33.2,40.5,58],across:k>0,trees:[],lamps:[]}
    return {cars:[],trees:[],lamps:[]}
  }

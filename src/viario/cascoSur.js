@@ -60,6 +60,15 @@ export function pintaCascoSur(map,{strip,paint}){
  marca(oliveres,.12-media,{a:-178,b:-134,c:amarillo})
  marca(oliveres,.42-media,{a:-178,b:-134,trazo:2.1,paso:3.3,c:amarillo})
  vado(olivar,-1,-15.5,1);reservada(olivar,-1,98.6,93.6)
+ // Acera roja ante los dos garajes de los pilares rayados.
+ for(const [a,b] of [[-14.6,-10],[-3,.8]]){
+   const q=runs.get(olivar),d=-(q.w/2+bayWidth(q.r,-10,-1)+1.55)
+   linea(q.at(q.chain(a),d),q.at(q.chain(b),d),2.5,'#b9705f',.03)
+ }
+ // Isleta rayada entre Desert y Bodolz. Las balizas están en ../cascoPiezas.js.
+ const isla=(z,d)=>[-1116.8-(z-217.3)*.298+d*.958,z+d*.285]
+ linea(isla(221,2.6),isla(226.6,2.6),.3);linea(isla(221,1.2),isla(226.6,1.2),.12)
+ for(let z=221.3;z<226.4;z+=1.05)linea(isla(z,1.25),isla(z+.7,2.5),.34)
  zigzag(querol,77,84,1.15,2.05,1.9)
  marca(querol,-1.7,{a:60.4,b:68,c:amarillo})
  zigzag(querol,299.6,305,1.86,3.43);marca(querol,3.57,{a:298.8,b:305,c:amarillo})

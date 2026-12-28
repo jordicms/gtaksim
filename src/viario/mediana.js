@@ -13,8 +13,23 @@ export function pintada(r,s,k){
  const z=r.at(s,0)[1]
  return tramos.some(([o,e,a,b])=>(r.id===o||r.id===e)&&z>=a&&z<b)
 }
+// Raya continua entre la calzada este y el pasillo de la batería. Donde acaba la
+// batería pasa a trazos, como eje de los dos carriles. Leída en la ortofoto (PNOA).
+function pintaRaya(runs,layer,ground){
+ const r=runs.get(223025593)
+ if(!r)return
+ const zs=r.p.map(p=>p[1]),d=1.78
+ const trazo=(a,b)=>{
+   if(a<Math.min(...zs)||b>Math.max(...zs)||pasos.some(([p,q])=>b>p&&a<q))return
+   const en=(z,e)=>ground(r.at(r.chain(z),d+e),.02)
+   layer.quad(en(a,-.06),en(a,.06),en(b,.06),en(b,-.06),'#f4f3ec')
+ }
+ for(let z=-57.5;z<56;z+=2)trazo(z,z+2)
+ for(let z=59.5;z<86;z+=5.6)trazo(z,z+2.3)
+}
 // Asfalto de bordillo a bordillo y la franja verde en medio.
 export function pintaMediana(runs,borde,layer,ground){
+ pintaRaya(runs,layer,ground)
  for(const [o,e,a,b,punta] of tramos){
    const oeste=runs.get(o),este=runs.get(e)
    if(!oeste||!este)continue
