@@ -195,7 +195,7 @@ test('El aparcamiento deja libres los dos viales, los pasos a pie y las plazas s
    .flatMap(r=>r.p.slice(1).map((b,i)=>[r,r.p[i],b]))
  const built=buildingIndex([...map.buildings,...stalls,...obstacles.filter(x=>x.bayer!=='parking')])
  const blocks=obstacles.filter(x=>x.bayer==='parking')
- assert.deepEqual([bays.length,filled.length,rows.length],[227,89,23])
+ assert.deepEqual([bays.length,filled.length,rows.length],[227,90,23])
  assert.equal(blocks.length,filled.length)
  assert.equal(bays.filter(q=>q.accessible).length,5)
  for(const {q,key,level,accessible} of bays){
