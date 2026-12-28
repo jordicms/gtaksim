@@ -59,7 +59,7 @@ export function marcasLote(view){
 // Carril bici cartografiado que va sobre la acera de una vía con sección.
 // Se repinta encima porque la franja general queda bajo el pavimento
 // elevado. Cada lote pinta solo la parte que cae dentro de su ámbito.
-export function carrilSobreAcera({viario,map,strip,paint},idCarril,idVia,lado,dentro){
+export function carrilSobreAcera({viario,map,strip,paint},idCarril,idVia,lado,dentro,color='#b46c56'){
  const bici=map.roads.find(r=>r.id===idCarril),via=viario.runs.get(idVia)
  if(!bici||!via)return 0
  let tramos=0
@@ -69,7 +69,7 @@ export function carrilSobreAcera({viario,map,strip,paint},idCarril,idVia,lado,de
      const u=move(a,giro,j*dist(a,b)/n),v=move(a,giro,(j+1)*dist(a,b)/n)
      const m=[(u[0]+v[0])/2,(u[1]+v[1])/2],hit=via.project(...m),d=hit.offset*lado
      if(!dentro(...m)||d<edge(via,hit.s,lado)||d>(lado<0?via.left:via.right)||opening(via,hit.s,lado))continue
-     strip(paint,u,v,2.2,0,.128,'#b46c56')
+     strip(paint,u,v,2.2,0,.128,color)
      tramos++
    }
  }

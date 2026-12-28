@@ -39,7 +39,7 @@
   {"name":"Carrer de Violant de Casalduch","faces":5,"metres":48,"shops":0,"plates":2,"point":[-708.02,-441.26],"walk":[-696.24,-439.47],"look":2.5708},
   {"name":"Carrer de l'Alameda","faces":6,"metres":42,"shops":2,"plates":1,"point":[-875.95,-580.15],"walk":[-880.59,-592.79],"look":-0.4849},
   {"name":"Carrer de l'Estatut","faces":88,"metres":564,"shops":11,"plates":5,"point":[-930.28,277.1],"walk":[-939.57,267.44],"look":0.0542},
-  {"name":"Carrer de la Baronia","faces":4,"metres":25,"shops":0,"plates":1,"point":[-988.42,-265.58],"walk":[-1000.04,-272.07],"look":0.1237},
+  {"name":"Carrer de la Baronia","faces":4,"metres":25,"shops":0,"plates":1,"point":[-992.98,-265.82],"walk":[-1000.04,-272.07],"look":0.1237},
   {"name":"Carrer de la Carta Pobla","faces":5,"metres":31,"shops":0,"plates":1,"point":[-695.51,-523.76],"walk":[-708.05,-525.66],"look":-0.8492},
   {"name":"Carrer de la Comba","faces":22,"metres":141,"shops":0,"plates":2,"point":[-1300.03,-240.75],"walk":[-1287.58,-242.53],"look":1.3523},
   {"name":"Carrer de la Font Tallada","faces":9,"metres":146,"shops":5,"plates":1,"point":[-1281.5,280.6],"walk":[-1276.51,269.49],"look":0.4145},
@@ -76,6 +76,6 @@
   {"name":"Carrerassa del Mas dels Frares","faces":2,"metres":19,"shops":1,"plates":1,"point":[-1220.65,839.13],"walk":[-1234.42,836.56],"look":-0.5182},
   {"name":"Passeig de Pérez Bayer","faces":40,"metres":215,"shops":7,"plates":4,"point":[-851.68,-287.22],"walk":[-853.5,-273.73],"look":-2.6165},
   {"name":"Plaça de l'Estació","faces":23,"metres":151,"shops":5,"plates":2,"point":[-851.85,-97.75],"walk":[-854.31,-85.27],"look":-2.4358},
-  {"name":"Plaça de la Font del Senyor","faces":2,"metres":15,"shops":0,"plates":1,"point":[-991.8,-252.37],"walk":[-1003.95,-246.23],"look":-1.9823},
+  {"name":"Plaça de la Font del Senyor","faces":2,"metres":15,"shops":0,"plates":1,"point":[-991.8,-252.37],"walk":[-1001.86,-246.31],"look":-1.8611},
   {"name":"Strasse Bodolz","faces":15,"metres":224,"shops":1,"plates":2,"point":[-1105.72,357.1],"walk":[-1101.38,369.13],"look":2.5987}
 ]

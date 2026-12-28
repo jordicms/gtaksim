@@ -19,7 +19,7 @@ finca(6303,F,{vuela:'~T2.8',tone:'#e8dcc4',trim:'#c9b79c',a:'~V1.1',aa:'~V1.1',b
 finca(6298,F,{tone:'#dfa083',trim:'#d28f72',b:'~R1.1#blanco',bb:'R1.9#blanco',a:'~V1.1',aa:'B2',marco:'#7d2b2f',zocalo:['#7d2b2f',.75],franja:'#d28f72'})
 finca(6290,F,{tone:'#f4f3ef',trim:'blanco',b:'V.6 R1.4#blanco P1#negro',a:'B3.4 _1',extra:{ledges:[[.5,4,6.1,.16,.7]]},zocalo:['#dcdad4',.7]})
 finca(6291,F,{vuela:'~T2.8',tone:'#6a6d6b',trim:'#565a56',obra:'alicatado',a:'V1.4 T2.6',aa:'~V1.3',b:'~P1.2 G2.2#claro',bajo:['#ecebe4'],hierro:'verde',dentro:'#e6d36c',peto:.5})
-finca(6297,F,{vuela:'~T2.8',tone:'#7f9c77',trim:'#e5e0ae',a:'~V1.6 T2.6',aa:'~V1.6 T2.4',b:'~E1.9 P1.1',bb:'~E1.8',bajo:['#e6dfb8'],hierro:'negro',dentro:'#e2d36e',franja:'#9a8a70'})
+finca(6297,F,{vuela:'~T2.8',tone:'#e2dbc5',trim:'#e5e0ae',a:'~V1.6 T2.6',aa:'~V1.6 T2.4',b:'~E1.9 P1.1',bb:'~E1.8',bajo:['#e6dfb8'],hierro:'negro',dentro:'#e2d36e',franja:'#7f9468'})
 finca(6296,F,{tone:'#cbb08d',trim:'#dfd0b8',obra:'ladrillo',a:'~M2.9',aa:'~M2.6',mirador:'#eceae6',b:'~G2.7#blanco',bb:'~G2.7#blanco P1.1',aire:.8,remate:['ático',.5,4,'#7c5a54']})
 finca(6125,F,{tone:'#cd9250',trim:'#bd8344',b:'R1.4#blanco R1.2#blanco P1',a:'V1.4 V1.2',zocalo:['#8d3b34',.6]})
 finca(6126,F,{tone:'#ece0a0',trim:'#d2c68a',b:'O3.4#gris _4',zocalo:['#dbc98a',.9]})

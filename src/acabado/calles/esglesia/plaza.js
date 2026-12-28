@@ -1,4 +1,5 @@
 import {Cuerpo,M} from './materia.js'
+import {plaza as sitio} from '../../../town.js'
 
 // Lo que rodea al templo: el atrio de la puerta y, detrás, las dos pérgolas de
 // troncos retorcidos y las farolas de pantalla. En coordenadas del templo, menos la
@@ -7,6 +8,7 @@ import {Cuerpo,M} from './materia.js'
 const {PI,sin,cos,hypot,round}=Math
 const giro=-PI/2-.25,centro=[-941,-247]
 export const alMundo=(x,z)=>[centro[0]+x*cos(giro)+z*sin(giro),centro[1]-x*sin(giro)+z*cos(giro)]
+const deMundo=(x,z)=>[(x-centro[0])*cos(giro)-(z-centro[1])*sin(giro),(x-centro[0])*sin(giro)+(z-centro[1])*cos(giro)],sitioToldo=sitio.toldo
 // [x, z, giro, sentido de la segunda fila, corrimiento de esa fila]
 export const pergolas=[[-8.82,-24.4,-1.41,-1,1.3],[11,-22,-PI/2,1,0]]
 const enPergola=([x,z,a],u,d)=>[x+cos(a)*u+sin(a)*d,z-sin(a)*u+cos(a)*d]
@@ -29,11 +31,23 @@ export function plaza(height,small){
  orla(x0,z1,x1,z1,.42,0,-1);orla(x1,z1,x1,z0,.42,-1,0);orla(x0,z0,x0,z1,.42,1,0)
  // Aros de piedra al pie de las dos palmeras del atrio.
  for(const s of [-1,1]){const x=s*4.27,z=14,y=h(x,z);o.torno([[.98,y-.05],[.98,y+.2],[.8,y+.21],[.78,y+.12]],x,z,L,M.sillar,'#bdb8ad');disco(x,z,.8,y+.13,M.liso,'#6b5442')}
- // Franjas de piedra clara sobre el adoquín gris.
- for(const w of [-9.6,-6.4,2.2,5.2])for(let u=-6;u<24;u+=1.5){
-   const q=(s,d)=>enPergola(pergolas[0],s,d),v=[q(u,w),q(u+1.5,w),q(u+1.5,w+.3),q(u,w+.3)]
-   if(v.every(([x,z])=>x> -12.8&&x<12&&z> -25.8&&z< -12.9))o.cara(v.map(([x,z])=>P(x,z,.052)),M.sillar,'#d5cfc3',v)
+ // Cintas de piedra clara sobre el adoquín gris: van sesgadas, cada tres metros, a
+ // morir en la de granito que lo separa de la explanada del teatro. Medidas en la
+ // vista de la calle de noviembre de 2024.
+ const cinta=(ax,az,bx,bz,w,c)=>{const l=hypot(bx-ax,bz-az),m=Math.max(1,round(l/1.5)),u=(bx-ax)/l,v=(bz-az)/l
+   for(let i=0;i<m;i++){const q=(t,d)=>[ax+u*l*t-v*d,az+v*l*t+u*d],V=[q(i/m,-w/2),q((i+1)/m,-w/2),q((i+1)/m,w/2),q(i/m,w/2)];o.cara(V.map(([x,z])=>P(x,z,.052)),M.sillar,c,V)}}
+ for(let k=0;k<4;k++){const z=-22.1+k*3.3;cinta(-7.4,Math.max(-25.9,z-5.3),-14.95,z,.3,'#d5cfc3')}
+ cinta(-15.1,-24,-15.1,-9,.42,'#cfc8ba')
+ // Tarima de hormigón al pie del muro curvo, y el toldo de paños claros que la cubre.
+ const frente=8,borde=t=>[8.3-14.5*t,-14.7+1.2*sin(PI*t)],canto=t=>[8.3-14.5*t,-14.7-2.1*sin(PI*t)]
+ for(let i=0;i<frente;i++){
+   const a=borde(i/frente),b=borde((i+1)/frente),c=canto((i+1)/frente),d=canto(i/frente)
+   o.cara([P(...d,.12),P(...c,.12),P(...b,.12),P(...a,.12)],M.liso,'#b7b0a5',[d,c,b,a]);o.cara([P(...d,-.05),P(...c,-.05),P(...c,.12),P(...d,.12)],M.ladrillo,'#a88d72')
  }
+ const pies=sitioToldo.map(([x,z])=>deMundo(x,z)),alto=5.3,nu=small?8:14,nv=small?5:8
+ for(const [x,z] of pies)o.torno([[.09,h(x,z)-.05],[.07,h(x,z)+alto+.1],[0,h(x,z)+alto+.12]],x,z,small?6:10,M.liso,'#8d9395')
+ const base=Math.max(...pies.map(([x,z])=>h(x,z))),lona=(u,v)=>{const [A,B,C,D]=pies,f=k=>(A[k]*(1-u)+B[k]*u)*(1-v)+(D[k]*(1-u)+C[k]*u)*v;return [f(0),base+alto-.55*sin(PI*u)*sin(PI*v),f(1)]}
+ for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=(i+.04)/nu,b=(i+.96)/nu,c=(j+.04)/nv,d=(j+((i+j)%2?.62:.96))/nv;o.cara([lona(a,c),lona(a,d),lona(b,d),lona(b,c)],M.liso,(i+j)%2?'#ece6d8':'#e2dac8',undefined,undefined,.12)}
  // Pérgolas: columna de acero, lianas retorcidas alrededor y techo de lamas oscuras.
  const techos=[]
  columnas.forEach(([x,z],i)=>{

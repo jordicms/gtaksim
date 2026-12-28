@@ -11,6 +11,9 @@ export const loteC2={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
  configure({runs}){
    const previo=runs.get(597036557),sur=runs.get(467794307),corte=runs.get(169409381)
    if(previo)previo.divider=true
+   // L'Alameda: acera roja con paños crema, solo del lado de las casas.
+   const alameda=runs.get(23977352)
+   if(alameda)alameda.tiles={color:'#bd8878',ink:'#e2d5ba',step:5.2,tramo:1.8}
    if(sur)sur.tiles={color:'#f5e5cd',step:4.7,ink:'#b96d58'}
    if(corte)corte.tiles={color:'#f5e5cd',band:'#b46d5b',step:4.7,ink:'#b96d58'}
  },
