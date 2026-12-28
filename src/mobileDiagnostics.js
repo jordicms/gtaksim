@@ -58,7 +58,9 @@ export function diagnostics(canvas){
    userAgent:navigator.userAgent,losses:0,restores:0}
  let written=0,last=0,anotado=0,stamp=0,frames=[],cursor=0,passes,storageBytes,info,crono,visto,perfil
  const badge=document.createElement('button'),panel=document.createElement('dialog')
- badge.id='mobileMeter';badge.textContent='Diagnóstico'
+ const frecuencia=document.createTextNode('Diagnóstico'),coste=document.createElement('span')
+ badge.id='mobileMeter';badge.setAttribute('aria-haspopup','dialog')
+ badge.append(frecuencia,coste)
  panel.id='mobileReport'
  panel.innerHTML='<button autofocus>Copiar</button> <button>Cerrar</button> <button>Descargar JSON</button> <button>Compartir</button><pre></pre><details><summary>Pruebas automáticas · reinician el paseo</summary><p>Incluyen una pérdida de contexto simulada. Mantén la pestaña en primer plano.</p></details><details><summary>Registro completo</summary><pre></pre></details>'
  for(const [label,ensayo] of [['Breve','breve'],['33 min','30'],['63 min','60']]){
@@ -163,7 +165,9 @@ export function diagnostics(canvas){
    if(session.samples.length>18)session.samples.shift()
    const t=crono?.tramos.at(-1)
    if(t)badge.title=reparto(t.cuenta,t.n)
-   badge.textContent=(row.fps??'…')+' FPS · '+(t?((t.ms-t.cuenta.espera)/t.n).toFixed(1)+' ms de juego':row.sectors.blocks+' sectores')+(storage?'':' · sin guardar')
+   frecuencia.data=(row.fps??'…')+' FPS'
+   coste.textContent=(t?((t.ms-t.cuenta.espera)/t.n).toFixed(1)+' ms de juego':row.sectors.blocks+' sectores')+(storage?'':' · sin guardar')
+   badge.setAttribute('aria-label','Abrir diagnóstico. '+frecuencia.data+' · '+coste.textContent)
    if(crono&&now-anotado>15000){anotado=now;session.texto=texto(NaN)}
    persist()
  }
