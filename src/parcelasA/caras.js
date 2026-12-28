@@ -11,6 +11,8 @@ export function ponCaras(bytes,buildings){
  lee(bytes,surveyedFaces)
  for(const f of surveyedFaces)f[2]??=edgeId(buildings[f[0]],f[1])
 }
+// Con la ciudad montada ya nadie recorre la tabla: cada edificio guarda sus caras.
+export const sueltaCaras=()=>{surveyedFaces.length=0}
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }

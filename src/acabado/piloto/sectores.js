@@ -1,3 +1,8 @@
+// Safari falla a veces al leer una ficha que está bien. Sin esto, si tocaba en la última
+// casa de un sector, el sector no se cerraba nunca y cada cuadro volvía a fallar: el juego
+// se quedaba parado. Se avisa, pero pocas veces, y se sigue.
+let avisados=0
+export function avisaFallo(e){if(avisados++<5)globalThis.reportError?.(e)}
 // El índice de sectores conserva la misma lista de parcelas durante toda la
 // partida. La receta con las medidas, en cambio, es nueva en cada visita.
 // Los locales y las fachadas se registran una sola vez por lista original.
@@ -34,7 +39,9 @@ export function registroSectores(){
    let cambio=false
    while(altas.length&&performance.now()<hasta){
      const q=altas[0]
-     apuntar([q.grupo[q.i++]])
+     try{apuntar([q.grupo[q.i]]);q.otra=false;q.i++}
+     // Se repite una vez en el cuadro siguiente, y si no sale se pasa a otra casa.
+     catch(e){avisaFallo(e);if(q.otra)q.i++;q.otra=!q.otra;if(q.i<q.grupo.length)return cambio}
      cambio=true
      if(q.i===q.grupo.length){
        fachadas.add(q.origen);altas.shift()

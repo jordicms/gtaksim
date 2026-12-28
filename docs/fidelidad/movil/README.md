@@ -209,6 +209,29 @@ Cámara, niebla y luces iban una sola vez por cuadro en un bloque común, y no s
 
 Hacía falta ahorrar 0,5 ms en móvil. Medido con `gasto.mjs` y el ordenador cargado (entre 56 y 78); en un iPhone no se ha probado.
 
+## Memoria en el iPhone
+
+El 28 de diciembre los informes de iOS dieron tres cierres por `per-process-limit`, los tres con la página en 2.048 MB justos: dos cargando o recién cargado, uno a los 49 s. Ese es el tope de Safari en el iPhone 15 Pro Max.
+
+Safari casi no recoge la basura mientras el juego está ocupado, y al cargar el hilo no paraba. Lo que se ha hecho, casi todo solo en el teléfono:
+
+- **Pausas en la carga** (`src/recoge.js`). Entre etapa y etapa se fuerza una recogida: muchos bloques de 8 MB que se sueltan en el acto. Un solo bloque grande no vale: Safari lo rellena y el pico subía a 2.982 MB.
+- **El suelo lejano, comprimido desde que se monta** (`src/guardado.js`). Antes se guardaba ya jugando.
+- **Tablas seguidas en vez de fichas sueltas**: el suelo mientras se monta (`src/sueloJunto.js`), las piezas repetidas (`src/art.js`), el índice de edificios (`src/geo.js`) y los objetos que se tumban (`src/interaction.js`).
+- **Lo que solo sirve para montar se tira al acabar** (`src/sueltaPlano.js`): los obstáculos del plano y las caras medidas. Son 46 MB. Después de cargar, esas listas están vacías: quien las necesite jugando tiene que hacer su índice antes.
+- **El trabajador recoge lo suyo** cada 40 encargos y al quedarse parado.
+
+Página de Safari en el simulador, quieta en la salida. Una pasada de cada; entre dos iguales hay hasta 70 MB de diferencia.
+
+| | Hasta poder jugar | Pico, con los 35 s siguientes |
+|---|---|---|
+| Antes (`e798d199`) | 1.326 MB | 1.377 MB |
+| Después (`c9a067ca`) | 987 MB | 1.072 MB |
+
+En otra pasada, con el ordenador muy cargado, iba por 1.136 MB al minuto y llegó a 1.314 MB hacia los tres minutos, sin moverse del sitio. Está sin explicar.
+
+El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. Falta verlo en el teléfono.
+
 ## Estimado
 
 - El freno del procesador imita a un teléfono: no es un teléfono. El informe del iPhone es de una versión sin estos cambios y no separa procesador y gráfica.
@@ -218,7 +241,7 @@ Hacía falta ahorrar 0,5 ms en móvil. Medido con `gasto.mjs` y el ordenador car
 
 - Contra `cf5a4a10`, el procesador del móvil gasta de 0,6 a 1,25 ms más por cuadro a freno 4.
 - En los primeros 15 segundos se pierden de 3 a 7 cuadros más que en `cf5a4a10`, aunque el tirón más largo baja de unos 425 a entre 239 y 301 ms.
-- La memoria de la página casi no baja: unos 590 MB. Las mallas se guardan por si el teléfono pierde la gráfica.
+- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. Las mallas cercanas siguen en la página por si el teléfono pierde la gráfica.
 - La primera vez que salen los rótulos `kinesis` hay un parón de 46–82 ms a freno 4.
 - La lámina de escaparates lejanos pierde algo de detalle. A 30 y 60 m no se aprecia; en una calle con muchas tiendas juntas no se ha mirado.
 

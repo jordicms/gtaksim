@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferAttribute,Mesh,PlaneGeometry,MeshBasicMaterial} from 'three'
-import {guardado,guarda,saca} from '../src/guardado.js'
+import {guardado,guarda,saca,adelanta} from '../src/guardado.js'
 
 const malla=x=>{const g=new PlaneGeometry(90,90,40,40).rotateX(-Math.PI/2).translate(x,0,0);g.computeBoundingSphere();return new Mesh(g,new MeshBasicMaterial())}
 test('Lo lejano se guarda comprimido y vuelve idéntico antes de verse',async()=>{
@@ -34,4 +34,25 @@ test('Lo que se quita o se pone mientras está guardado no mezcla las tablas',as
  await hasta(2000,()=>!f.falta[0])
  for(const [k,a] of copia){const b=k==='index'?g.index:g.attributes[k];assert.equal(b.array.constructor,a.constructor,k);assert.deepEqual(b.array,a,k)}
  assert.ok(g.attributes.borde.array.length===n&&g.attributes.borde.array.every(v=>v===3))
+})
+test('Antes de empezar guarda seguido todo lo que queda fuera de la vista',async()=>{
+ const mallas=[malla(0),malla(500),malla(2000),malla(3000)],pedidos=[]
+ const g=guardado(mallas,(op,r,listo)=>{pedidos.push(op);({guarda,saca})[op](structuredClone(r)).then(listo)})
+ await g.antesDeEmpezar(0,0,260)
+ assert.deepEqual([...g.falta],[0,0,1,1]);assert.deepEqual(pedidos,['guarda','guarda'])
+ // Y si el trabajador falla, no se queda esperando.
+ const h=guardado([malla(0),malla(2000)],(op,r,listo)=>listo(null));await h.antesDeEmpezar(0,0,260);assert.equal(h.falta[1],0)
+})
+test('Lo que se guarda durante la carga vuelve idéntico, y nada más llegar si se empieza a su lado',async()=>{
+ const todas=o=>[...Object.values(o.geometry.attributes),o.geometry.index].map(a=>a.array)
+ const mallas=[malla(0),malla(3000),malla(6000)],copia=mallas.map(o=>todas(o).map(a=>a.slice()))
+ await adelanta(mallas,0,0)
+ assert.deepEqual(mallas.map(o=>todas(o)[0].length>0),[true,false,false])
+ assert.equal(mallas[2].geometry.boundingBox.max.x,6045)
+ const g=guardado(mallas,(op,r,listo)=>({guarda,saca})[op](structuredClone(r)).then(listo))
+ assert.deepEqual([...g.falta],[0,1,1]);assert.ok(g.estado.ahorro>40000)
+ await g.antesDeEmpezar(3000,0,260)
+ assert.deepEqual([...g.falta],[1,0,1]);assert.deepEqual(todas(mallas[1]),copia[1])
+ await g.antesDeEmpezar(6000,0,260);assert.deepEqual(todas(mallas[2]),copia[2])
+ await g.antesDeEmpezar(0,0,260);assert.deepEqual(todas(mallas[0]),copia[0])
 })

@@ -7,7 +7,7 @@ import {estimado} from './estimado.js'
 import {MallaViva,Hojas,Lamina,compactar,trocear,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo,turnos} from '../piloto/obra.js'
-import {registroSectores,guardarTapado} from '../piloto/sectores.js'
+import {registroSectores,guardarTapado,avisaFallo} from '../piloto/sectores.js'
 import {lejania as aCaja} from '../piloto/zona.js'
 import {preparar} from '../../programs.js'
 import {montadas} from './montadas.js'
@@ -215,7 +215,6 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
      // Un sector puede volver a cargarse: sus casas ya están apuntadas.
      const clave=claveDe(f.block,f.i)
      if(puestas.has(clave))continue
-     puestas.add(clave)
      const {block,i,spec}=f,m=medidas(block,i,spec,f),{a,mitad}=m,{point,height,level}=a
      const o=new T.Vector3(...point(0,0,0)),u=new T.Vector3(...point(1,0,0)).sub(o),v=new T.Vector3(...point(0,0,1)).sub(o)
      // Rótulos y banderolas siguen siendo los de siempre.
@@ -230,7 +229,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
      // Fajas del registro más anchas que su muro: sobresalían por los lados.
      c.marco.fajas=(spec.patches||[]).filter(q=>q[1]>2*mitad+.1).map(([t,w,y,h])=>[(t-.5)*2*mitad,w/2+.03,y-.02,y+h+.02])
      c.marco.cantos=cantosDe(m)
-     casas.push(c)
+     casas.push(c);puestas.add(clave)
      const ancho=Math.max(mitad,...c.marco.fajas.map(q=>Math.abs(q[0])+q[1])),pasos=Math.ceil(ancho)+1
      for(const z of [-2,1.5])for(let j=-pasos;j<=pasos;j++){
        const s=j/pasos*(ancho+1),k=casilla(o.x+u.x*s+v.x*z,o.z+u.z*s+v.z*z),l=rejilla.get(k)
@@ -393,7 +392,10 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
        obra={c,n,pasos:construir(c,n)}
      }
      const mia=obra
-     if(mia.pasos.next().done&&obra===mia)obra=null
+     let hecha=true
+     try{hecha=mia.pasos.next().done}
+     catch(e){avisaFallo(e);soltar(mia.c,mia.n);espere(mia.c,mia.n,90)}
+     if(hecha&&obra===mia)obra=null
    }
  }
  function mostrar(c,nivel){
