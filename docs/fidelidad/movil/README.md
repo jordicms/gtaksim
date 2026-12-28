@@ -215,11 +215,10 @@ El 28 de diciembre los informes de iOS dieron tres cierres por `per-process-limi
 
 Safari casi no recoge la basura mientras el juego está ocupado, y al cargar el hilo no paraba. Lo que se ha hecho, casi todo solo en el teléfono:
 
-- **Pausas en la carga** (`src/recoge.js`). Entre etapa y etapa se fuerza una recogida: muchos bloques de 8 MB que se sueltan en el acto. Un solo bloque grande no vale: Safari lo rellena y el pico subía a 2.982 MB.
+- **Pausas en la carga** (`src/porPartes.js`). Entre etapa y etapa se da un respiro al navegador. Forzar la recogida pidiendo memoria no mejora nada que se pueda medir: comparado dos veces con la pausa simple y con nada.
 - **El suelo lejano, comprimido desde que se monta** (`src/guardado.js`). Antes se guardaba ya jugando.
 - **Tablas seguidas en vez de fichas sueltas**: el suelo mientras se monta (`src/sueloJunto.js`), las piezas repetidas (`src/art.js`), el índice de edificios (`src/geo.js`) y los objetos que se tumban (`src/interaction.js`).
 - **Lo que solo sirve para montar se tira al acabar** (`src/sueltaPlano.js`): los obstáculos del plano y las caras medidas. Son 46 MB. Después de cargar, esas listas están vacías: quien las necesite jugando tiene que hacer su índice antes.
-- **El trabajador recoge lo suyo** cada 40 encargos y al quedarse parado.
 
 Página de Safari en el simulador, quieta en la salida. Una pasada de cada; entre dos iguales hay hasta 70 MB de diferencia.
 
@@ -228,7 +227,25 @@ Página de Safari en el simulador, quieta en la salida. Una pasada de cada; entr
 | Antes (`e798d199`) | 1.326 MB | 1.377 MB |
 | Después (`c9a067ca`) | 987 MB | 1.072 MB |
 
-En otra pasada, con el ordenador muy cargado, iba por 1.136 MB al minuto y llegó a 1.314 MB hacia los tres minutos, sin moverse del sitio. Está sin explicar.
+Quieta no sigue subiendo: 1.158 MB al minuto, 1.183 a los tres y 1.184 a los cinco (`b13fcdd9`). Una subida anterior a 1.314 MB no se ha repetido.
+
+Lo que sube es recorrer la ciudad. Cuatro minutos por Sant Tomàs, Castelló, Heliòpolis y Montornès, una pasada de cada:
+
+| | Hasta poder jugar | Máximo del recorrido | Al acabar |
+|---|---|---|---|
+| Publicada (`7061bba6`) | 1.285 MB | 1.898 MB | 1.869 MB, subiendo |
+| `b13fcdd9` | 1.022 MB | 1.451 MB | 1.303 MB |
+
+Probado y retirado, porque no baja el máximo:
+
+- Soltar la copia del suelo ya subido a la gráfica: 1.378, 1.442 y 1.445 MB en tres recorridos. Son 15 o 20 MB.
+- Dejar el registro de caras medidas en tablas de números: 1.442 y 1.445 MB, ya incluidos arriba.
+
+Lo que queda está muy repartido: unos seis millones de piezas vivas, sobre todo puntos `[x, z]` sueltos de más de veinte dueños distintos.
+
+### Un fallo de Safari al montar fachadas
+
+Al recorrer la ciudad, Safari da a veces `undefined is not a function` al leer una lista correcta en `alzado.js` o `relieve.js`, y desde ahí esa función falla siempre. Pasa con `for(const [a,b=1] of lista)`. Al compilar, `scripts/programa.mjs` escribe esos bucles por posiciones. Con el arreglo no ha salido en los dos recorridos hechos; antes salió en tres de cuatro. Un cuadro que falla tampoco para ya el juego.
 
 El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. Falta verlo en el teléfono.
 
