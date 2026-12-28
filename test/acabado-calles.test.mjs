@@ -199,8 +199,11 @@ test('una pieza que no cabe en su hoja se parte entre dos caras sin perder ningu
  assert.deepEqual(partes.flatMap(lee),lee(g))
  for(const t of partes)assert.ok(t.attributes.sitio===t.attributes.position&&t.attributes.tono.normalized)
 })
-test('lo que se monta cabe en lo que sobra del cuadro, y lo que se pasa se compensa después',()=>{
- const gasta=ms=>{const t=performance.now();while(performance.now()-t<ms);}
+test('lo que se monta cabe en lo que sobra del cuadro, y lo que se pasa se compensa después',t=>{
+ // Con reloj propio: con el ordenador ocupado, 5 ms de verdad pueden ser 40.
+ let ahora=1000
+ t.mock.method(performance,'now',()=>ahora)
+ const gasta=ms=>{ahora+=ms}
  const vuelta=()=>{for(let i=0;i<60;i++){turnos.cuadro();turnos.mide(0)}}
  vuelta();turnos.cuadro();let da
  assert.ok(turnos.trabaja('calles',6,ms=>{da=ms}));assert.equal(da,6,'con sitio de sobra manda el límite de cada parte')

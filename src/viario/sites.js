@@ -9,6 +9,7 @@ import {medida} from '../calleviva/muebles.js'
 import {alumbra} from './postes.js'
 import {reparteBasuras} from './basuras.js'
 import {anteUna} from './farolas.js'
+import {responde} from '../trazado/cinta.js'
 
 // Only fixed street furniture enters the solid index. An occupied bay
 // remains a car, so it can still be hit and moved in the usual game.
@@ -23,12 +24,18 @@ const shape={
 
 export function fixtures(plan,parked,obstacles,reserved,lote){
  const sites=[],stops=[],run=id=>plan.runs.get(id)
- const near=parked.filter(({p:[x,z]})=>lote?plan.inside(x,z):x>=-1085&&x<50&&z>-365&&z<186)
+ const cabe=responde(()=>{
+   const near=parked.filter(({p:[x,z]})=>lote?plan.inside(x,z):x>=-1085&&x<50&&z>-365&&z<186)
+   return (x,z,kind,gap)=>{
+     const p=[x,z]
+     if(reserved(p,gap)||near.some(v=>parkedAt(v,x,z,gap+.08)))return false
+     if(sites.some(t=>dist(t.p,p)<t.gap+gap+.195))return false
+     return !((kind==='tree'||kind==='container')&&storefrontView(x,z,.77))
+   }
+ })
  function add(kind,p,a=0,detail){
    const [w,l]=shape[kind],gap=Math.max(w,l)/2
-   if(reserved(p,gap)||near.some(v=>parkedAt(v,...p,gap+.08)))return
-   if(sites.some(t=>dist(t.p,p)<t.gap+gap+.195))return
-   if((kind==='tree'||kind==='container')&&storefrontView(...p,.77))return
+   if(!cabe(p[0],p[1],kind,gap))return
    const item={kind,p,a,detail,gap}
    sites.push(item)
    obstacles.push({p:footprint([...p,-a],w,l),...lote?{lote,fitting:kind}:{viario:kind}})
