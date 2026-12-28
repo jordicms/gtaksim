@@ -2,9 +2,8 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {isDeepStrictEqual} from 'node:util'
-import {surveyedFaces,edgeId,elevations} from '../src/parcelasA/alzados.js'
+import {surveyedFaces,edgeId} from '../src/parcelasA/alzados.js'
 import {escribe,lee} from '../src/parcelasA/tabla.js'
-import {surveyedFaces as registro} from '../src/parcelasA/registro.js'
 import {caras} from '../scripts/caras.mjs'
 
 test('la tabla vuelve igual, con huecos, ceros negativos y valores compartidos',()=>{
@@ -22,16 +21,4 @@ test('las caras que lee el juego son las que fabrica el código, en el mismo ord
  assert.equal(filas.length,surveyedFaces.length)
  const mal=filas.findIndex((f,n)=>!isDeepStrictEqual(f,surveyedFaces[n])||JSON.stringify(f)!==JSON.stringify(surveyedFaces[n]))
  assert.equal(mal,-1,'fila '+mal)
-})
-test('sacar las caras de un edificio de la tabla da lo mismo que tenerlas todas hechas',()=>{
- const {buildings}=JSON.parse(readFileSync('data/benicassim.json')),una=new Map(),otra=new Map()
- registro.pon(caras({buildings}),(id,i)=>edgeId(buildings[id],i))
- const hechas=elevations(buildings,una),tabla=elevations(buildings,otra,registro)
- assert.ok(hechas.size>5000);assert.deepEqual([...tabla.keys()].map(b=>buildings.indexOf(b)).slice(0,300),[...hechas.keys()].map(b=>buildings.indexOf(b)).slice(0,300))
- assert.equal(tabla.size,hechas.size)
- for(const [b,faces] of hechas){const mias=tabla.get(b);if(!isDeepStrictEqual(mias,faces)||JSON.stringify(mias)!==JSON.stringify(faces))assert.fail('edificio '+buildings.indexOf(b))}
- assert.deepEqual([...otra.values()],[...una.values()])
- // Lo que se pone a mano manda, y soltar las marcas no quita las caras.
- const b=buildings[0],propia={0:{}};tabla.set(b,propia);registro.length=0;assert.equal(tabla.get(b),propia)
- assert.equal([...registro].length,0);const [c,faces]=[...hechas].at(-1);assert.ok(isDeepStrictEqual(tabla.get(c),faces))
 })

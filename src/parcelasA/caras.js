@@ -1,14 +1,17 @@
 import {pregunta} from '../trazado/cinta.js'
 import {surveyedFaces} from './alzados.js'
 import {corte52} from './corte52.js'
+import {lee} from './tabla.js'
 
 // La tabla de caras se fabrica al compilar (scripts/caras.mjs) y el juego la lee ya
 // hecha: fabricarla en el teléfono costaba cientos de megas al abrir. La marca de una
 // cara que cuadra con el mapa no viaja: se saca de él.
 export function ponCaras(bytes,buildings){
- if(!surveyedFaces.length)surveyedFaces.pon(bytes,(id,i)=>edgeId(buildings[id],i))
+ if(surveyedFaces.length)return
+ lee(bytes,surveyedFaces)
+ for(const f of surveyedFaces)f[2]??=edgeId(buildings[f[0]],f[1])
 }
-// Con la ciudad montada ya nadie recorre la tabla: solo se saca cada edificio al hacer falta.
+// Con la ciudad montada ya nadie recorre la tabla: cada edificio guarda sus caras.
 export const sueltaCaras=()=>{surveyedFaces.length=0}
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
@@ -32,48 +35,27 @@ function coincide(b,i,key,{whole}){
  }
  return true
 }
-// En el juego, las caras de un edificio se sacan de la tabla cada vez que se piden: son de
-// solo lectura y solo se guardan las de lo que está montado.
-class Alzados extends Map{
- constructor(tabla){super();this.tabla=tabla;this.sigue=new Int32Array(tabla.altas).fill(-1)}
- // Las filas de un edificio van enlazadas, de la primera a la última.
- apunta(b,j){const f=super.get(b);if(f){this.sigue[f.ultima]=j;f.ultima=j}else super.set(b,{primera:j,ultima:j,enlace:true})}
- get(b){
-   const f=super.get(b)
-   if(!f?.enlace)return f
-   const hechos=new Map(),face=unaPorCara();let caras={}
-   for(let j=f.primera;j>=0;j=this.sigue[j])caras=pon(caras,b,this.tabla.valor(j,1),this.tabla.valor(j,3),this.tabla.valor(j,4,hechos),face)
-   return caras
- }
-}
-// Una cara igual en veinte paños es un solo objeto. Nadie la modifica.
-function unaPorCara(){
- const faces=new Map()
- return (spec,source)=>{
+export function elevations(buildings,joints){
+ const joined=validCorte(buildings)
+ const map=new Map(),faces=new Map()
+ // Una cara igual en veinte paños es un solo objeto. Nadie la modifica.
+ const face=(spec,source)=>{
    if(!faces.has(spec))faces.set(spec,new Map())
    const known=faces.get(spec)
    if(!known.has(source))known.set(source,{...spec,source})
    return known.get(source)
  }
-}
-// La cara `i` del edificio, sobre las que ya tiene. `whole` empieza el edificio de nuevo.
-function pon(caras,b,i,source,spec,face){
- if(spec.whole){
-   const continuation=spec.rest?{...spec.rest,source}:{source,ground:[],plain:true,continuation:true}
-   caras={};for(let j=0;j<b.p.length;j++)caras[j]=continuation
- }
- caras[i]=face(spec,source)
- return caras
-}
-export function elevations(buildings,joints,filas=surveyedFaces){
- const joined=validCorte(buildings)
- const map=filas.tabla?new Alzados(filas.tabla):new Map(),face=unaPorCara()
- for(const [id,i,mark,source,spec,j] of filas){
+ for(const [id,i,mark,source,spec] of surveyedFaces){
    const b=buildings[id]
    if(!matches(b,i,mark,spec)||spec.joint&&!joined)continue
    if(spec.align&&joints)joints.set(b,spec.align)
-   if(filas.tabla)map.apunta(b,j)
-   else map.set(b,pon(map.get(b)??{},b,i,source,spec,face))
+   if(spec.whole){
+     const faces={},continuation=spec.rest?{...spec.rest,source}:{source,ground:[],plain:true,continuation:true}
+     for(let j=0;j<b.p.length;j++)faces[j]=continuation
+     map.set(b,faces)
+   }
+   if(!map.has(b))map.set(b,{})
+   map.get(b)[i]=face(spec,source)
  }
  return map
 }
