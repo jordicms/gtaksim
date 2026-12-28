@@ -21,6 +21,7 @@ import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
 import {castelloView} from './castelloView.js'
 import {packSurface} from './packSurface.js'
+import {Losas} from './sueloJunto.js'
 import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
 import {nearStone,riprap} from './groynes.js'
@@ -136,7 +137,7 @@ export function buildWorld(scene,map,height,props,options={}){
     cells=new Map()
     cell(a){
       const k=Math.floor(a[0]/360)*1000+Math.floor(a[2]/360)
-      if(!this.cells.has(k))this.cells.set(k,new Surface())
+      if(!this.cells.has(k))this.cells.set(k,new Losas())
       return this.cells.get(k)
     }
     quad(a,...rest){this.cell(a).quad(a,...rest)}

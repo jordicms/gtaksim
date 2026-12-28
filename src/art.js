@@ -104,7 +104,7 @@ export class Batch {
 }
 // Las caras repiten unos cientos de colores: cada uno se lee una sola vez.
 const tonos=new Map()
-function tono(c){
+export function tono(c){
   if(typeof c!=='string')return new T.Color(c)
   let t=tonos.get(c)
   if(!t){
@@ -115,6 +115,7 @@ function tono(c){
 }
 export class Surface{
   p=[];uv=[];colors=[]
+  get vacia(){return !this.p.length}
   tri(a,b,c,shade,uv){
     if(uv)this.cara(a,b,c,tono(shade),uv[0][0],uv[0][1],uv[1][0],uv[1][1],uv[2][0],uv[2][1])
     else this.cara(a,b,c,tono(shade),0,0,1,0,1,1)
@@ -135,7 +136,7 @@ export class Surface{
     g.computeVertexNormals();return g
   }
   flush(scene,map=null,cast=false,unlit=false){
-    if(!this.p.length)return
+    if(this.vacia)return
     const Mat=unlit?T.MeshBasicMaterial:T.MeshLambertMaterial
     const mesh=new T.Mesh(this.geometry(),new Mat({map,vertexColors:true,side:T.DoubleSide}))
     mesh.receiveShadow=true;mesh.castShadow=cast;scene.add(mesh);return mesh
