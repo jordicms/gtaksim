@@ -8,6 +8,7 @@ import termalisme from './plantado/termalisme.js'
 import heliopolis from './plantado/heliopolis.js'
 import buganvillas from './plantado/buganvillas.js'
 import {palmeras} from './plantado/palmeras.js'
+import {arboles as parque} from './plantado/parque.js'
 import {arboles as abril} from './plantado/abril.js'
 import {arboles as alameda} from './plantado/alameda.js'
 
@@ -49,6 +50,7 @@ export function arbolado(cx,cz,small){
 }
 // Plantas que se ven desde la calle y no salen en el arbolado medido: [x, z, especie, alto, copa].
 const sueltas=[
+ ...parque.map(([x,z,r])=>[x,z,'naranjo',+(1.3+r).toFixed(1),r]),
  ...abril,...alameda,
  [-3092.2,2545.4,'cypress',7.5,1.2], // ciprés de Margallons, enfrente del depósito
  [474.3,3912.2,'naranjo',3.8,2.7],[483.1,3911.2,'naranjo',3.5,2.5], // adelfas de Mestre Penella
