@@ -656,3 +656,4 @@ body{position:fixed;inset:0}
 
 #versionNueva{position:fixed;z-index:95;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top));min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#ffda64;color:#10212c;font:650 14px/1 system-ui}
 #version{opacity:.75;font-size:13px;user-select:text}
+#momentos{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 22px}#momentos button{min-height:44px;padding:0 15px;background:#214344;color:#fcf9e9}#momentos button[aria-pressed=true]{background:#8ff0d2;color:#10212c}

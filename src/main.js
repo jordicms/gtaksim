@@ -28,7 +28,8 @@ import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walk
 import {survey,inlandPlan} from './survey.js'
 import {prepareSurfaces} from './surfaceMaps.js'
 import {surfaceMap} from './texture.js'
-import {simulation,jobs,rhythm,hhmm,days,diff} from './sim.js'
+import {momentos,momentoDe} from './momentos.js'
+import {simulation,jobs,hhmm,days,diff} from './sim.js'
 import {dist,clamp} from './geo.js'
 import {litoral} from './litoral.js'
 import {levante} from './levante.js'
@@ -458,12 +459,13 @@ function controls(){
  $('apply').onclick=()=>{
    const value=$('hour').valueAsNumber
    if(!Number.isFinite(value))return
-   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];s.incidents.reset();s.diversions.clear();resume()
+   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.ponHora(s.time);s.people=[];s.traffic=[];s.incidents.reset();s.diversions.clear();resume()
  }
  $('export').onclick=()=>{
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map,(key,value)=>key==='roofRecord'?undefined:value)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  visits.forEach(([name],i)=>button('tour',name,()=>{s.visit(i);shareLocation();resetCamera();resume();notice(name+' · R para volver al coche')},'','↗'))
+ for(const m of momentos)button('momentos',m.nombre,()=>{s.ponHora(s.rhythm.day*1440+m.h*60);resume();notice(m.nombre)}).dataset.momento=m.nombre
  button('times','Una avería en Ausiàs March',streetEvent,'Lunes · 17:17 · Observa el desvío y avisa al taller','Ir ▸').id='breakdown'
  button('times','Desvío en Santa Àgueda',diversionEvent,'Lunes · 17:17 · Sigue al compacto por Santa Rita y la Vinya','Ir ▸').id='diversion'
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
@@ -581,6 +583,7 @@ function menu(id){
  if(id==='trips')filterTrips(tripGroup)
  if(id==='world'){
    pictures.gallery()
+   for(const b of $('momentos').children)b.setAttribute('aria-pressed',b.dataset.momento===momentoDe(s.rhythm.h).nombre)
    $('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)
    $('venues').replaceChildren()
    for(const v of venues){
@@ -913,6 +916,9 @@ async function boot(){
  s=benchmarking?simulation(map):simulation(map,notice,records,garage)
  // La ciudad va sin tráfico por ahora. Con `?trafico` vuelven los coches en marcha.
  s.circula=benchmarking||new URLSearchParams(location.search).has('trafico')
+ // Y sin que corra la hora: la luz se queda en un momento del día. Con `?reloj` corre.
+ s.reloj=new URLSearchParams(location.search).has('reloj')
+ s.ponHora(s.time)
  try{s.bests=loadBests(JSON.parse(localStorage.getItem(climbKey)))}catch{}
  try{s.showGhost=localStorage.getItem('brisa-referencia-1')!=='false'}catch{}
  s.onBest=saved=>{try{localStorage.setItem(climbKey,JSON.stringify(saved))}catch{}}

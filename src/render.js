@@ -200,7 +200,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const ground=height(...p)+(s.foot&&height!==upper&&s.bridge.pavement(p)||pavement?.(p)||0)
    const {dome,clubs}=world
    if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)
-   updateSky(atmosphere,h,light,s.t)
+   updateSky(atmosphere,s.rhythm.sol??h,light,s.t)
    const arrival=api.arrival
    const spread=flightLight(sun,flying||arrival?.plane,ground)
    const shift=spread*131,shadowHeading=flying?.a||0
