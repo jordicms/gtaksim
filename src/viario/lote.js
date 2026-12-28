@@ -182,7 +182,8 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  if(lote.pedestrians){
    // La fila de aparcamiento y los alcorques se conocen tras park().
    const fincas=plan.volumes?.(map.buildings)??map.buildings
-   const solid=buildingIndex([...fincas.filter(cerca),...obstacles.filter(cerca)])
+   let indice
+   const solid=(x,z,r)=>(indice??=buildingIndex([...fincas.filter(cerca),...obstacles.filter(cerca)]))(x,z,r)
    plan.walks=pedestrianLines(plan.runs,null,solid)
  }
  // Las funciones del plan siguen vivas, y con ellas lo apuntado.

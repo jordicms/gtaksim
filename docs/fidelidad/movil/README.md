@@ -121,6 +121,15 @@ Móvil ×4, cuadros perdidos del segundo 15 al 75, tres pasadas alternadas:
 
 La primera pasada de Castelló salió con el ordenador cargado en las dos versiones. El recorrido va y viene por los mismos 60 m, así que lo de las losas ayuda aquí más que en un paseo de ida.
 
+Repetido con el Mac libre y enchufado (carga de 3 a 4), tres pasadas alternadas, móvil ×4. Sant Tomàs es ahora un paseo de 500 m solo de ida:
+
+| Cuadros perdidos del segundo 15 al 75 | Antes | Ahora |
+|---|---|---|
+| Sant Tomàs, solo de ida | 46, 95 y 69 | 48, 33 y 47 |
+| Castelló, ida y vuelta | 37, 27 y 31 | 18, 15 y 18 |
+
+Con más de 3.500 cuadros por pasada, se pierde el 1 %. En el paseo de ida la primera pasada sale igual en las dos versiones.
+
 Se probó a pintar una sola vez en el mapa del suelo la calzada que comparten varias calles: 3,21 → 3,11 ms por losa y miles de valores distintos. No compensa.
 
 ## Al llegar de un viaje
@@ -149,6 +158,16 @@ Medido con otros trabajos en el ordenador, de 5 a 12 de carga, alternando las do
 La vista de la calle que reflejan coches y escaparates se rehace cada pocos metros. Cada sector nuevo trae materiales que ahí no se habían dibujado, y el juego se paraba a preparar su sombreador. Ahora se piden antes y, mientras llegan, los cristales siguen con la última vista completa. En cuatro sitios, 25 s en cada uno: de 9 paradas (149 ms en total, la peor de 28) a 2 (18 ms). Contado con el ordenador cargado y a batería: el número vale; los milisegundos son orientativos.
 
 Quedan las de la sombra (entre 25 y 29 en esos cuatro sitios, de 3 a 26 ms cada una): se estrenan al salir por primera vez un árbol, un seto o una fachada que da sombra.
+
+Con el Mac libre y enchufado, dos pasadas por versión y 15 s jugando después del velo:
+
+| | Velo en `4a16a943` | Velo ahora | Cuadros perdidos con velo | Perdidos ya jugando |
+|---|---|---|---|---|
+| Castelló | 1,16 y 1,14 s | 1,03 y 1,04 s | 13 → 5 | 0 y 1 → 1 y 0 |
+| Heliòpolis | 1,35 y 1,37 s | 1,26 y 1,27 s | 22 → 7 | 0 y 0 → 0 y 1 |
+| Sant Tomàs | 1,35 y 1,34 s | 0,96 y 1,20 s | 20 → 6 | 0 y 0 → 0 y 0 |
+
+Ya jugando no se pierde casi nada en ninguna versión, así que lo de los sombreadores no se nota en un ordenador descargado. El 1 % de cuadros más lentos sube de 8–13 a 12–14 ms de juego, por debajo de los 16,7 que hay.
 
 ## Árboles lejanos en ordenador
 
