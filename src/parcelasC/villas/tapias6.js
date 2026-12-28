@@ -50,7 +50,7 @@ const sirera=[
 const parque={muro:[.313,.187,'#d9d5ca'],seto:[1.687,.913,verde,.113],jamba:[.387,1.713,cal]}
 const olivos=[
  // Vista de noviembre de 2024: al norte, malla con seto artificial delante del pinar.
- cerca('vell-1488',1488,'V2024',[-332.62,-1089.45],[-352.791,-999.688],{muro:[.187,.187,'#c9c5ba'],reja:[1.513,'brezo','#3d6a43',2.413],montantes:[1.787,'#4d6a52',.047]},[[20,4.013,1.587,'#4d6a52'],[66,1.813,1.6,negro,'abierta']],{parasols:[pino(6,5,12),pino(12,5,11),pino(26,5,13),pino(34,7,12),pino(44,6,12),pino(54,5,13),pino(72,5,12),pino(80,6,11)]}),
+ cerca('vell-1488',1488,'V2024',[-332.62,-1089.45],[-352.791,-999.688],{muro:[.187,.187,'#c9c5ba'],reja:[1.513,'brezo','#6f9a70',2.413],montantes:[1.787,'#4d6a52',.047]},[[20,4.013,1.587,'#4d6a52'],[66,1.813,1.6,negro,'abierta']],{parasols:[pino(6,5,12),pino(12,5,11),pino(26,5,13),pino(34,7,12),pino(44,6,12),pino(54,5,13),pino(72,5,12),pino(80,6,11)]}),
  cerca('vell-1488-sur',1488,'V2024',[-352.791,-999.688],[-371.04,-918.48],{...parque,seto:[2.013,.913,verde,.113]},[[33,4.013,1.587,'#4d6a52'],[60,1.813,1.6,negro,'abierta']],{parasols:[pino(74,6,11)]}),
  cerca('bau-1488',1488,'V2024',[-157.32,-1007.76],[-156.59,-1020.03],{muro:[1.387,.213,cal],jamba:[.387,1.713,cal]},[[4.4,1.413,1.613,negro],[8.6,3.613,1.613,negro]]),
  // CP 1491. White ramp wall and brick piers by the granite steps.

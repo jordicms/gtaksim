@@ -33,8 +33,8 @@ export const sueltos=[
  [586081065,1,62,120,3.1,{muro:[.25,.2,'#c4c0b4'],reja:[1.1,'alambre','#a5aca8',1.35]}],
  [920420000,1,30,64,3.6,seco(.6)],
  // Ràdio Castelló: murete blanco bajo, y con el seto crecido en la mitad de poniente.
- [24031212,1,51.4,90.5,3.85,{muro:[.8,.2,cal],hoja:[cal,'lisa',1.2]},[[81.4,1.8,1]]],
- [24031212,1,90.5,128.9,3.85,{muro:[.8,.2,cal],seto:[1.9,.8,verde]}]
+ [24031212,1,51.4,90.5,3.95,{muro:[.8,.2,cal],hoja:[cal,'lisa',1.2]},[[81.4,1.8,1]]],
+ [24031212,1,90.5,128.9,3.95,{muro:[.8,.2,cal],seto:[1.9,.8,'#a9c492']}]
 ]
 // Una fila por tramo recto. El cierre deja la calle a su derecha, como en las fincas.
 export function filasSueltas(map,lista=sueltos){
