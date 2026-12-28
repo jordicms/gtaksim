@@ -99,7 +99,7 @@ export function bayWidth(r,z,side){
 // Distances along each straight, in metres from the first survey point.
 // Use the party walls and gaps between entrances for the planting pits.
 // The kerbs are shared with the navigation and collision calculations.
-// Plazas en batería del olivar, cada 2,72 m, con huecos. `sin`: las de los contenedores.
+// Plazas en batería del olivar, cada 2,72 m, con huecos. `sin`: las de los contenedores y la 4, por donde se llega a pie al 23.
 const olivar=(a,b,sin=[])=>Array.from({length:b-a},(_,i)=>a+i).filter(i=>i*7%12<7&&!sin.includes(i)).map(i=>+(7.6+i*2.72).toFixed(2))
 function frontageRow(r,a,k){
  // Quatre Camins narrows past the hotel. Leave space by the garage
@@ -121,7 +121,7 @@ function frontageRow(r,a,k){
      {cars:[7.6,10.32,13.04,18.48,29.36,32.08,46.56],across:true,trees:[],lamps:[],posts:[46.7,48.5,50.3]}:
      {cars:[7.4,13.91,31.77,49.19],trees:[],lamps:[7.05,24.27]}
    if(a[0]===-1142.9)return k>0?
-     {cars:olivar(0,40,[26,27]),across:true,trees:[],lamps:[32.74,63.31,102.2],benches:[11.85,43.12,82.08],posts:[4.8,6.52,8.24]}:
+     {cars:olivar(0,40,[4,26,27]),across:true,trees:[],lamps:[32.74,63.31,102.2],benches:[11.85,43.12,82.08],posts:[4.8,6.52,8.24]}:
      {cars:[8.13,27.73,39.03,48.94,62.45,69.92,88.39,94.08,101.89],trees:[],lamps:[25,66.58,108.13]}
    if(a[0]===-1170.9)return {cars:k>0?olivar(0,27):[27,33.2,40.5,58],across:k>0,trees:[],lamps:[]}
    return {cars:[],trees:[],lamps:[]}

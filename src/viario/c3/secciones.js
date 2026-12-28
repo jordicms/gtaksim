@@ -76,7 +76,7 @@ export const aparcamiento=[
  // Santa Àgueda: la fila de siempre, cortada en los dos pasos
  [46581987,-1,-417,-473,1.99,'unpainted'],[46581987,-1,-486,-612,1.99,'unpainted'],
  [23977315,1,-942,-952,1.85,'unpainted'],[23977315,1,-984,-1016,1.85,'unpainted'],
- [23977351,1,-564.5,-556,1.9,'unpainted'],[23977351,1,-538,-522,1.9,'unpainted'],
+ [23977351,1,-561.5,-556,1.9,'unpainted'],[23977351,1,-538,-522,1.9,'unpainted'],
  [67497964,1,-576.5,-591,1.9,'unpainted'],[67497964,-1,-592,-600.5,1.9,'unpainted']
 ]
 
@@ -87,7 +87,7 @@ export const aceras=[
  [23977315,-1,(r,s)=>s>r.length-7?0:s>75&&s<88?2.5:3.05],
  [23977351,-1,(r,s)=>s>62&&s<77?0:3.7],
  // Detrás de los coches, la acera llega a la fachada.
- [23977351,1,(r,s)=>s>33.4&&s<47||s>65&&s<90?4.7:3.6]]
+ [23977351,1,(r,s)=>s>37&&s<47||s>65&&s<90?4.7:3.6]]
 
 // Pasos mapeados sobre vías con perfil.
 export const pasos=[
