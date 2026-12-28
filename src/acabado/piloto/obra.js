@@ -6,8 +6,9 @@ export const ritmo={prisa:0}
 // Sectores, programas, calles, fachadas, tiendas y mapas del suelo comparten
 // tiempo. Con un plazo por tarea, juntos pasaban del cuadro. En cada cuadro trabaja
 // una: de las que lo pidieron en el anterior, la que lleva más sin hacerlo.
-let cuadro=0,suyo=null,aprieta=0,ultimo=-1e9
+let cuadro=0,suyo=null,aprieta=0,ultimo=-1e9,preferencia=-1
 const piden=new Map(),ultima=new Map()
+const edad=k=>ultima.get(k)??-1
 // Milisegundos de procesador por cuadro a los que se aspira, montaje incluido. Lo
 // que gasta el juego sin montar nada (`base`) se mira en los cuadros anteriores.
 // Con un mínimo, para que en un teléfono lento no se quede a medias para siempre; y
@@ -26,11 +27,17 @@ export const turnos={
  // Se ha montado algo en el último segundo.
  get pendiente(){return cuadro-ultimo<60},
  cuadro(){
-   cuadro++;gasto=0;suyo=null;minimo=[...piden.values()].includes(true)?4:2
+   cuadro++;gasto=0
+   // Un turno de cada dos para todas las prioridades juntas. Dentro de
+   // cada grupo va primero el que más espera. Si sobra un turno se cede.
+   let cerca=null,resto=null
+   for(const [k,antes] of piden){
+     if(antes){if(cerca===null||edad(k)<edad(cerca))cerca=k}
+     else if(resto===null||edad(k)<edad(resto))resto=k
+   }
+   suyo=preferencia<cuadro-1?cerca??resto:resto??cerca
+   minimo=cerca===null?2:4
    deuda=ritmo.prisa?0:Math.max(0,deuda-libre())
-   // Lo que más se ve va un cuadro sí y otro no; los demás se reparten el resto.
-   const edad=k=>{const u=ultima.get(k)??-1;return piden.get(k)&&u<cuadro-1?-2:u}
-   for(const k of piden.keys())if(suyo===null||edad(k)<edad(suyo))suyo=k
    piden.clear()
  },
  // Lo que ha tardado el juego en el cuadro entero; lo dice main.js.
@@ -52,8 +59,11 @@ export const turnos={
  },
  // `urge`: lo que ya hace falta no espera. `antes`: un turno de cada dos.
  toca(k,urge=false,antes=false){
-   piden.set(k,antes)
-   if(!urge&&!ritmo.prisa&&(gasto>=libre()||deuda>libre()||(suyo??=k)!==k))return false
+   if(!urge&&!ritmo.prisa){
+     piden.set(k,antes)
+     if(gasto>=libre()||deuda>libre()||(suyo??=k)!==k)return false
+     if(antes)preferencia=cuadro
+   }else if(suyo===k)suyo=null
    ultima.set(k,cuadro);return true
  }
 }
