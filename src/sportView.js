@@ -2,6 +2,7 @@ import {TorusGeometry,ShapeUtils,Vector2} from 'three'
 import {boundary,clubWalk} from './playingFields.js'
 import {kit,ivory,white,ink,wood,red} from './hotelGardens.js'
 import {sites} from './lodgings.js'
+import {dibuja as torremar,pieza} from './torremar.js'
 
 const blue='#244f9f',pole='#526364',chalk='#fffbe7'
 const hoop=new TorusGeometry(.221,.018,5,21)
@@ -77,6 +78,7 @@ function markings(view,court){
 }
 
 function equipment(view,{kind,p,top:h,w,owner}){
+ if(pieza(view,arguments[1],{kit}))return
  const {b,t,o,seto}=kit(view,p)
  if(kind==='shade'){
    if(h>7.72)view.palm(p[0],p[1],h)
@@ -240,4 +242,5 @@ export function sportView(view){
  for(const q of fixtures)equipment(view,q)
  for(const [i,p] of golf.entries())miniature(view,p,i)
  if(gate)clubhouse(view,gate)
+ if(courts.some(c=>c.torremar))torremar(view,{kit})
 }

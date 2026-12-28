@@ -129,7 +129,9 @@ const comin=[
 // CP 1509 and 1510. White walls with a dark hedge above.
 const encalada={muro:[.787,.213,cal],seto:[2.013,.713,'#a0bd88',.213],jamba:[.387,1.713,cal]}
 const blancas=[
- cerca('valencia-1509',1509,'F1509',[-144.22,-1181.41],[-165.87,-1183.95],encalada,[[14,1.187,1.613,cal,'lamasBlancas'],[18.4,2.813,1.613,cal,'lamasBlancas']]),
+ cerca('valencia-1509',1509,'F1509',[-144.22,-1181.41],[-165.87,-1183.95],encalada,[[14,1.187,1.613,cal,'lamasBlancas'],[18.4,2.813,1.613,cal,'lamasBlancas']],{
+  // Hoja blanca del paso, abierta contra la tapia de la esquina (noviembre de 2024).
+  beams:[[1.75,2.9,.75,1.1,-.42,.05,cal],...[0,1,2,3,4,5].map(j=>[1.75,2.86,.3+j*.17,.05,-.46,.03,'#d9d6cc'])]}),
  cerca('bau-1509',1509,'V2024',[-144.06,-1173.39],[-144.22,-1181.41],encalada),
  cerca('bau-1510',1510,'V2024',[-143.78,-1158],[-144.06,-1173.39],encalada,[[4.6,2.813,1.613,'#7a5a44','lisa'],[7.6,1.087,1.613,'#7a5a44','lisa']],{yard:2276})
 ]

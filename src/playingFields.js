@@ -1,6 +1,7 @@
 import fields from '../data/deportes.json' with {type:'json'}
 import {buildingIndex} from './geo.js'
 import {footprint,offset} from './ratlla.js'
+import {torremar,canchas} from './torremar.js'
 
 // OSM ways keep their first edge as a key so changing the order of the
 // surface layer cannot swap the markings of adjacent courts.
@@ -103,7 +104,7 @@ function* pitches(surfaces){
  }
 }
 
-export function playingFields(map,obstacles=[]){
+export function playingFields(map,obstacles=[],parked){
  const courts=[],fixtures=[],reservedAreas=[]
  function reserve(p,w,l){reservedAreas.push({p:footprint(p,w,l)})}
  function fixture(kind,p,w,l,top,owner){
@@ -111,7 +112,8 @@ export function playingFields(map,obstacles=[]){
    obstacles.push({p:footprint(p,w,l),sport:kind})
    fixtures.push(f)
  }
- for(const [data,bounds] of pitches(map.surfaces||[])){
+ const propias=map.surfaces?.length?canchas:[]
+ for(const [data,bounds] of [...pitches(map.surfaces||[]),...propias]){
    const {sport,way,club}=data,{p}=bounds
    const {w,l}=bounds
    const tennis=sport==='tennis',paddle=sport==='padel',pickle=sport==='pickleball'
@@ -152,6 +154,11 @@ export function playingFields(map,obstacles=[]){
      const span=length>72?7.34:3.076,h=length>72?2.45:2
      for(const k of [-1,1])item('goal',0,k*length/2,k>0?Math.PI:0,span,.118,h)
    }
+ }
+ if(propias.length){
+   const t=torremar(obstacles,parked)
+   fixtures.push(...t.fixtures)
+   for(const p of t.reservas)reservedAreas.push({p})
  }
  const club=courts.some(c=>c.club)
  if(club){

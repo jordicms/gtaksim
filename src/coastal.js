@@ -121,12 +121,17 @@ function walls({plan,plants,local}){
 // El portillo, a 34,3 m, queda libre.
 const rosa=new Color(1.5,2.2,2.3),palido=new Color(1.7,3.4,2.9)
 function adelfas({plan,plants,local}){
- const [a,b]=[[-31.6,-1175.9],[-37.3,-1244.5]],largo=dist(a,b),rng=random(1655)
- for(let u=1.6;u<largo-1;u+=2.3){
-   if(Math.abs(u-34.3)<2)continue
-   const p=[a[0]+(b[0]-a[0])*u/largo-.86,a[1]+(b[1]-a[1])*u/largo,rng()*6]
-   local(p,plants.Flor,rng()<.7?rosa:palido,0,0,1.86+rng()*.22,1.15,.92+rng()*.3,1.25)
+ const fila=([a,b],semilla,desde,hasta,libre,alto,talla)=>{
+   const largo=dist(a,b),rng=random(semilla)
+   for(let u=desde;u<Math.min(hasta,largo-1);u+=2.3){
+     if(Math.abs(u-libre)<2)continue
+     const p=[a[0]+(b[0]-a[0])*u/largo-.86*talla,a[1]+(b[1]-a[1])*u/largo,rng()*6]
+     local(p,plants.Flor,rng()<.7?rosa:palido,0,0,alto+rng()*.22,1.15*talla,(.92+rng()*.3)*talla,1.25*talla)
+   }
  }
+ fila([[-31.6,-1175.9],[-37.3,-1244.5]],1655,1.6,Infinity,34.3,1.86,1)
+ // Villa Elisa: la hilera al sur de la verja, tan alta como el porche.
+ fila([[-42.9,-1565],[-34.6,-1637.6]],1663,5,32.5,-9,2.25,1.35)
 }
 
 function furniture(frame){

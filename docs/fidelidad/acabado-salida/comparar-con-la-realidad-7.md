@@ -28,9 +28,14 @@ Sin diferencias claras: la Pedrera, Sanchis Guarner, Baladres junto al paseo y C
 - La posición de las puertas del jardín 1529 y de la portada, con medio metro de margen.
 - El cañizo usa la lámina de nervios verticales del juego; no hay una de caña.
 
+## Resuelto después
+
+- El [Club de Tenis Torremar](club-tenis-torremar.md) está levantado.
+- Bisbe Serra (−199, −1077): quitado el ensanche rojo entre los dos grupos de coches.
+- Villa Elisa, extremo norte del paseo: murete, verja, machones de piedra, cancela y la hilera de adelfas al sur de la puerta. El largo de la hilera es estimado.
+- Conde Bau 51: tres macetas blancas con yuca. Una cuarta no cabe entre los coches aparcados.
+- València: la hoja blanca del paso privado, abierta contra la tapia de la esquina.
+
 ## Pendiente
 
-- **Club de Tenis Torremar**, entre el Micalet y el Puig: faltan las pistas de tierra, las de pádel y la polideportiva. Es un trabajo aparte.
-- Bisbe Serra, hacia (−199, −1077): un ensanche rojo de la acera que en la foto no se ve. Ya estaba.
-- Macetas blancas con yucas en Conde Bau 51, puerta blanca del paso privado de València y poste de hormigón en Conde Bau (−141, −1270).
-- Villa del extremo norte del paseo (−35, −1593): en la foto hay reja, murete y adelfas delante; en el juego, césped abierto. Falta ver de cerca hasta dónde llega el cierre.
+- Conde Bau (−141, −1270): poste de hormigón con cable.
