@@ -17,9 +17,12 @@ El mapa busca cada edificio por el contorno del Catastro. Cuando el juego recort
 ## Qué se ha hecho
 
 - **Los 93 que dan a la calle.** 31 ya estaban acabados y 13 tienen dibujo propio. Los otros 49 se han mirado uno a uno en el juego: 44 con la foto de fachada del Catastro y cinco con la vista de calle. No hay ninguno con un color distinto del real. En ocho la foto no enseña ese cuerpo, solo su finca: 22452, 22454, 22456, 22458, 18808, 18809, 18810 y 21132.
+- **Acabado ligero** en las 78 caras de 27 de esos edificios que se ven desde la calle (`src/acabado/ligero/sueltos.js`). Las demás no se ven o ya eran de otra lista.
 - **Los que salían al azar.** Toman el color de la casa medida con la que comparten más pared: `src/costuras/patios.js`, que genera `scripts/costuras/patios.mjs`. Los de una planta y los tapados son de pared lisa. Ninguno lleva ya el portal ni la cornisa de catálogo.
 - **Cubiertas.** Casi todas ya salían de la ortofoto. Solo a doce les faltaba, y copian la de su casa.
 - La misma tabla cubre los del resto del municipio que estaban igual. Las casetas del campo sin ninguna casa cerca van encaladas.
+
+**Coste.** Las paredes de los 408 cuerpos suman los mismos triángulos que antes y las piezas sueltas bajan de 1.832 a 432.
 
 **Estimado:** el color de todos los cuerpos sin medir. No se ven en las fotos.
 
