@@ -88,9 +88,13 @@ const preparar=p=>p.evaluate(()=>{
      if(!F3.vale(o)||!o.layers.isEnabled(0))return
      const n=F3.firma(o);hay.push(n)
      if(o.isInstancedMesh){const m=sitios.get(o)??[];for(let i=0;i<m.length;i+=3)apunta(o,m[i],m[i+1],m[i+2]);return}
+     // El cielo va con la cámara: tampoco es de ninguna casilla.
+     const m=o.matrixWorld.elements,c=__ctx.camera.position;if(Math.hypot(m[12]-c.x,m[13]-c.y,m[14]-c.z)<1)return
      const grande=tablas.get(o.geometry)
      if(grande){const [n,s]=H3.cercanas(grande,o.matrixWorld.elements,x,z,cerca);trozos+=n;suma=suma+s|0;return}
-     // Lo que mide menos de un metro es del vehículo o no tapa nada.
+     // El propio vehículo está en todas las casillas, y su altura baila al llegar.
+     for(let a=o;a;a=a.parent)if(a.name&&a.name===ensayo.s.vehicle?.name)return
+     // Lo que mide menos de un metro no tapa nada.
      e.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(e.radius>1&&Math.hypot(e.center.x-x,e.center.z-z)-e.radius<cerca)l.add(n)
    })
    l.add('trozos '+trozos+' '+suma)
