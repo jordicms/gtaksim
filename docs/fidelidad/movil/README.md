@@ -228,6 +228,8 @@ Página de Safari en el simulador, quieta en la salida. Una pasada de cada; entr
 | Antes (`e798d199`) | 1.326 MB | 1.377 MB |
 | Después (`c9a067ca`) | 987 MB | 1.072 MB |
 
+En otra pasada, con el ordenador muy cargado, iba por 1.136 MB al minuto y llegó a 1.314 MB hacia los tres minutos, sin moverse del sitio. Está sin explicar.
+
 El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. Falta verlo en el teléfono.
 
 ## Estimado
