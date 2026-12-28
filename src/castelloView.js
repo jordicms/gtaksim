@@ -148,6 +148,13 @@ function flowerpot({local,plants},p){
  local(p,plants.Flor,0xffffff,.09,0,1.175,.61,.44,.53)
 }
 
+// White trough by the kerb, with shrubs taller than the box.
+function trough({local,plants},p){
+ local(p,box,'#efede6',0,0,.19,.44,.48,1.04)
+ local(p,box,'#6b5a43',0,0,.425,.36,.02,.96)
+ for(const [z,h,c] of [[-.24,.62,'#8fa070'],[.24,.84,'#7d9365']])local(p,plants.Seto,c,(z>0?.03:-.03),z,.42+h*.42,.5,h*.84,.5,z*9)
+}
+
 function terrace({local,height,letter},p,{type,span:w,length:d}){
  const sushi=type==='canopy',park=type==='pergola'
  const c=sushi?'#282929':park?'#939995':'#485156'
@@ -390,6 +397,8 @@ function avenueProps(view,item,p){
    case 'tree':avenueTree(view,p,item);break
    case 'bench':seat(local,p,w,flat);break
    case 'planter':flowerpot(view,p);break
+   case 'post':t('#e0b63c',0,0,.43,.055,.94,.055);t('#e7c050',0,0,.905,.06,.03,.06);break
+   case 'trough':trough(view,p);break
    case 'canopy':case 'pergola':case 'pavilion':terrace(view,p,item);break
    case 'garden':garden(view,p,item);break
    case 'camper':camper(view,p,item);break

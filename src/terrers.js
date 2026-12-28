@@ -100,8 +100,10 @@ export function terrersPlan(map,obstacles=[],parked=[]){
    fences.push({a,b,z,d,side,type,vista:vallaVista(side,z)})
    panel(a,b,d,.132,'enclosure')
  }
+ // Delante del 120 hay un zigzag amarillo de no aparcar.
  for(let z=1052,i=0;z<end-7;i++,z+=z<2073?6.51:6.14){
    if(junction(z,3.8)||marks.some(m=>Math.abs(m.z-z)<5.51)||narrow(z)||
+      z>1564&&z<1588||
       z>1820&&z<1906||z>2413&&z<2495||features.some(f=>f.d<0&&Math.abs(z-f.z)<5.14))continue
    const d=z<2036?-4.46:-3.19,p=at(z,d)
    if(buildings(p[0],p[1],2.42)||nearest(other,p[0],p[1],2.99))continue
