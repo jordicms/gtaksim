@@ -1,9 +1,36 @@
 import {move,yaw} from '../geo.js'
+import {bordillo} from './glorieta.js'
 
 // The centre falls just north of A. Keep the circular kerb whole where the
 // three southern arms meet it. Do not extend the reconstruction up the road.
 const centre=[-824.52,-180.34],radius=7.06,n=48
 const at=(i,r=radius)=>move(centre,i*2*Math.PI/n,r)
+// Carril bici verde que rodea la rotonda por el lado de Mossén Elíes, entre el
+// bordillo blanco y negro de la calzada y la acera. Contornos leídos en la vista
+// aérea, a un metro. `rojos`: los remates teja, donde sale a la calzada.
+const verdes=[
+ {fuera:[[-817.1,-155.1],[-816.8,-160],[-816.1,-165],[-815.2,-168.7],[-812.6,-172.2],[-810.9,-173.2],[-808.6,-171.9]],
+  dentro:[[-813.7,-156.2],[-813.9,-159],[-813.8,-162.3],[-812.9,-165.6],[-811.4,-168],[-810.2,-169.6],[-808.6,-171.6]]},
+ {fuera:[[-811.2,-179.5],[-811,-182],[-810.5,-184.5],[-808.9,-187.6],[-806.5,-190.3]],
+  dentro:[[-808.2,-177.4],[-806.4,-180.2],[-806.4,-184.6],[-805.7,-186.4],[-804.6,-188]]}
+]
+const rojos=[[[-810.1,-173.4],[-808.5,-175.3],[-807.4,-173.9],[-808.6,-172]],[[-806.5,-190.3],[-803.4,-193.7],[-802,-192.1],[-804.6,-188]],[[-817.1,-155.1],[-817.2,-152.9],[-813.8,-153.6],[-813.7,-156.2]]]
+function orillaBici(view){
+ const {paint,height}=view,en=([x,z],y)=>[x,height(x,z)+y,z],mez=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t)
+ const manto=(a,b,c,d,y,color)=>{
+   const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2)
+   for(let i=0;i<n;i++)for(let j=0;j<2;j++){
+     const p=(t,u)=>en(mez(mez(a,b,t),mez(d,c,t),u),y)
+     paint.quad(p(i/n,j/2),p((i+1)/n,j/2),p((i+1)/n,(j+1)/2),p(i/n,(j+1)/2),color)
+   }
+ }
+ for(const {fuera:f,dentro:d} of verdes){
+   for(let i=1;i<f.length;i++)manto(f[i-1],f[i],d[i],d[i-1],.028,'#93b58f')
+   bordillo(view,f,{tipo:'bicolor',alto:.1,ancho:.24,dentro:1})
+ }
+ for(const [a,b,c,d] of rojos)manto(a,b,c,d,.036,'#93736b')
+}
+
 export function stationIsland(plan,obstacles){
  if(!plan.runs.has(105892228))return
  plan.island={centre,radius}
@@ -12,6 +39,7 @@ export function stationIsland(plan,obstacles){
 
 export function stationSquare({viario,asphalt,paving,paint,gravel,height,strip}){
  if(!viario.island)return
+ orillaBici({paving,paint,height})
  const pt=([x,z],h)=>[x,height(x,z)+h,z]
  const sample=(i,r,y)=>pt(at(i,r),y)
  for(let i=0;i<n;i++){

@@ -1,9 +1,12 @@
+import {arbolesSequiota} from './cascoPiezas.js'
 // Árboles de las calles del casco, leídos uno a uno en la ortofoto (PNOA, 25 cm).
 // La lectura tiene cerca de un metro de margen, y unos veinte están corridos a lo
 // largo de la acera (uno, unos 3 m) para no tapar una puerta o una llegada.
 // [x, z, radio de la copa]. Un 0 es estimado: esa acera queda a la sombra de las
 // casas y no se ve. Donde una calle está aquí, no se planta por regla.
 export const arbolado=[
+ // La Sequiota ante l'Estatut: la fila medida, entre jardineras.
+ {vias:[23957692],z:[57,70],p:[]},{vias:[],sueltos:true,p:arbolesSequiota},
  // tomas
  {vias:[23911143,97410879,468723579,97410876,46581986,772875464,317109189],p:[
    [-995.2,-51.9,1.8],[-994.8,-43.2,2.8],[-994.8,-36.1,2],[-995.9,-29,2.6],[-997.7,-0.9,2.5],[-982.2,-52.3,1.5],
@@ -39,7 +42,7 @@ export const arbolado=[
  // estatut
  {vias:[105892229],p:[
    [-901.9,-114,1.6],[-902.6,-104,1.8],[-904,-27.4,1.5],[-913.7,24.3,2],[-914.7,32.8,1.8],[-919.4,128.9,2.8],
-   [-907.3,10.5,0],[-909.9,35.3,0],[-915.3,88.3,0],[-921.7,102.7,0],[-920.6,138.1,0],
+   [-907.3,10.5,0],[-909.9,35.3,0],[-915.7,91.6,2.2],[-916.1,96.6,1.3],[-921.7,102.7,0],[-920.6,138.1,0],
  ]},
  // Santa Àgueda entre Bisbe Serra y Sant Tomàs: aceras al sol y sin un solo árbol.
  {vias:[46581987],z:[-512,-440],p:[]},

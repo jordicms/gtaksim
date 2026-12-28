@@ -33,9 +33,10 @@ const clase=o=>{const a=o.geometry.attributes
 // Para dibujar la escena en otro sitio que la pantalla, como un reflejo, hacen
 // falta otros sombreadores. Se piden de poco en poco, y la función que devuelve
 // dice que sí cuando ya están todos.
-export function preparar(renderer,scene,camera,destino){
+// Con `vistos` propio, la vez siguiente solo se piden los nuevos.
+export function preparar(renderer,scene,camera,destino,vistos=new Map()){
  if(quitado())return ()=>true
- const cola=[],vistos=new Map(),uno={traverse(f){f(this.o)},traverseVisible(){}}
+ const cola=[],uno={traverse(f){f(this.o)},traverseVisible(){}}
  scene.traverseVisible(o=>{
    if(!(o.isMesh||o.isPoints||o.isLine)||!o.layers.test(camera.layers))return
    const c=clase(o),k=Array.isArray(o.material)?o.material[0]:o.material

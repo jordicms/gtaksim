@@ -57,8 +57,9 @@ test('El reflejo cambia al mover el coche, saltar de hora y volver de Eco, sin m
  const world={environment,dome,stream:{stats:()=>({revision:1}),reflections:()=>{}}}
  const car={paint:new T.MeshStandardMaterial(),glass:new T.MeshStandardMaterial(),root:new T.Group()}
  const original=new T.WebGLRenderTarget(1,1)
- let target=original,face
+ let target=original,face,listo=false
  const renderer={
+   compile:()=>assert.ok(target.isWebGLCubeRenderTarget),properties:{get:()=>({currentProgram:{isReady:()=>listo}})},
    coordinateSystem:T.WebGLCoordinateSystem,xr:{enabled:false},shadowMap:{autoUpdate:true},
    getRenderTarget:()=>target,getActiveCubeFace:()=>0,getActiveMipmapLevel:()=>0,
    setRenderTarget:(t,f)=>{target=t;face=f},
@@ -75,6 +76,12 @@ test('El reflejo cambia al mover el coche, saltar de hora y volver de Eco, sin m
  const first=environment.cube.value
  assert.deepEqual(frames,[0,1,2,3,4,5])
  car.root.position.x=4
+ // Lo nuevo espera a su sombreador: ni una cara, y sigue la vista de antes.
+ for(let i=1;i<=3;i++){
+   draw(true,1,i/1000)
+   assert.equal(frames.length,6);assert.equal(environment.cube.value,first);assert.equal(target,original)
+ }
+ listo=true
  for(let i=1;i<=5;i++){
    draw(true,1,i/10)
    assert.equal(environment.cube.value,first)

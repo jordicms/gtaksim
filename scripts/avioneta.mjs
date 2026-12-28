@@ -88,6 +88,9 @@ async function check(mode){
      const problems=await page.evaluate(()=>{
        const nodes=[...document.querySelectorAll('#exit,#hand,#cam,.stick,[data-key],#speak,#objective,#answers button')]
        const list=[]
+       // El margen invisible que alarga las palancas sale del círculo a propósito: no es texto cortado.
+       const margen=[...document.querySelectorAll('.stick .reach')]
+       for(const r of margen)r.style.display='none'
        for(const el of new Set(nodes)){
          const {x,y,width,height}=el.getBoundingClientRect()
          if(!width||!height||el.closest('[inert]'))continue
@@ -95,6 +98,10 @@ async function check(mode){
             el.scrollWidth>el.clientWidth+1||!el.contains(document.elementFromPoint(x+width/2,y+height/2)))list.push(el.id||el.textContent)
        }
        if(document.documentElement.scrollWidth>innerWidth)list.push('página')
+       // El botón no pisa lo que tiene a los lados.
+       const caja=id=>document.getElementById(id).getBoundingClientRect(),q=caja('speak')
+       if(q.width)for(const id of ['speed','mapKey']){const o=caja(id);if(o.width&&q.x<o.right&&q.right>o.x&&q.y<o.bottom&&q.bottom>o.y)list.push('speak sobre '+id)}
+       for(const r of margen)r.style.display=''
        return list
      })
      assert.deepEqual(problems,[],stage+' · '+width+' · '+problems)
@@ -245,6 +252,10 @@ async function check(mode){
    }
    await photo('busqueda',true)
    await hit('[data-vista="aeroclub"]');await steps(4)
+   // El viaje se monta detrás del velo; hasta que se levanta sigue lo de antes.
+   for(let j=0;j<60&&await page.locator('#velo.puesto').count();j++)await steps(1)
+   assert.equal(await page.locator('#velo.puesto').count(),0,mode+' · el velo no se levanta')
+   await steps(3)
    assert.match(await content('meters'),/^1[.,]7.*km/)
    assert.match(await content('jobName'),/Aeròdrom del Pinar/)
    if(!touch)assert.match(await content('perf'),/0 fallos/)
