@@ -197,6 +197,17 @@ test('la calle próxima va primero y un salto descarta solo lo que no se ha empe
  assert.equal(o.pendientes,3)
  o.acabar();assert.deepEqual(hecho,[3,-3,4,-4,1,-1])
 })
+test('una calle con turno pero sin tiempo aún se puede cancelar al viajar',()=>{
+ const o=obras(),hecho=[]
+ function* calle(id){hecho.push(id)}
+ o.poner(calle(1),200,'origen')
+ assert.equal(o.trabajar(0),false)
+ o.poner(calle(2),10,'destino')
+ o.cancelar('origen')
+ assert.deepEqual(hecho,[])
+ assert.equal(o.pendientes,1)
+ o.acabar();assert.deepEqual(hecho,[2])
+})
 test('una pieza que no cabe en su hoja se parte entre dos caras sin perder ninguna',()=>{
  const caras=11,g=new T.BufferGeometry(),ind=[]
  for(let c=0;c<caras;c++)ind.push(...[0,1,2,0,2,3].map(e=>c*4+e))

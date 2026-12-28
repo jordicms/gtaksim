@@ -72,8 +72,12 @@ const AQUI=70
 export function obras(){
  const cola=[]
  function trabajar(hasta){
-   while(cola.length&&performance.now()<hasta){
+   while(cola.length){
      const tarea=cola[0]
+     // Al recibir el turno conserva el puesto aunque ya no quede tiempo.
+     // Hasta el primer paso se puede cancelar si el jugador se va.
+     tarea.elegida=true
+     if(performance.now()>=hasta)break
      tarea.empezada=true
      if(tarea.g.next().done)cola.shift()
    }
@@ -83,8 +87,8 @@ export function obras(){
  function poner(g,lejos=0,calle){
    if(!g?.next)return
    let i=cola.length
-   while(i&&!cola[i-1].empezada&&cola[i-1].lejos>lejos)i--
-   cola.splice(i,0,{g,lejos,calle,empezada:false})
+   while(i&&!cola[i-1].elegida&&cola[i-1].lejos>lejos)i--
+   cola.splice(i,0,{g,lejos,calle,elegida:false,empezada:false})
  }
  // Una obra a medias sabe soltar sus mallas al terminar. Una sin empezar
  // no debe dar de alta una calle que ya se ha dejado atrás.
