@@ -37,7 +37,7 @@ export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra='
  const html=await readFile('Brisa.html','utf8'),actual=await guion({plugins:[sinListas],entryPoints:['src/main.js']})
  if(!html.includes(actual))throw Error('Pasa antes npm run build: Brisa.html no corresponde al código')
  const fuente=await readFile('src/main.js','utf8')+"\nObject.defineProperty(window,'ensayo',{get:()=>({s,view,ready})})\n"+extra
- const nuevo=await guion({minify:!legible,plugins:[sinListas,gancho,retoque(cambios)],stdin:{contents:fuente,resolveDir:'src',loader:'js'}})
+ const nuevo=await guion({minify:!legible,plugins:[gancho,retoque(cambios),sinListas],stdin:{contents:fuente,resolveDir:'src',loader:'js'}})
  await mkdir(salida,{recursive:true})
  const file=join(salida,'pagina-'+process.pid+'.html')
  await writeFile(file,html.replace(actual,()=>nuevo))
