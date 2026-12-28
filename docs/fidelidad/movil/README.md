@@ -182,6 +182,14 @@ Al abrir, el juego traza calles, aceras, plazas y mobiliario de todo el municipi
 
 Para quien toque el trazado no cambia nada. Si una comprobación nueva tarda, se envuelve con `responde` (sí o no) o `resultado` (una lista de números) de `src/trazado/cinta.js`. Solo vale para lo que se pregunta mientras se traza, no jugando.
 
+## Tabla de caras hecha al compilar
+
+Al abrir, el teléfono ejecutaba el código de todas las zonas para fabricar una tabla de 100.614 caras que siempre sale igual. Ahora la fabrica `scripts/caras.mjs` al compilar, viaja en un archivo de 2,2 MB y el programa comprimido pierde 1 MB.
+
+- Safari del simulador, una pasada de cada: el pico baja de 1.513 a 1.379 MB. En los primeros 30 s, de 1.444 a 1.299 MB.
+- El simulador no tiene el límite de memoria del iPhone: esto no prueba que allí deje de cerrarse.
+- La tabla y el trazado tienen que cargar los módulos en el mismo orden. Si no, las filas salen cambiadas y el trazado se calcula de nuevo.
+
 ## Árboles lejanos en ordenador
 
 Cada calle terminada pasa sus árboles al modelo bueno: de 278 a 918, y en Castelló 166 de los que entran en el cuadro están a más de 250 m. A más de 120 m llevan ahora 494 triángulos en vez de 1.324: sin ramitas y con menos hojas, más grandes. En 15 vistas del mismo instante cambia como mucho el 0,06 % de los puntos.
