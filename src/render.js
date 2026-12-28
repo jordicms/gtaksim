@@ -27,6 +27,7 @@ import * as T from 'three'
 import {mundoPorPartes} from './world.js'
 import {deUna} from './porPartes.js'
 import {guardado} from './guardado.js'
+import {soltado} from './copias.js'
 import {prensa} from './prensa.js'
 import {laminas} from './art.js'
 import {aprietaMallas} from './packSurface.js'
@@ -418,6 +419,8 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
      mirrors.reset()
      preview?.dispose();preview=null
      world.localShops.restore()
+     // Los edificios se levantan de nuevo detrás del velo, como al llegar de un viaje.
+     if(soltado()){world.stream.rehace();viaje={desde:performance.now(),pinta:0,libres:0}}
    },
    preview(...args){if(renderer.getContext().isContextLost())return;preview??=showroom(renderer,fleet.cars);preview(...args)}
  }

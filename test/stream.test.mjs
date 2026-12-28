@@ -140,3 +140,13 @@ test('Un fallo al dar de alta una casa no deja el sector a medias ni para el jue
  assert.deepEqual(vistas,[1,2]);assert.equal(r.altas.length,0);assert.deepEqual(veces,{1:1,2:2,3:2})
  assert.deepEqual(avisos,['casa 2','casa 3','casa 3'])
 })
+test('Al recuperar la gráfica, los sectores se tiran y vuelven a levantarse los mismos',()=>{
+ const scene=new Scene(),mat=new MeshBasicMaterial();let hechas=0,tiradas=0
+ const stream=blockStream(scene,map.buildings,root=>{const m=new Mesh(new BoxGeometry(),mat);hechas++;m.geometry.addEventListener('dispose',()=>tiradas++);root.add(m)})
+ for(let j=0;j<90;j++)stream.update(-130,991,false)
+ const antes=stream.stats().blocks,nombres=scene.children.map(o=>o.name).sort(),eran=hechas
+ assert.ok(antes>0)
+ stream.rehace();assert.equal(stream.stats().blocks,0);assert.equal(tiradas,eran);assert.equal(scene.children.length,0)
+ while(!stream.approach(-130,991,false,undefined,performance.now()+50,true));
+ assert.deepEqual(scene.children.map(o=>o.name).sort(),nombres);assert.equal(hechas,2*eran)
+})

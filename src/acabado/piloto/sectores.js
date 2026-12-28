@@ -1,3 +1,4 @@
+import {escrita} from '../../copias.js'
 // Safari falla a veces al leer una ficha que está bien. Sin esto, si tocaba en la última
 // casa de un sector, el sector no se cerraba nunca y cada cuadro volvía a fallar: el juego
 // se quedaba parado. Se avisa, pero pocas veces, y se sigue.
@@ -61,6 +62,7 @@ function soltar({target:o}){
  dueños.delete(o)
 }
 export function guardarTapado(tapados,o,datos){
+ escrita(o)
  let usan=dueños.get(o)
  if(!usan){
    dueños.set(o,usan=new Set())

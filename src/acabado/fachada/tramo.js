@@ -11,6 +11,7 @@ import {registroSectores,guardarTapado,avisaFallo} from '../piloto/sectores.js'
 import {lejania as aCaja} from '../piloto/zona.js'
 import {preparar} from '../../programs.js'
 import {montadas} from './montadas.js'
+import {leida,FACHADAS} from '../../copias.js'
 
 // Fachadas en volumen de las calles registradas, con las esquinas y medianeras
 // que se ven desde ellas. Qué caras son lo dice el caras.js de cada calle, que
@@ -481,7 +482,7 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
      const b=o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere
      if(b){
        const {center:{x,z},radius:r}=b
-       if(!enMarco(x,z,r)){vistos.add(o);continue}
+       if(!enMarco(x,z,r)){vistos.add(o);leida(o,FACHADAS);continue}
        if(Math.hypot(x-ojo.x,z-ojo.z)-r>pideHasta())continue
        // Una casa suya sigue esperando: primero se apunta, y la malla se mira después.
        let falta=false
@@ -639,8 +640,8 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
          const fin=performance.now()+(ritmo.prisa?ronda?3:4:1)*ms
          if(registro.avanzar(fin,apuntar))caduca=true
          while((busca||cola.length)&&performance.now()<fin){
-           busca??=buscar(cola.shift(),vistos)
-           if(busca.next().done)busca=null
+           if(!busca){const o=cola.shift();busca=buscar(o,vistos);busca.o=o}
+           if(busca.next().done){leida(busca.o,FACHADAS);busca=null}
          }
          trabajar(fin)
        },false,this.faltan)
