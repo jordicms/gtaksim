@@ -128,3 +128,15 @@ test('en marcha los sectores respetan el turno y a menos de 105 metros se garant
  hasta(265);assert.equal(pasos,8);assert.equal(escena.children.length,1)
  s.dispose()
 })
+test('Un fallo al dar de alta una casa no deja el sector a medias ni para el juego',()=>{
+ const casa=n=>({n,p:[[0,0],[1,1]]}),grupo=[casa(1),casa(2),casa(3)],r=registroSectores(),vistas=[],veces={}
+ const antes=globalThis.reportError,avisos=[];globalThis.reportError=e=>avisos.push(e.message)
+ try{
+   r.levantar(grupo);r.llama(grupo)
+   // La segunda falla una vez y sale a la siguiente; la última no sale nunca.
+   const apunta=([c])=>{veces[c.n]=(veces[c.n]||0)+1;if(c.n===2&&veces[2]===1||c.n===3)throw Error('casa '+c.n);vistas.push(c.n)}
+   for(let i=0;i<8;i++)r.avanzar(Infinity,apunta)
+ }finally{globalThis.reportError=antes}
+ assert.deepEqual(vistas,[1,2]);assert.equal(r.altas.length,0);assert.deepEqual(veces,{1:1,2:2,3:2})
+ assert.deepEqual(avisos,['casa 2','casa 3','casa 3'])
+})

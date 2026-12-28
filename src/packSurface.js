@@ -89,7 +89,8 @@ export function aprietaMallas(scene,...lisas){
    if(!Object.values(g.attributes).every(a=>a.isBufferAttribute&&!a.isInstancedBufferAttribute&&a.usage===StaticDrawUsage))return
    const antes=peso(g)
    if(g.attributes.uv&&(lisas.includes(o)||m.isMeshLambertMaterial&&m.vertexColors&&m.onBeforeCompile===base&&!Object.keys(m).some(k=>/map$/i.test(k)&&m[k]?.isTexture)))g.deleteAttribute('uv')
-   if(o.name!=='Mediterrani')packSurface(g)
+   // Lo que ya está guardado (guardado.js) salió apretado, y ahora no tiene números.
+   if(o.name!=='Mediterrani'&&g.attributes.position.array.length)packSurface(g)
    ahorro+=antes-peso(g)
  })
  return ahorro

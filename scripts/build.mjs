@@ -46,7 +46,7 @@ const arrival=await arrivalPack(JSON.parse(await read('data/benicassim.json')))
 const splash=await loading(arrival)
 await writeFile('web/llegada.gz',arrival)
 const css=await read('src/style.css')+'\n'+splash.css
-const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022'})
+const worker=await build({plugins:[sinListas],entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022'})
 const code=gzipSync(worker.outputFiles[0].contents).toString('base64')
 const manifest=await bake(JSON.parse(await read('data/benicassim.json')))
 const montadas=await cocer(JSON.parse(await read('data/benicassim.json')))

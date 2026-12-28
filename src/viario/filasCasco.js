@@ -16,13 +16,15 @@ export const filas=[
  [24020081,-1,0,[-1165,-1153,-1147,-1141,-1128,-1088,-1069.5,-1058]],
  // Bodolz, entre Desert y Pere el Ceremoniós
  [24020082,1,1,[249,255,261,267,273,279,285,323,329,335]],
- [24020082,-1,1,[249,255,261,267,273,279,285]]
+ [24020082,-1,1,[231.6,236.8,249,255,261,267,273,279,285]],
+ // Évian, a los dos lados del paso de la plaza. Sitios de la ortofoto.
+ [374568960,-1,0,[-991.7,-986.1,-980.5,-975,-969.4,-963.9,-958.2,-952.6,-933.8,-928.2,-922.6,-917]]
 ]
 // Isletas con un árbol en la fila sur de la Il·lustració, seguidas, vistas en la foto.
 export const isletas=[32,40]
 
 export function llenaFilas(map,obstacles,parked){
- const cerca=o=>{const [x,z]=o.p[0];return x>-1200&&x<-1000&&z>200&&z<400}
+ const cerca=o=>{const [x,z]=o.p[0];return x>-1200&&x<-900&&z>200&&z<400}
  const solido=buildingIndex([...map.buildings.filter(cerca),...obstacles.filter(o=>!o.parked&&cerca(o))])
  for(const [id,k,eje,sitios] of filas){
    const r=map.roads.find(q=>q.id===id)

@@ -37,6 +37,15 @@ test('Un solo RAF tras visibilidad, pageshow y restauraciones repetidas',()=>{
  assert.equal(frames,100)
 })
 
+test('Un cuadro que falla deja constancia, pero el siguiente se pide igual',()=>{
+ let pide=null,n=0
+ const clock=frameLoop(()=>{if(++n===1)throw Error('uno')},fn=>{pide=fn;return n},()=>{pide=null})
+ clock.start();let fn=pide;pide=null;assert.throws(()=>fn(0),/uno/)
+ fn=pide;assert.ok(fn);pide=null;fn(1);assert.equal(n,2);assert.ok(pide)
+ // Si el fallo lo para, no vuelve a pedirse.
+ clock.stop();assert.equal(pide,null)
+})
+
 test('La recuperación valida coordenadas, antigüedad y cámara y parte con velocidad cero',()=>{
  const data={car:[12,10],foot:[1,2],at:Date.now(),cam:3,time:410,angle:0,parkAngle:1.2}
  assert.ok(validCheckpoint(data,data.at))
@@ -194,13 +203,16 @@ import {Object3D,Vector3} from 'three'
 test('Dos impactos consecutivos conservan escalas, orientación y reinicio independientes',()=>{
  const mesh=new InstancedMesh(box,undefined,2)
  const draw=[],released=[]
- const register=(kind,x,z,a,fn)=>{draw.push(fn);return ()=>released.push(x)}
+ const registro={
+   apunta:(kind,x,z,a,fn,i)=>{draw.push(o=>fn({kind,i,...o}));return x},
+   suelta:x=>released.push(x)
+ }
  const pose=new Object3D(),axis=new Vector3()
  for(let i=0;i<2;i++){
    pose.position.set(i,5,7);pose.scale.set(i+1,2.2,3)
    pose.rotation.set(.11*i,.125,.2);pose.updateMatrix()
    mesh.setMatrixAt(i,pose.matrix)
-   bindProp(mesh,i,pose.matrix.clone(),{register})
+   bindProp(mesh,i,pose.matrix.clone(),registro)
  }
  const before=mesh.instanceMatrix.array.slice()
  for(let i=0;i<2;i++){

@@ -60,6 +60,20 @@ export function masonry(){
     }
   })
 }
+// Las posturas y los colores de una misma forma, seguidos y sin un objeto por pieza.
+class Piezas{
+  length=0;m=new Float64Array(64);c=new Float32Array(12)
+  pon(elements,color){
+    const n=this.length++
+    if(n*16===this.m.length){
+      const m=new Float64Array(n*32),c=new Float32Array(n*6)
+      m.set(this.m);c.set(this.c);this.m=m;this.c=c
+    }
+    const {r,g,b}=tono(color)
+    this.m.set(elements,n*16);this.c[n*3]=r;this.c[n*3+1]=g;this.c[n*3+2]=b
+  }
+  *[Symbol.iterator](){for(let i=0;i<this.length;i++)yield [new T.Matrix4().fromArray(this.m,i*16),new T.Color().fromArray(this.c,i*3)]}
+}
 export class Batch {
   constructor(scene,size=320){this.size=size;this.scene=scene;this.list=new Map();this.tmp=new T.Object3D()}
   add(shape,color,x,y,z,w,h,d,ry=0,rx=0,rz=0){
@@ -67,16 +81,16 @@ export class Batch {
     else if(shape===box&&losaVerde(w,h,d,color))shape=hierba
     if(shape.userData.crown)this.add(shape.userData.crown,0xffffff,x,y,z,w,h,d,ry,rx,rz)
     const key=[shape.id,Math.floor(x/this.size),Math.floor(z/this.size)].join('/')
-    if(!this.list.has(key))this.list.set(key,{shape,items:[]})
+    if(!this.list.has(key))this.list.set(key,{shape,items:new Piezas()})
     const t=this.tmp;t.position.set(x,y,z);t.scale.set(w,h,d);t.rotation.set(rx,ry,rz,'YXZ');t.updateMatrix()
-    this.list.get(key).items.push([t.matrix.clone(),new T.Color(color)])
+    this.list.get(key).items.pon(t.matrix.elements,color)
   }
   block(...a){this.add(box,...a)}
   // Con la postura ya hecha, cuando la forma tiene más de un giro.
   matriz(shape,color,m){
     const e=m.elements,key=[shape.id,Math.floor(e[12]/this.size),Math.floor(e[14]/this.size)].join('/')
-    if(!this.list.has(key))this.list.set(key,{shape,items:[]})
-    this.list.get(key).items.push([m.clone(),new T.Color(color)])
+    if(!this.list.has(key))this.list.set(key,{shape,items:new Piezas()})
+    this.list.get(key).items.pon(e,color)
   }
   flush(){
     const mat=new T.MeshLambertMaterial({side:T.DoubleSide})
@@ -94,9 +108,10 @@ export class Batch {
     }
     for(const {shape,items} of this.list.values()){
       const mesh=new T.InstancedMesh(shape,shape.userData.finishMaterial||(shape.userData.sway?moving:shape.hasAttribute("color")?tinted:mat),items.length)
-      items.forEach(([m,c],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,c)
-        if(shape.userData.furniture)bindProp(mesh,i,m,shape.userData.furniture)
-      })
+      const n=items.length
+      mesh.instanceMatrix.array.set(items.m.subarray(0,n*16))
+      mesh.instanceColor=new T.InstancedBufferAttribute(items.c.slice(0,n*3),3)
+      if(shape.userData.furniture)for(let i=0;i<n;i++)bindProp(mesh,i,this.tmp.matrix.fromArray(items.m,i*16),shape.userData.furniture)
       mesh.userData.detail=this.size<100;mesh.castShadow=mesh.receiveShadow=!shape.userData.contact;this.scene.add(mesh)
     }
     this.list.clear()
@@ -104,7 +119,7 @@ export class Batch {
 }
 // Las caras repiten unos cientos de colores: cada uno se lee una sola vez.
 const tonos=new Map()
-function tono(c){
+export function tono(c){
   if(typeof c!=='string')return new T.Color(c)
   let t=tonos.get(c)
   if(!t){
@@ -115,6 +130,7 @@ function tono(c){
 }
 export class Surface{
   p=[];uv=[];colors=[]
+  get vacia(){return !this.p.length}
   tri(a,b,c,shade,uv){
     if(uv)this.cara(a,b,c,tono(shade),uv[0][0],uv[0][1],uv[1][0],uv[1][1],uv[2][0],uv[2][1])
     else this.cara(a,b,c,tono(shade),0,0,1,0,1,1)
@@ -135,7 +151,7 @@ export class Surface{
     g.computeVertexNormals();return g
   }
   flush(scene,map=null,cast=false,unlit=false){
-    if(!this.p.length)return
+    if(this.vacia)return
     const Mat=unlit?T.MeshBasicMaterial:T.MeshLambertMaterial
     const mesh=new T.Mesh(this.geometry(),new Mat({map,vertexColors:true,side:T.DoubleSide}))
     mesh.receiveShadow=true;mesh.castShadow=cast;scene.add(mesh);return mesh

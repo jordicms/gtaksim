@@ -68,7 +68,8 @@ export function furniture(){
  const grid=new Map(),moving=new Set(),changed=new Set()
  const key=(x,z)=>Math.floor(x/12)+10000*Math.floor(z/12)
  const pieces=[],scraps=[]
- function register(kind,x,z,a,draw){
+ // `i`: qué pieza es para `draw`. Así una función sirve para toda una malla.
+ function apunta(kind,x,z,a,draw,i=0){
    const k=key(x,z)
    if(!grid.has(k))grid.set(k,[])
    const cell=grid.get(k)
@@ -77,13 +78,19 @@ export function furniture(){
      item={kind,x,z,a,p:[x,z],tilt:0}
      cell.push(item)
    }
-   item.draw=draw
+   item.draw=draw;item.i=i
    if(item.hit)draw(item)
-   return ()=>{
-     if(item.draw!==draw)return
-     item.draw=null
-     if(!item.hit)forget(item)
-   }
+   return item
+ }
+ // Otra malla puede haberse quedado ya con la pieza.
+ function suelta(item,draw,i=0){
+   if(item.draw!==draw||item.i!==i)return
+   item.draw=null
+   if(!item.hit)forget(item)
+ }
+ function register(kind,x,z,a,draw){
+   const item=apunta(kind,x,z,a,draw)
+   return ()=>suelta(item,draw)
  }
  function forget(item){
    const k=key(item.x,item.z),cell=grid.get(k)
@@ -186,5 +193,5 @@ export function furniture(){
    }
    moving.clear();changed.clear();pieces.length=scraps.length=0
  }
- return {register,tick,reset,blocks,pieces,scraps}
+ return {register,apunta,suelta,tick,reset,blocks,pieces,scraps}
 }
