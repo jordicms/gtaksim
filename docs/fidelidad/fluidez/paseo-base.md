@@ -27,6 +27,10 @@ La web distingue los paquetes imprescindibles de las decoraciones opcionales. Un
 
 El informe separa los intervalos visibles de los viajes con velo. El JSON añade `visibles`, `respuesta` y `dibujoGpu` a cada muestra. Los percentiles de cadencia usan hasta 900 intervalos visibles. Las órdenes de movimiento se miden desde el primer evento pendiente hasta el envío del cuadro que lee los mandos. Se guardan hasta 120 observaciones, sin las teclas ni los puntos de contacto. Queda fuera el tiempo hasta que el panel muestra la imagen.
 
+El JSON identifica la compilación en `session.version`. En `session.pausas` se conservan los doce últimos intervalos de más de 50 ms y, aparte, el peor que se vio sin el velo. Cada entrada incluye el cuadro anterior y el posterior si se llegaron a medir sin interrupción. Se indica el sitio dentro del juego, el rumbo de la cámara en grados, el número de solicitudes en cola y los turnos de montaje con su plazo, duración y urgencia. Estos turnos ya están incluidos en el reparto del tiempo. Que una pausa coincida con una tarea no demuestra por sí solo que sea su causa.
+
+Para comprobar un tirón, abrir el contador y buscar «Peor parón visible». Si el tiempo de montaje se pasa del asignado, contrastar esa misma calle en el sentido opuesto y con la cola vacía. Si casi todo figura como espera, comparar resolución y GPU con la misma cámara y el mismo perfil. El botón Descargar JSON conserva también los cuadros vecinos.
+
 Cuando WebGL ofrece un reloj de GPU, se toma como máximo una muestra cada medio segundo con una única consulta pendiente. Se recogen hasta 60 lecturas después de cada cambio de perfil o tamaño. Si no hay lecturas válidas, el campo queda vacío. La espera entre cuadros también incluye tiempo de pantalla, navegador y sistema.
 
 Las secuencias de tiempos impuestos sirven para comprobar las decisiones del regulador. Para comparar FPS y tirones hay que usar la misma versión, cámara, trayecto y dispositivo, con el equipo libre, y contrastar el resultado con una prueba de duración en teléfonos físicos.

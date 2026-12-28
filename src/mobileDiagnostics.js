@@ -53,7 +53,7 @@ export function diagnostics(canvas){
    if(!previous?.samples?.length&&stored?.prior)previous=stored.prior
  }catch{storage=false}
  const nav=performance.getEntriesByType('navigation')[0]?.type
- const session={start:Date.now(),nav,reason:classify(previous,nav,document.wasDiscarded),events:[],samples:[],
+ const session={start:Date.now(),version:window.brisaVersion?.id,nav,reason:classify(previous,nav,document.wasDiscarded),events:[],samples:[],
    standalone:matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches||!!navigator.standalone,
    userAgent:navigator.userAgent,losses:0,restores:0}
  let written=0,last=0,anotado=0,stamp=0,frames=[],cursor=0,passes,storageBytes,info,crono,visto,perfil
@@ -76,7 +76,7 @@ export function diagnostics(canvas){
  document.body.append(badge,panel)
  const report=()=>({session,previous,storage})
  const [copiar,close,save,share]=panel.querySelectorAll('button')
- const texto=mallas=>crono&&visto?informe(crono,{view:visto,s:crono.s,perfil,gpu:storageBytes?.(),sesion:session,anterior:previous,mallas}):null
+ const texto=(mallas,anterior=previous)=>crono&&visto?informe(crono,{view:visto,s:crono.s,perfil,gpu:storageBytes?.(),sesion:session,anterior,mallas}):null
  // Se copia lo que se está leyendo, no lo que haya cambiado mientras.
  copiar.onclick=async()=>{
    copiar.textContent=await copia(panel.querySelector('pre').textContent,panel)?'Copiado ✓':'Mantén pulsado el texto para copiarlo'
@@ -85,7 +85,8 @@ export function diagnostics(canvas){
  // Las marcas del juego llegan vacías; aquí empiezan a contar.
  function medir(reloj,view,s){
    crono=medidor();crono.s=s;visto=view;enchufa(crono,view,s)
-   reloj.pon=crono.pon;reloj.cuadro=crono.cuadro
+   session.pausas=crono.pausas
+   reloj.pon=crono.pon;reloj.cuadro=crono.cuadro;reloj.turno=crono.turno
  }
  close.onclick=()=>panel.close()
  save.onclick=()=>downloadReport(report(),'Brisa-'+session.start)
@@ -168,7 +169,9 @@ export function diagnostics(canvas){
    frecuencia.data=(row.fps??'…')+' FPS'
    coste.textContent=(t?((t.ms-t.cuenta.espera)/t.n).toFixed(1)+' ms de juego':row.sectors.blocks+' sectores')+(storage?'':' · sin guardar')
    badge.setAttribute('aria-label','Abrir diagnóstico. '+frecuencia.data+' · '+coste.textContent)
-   if(crono&&now-anotado>15000){anotado=now;session.texto=texto(NaN)}
+   // La sesión anterior se añade al abrir el panel. Si se guarda otra vez
+   // aquí, una serie de cierres encadena todos los informes en el almacén.
+   if(crono&&now-anotado>15000){anotado=now;session.texto=texto(NaN,null)}
    persist()
  }
  return {observe,medir,get crono(){return crono},request,frame,sample,reset,event,report,open:badge.onclick}
