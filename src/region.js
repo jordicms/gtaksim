@@ -34,7 +34,8 @@ import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
 import {puentesVia,parreta,pilasVia} from './campo/puenteVia.js'
-import {libraNacional,barrancoVisto,enTrinchera} from './viario/n340/via.js'
+import {libraNacional,barrancoVisto,enTrinchera,corta} from './viario/n340/via.js'
+import {cotaCarril,enTerraplen,cauceLibre} from './campo/via/nivel.js'
 import {pieles,piel,veteado} from './campo/roca.js'
 import {curvas,panelCurva} from './campo/curvas.js'
 import {rocas as cortes,piezas} from './campo/cunetas.js'
@@ -94,7 +95,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const walls=partyWalls(map),wallAt=buildingIndex(walls.obstacles)
  const deckAt=buildingIndex([...edges.values()].filter(q=>q.outer).map(q=>({p:q.outer})))
  const paths=buildingIndex(walls.frames.flatMap(t=>t.walk.slice(1).map((p,j)=>({p:[t.walk[j],p]}))))
- const enPlataforma=(x,z,m)=>enAutopista(x,z,m)||enTrinchera(x,z,m)
+ const enPlataforma=(x,z,m)=>enAutopista(x,z,m)||enTrinchera(x,z,m)||enTerraplen(x,z,m)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -120,7 +121,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     // A seasonal channel follows the actual facets, even where it crosses
     // a steep hairpin. Include the same overlap as other terrain markings.
     const a=p[i-1],b=p[i]
-    for(const t of barrancoVisto(a,b))cover(t,5,cell=>cell.rivers.push(t))
+    for(const t of barrancoVisto(a,b).flatMap(([p,q])=>cauceLibre(...p)&&cauceLibre(...q)&&cauceLibre((p[0]+q[0])/2,(p[1]+q[1])/2)?[[p,q]]:corta(p,q,(x,z)=>!cauceLibre(x,z))))cover(t,5,cell=>cell.rivers.push(t))
     continue
   }
   for(const [a,b] of keepLine(lots.cut,p,i-1)){
@@ -175,7 +176,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const t of piezas())at(t.x,t.z).bordillos.push(t)
  for(const p of farolas)at(...p).features.push(['street_lamp',p])
  for(const p of bancos)at(...p).bancos.push(p)
- const enPuente=puentesVia(map,height)
+ const enPuente=puentesVia(map,height),carril=(x,z)=>cotaCarril(x,z)??height(x,z)
  for(const t of gomas)at(...t[1][0]).gomas.push(t)
  for(const p of pergolas)at(...p).pergolas.push(p)
  for(const p of bocas)at(p.x,p.z).bocas.push(p)
@@ -317,12 +318,12 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    if(w<.1)continue
    const x=(a[0]+d[0])*.5,z=(a[1]+d[1])*.5,angle=-Math.atan2(d[1]-a[1],d[0]-a[0])
    if(k==='rail'&&enTunel(x,z))continue
-   const alto=k==='rail'&&enPuente(x,z),cota=alto!==false&&alto!==undefined?enPuente:height
+   const alto=k==='rail'&&enPuente(x,z),tablero=alto!==false&&alto!==undefined,cota=tablero?enPuente:k==='rail'?carril:height
    const y=cota(x,z),grade=Math.atan2(cota(...d)-cota(...a),w),len=w/Math.cos(grade)
    const bar=(c,h,v,t,offset=0,forma=box)=>b.add(forma,c,x+Math.sin(angle)*offset,y+h,z+Math.cos(angle)*offset,len+.026,v,t,angle,0,grade)
    if(k==='rail'){
     bar('#756e6b',-.05,.17,3.8)
-    if(cota!==height){bar('#b5b0a4',-.3,.34,5.1);for(const s of [-1.9,-.65,.65,1.9])bar('#a29d92',-.8,.7,.5,s);for(const s of [-1,1])bar('#c0bbae',.05,.4,.22,s*2.44)}
+    if(tablero){bar('#b5b0a4',-.3,.34,5.1);for(const s of [-1.9,-.65,.65,1.9])bar('#a29d92',-.8,.7,.5,s);for(const s of [-1,1])bar('#c0bbae',.05,.4,.22,s*2.44)}
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&

@@ -17,5 +17,5 @@ El dibujo del encofrado y las manchas. Las fotos públicas solo enseñan las boc
 
 ## Pasos sobre la vía
 
-El puente de la Carretera del Desert ya tenía pretil, barandilla y farolas, y se queda como estaba. Los caminos de Termalisme y la Carrerassa cruzan los carriles a su altura; no se han tocado.
+El puente de la Carretera del Desert ya tenía pretil, barandilla y farolas, y se queda como estaba. Termalisme, la N-340, Juvellús, el Molinàs, el Cigaler y la Ratlla ya pasan por debajo de la vía: ver `docs/fidelidad/viario/vias-y-rotondas.md`.
 

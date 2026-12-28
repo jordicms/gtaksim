@@ -8,6 +8,7 @@ import {paso as parreta,cotaPuente,cercaObra} from '../n340/nivel.js'
 import * as hospital from '../n340/hospital.js'
 import {paso as parretaAP,cotaPuente as cotaAP} from '../h1/nivel.js'
 import {niveles as pasosAP} from '../ap7/nivel.js'
+import {nivelesTren} from '../../campo/via/nivel.js'
 import {puente,bajoPuente,norteTronco,surTronco} from '../n340/trazas.js'
 
 // Los tres cortes se resuelven sin obstáculos 2D entre pisos. El resto
@@ -42,7 +43,7 @@ const g={...parretaAP,id:32790520,cota:cotaAP,pretil:.36,
  caja:[-2174,-2094,3228,3268]}
 // Los de la autopista: catorce cruces entre Z −2365 y 4593. `ids` son las vías que van
 // por arriba y `bandas`, las calzadas de un tablero con hueco en medio.
-const pasos=[a,b,c,d,e,f,g,...pasosAP]
+const pasos=[a,b,c,d,e,f,g,...pasosAP,...nivelesTren]
 
 // Se pregunta miles de veces por cuadro: sin listas ni funciones de paso.
 function zona(p){
