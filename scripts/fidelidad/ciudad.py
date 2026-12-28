@@ -1,16 +1,20 @@
 """Mapa de toda la ciudad, edificio a edificio, según lo trabajado que está.
-Desde la raíz: python3 scripts/fidelidad/ciudad.py <sectores.json> <estado.json> [salida.png]
+Desde la raíz: python3 scripts/fidelidad/ciudad.py <sectores.json> <estado.json> [salida.png] [--publicado=carpeta]
 Las 167 casillas salen de sectores.json; el estado de cada edificio, de
 scripts/fidelidad/estado.mjs; los rótulos, de docs/fidelidad/ciudad.json."""
-import sys,json,math
+import sys,json,math,time
 from PIL import Image,ImageDraw,ImageFont
 from collections import Counter
+web=[a[12:] for a in sys.argv if a.startswith('--publicado=')];sys.argv=[a for a in sys.argv if not a.startswith('--')]
 sect={s['id'] for s in json.load(open(sys.argv[1]))['sectores']}
 est={k:set(v) for k,v in json.load(open(sys.argv[2])).items()}
 out=sys.argv[3] if len(sys.argv)>3 else 'docs/fidelidad/ciudad.png'
 m=json.load(open('data/benicassim.json'));L=json.load(open('docs/fidelidad/ciudad.json'))
 # Edificios con dibujo propio que no pasa por las fichas de caras.
 for k,v in L['propios'].items():est[k]|=set(v)
+# Los que ya llevaba la ficha de la versión publicada están en la web.
+if web:
+    for k,v in json.load(open(web[0]+'/docs/fidelidad/ciudad.json'))['propios'].items():est['ligeroPublicado' if k=='ligero' else 'publicado']|=set(v)
 COLOR={'publicado':('#ffc233','Completo, publicado'),'acabado':('#ff7a3d','Completo, unido'),
  'ramas':('#c77dff','Completo, en marcha'),
  'ligeroPublicado':('#5b9dff','Ligero, publicado'),'ligero':('#a9cbff','Ligero, unido'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
@@ -77,11 +81,14 @@ for e in COLOR:
     d.text((x+32*S,80*S),t,font=F(20,True),fill='#fff');w=d.textlength(t,font=F(20,True))
     d.text((x+32*S,106*S),COLOR[e][1],font=F(15),fill='#c4c5ca')
     x+=32*S+max(w,d.textlength(COLOR[e][1],font=F(15)))+44*S
+x=W-30*S-sum(74*S+d.textlength(v[1],font=F(15)) for q,v in MEJORA.items() if any(r[6]==q for r in L['rotulos']))+30*S
 for q,(color,texto) in MEJORA.items():
     if not any(r[6]==q for r in L['rotulos']):continue
-    d.rounded_rectangle((x,82*S,x+34*S,104*S),5*S,fill='#111112',outline=color,width=S*2)
-    d.text((x+44*S,84*S),texto,font=F(15),fill='#c4c5ca');x+=44*S+d.textlength(texto,font=F(15))+30*S
-d.text((30*S,H-94*S),L['fecha']+' · Porcentajes sobre la superficie construida del municipio. Todas las zonas se pueden recorrer ya en el juego.',font=F(15),fill='#b9b9be')
+    d.rounded_rectangle((x,30*S,x+34*S,52*S),5*S,fill='#111112',outline=color,width=S*2)
+    d.text((x+44*S,32*S),texto,font=F(15),fill='#c4c5ca');x+=44*S+d.textlength(texto,font=F(15))+30*S
+MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split();h=time.localtime()
+fecha=f'{h.tm_mday} de {MES[h.tm_mon-1]} de {h.tm_year}, {h.tm_hour}:{h.tm_min:02}'
+d.text((30*S,H-94*S),fecha+' · Porcentajes sobre la superficie construida del municipio. Todas las zonas se pueden recorrer ya en el juego.',font=F(15),fill='#b9b9be')
 d.text((30*S,H-68*S),L['nota'],font=F(15),fill='#b9b9be')
 im.resize((W*3//4,H*3//4),Image.LANCZOS).save(out,optimize=True)
 print({e:(num[e],round(pc(e),1)) for e in COLOR})
