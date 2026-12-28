@@ -35,8 +35,8 @@ import {diff,move,sin,PI} from './sim.js'
 import {clamp,dist,elevation} from './geo.js'
 
 export function createView(canvas,map,s,mobile,gt,models,options){
- const graphics=options?.graphics
- const renderer=new T.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'})
+ const graphics=options?.graphics,suave=!!options?.suave
+ const renderer=new T.WebGLRenderer({canvas,antialias:!mobile||suave,powerPreference:'high-performance'})
  const holdPrograms=keepPrograms(renderer)
  const camera=new T.PerspectiveCamera(59,1,.12,11500),scene=new T.Scene()
  renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.065
@@ -126,17 +126,17 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  function resize(high,mode='auto',stage,automatic=false){
    if(!high||graphics?.reflections===false)reflectionsAt.release()
    range=graphics?.ground?.draw??(high?450:260)
-   const profile=displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,zoom:mobile?pageZoom({width:innerWidth,height:innerHeight,screen:globalThis.screen}):1})
+   const profile=displayProfile({mobile,high,mode,suave,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,zoom:mobile?pageZoom({width:innerWidth,height:innerHeight,screen:globalThis.screen}):1})
    if(graphics?.stable){
      const top=Math.min(1,devicePixelRatio,Math.sqrt(780000/Math.max(1,innerWidth*innerHeight)))
      resolution=adaptiveScale({steps:[top*.75,top*.85,top],start:1})
-   }else resolution=adaptiveScale(profile,{soloRecuperar:mobile&&automatic})
+   }else resolution=adaptiveScale(profile)
    buffer(high)
    camera.aspect=s.photos.lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
    renderer.shadowMap.enabled=graphics?.shadows??high;renderer.shadowMap.type=T.PCFShadowMap
  }
- function adapt(ms,active){
-   if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens,!alivio.paso&&!turnos.montando,turnos.pendiente))return
+ function adapt(ms,active,sube=false){
+   if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens,!alivio.paso&&!turnos.montando,turnos.pendiente,sube))return
    buffer(range>300)
  }
  // El vigía avisa con el cuadro ya dibujado: cambiar entonces el lienzo lo borraría

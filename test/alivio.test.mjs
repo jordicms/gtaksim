@@ -45,32 +45,32 @@ test('menos puntos a petición, sin volver a subir enseguida',()=>{
  assert.equal(r.value,.85);for(;t<90000;t+=16.7)r.frame(t);assert.equal(r.value,1.2)
 })
 
-test('el perfil Auto recupera la nitidez inicial tras el alivio, dentro de Eco amplio',()=>{
+test('el perfil Auto recupera la nitidez con suavizado tras el alivio, dentro de Eco amplio',()=>{
  limpio()
- const q=qualityController(true),perfil=displayProfile({width:390,height:844,dpr:2,mobile:true,high:false})
- const nueva=()=>adaptiveScale(perfil,{soloRecuperar:true})
+ const q=qualityController(true),perfil=displayProfile({width:390,height:844,dpr:2,mobile:true,high:false,suave:true})
+ const nueva=()=>adaptiveScale(perfil)
  let escala=nueva(),t=1
  const v=vigia({menosPuntos:()=>escala.baja()})
  function pasa(n,intervalos){
    for(let i=0;i<n;i++)for(const dt of intervalos){
      t+=dt
      if(q.sample(t,true)){q.suspend();escala=nueva()}
-     escala.frame(t,true,!alivio.paso)
+     escala.frame(t,true,!alivio.paso,false,true)
      v.cuadro(t,8)
    }
    return Math.floor(390*escala.value)
  }
  const bien=[1000/60],lento=[...bien,...bien,2000/60]
- assert.equal(pasa(2100,bien),468);assert.equal(q.stage,3)
+ assert.equal(pasa(2100,bien),526);assert.equal(q.stage,3)
  assert.equal(pasa(315,lento),331)
  assert.equal(pasa(2100,bien),331,'espera el minuto desde la última bajada')
- assert.equal(pasa(3900,bien),468)
+ assert.equal(pasa(3900,bien),526)
  assert.equal(q.stage,3);assert.equal(alivio.paso,0)
 })
 test('en Auto se respeta el ahorro de batería y una subida fallida se revierte sin insistir',()=>{
- const r=adaptiveScale({steps:[.85,1,1.2],start:1},{soloRecuperar:true})
+ const r=adaptiveScale({steps:[.85,1,1.2],start:1})
  let t=1
- const anda=(n,dt,activo=true,sobra=true)=>{for(let i=0;i<n;i++)r.frame(t+=dt,activo,sobra);return r.value}
+ const anda=(n,dt,activo=true,sobra=true)=>{for(let i=0;i<n;i++)r.frame(t+=dt,activo,sobra,false,true);return r.value}
  assert.equal(anda(600,50),1,'solo el vigía puede iniciar la bajada')
  assert.ok(r.baja())
  assert.equal(anda(5000,16,false),.85)
@@ -80,5 +80,22 @@ test('en Auto se respeta el ahorro de batería y una subida fallida se revierte 
  assert.equal(r.value,1)
  assert.equal(anda(140,21),.85)
  assert.equal(anda(1000,16),.85)
- assert.equal(anda(6000,16),1)
+ assert.equal(anda(6000,16),1.2)
+})
+test('con el procesador al límite no baja los puntos, que no arreglan nada',()=>{
+ limpio();let puntos=0
+ corre(vigia({menosPuntos:()=>!!++puntos}),90,()=>[43,38])
+ assert.equal(alivio.paso,ultimo);assert.equal(puntos,0);limpio()
+})
+test('en automático recupera los puntos perdidos y nunca los baja por su cuenta',()=>{
+ const r=adaptiveScale({steps:[.85,1,1.2],start:1});let t=1
+ const anda=(s,ms)=>{const fin=t+s*1000;while(t<fin)r.frame(t+=ms,true,true,false,true)}
+ anda(40,45);assert.equal(r.value,1)
+ assert.equal(r.baja(),true);assert.equal(r.value,.85)
+ anda(40,16.7);assert.equal(r.value,.85);anda(60,16.7);assert.equal(r.value,1.2)
+ // Si al subir deja de ir bien, vuelve atrás.
+ const q=adaptiveScale({steps:[1,1.2],start:0});t=1
+ while(t<60000&&q.value<1.2)q.frame(t+=16.7,true,true,false,true)
+ assert.equal(q.value,1.2);const fin=t+6000;while(t<fin)q.frame(t+=25,true,true,false,true)
+ assert.equal(q.value,1)
 })

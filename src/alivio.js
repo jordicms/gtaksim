@@ -55,7 +55,8 @@ export function vigia({menosPuntos=()=>false,fijo=null}={}){
      // Volver atrás no salió bien: la próxima vez se tarda más en probar.
      if(ahora-subio<15000)espera=Math.min(160000,espera*2)
      const grafica=suyo<medio*.6
-     if(grafica?!menosPuntos()&&!baja():!baja()&&!menosPuntos())return
+     // Si frena el procesador, menos puntos no da ni una imagen más.
+     if(grafica?!menosPuntos()&&!baja():!baja())return
      calma=3500
    }else{
      malas=0

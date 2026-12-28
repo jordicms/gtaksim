@@ -780,7 +780,7 @@ function pasa(ms){
  if(lost&&!flat)return
  const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens&&!view?.arrival
  if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
- view?.adapt(ms,measuring)
+ view?.adapt(ms,measuring,coarse&&policy==='auto'&&stage()!==5)
  if(!paused&&s.photos.lens){
    pictures.tick(dt)
    if(!pictures.paint())view.draw(dt,0,0,0)
@@ -950,8 +950,9 @@ async function boot(){
  atlas=radar(map,s,coarse)
  // Some phones refuse the preferred context and accept a plain one.
  // Opaco: si no, sin suavizado, los bordes de hojas y rejas dejan ver la página de detrás.
- // `suave` en la dirección suaviza los bordes también en el móvil, para comparar.
- const suave=new URLSearchParams(location.search).has('suave')
+ // Los bordes se suavizan también en el móvil: con tan pocos puntos bailaban al acercarse.
+ // `suave=no` en la dirección lo quita, para comparar.
+ const suave=new URLSearchParams(location.search).get('suave')!=='no'
  const gl=$('view').getContext('webgl2',{alpha:false,antialias:!coarse||suave,powerPreference:'high-performance'})||
    $('view').getContext('webgl2',{alpha:false,antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
  if(!benchmarking)lifecycle($('view'))
@@ -979,7 +980,7 @@ async function boot(){
    // A half-initialised renderer cannot restore its scene. Keep the 2D game.
    if(!gl.isContextLost()){
      try{
-       view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,manifest:window.zones,base:document.baseURI})
+       view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,suave:gl.getContextAttributes()?.antialias,manifest:window.zones,base:document.baseURI})
        view.format=grain?'KTX2':'procedural'
      }catch(error){if(!gl.isContextLost())throw error}
    }

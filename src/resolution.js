@@ -24,7 +24,7 @@ export function displayProfile({zoom=1,...o}){
  const {steps,start}=profileFor({...o,width:o.width*zoom,height:o.height*zoom})
  return {steps:steps.map(x=>x*zoom),start}
 }
-function profileFor({width,height,dpr,high,mobile,mode='auto'}){
+function profileFor({width,height,dpr,high,mobile,suave=false,mode='auto'}){
  const native=Math.max(.5,Math.min(4,Number(dpr)||1))
  const original=Math.min(native,high?1.35:.85)
  const fixed=scale=>({steps:[scale],start:0})
@@ -33,7 +33,8 @@ function profileFor({width,height,dpr,high,mobile,mode='auto'}){
  // used in high quality consumes more memory than the Eco back buffer.
  const area=Math.max(1,width*height)
  const budget=mode==='sharp'?(high?1550000:1850000):(high?1210000:1490000)
- const max=Math.min(native,mode==='sharp'?2:1.75,Math.sqrt(budget/area))
+ // El límite con suavizado se aplica antes de corregir el zoom de la página.
+ const max=Math.min(native,mode==='sharp'?2:suave?1.35:1.75,Math.sqrt(budget/area))
  if(mode==='sharp')return fixed(Math.max(original,max))
  const top=Math.max(Math.min(native,high?1:.85),max)
  const steps=[.85,1,1.2,1.35,1.5,1.65].filter(x=>x>=Math.min(native,high?1:.85)&&x<top-.045)
@@ -49,11 +50,8 @@ function profileFor({width,height,dpr,high,mobile,mode='auto'}){
 // Solo sube si va a 60 y nadie está aligerando el juego (`sobra`). Si al subir
 // deja de ir a 60, vuelve atrás y espera cada vez más para probar otra vez.
 const FLUIDO=17.6,PEOR=18.4
-export function adaptiveScale(profile,{soloRecuperar=false}={}){
+export function adaptiveScale(profile){
  const {steps,start}=profile
- // En el perfil Auto del móvil manda el vigía. Después de una bajada
- // permitimos recuperar lo que quitó, sin subir por encima del perfil.
- const techo=soloRecuperar?start:steps.length-1
  let index=start,stamp=0,elapsed=0,frames=0,slow=0,capped=0,good=0,hold=0,warm=1100,prueba=0,castigo=60000
  const clear=()=>{elapsed=frames=slow=capped=0}
  const suspend=()=>{
@@ -62,8 +60,9 @@ export function adaptiveScale(profile,{soloRecuperar=false}={}){
  }
  // `monta`: hay cosas a medio montar. Si entonces sale mal, no es por los puntos: se
  // vuelve a probar enseguida, sin castigo.
- function frame(now,active=true,sobra=true,monta=false){
-   if(steps.length===1||soloRecuperar&&index===techo&&!prueba)return false
+ // `sube`: solo recupera lo perdido. De bajar ya se encarga el vigía (alivio.js).
+ function frame(now,active=true,sobra=true,monta=false,sube=false){
+   if(steps.length===1)return false
    if(!active){suspend();return false}
    const previous=stamp,dt=now-previous
    stamp=now
@@ -85,7 +84,8 @@ export function adaptiveScale(profile,{soloRecuperar=false}={}){
    clear()
    let next=index
    if(locked)good=0
-   else if(!soloRecuperar&&(typical>34||share>.41)){
+   else if(typical>34||share>.41){
+     if(sube&&!prueba){good=0;return false}
      next=Math.max(0,index-(typical>48?2:1))
      good=prueba=0;hold=18000
    }else if(prueba&&typical>PEOR){
@@ -94,7 +94,7 @@ export function adaptiveScale(profile,{soloRecuperar=false}={}){
      else{hold=castigo;castigo=Math.min(480000,castigo*2)}
    }else if(!hold&&sobra&&typical<FLUIDO&&share<.04){
      if(prueba)prueba--
-     if(++good>=2){next=Math.min(techo,index+1);good=0;if(next>index)prueba=3}
+     if(++good>=2){next=Math.min(steps.length-1,index+1);good=0;if(next>index)prueba=3}
    }else good=0
    if(next===index)return false
    index=next;warm=610
