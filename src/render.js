@@ -139,9 +139,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens,!alivio.paso&&!turnos.montando,turnos.pendiente))return
    buffer(range>300)
  }
+ // El vigía avisa con el cuadro ya dibujado: cambiar entonces el lienzo lo borraría
+ // y saldría un fogonazo. Se cambia al empezar el siguiente.
+ let encoge=false
  function menosPuntos(){
    if(!mobile||s.photos.lens||!resolution?.baja())return false
-   buffer(range>300);return true
+   return encoge=true
  }
  // Hasta dónde se dibuja, con lo que pida el alivio del teléfono.
  const cortos=new WeakMap()
@@ -177,6 +180,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    lines.geometry.setDrawRange(0,vertices.length/3);lines.visible=true
  }
  function draw(dt,mode,orbit,lift){
+   if(encoge){encoge=false;buffer(range>300)}
    if(s.room)return post.render(interiors(s,dt,camera,mode,orbit,lift,range>300))
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
    if(shutter){

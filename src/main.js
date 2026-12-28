@@ -945,8 +945,11 @@ async function boot(){
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s,coarse)
  // Some phones refuse the preferred context and accept a plain one.
- const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})||
-   $('view').getContext('webgl2',{antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
+ // Opaco: si no, sin suavizado, los bordes de hojas y rejas dejan ver la página de detrás.
+ // `suave` en la dirección suaviza los bordes también en el móvil, para comparar.
+ const suave=new URLSearchParams(location.search).has('suave')
+ const gl=$('view').getContext('webgl2',{alpha:false,antialias:!coarse||suave,powerPreference:'high-performance'})||
+   $('view').getContext('webgl2',{alpha:false,antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
  if(!benchmarking)lifecycle($('view'))
  if(gl){
    diagnostic?.observe(gl)
