@@ -123,18 +123,14 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      renderer.setDrawingBufferSize(w,h,dpr)
    post.resize(graphics?.post?.enabled??high)
  }
- function resize(high,mode='auto'){
+ function resize(high,mode='auto',stage,maxPixels){
    if(!high||graphics?.reflections===false)reflectionsAt.release()
    range=graphics?.ground?.draw??(high?450:260)
-   const profile=displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,zoom:mobile?pageZoom({width:innerWidth,height:innerHeight,screen:globalThis.screen}):1})
+   const profile=displayProfile({mobile,high,mode,suave,stage,maxPixels,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,zoom:mobile?pageZoom({width:innerWidth,height:innerHeight,screen:globalThis.screen}):1})
    if(graphics?.stable){
      const top=Math.min(1,devicePixelRatio,Math.sqrt(780000/Math.max(1,innerWidth*innerHeight)))
      resolution=adaptiveScale({steps:[top*.75,top*.85,top],start:1})
-   }else{
-     // Con los bordes suavizados cada punto ocupa el cuádruple: no se pasa de 1,35.
-     if(mobile&&suave&&mode==='auto')while(profile.steps.length>1&&profile.steps.at(-1)>1.36&&profile.start<profile.steps.length-1)profile.steps.pop()
-     resolution=adaptiveScale(profile)
-   }
+   }else resolution=adaptiveScale(profile)
    buffer(high)
    camera.aspect=s.photos.lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
    renderer.shadowMap.enabled=graphics?.shadows??high;renderer.shadowMap.type=T.PCFShadowMap
@@ -186,6 +182,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  function draw(dt,mode,orbit,lift){
    if(encoge){encoge=false;buffer(range>300)}
    if(s.room)return post.render(interiors(s,dt,camera,mode,orbit,lift,range>300))
+   turnos.cuadro()
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
    if(shutter){
      shutter(s.bayDoor.open)
@@ -201,7 +198,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    world.updateBulbs?.(p[0],p[1],highFlight?1250:alcance)
    world.signs?.update(...p,highFlight?0:alcance)
    if(!highFlight)world.localShops.update(...p)
-   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:corto(graphics?.ground??(range>300?ranges.high:ranges.eco)),flying?.v??s.speed,flying?.a??a)
+   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:corto(graphics?.ground??(range>300?ranges.high:ranges.eco)),flying?.v??s.speed,flying?.a??a,turnos)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
    const pavement=s.foot&&!flying&&!s.photos.lens?footSurface:null
@@ -350,7 +347,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    world.palms.actualizar(x,z,alcance)
    world.glow.update(x,z,1-light)
    nightLights(camera,1-light,graphics?.lighting??range>300)
-   graphics?.light?.(s.rhythm)
+   graphics?.light?.(s.rhythm,!!api.arrival)
    reflectionsAt(graphics?.reflections??range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
    tracks(s.lab)
    drawColliders(s.lab)

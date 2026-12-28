@@ -34,7 +34,9 @@ export class Ventana{
  }
  // `turno`: con qué nombre espera su vez. Si falta algo de más adentro que las dos
  // filas del borde, no espera.
- seguir(x,z,limite=1,turno=null){
+ // Al abrir se completan los anillos imprescindibles antes del primer dibujo.
+ // Con el valor por defecto, toda la cola se reparte como de costumbre.
+ seguir(x,z,limite=1,turno=null,anillos=-1){
    const {lado:L,losas:n}=this,i=Math.floor(x/L),j=Math.floor(z/L)
    // El centro solo decide dónde se apaga el borde, en 48 metros: de medio en medio
    // metro no se nota, y no hay que mandarlo en cada cuadro a cada sombreador.
@@ -52,14 +54,15 @@ export class Ventana{
    }
    const falta=()=>this.medio||this.cola.length
    if(!falta())return true
+   const siguiente=()=>(this.medio??this.cola.at(-1))[2]
    const llena=ms=>{
      const fin=performance.now()+ms
      do{
        if(!this.medio){const q=this.cola.pop();this.medio=[...q,this.poner(q[0],q[1])]}
        if(this.medio[3].next().done)this.medio=null
-     }while(falta()&&performance.now()<fin)
+     }while(falta()&&(anillos>=0&&siguiente()<=anillos||performance.now()<fin))
    }
-   if(turno)turnos.trabaja(turno,limite,llena,(this.medio??this.cola.at(-1))[2]<(n-1)/2-1);else llena(limite)
+   if(turno)turnos.trabaja(turno,limite,llena,siguiente()<=anillos||siguiente()<(n-1)/2-1);else llena(limite)
    return !falta()
  }
  *poner(a,b){

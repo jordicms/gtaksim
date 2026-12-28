@@ -24,7 +24,7 @@ import {garageUI} from './garageUI.js'
 import {labControls,loadPhysics} from './labUI.js'
 import {frameCounter,meterLabel} from './meter.js'
 import {reloj} from './reloj.js'
-import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
+import {trips,jump,paseoLibre,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
 import {survey,inlandPlan} from './survey.js'
 import {prepareSurfaces} from './surfaceMaps.js'
 import {surfaceMap} from './texture.js'
@@ -57,7 +57,7 @@ const compare=diagnosticParams.get('ensayo')==='comparar'
 const soak=diagnosticParams.get('ensayo')
 const testing=['breve','30','60'].includes(soak)
 let run
-const diagnostic=window.brisaTools?.diagnostics($('view')),avisos=window.brisaAvisos
+const canvas=$('view'),diagnostic=window.brisaTools?.diagnostics(canvas),avisos=window.brisaAvisos
 avisos?.etapa('programa')
 const compareFrame=compare&&diagnostic?window.brisaTools.comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
 const coarse=testing||compare||matchMedia('(pointer:coarse)').matches||
@@ -89,7 +89,7 @@ document.addEventListener('dblclick',e=>e.preventDefault())
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})
 document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('input,a'))e.preventDefault()})
 import {visits} from './visits.js'
-import {pieza} from './acabado/pieza.js'
+import {pieza,FalloCarga} from './acabado/pieza.js'
 import {abre} from './trazado/abre.js'
 import {ponCaras} from './parcelasA/alzados.js'
 let panelYa=false
@@ -278,6 +278,7 @@ async function setContacts(value){
  }catch{}
 }
 function controls(){
+ const entrada=diagnostic?t=>diagnostic.crono?.mando.entrada(t):undefined
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
  function command(code,target){
   // Lo que dice el panel cambia ya, sin esperar a su turno.
@@ -358,12 +359,13 @@ function controls(){
      }
      return
    }
-   if(!paused&&controls[e.code]){e.preventDefault();keys[controls[e.code]]=true}
+   if(!paused&&controls[e.code]){e.preventDefault();keys[controls[e.code]]=true;if(!e.repeat)entrada?.(e.timeStamp)}
    if(!e.repeat)command(e.code)
  })
  addEventListener('keyup',e=>{pictures.release(e.code);if(controls[e.code])keys[controls[e.code]]=false})
  addEventListener('blur',()=>{keys={};touch?.clear();if(s.photos.lens)return pictures.clear();if(!s.dialog&&!paused&&s.t>2)menu('jobs')})
  touch=touchControls($,{
+   entrada,
    active:()=>!paused&&!s.dialog&&!s.photos.lens,
    depart(){if(s.flight)s.pilot.depart()},
    cycling:()=>s.riding()&&!s.foot&&!s.flight&&!s.room,
@@ -532,10 +534,15 @@ function controls(){
  }
 }
 function showResolution(){
- $('clarity').hidden=!coarse||flat||!view||!!s.photos.lens
+ $('clarity').hidden=(!coarse&&policy!=='auto')||flat||!view||!!s.photos.lens
  if($('clarity').hidden)return
  const {width,height}=$('view')
  text('renderSize',width+' × '+height+' px')
+ $('clarity').querySelector('.clarity-pick').hidden=!coarse
+ if(!coarse){
+   text('clarityDetail','Automático ajusta la resolución y los efectos según la fluidez. Al recuperar el ritmo, vuelve a subir la calidad.')
+   return
+ }
  for(const option of document.querySelectorAll('[data-clarity]'))option.setAttribute('aria-pressed',String(option.dataset.clarity===clarity))
  text('clarityDetail',{
    auto:'Ajusta la resolución mientras juegas para mantener la fluidez.',
@@ -548,7 +555,7 @@ function resize(){
  const w=flat?(s.photos.lens?900:innerWidth):1,h=flat?(s.photos.lens?600:innerHeight):1
  if($('aerial').width!==w)$('aerial').width=w
  if($('aerial').height!==h)$('aerial').height=h
- if(!lost)view?.resize(high,clarity,stage())
+ if(!lost)view?.resize(high,clarity,stage(),policy==='auto'?controller.maxPixels:Infinity)
  $('autoProfile').setAttribute('aria-pressed',String(policy==='auto'))
  $('stableProfile').setAttribute('aria-pressed',String(policy==='stable'))
  $('extraProfiles').hidden=!view||flat||!!s.photos.lens
@@ -766,11 +773,13 @@ function traveling(){
  if(step==='pinta')view.draw(0,cam,orbit,lift)
  return !!step
 }
+let ultimoCoste=0
 function loop(ms){
  reloj.cuadro?.(true)
  const desde=performance.now()
  pasa(ms)
  const juego=performance.now()-desde
+ ultimoCoste=juego
  turnos.mide(juego)
  ayuda?.cuadro(ms,juego,!paused&&!flat&&!lost&&!document.hidden&&!s.photos.lens&&!view?.arrival&&!$('velo').classList.contains('puesto'))
  reloj.cuadro?.(false)
@@ -780,8 +789,8 @@ function pasa(ms){
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
  if(lost&&!flat)return
  const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens&&!view?.arrival
- if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
- view?.adapt(ms,measuring,policy==='auto'&&stage()!==5)
+ if(policy==='auto'&&controller.sample(ms,measuring,ultimoCoste,coarse||turnos.montando?0:canvas.width*canvas.height))setPolicy('auto')
+ view?.adapt(ms,measuring,coarse&&policy==='auto'&&stage()!==5)
  if(!paused&&s.photos.lens){
    pictures.tick(dt)
    if(!pictures.paint())view.draw(dt,0,0,0)
@@ -797,6 +806,8 @@ function pasa(ms){
      const turn=tilt.turn()
      input=blend(input,{left:Math.max(0,-turn),right:Math.max(0,turn)})
    }
+   const mando=diagnostic?.crono?.mando
+   mando?.leer(input,measuring&&!!dt&&!testInput)
    tips.update(s,dt,input,pad.used,!!s.dialog||s.goldRun)
    if(input.lookX||input.lookY){
      if(s.room)s.room.show=false
@@ -810,6 +821,7 @@ function pasa(ms){
    // el segundo, de una fracción de milisegundo, costaba lo mismo que el primero.
    const pasos=dt?Math.max(1,Math.ceil(dt*60-.3)):0
    for(let i=0;i<pasos;i++)s.tick(dt/pasos,input)
+   mando?.simular()
    if(!touch.looking&&Math.abs(s.speed)>.3){
      const glance=s.tour?.galleries?galleryGlance:s.tour?.evening?streetGlance:null
      const scenic=s.tour?.walk&&!s.tour.airport&&!s.tour.streets&&!reduceMotion.matches&&(cam===0||glance&&cam===3)
@@ -822,6 +834,7 @@ function pasa(ms){
    if(flat)atlas.draw($('aerial'),false,-1,true)
    else{
      view.draw(frameTime?dt:0,cam,orbit,lift)
+     mando?.enviar()
      if(photoPending){photoPending=false;$('view').toBlob(savePhoto)}
    }
    if(panelYa||!frameTime||ms-frameTime>alivio.panel){panelYa=false;const era=reloj.pon?.('panel');hud();frameTime=ms;reloj.pon?.(era)}
@@ -919,11 +932,15 @@ async function boot(){
  }
  let garage={}
  try{garage=JSON.parse(localStorage.getItem(profileKey))||{}}catch{}
- const selectedCar=byId(new URLSearchParams(location.search).get('coche'))
- const onBike=new URLSearchParams(location.search).get('coche')===bike.id
+ const params=diagnosticParams,selectedCar=byId(params.get('coche'))
+ const onBike=params.get('coche')===bike.id
  if(selectedCar)garage={...garage,id:selectedCar.id}
- const benchmarking=new URLSearchParams(location.search).get('medir')==='trafico'
- const empieza=()=>benchmarking?simulation(map):simulation(map,notice,records,garage)
+ const benchmarking=params.get('medir')==='trafico'
+ // Los enlaces se resuelven abajo con sus controles. La entrada normal ya
+ // puede colocar al jugador antes de preparar el mapa y la primera vista.
+ const libre=!benchmarkStart(params)&&!['vista','punto','destino','mision','interior','suceso','ruta'].some(k=>params.has(k))
+ const colocar=libre?partida=>paseoLibre(partida,selectedCar):undefined
+ const empieza=()=>benchmarking?simulation(map):simulation(map,notice,records,garage,colocar)
  s=classic?empieza():trazado.juego(empieza)
  // La ciudad va sin tráfico por ahora. Con `?trafico` vuelven los coches en marcha.
  s.circula=benchmarking||new URLSearchParams(location.search).has('trafico')
@@ -1009,9 +1026,8 @@ async function boot(){
  controls()
  if(['auto','stable'].includes(diagnosticParams.get('perfil')))setPolicy(diagnosticParams.get('perfil'))
  else resize()
- const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
- const params=new URLSearchParams(location.search)
- if(onBike)s.own(true)
+ const initial=tripIndex(location.search),pin=mapLink(params,s)
+ if(onBike&&!libre)s.own(true)
  const mission=jobs.findIndex(j=>j.id===params.get('mision')),place=venue(params.get('interior'))
  if(mission>=0)story(mission,params.get('reto')==='oro')
  else if(place)indoors(place)
@@ -1029,10 +1045,9 @@ async function boot(){
  }
  else if(pin!=null){selected=pin;mapTravel()}
  else if(!benchmarkStart(params)){
-   // A plain visit opens on Carrer Sant Tomàs. Missions wait in the menu.
-   // La bici es el primer vehículo, salvo que el enlace pida un coche.
-   if(!selectedCar)s.own(true)
-   jump(s,trips.find(t=>t.id==='centro'));resetCamera()
+   // Un enlace desconocido también abre el paseo.
+   if(!libre)paseoLibre(s,selectedCar)
+   resetCamera()
  }
  if(params.get('fisica')==='rapier'){
    if(mission<0&&!place&&initial<0&&pin==null&&s.job>=0)s.free()
@@ -1090,7 +1105,10 @@ function keepOnDevice(){
    })
  }).catch(()=>diagnostic?.event('sw-unavailable'))
 }
-boot().catch(err=>{diagnostic?.event('startup-error',err?.name,true);avisos?.event('startup-error',err);console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
+boot().catch(err=>{
+ diagnostic?.event('startup-error',err?.name,true);avisos?.event('startup-error',err);console.error(err)
+ brisaLoading.fail(err instanceof FalloCarga?err.aviso:'No se pudo iniciar el juego.')
+})
 
 // Optional performance check for the current browser and display.
 let meter

@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {alivio,vigia,acercar,ultimo} from '../src/alivio.js'
-import {adaptiveScale} from '../src/resolution.js'
+import {adaptiveScale,displayProfile} from '../src/resolution.js'
+import {qualityController} from '../src/mobileQuality.js'
 
 const limpio=()=>{alivio.paso=0;acercar(1e3)}
 // Hace correr el vigía: ms entre cuadros y ms de juego, según el paso.
@@ -42,6 +43,44 @@ test('menos puntos a petición, sin volver a subir enseguida',()=>{
  assert.equal(r.baja(),true);assert.equal(r.value,.85);assert.equal(r.baja(),false)
  let t=1;for(;t<30000;t+=16.7)r.frame(t)
  assert.equal(r.value,.85);for(;t<90000;t+=16.7)r.frame(t);assert.equal(r.value,1.2)
+})
+
+test('el perfil Auto recupera la nitidez con suavizado tras el alivio, dentro de Eco amplio',()=>{
+ limpio()
+ const q=qualityController(true),perfil=displayProfile({width:390,height:844,dpr:2,mobile:true,high:false,suave:true})
+ const nueva=()=>adaptiveScale(perfil)
+ let escala=nueva(),t=1
+ const v=vigia({menosPuntos:()=>escala.baja()})
+ function pasa(n,intervalos){
+   for(let i=0;i<n;i++)for(const dt of intervalos){
+     t+=dt
+     if(q.sample(t,true)){q.suspend();escala=nueva()}
+     escala.frame(t,true,!alivio.paso,false,true)
+     v.cuadro(t,8)
+   }
+   return Math.floor(390*escala.value)
+ }
+ const bien=[1000/60],lento=[...bien,...bien,2000/60]
+ assert.equal(pasa(2100,bien),526);assert.equal(q.stage,3)
+ assert.equal(pasa(315,lento),331)
+ assert.equal(pasa(2100,bien),331,'espera el minuto desde la última bajada')
+ assert.equal(pasa(3900,bien),526)
+ assert.equal(q.stage,3);assert.equal(alivio.paso,0)
+})
+test('en Auto se respeta el ahorro de batería y una subida fallida se revierte sin insistir',()=>{
+ const r=adaptiveScale({steps:[.85,1,1.2],start:1})
+ let t=1
+ const anda=(n,dt,activo=true,sobra=true)=>{for(let i=0;i<n;i++)r.frame(t+=dt,activo,sobra,false,true);return r.value}
+ assert.equal(anda(600,50),1,'solo el vigía puede iniciar la bajada')
+ assert.ok(r.baja())
+ assert.equal(anda(5000,16,false),.85)
+ assert.equal(anda(3000,1000/30),.85)
+ assert.equal(anda(500,16,true,false),.85)
+ for(let i=0;i<600&&r.value<1;i++)anda(1,16)
+ assert.equal(r.value,1)
+ assert.equal(anda(140,21),.85)
+ assert.equal(anda(1000,16),.85)
+ assert.equal(anda(6000,16),1.2)
 })
 test('con el procesador al límite no baja los puntos, que no arreglan nada',()=>{
  limpio();let puntos=0

@@ -114,7 +114,7 @@ export function diagnostics(canvas){
    if(session.events.length>48)session.events.shift()
    persist(force)
  }
- function reset(){stamp=0;frames=[];cursor=0;crono?.reset()}
+ function reset(){stamp=0;frames=[];cursor=0;crono?.reset();crono?.gpu?.reset()}
  for(const type of ['pagehide','pageshow','orientationchange','error','unhandledrejection'])addEventListener(type,e=>{
    if(type.startsWith('page')){session.closed=type==='pagehide'&&!e.persisted;reset()}
    event(type,e.message?.slice(0,160)??e.reason?.name??e.persisted,type==='pagehide')
@@ -133,13 +133,21 @@ export function diagnostics(canvas){
  function sample(view,s,profile){
    const q=view.stream.stats(),assets=view.graphicsStats?.()
    return {at:Date.now(),...cadence(frames),...session.draw,...view.renderer.info.memory,
+     visibles:crono&&{...crono.visible,intervalos:crono.cadenciaVisible},respuesta:crono?.mando.resumen,dibujoGpu:crono?.dibujoGpu,
      js:performance.memory?.usedJSHeapSize??null,gpu:storageBytes?.(),sectors:q,signs:view.signs?.stats(),
      models:assets&&{active:assets.active,bytes:assets.bytes,pending:assets.pending,limit:assets.limit},
      position:[...s.player()],profile,dpr:devicePixelRatio,viewport:[innerWidth,innerHeight],size:[canvas.width,canvas.height]}
  }
+ let ancho,alto
  function frame(now,active,view,s,profile){
+   const cambio=perfil!==profile
    perfil=profile
    if(!view||!active){stamp=0;return}
+   if(cambio||ancho!==canvas.width||alto!==canvas.height){
+     crono?.gpu?.reset()
+     ancho=canvas.width;alto=canvas.height
+     event('buffer',[ancho,alto,profile])
+   }
    // La bajada del principio no es juego.
    if(view.arrival)crono?.reset()
    if(info!==view.renderer.info){

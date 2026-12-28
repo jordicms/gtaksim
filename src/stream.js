@@ -57,6 +57,9 @@ export function blockStream(scene,buildings,build,zones,south=false){
      }
      if(!m.material.userData.sharedBlock)m.material.dispose()
    })
+   // Quitar la raíz de la escena no separa a sus hijos. El acabado escucha
+   // el evento removed de cada malla para soltar sus índices y posiciones.
+   c.root.clear()
    live.delete(c.id);released++
  }
  function schedule(x,z,r,speed,angle){
@@ -132,25 +135,38 @@ export function blockStream(scene,buildings,build,zones,south=false){
    }
    return ready
  }
- function update(x,z,high,time=0,inFlight=false,profile,speed=0,angle=0){
+ function update(x,z,high,time=0,inFlight=false,profile,speed=0,angle=0,turnos){
    const config=inFlight?airborne:ranges
    const r=profile??(high?config.high:config.eco)
-   if(r!==quality||Math.hypot(x-lastX,z-lastZ)>24){
+   const avance=Math.hypot(x-lastX,z-lastZ)
+   if(r!==quality||avance>24){
      schedule(x,z,r,speed,angle)
      lastX=x;lastZ=z;quality=r
    }
-   // Spawn and fast travel need a complete foreground on the first frame.
+   if(queue.length){
+     // La primera vista y los saltos mantienen su primer plano completo.
+     // En marcha se avisa a 175 m, con margen para ceder antes de los 105 m
+     // a los que residencia necesita la pared. El resto comparte los turnos.
+     const d=distance(x,z,queue[0])
+     if(!turnos||deUna||avance>120)montar(x,z,r,PRISA,CERCA)
+     else turnos.trabaja('sectores',PRISA,ms=>montar(x,z,r,ms,105),d<=CERCA,d<=r.draw)
+   }
+   actualizar(x,z,time,r)
+ }
+ function montar(x,z,r,ms,obligatorio){
    const empieza=performance.now()
    let count=0
    while(queue.length){
      const c=queue[0]
-     const lejos=distance(x,z,c)>CERCA
-     const hasta=empieza+(c.d<=r.draw?PRISA:CALMA)
+     const lejos=distance(x,z,c)>obligatorio
+     const hasta=empieza+Math.min(ms,c.d<=r.draw?PRISA:CALMA)
      if(lejos&&count&&(count>=6||performance.now()>=hasta))break
      count++
      if(lejos&&!c.hecho){if(levanta(c,hasta))continue;break}
      queue.shift();mount(c)
    }
+ }
+ function actualizar(x,z,time,r){
    for(const c of live.values()){
      const d=distance(x,z,c)
      c.work?.update(d,r)

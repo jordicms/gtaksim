@@ -7,6 +7,7 @@ import {trazado} from '../scripts/trazado.mjs'
 import {linkAirport} from '../src/airfield.js'
 import {survey} from '../src/survey.js'
 import {simulation} from '../src/sim.js'
+import {paseoLibre} from '../src/trips.js'
 
 const prueba=(desvio=0)=>{
  let buscadas=0
@@ -52,4 +53,21 @@ test('La ciudad leída es la calculada: coches, obstáculos, aceras y carriles',
  const a=de(hecho.map,hecho.s),b=de(map,s)
  assert.ok(a.coches.length>1000&&a.carriles.some(Boolean))
  for(const k of Object.keys(a))assert.deepEqual(b[k],a[k],k)
+ // El paseo usa la misma cinta aunque no se calcule la ruta de la maleta.
+ assert.equal(s.job,0)
+ paseoLibre(s)
+ const directo=lee(juego,()=>simulation(map,undefined,{},{},partida=>{
+   assert.equal(partida.job,-1)
+   assert.equal(partida.near,null)
+   paseoLibre(partida)
+ }),mal)
+ const salida=p=>[p.job,p.goal,p.route,p.vehicle.id,p.player(),p.angle,p.time,p.near.p,p.parkAngle]
+ assert.deepEqual(salida(directo),salida(s))
+ assert.equal(directo.vehicle.id,'bici')
+ assert.equal(directo.job,-1)
+ assert.deepEqual(directo.route,[])
+ for(const p of [s,directo])p.tick(.01)
+ assert.deepEqual(salida(directo),salida(s))
+ directo.start(0)
+ assert.ok(directo.job===0&&directo.route.length)
 })

@@ -31,8 +31,7 @@ export function montar(ctx){
    // Al tirarla, Three libera también lo añadido; lo demás vuelve a subir solo.
    g.dispose();g.deleteAttribute('calle');g.deleteAttribute('borde')
  }
- function sectoresCerca(){
-   const {x,z}=camera.position
+ function sectoresCerca({x,z}){
    for(const q of sectores){
      const {min,max}=q.caja,d=Math.hypot(Math.max(0,min.x-x,x-max.x),Math.max(0,min.z-z,z-max.z))
      // Vacía: en el móvil está guardada y aún no ha vuelto. Se mide a la próxima.
@@ -59,10 +58,12 @@ export function montar(ctx){
    },
    salir(calle){const cosas=puestas.get(calle);puestas.delete(calle);if(cosas?.muebles!==undefined)quitar(cosas)},
    activar(si){on=si;uniforms.acabadoSuelo.value=si?1:0;for(const c of puestas.values()){if(c.acera)c.acera.visible=si;c.muebles?.activar(si)}},
-   actualizar(rhythm,dentro){
+   actualizar(rhythm,dentro,centro=camera.position){
      if(!dentro)return
-     if(!(cuadro++%30)||ritmo.prisa)sectoresCerca()
-     usos.seguir(camera.position.x,camera.position.z,cuadro===1?1e3:ritmo.prisa||1,cuadro===1?null:'suelo')
+     if(!(cuadro++%30)||ritmo.prisa)sectoresCerca(centro)
+     // Al abrir, 60 m de detalle en el móvil y 80 m en ordenador. El
+     // pavimento de base cubre el resto mientras se completan las losas.
+     usos.seguir(centro.x,centro.z,ritmo.prisa||1,'suelo',cuadro===1?small?3:2:-1)
      for(const c of puestas.values())c.muebles?.actualizar(rhythm,camera)
    }
  }

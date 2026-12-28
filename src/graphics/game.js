@@ -64,7 +64,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    // Lo que falta por hacer alrededor del jugador al llegar de un viaje.
    pending:()=>acabado?.pendientes||0,
    beside:()=>acabado?.alLado||0,
-   light(rhythm){if(enabled)daylight(context,rhythm,light);acabado?.luz(rhythm,s)},
+   light(rhythm,llegando){if(enabled)daylight(context,rhythm,light);acabado?.luz(rhythm,s,llegando)},
    present(){
      acabado?.cuadro(s)
      if(!enabled||s.flight)return
@@ -96,7 +96,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    canvas.dataset.graphics=enabled?'mejorados':'originales'
  }
  let previousStage
- view.resize=(high,clarity,stage=high?0:4)=>{
+ view.resize=(high,clarity,stage=high?0:4,maxPixels=Infinity)=>{
    if(stage!==previousStage){
      previousStage=stage
      const config=settings(stage,mobile)
@@ -116,7 +116,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
        onError(asset){notify(asset.label+' · Modelo de reserva')}})
      configure()
    }
-   resize(high,clarity)
+   resize(high,clarity,stage,maxPixels)
  }
  view.draw=(...args)=>{
    if(s.flight||s.room)suspend()

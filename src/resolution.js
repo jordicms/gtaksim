@@ -24,16 +24,19 @@ export function displayProfile({zoom=1,...o}){
  const {steps,start}=profileFor({...o,width:o.width*zoom,height:o.height*zoom})
  return {steps:steps.map(x=>x*zoom),start}
 }
-function profileFor({width,height,dpr,high,mobile,mode='auto'}){
+export const mediumDpr=1.1
+function profileFor({width,height,dpr,high,mobile,suave=false,mode='auto',stage,maxPixels=Infinity}){
  const native=Math.max(.5,Math.min(4,Number(dpr)||1))
  const original=Math.min(native,high?1.35:.85)
  const fixed=scale=>({steps:[scale],start:0})
- if(!mobile||mode==='original')return fixed(original)
+ const area=Math.max(1,width*height)
+ if(!mobile)return fixed(Math.min(original,stage===2?mediumDpr:Infinity,Math.sqrt(maxPixels/area)))
+ if(mode==='original')return fixed(original)
  // Cap the pixel count independently of DPR. The multi-sample HDR target
  // used in high quality consumes more memory than the Eco back buffer.
- const area=Math.max(1,width*height)
  const budget=mode==='sharp'?(high?1550000:1850000):(high?1210000:1490000)
- const max=Math.min(native,mode==='sharp'?2:1.75,Math.sqrt(budget/area))
+ // El límite con suavizado se aplica antes de corregir el zoom de la página.
+ const max=Math.min(native,mode==='sharp'?2:suave?1.35:1.75,Math.sqrt(budget/area))
  if(mode==='sharp')return fixed(Math.max(original,max))
  const top=Math.max(Math.min(native,high?1:.85),max)
  const steps=[.85,1,1.2,1.35,1.5,1.65].filter(x=>x>=Math.min(native,high?1:.85)&&x<top-.045)

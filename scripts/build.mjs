@@ -74,7 +74,10 @@ for(const [name,text] of Object.entries(piezas)){
 }
 const dentro=Object.entries(piezas).map(([name,text])=>`window.${name}="${text}";`).join('')
 // Se piden en cuanto la portada está en pantalla, mientras llega el resto.
-const antes=`<script>{const e=document.getElementById('brisaCover'),vista=new Promise(r=>{if(e.complete)r();e.addEventListener('load',r);e.addEventListener('error',r);setTimeout(r,2500)});window.adelanto={};for(const [k,h] of ${JSON.stringify(Object.keys(piezas).map(k=>[k,manifest[k]]))})(adelanto[k]=vista.then(()=>fetch('./zones/'+h+'.gz',{priority:'low'}))).catch(()=>{})}</script>`
+const antes=`<script>{const e=document.getElementById('brisaCover'),vista=new Promise(r=>{if(e.complete)r();e.addEventListener('load',r);e.addEventListener('error',r);setTimeout(r,2500)});window.adelanto={};for(const [k,h] of ${JSON.stringify(Object.keys(piezas).map(k=>[k,manifest[k]]))}){
+ const control=new AbortController(),respuesta=vista.then(()=>fetch('./zones/'+h+'.gz',{priority:'low',signal:control.signal}))
+ adelanto[k]={control,respuesta};respuesta.catch(()=>{})
+}}</script>`
 const ktx=generateKTX()
 await writeFile('web/detalle.ktx2',ktx)
 await writeFile('web/rapier.gz',rapier)
