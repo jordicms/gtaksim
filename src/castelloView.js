@@ -62,6 +62,12 @@ function streets({plan,paving,asphalt,paint,height,strip}){
    }
  }
  paradaCorts({at,height,paint,strip,slab})
+ // Zona de carga y descarga a levante, antes del paso de Z 333,6: caja amarilla.
+ {
+   const este=(x,z)=>at(z,-x),[a,b,d,e]=[317.6,330,3.36,5.9],c='#dcae45'
+   for(const x of [d,e])slab(este,x,a,.12,b-a,.014,c,paint)
+   for(const z of [a,b])slab(este,d,z,e-d+.12,.12,.014,c,paint)
+ }
  // Continue the pavement around the corners, below the marked zebra.
  function apron(a,b,width,side){
    strip(paving,a,b,width,side,-.027,walk,.2)
