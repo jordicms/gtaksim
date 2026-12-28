@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import * as T from 'three'
 import {retailBlocks} from '../src/shops.js'
 import {disponer} from '../src/acabado/locales/trazo.js'
-import {localesDe,montar,CABEN,RANURAS} from '../src/acabado/locales/indice.js'
+import {localesDe,montar,deFondoAFrente,CABEN,RANURAS} from '../src/acabado/locales/indice.js'
 import {levantar,modelo,abierto,horario} from '../src/acabado/locales/bajo.js'
 import {abecedario} from '../src/acabado/locales/letras.js'
 
@@ -137,4 +137,10 @@ test('los rótulos en bandera se leen por las dos caras y no se repiten en la pa
    for(let i=0;i<p.count;i++)if(p.getZ(i)>v0*1000+40&&p.getZ(i)<=v1*1000+1&&Math.abs(Math.abs(p.getX(i)/1000-u)-.041)<.002)lados.add(Math.sign(n.getX(i)))
    assert.ok(lados.has(1)&&lados.has(-1),l.panel)
  }
+})
+test('el interior se dibuja de dentro afuera, para que lo pegado no parpadee de lejos',()=>{
+ const g=new T.BufferGeometry(),cara=z=>[0,0,z,1,0,z,0,1,z]
+ g.setAttribute('position',new T.Int16BufferAttribute([...cara(-50),...cara(-4000),...cara(-900),...cara(-4000)],3))
+ g.setIndex([...Array(12).keys()]);deFondoAFrente(g)
+ assert.deepEqual([...g.index.array],[3,4,5,9,10,11,6,7,8,0,1,2])
 })
