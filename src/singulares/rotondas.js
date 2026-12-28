@@ -135,7 +135,7 @@ const casco=(()=>{
 function varada({batch,height}){
  const [x,z]=barca,y=height(x,z)+.42,c=cos(RB),s=sin(RB)
  const pon=(g,color,a,h,d,w,v,b,ry=0,rz=0)=>batch.add(g,color,x+a*c+d*s,y+h,z-a*s+d*c,w,v,b,RB+ry,0,rz)
- pon(casco,'#8a6344',0,0,0,1,1,1)
+ pon(casco,'#75604f',0,0,0,1,1,1)
  // Regala roja, quilla, puntales, caseta clara y candelero.
  for(let i=1;i<cuadernas.length;i++)for(const k of [-1,1]){
    const [a,b]=[cuadernas[i-1],cuadernas[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),h=b[3]-a[3]

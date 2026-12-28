@@ -2,13 +2,20 @@ import {box} from '../../art.js'
 import {move} from '../../geo.js'
 import {cortes,obraLarga,vista} from '../../viario/carretera/vista.js'
 import {franja} from '../../viario/carretera/calzada.js'
-import {barandilla,solidoLineal} from '../../viario/carretera/barreras.js'
+import {solidoLineal} from '../../viario/carretera/barreras.js'
 import {marco,aletas,enPaso,pisoDe,solidosAletas} from '../../viario/carretera/marco.js'
 import {muro} from '../../viario/carretera/muros.js'
 import {tramos,tierras,pasos,muros,cauces} from './nivel.js'
 
 // Viaducto, bóvedas y cajones de la vía del tren. Vistos en la calle y desde el aire: tablero en
 // cajón sobre pilas cuadradas, barandilla verde, y bocas de hormigón con aletas abiertas.
+// Barandilla de tubos hecha de láminas de dos caras: son 800 m y se ve de lejos.
+function verja(v,eje,{desde,hasta,d,color,alto,base=0,tubos,paso,largo=paso}){
+ const f=typeof d==='function'?d:()=>d,q=(s,y)=>v.en(eje.at(s,f(s)),base+y),cara=(a,b,c,e)=>{v.obra.quad(a,b,c,e,color);v.obra.quad(e,c,b,a,color)}
+ for(const s of cortes(desde,hasta,paso)){const [a,b]=[Math.max(desde,s-.04),Math.min(hasta,s+.04)];cara(q(a,0),q(b,0),q(b,alto),q(a,alto))}
+ const e=cortes(desde,hasta,largo)
+ for(let i=1;i<e.length;i++)for(const y of tubos)cara(q(e[i-1],y-.06),q(e[i],y-.06),q(e[i],y),q(e[i-1],y))
+}
 const claro='#c9c4b7',gris='#aeaa9f',sombra='#8f8c83',verde='#3f7a5c',CANTO=2.1
 const nord=tramos[0],[z0,z1]=nord.viaducto,[S0,S1]=[z0,z1].map(nord.s)
 // Pilas, por Z: cada treinta metros, corridas lo justo para no pisar caminos ni cauces.
@@ -44,7 +51,7 @@ function viaducto(v,o,suelo){
    v.batch.add(box,claro,x,y+h/2,z,PA,h,PF,-a)
    v.batch.add(box,gris,x,y+h-.35,z,PA+1.2,.7,PF+.5,-a)
  }
- for(const k of [-1,1])barandilla(v,nord.eje,{desde:S0,hasta:S1,d:k*5.35,color:verde,alto:1,base:.38,tubos:[.35,.68,1],paso:6})
+ for(const k of [-1,1])verja(v,nord.eje,{desde:S0,hasta:S1,d:k*5.35,color:verde,alto:1,base:.38,tubos:[.35,.68,1],paso:4,largo:12})
 }
 // La vía sobre un paso, donde no hay terreno: balasto de lado a lado.
 function lomo(v,p,d){
@@ -103,8 +110,8 @@ export function dibujaTren(base){
    const seno=Math.max(.5,Math.abs(p.paso.portal(...p.paso.at(1,0))-p.paso.portal(...p.paso.at(0,0)))),l=w/seno+5
    if(p.id==='molinas'){
      // Pantallas verdes sobre los dos muros.
-     for(const k of [-1,1])barandilla(a,p.t.eje,{desde:p.s0-26,hasta:p.s0+26,d:s=>k*(p.t.semi(s,k)-.2),color:verde,alto:1.9,base:.1,tubos:[.3,.55,.8,1.05,1.3,1.55,1.8],paso:3.25})
-   }else for(const k of [-1,1])barandilla(a,p.t.eje,{desde:p.s0-l,hasta:p.s0+l,d:k*(p.t.semi(p.s0)-.35),color:verde,alto:1.05,tubos:[.4,.72,1.05],paso:2.6})
+     for(const k of [-1,1])verja(a,p.t.eje,{desde:p.s0-26,hasta:p.s0+26,d:s=>k*(p.t.semi(s,k)-.2),color:verde,alto:1.9,base:.1,tubos:[.3,.55,.8,1.05,1.3,1.55,1.8],paso:3.25})
+   }else for(const k of [-1,1])verja(a,p.t.eje,{desde:p.s0-l,hasta:p.s0+l,d:k*(p.t.semi(p.s0)-.35),color:verde,alto:1.05,tubos:[.4,.72,1.05],paso:2.6})
  }
  for(const m of partes)muro(v,m.t.eje,{desde:m.desde,hasta:m.hasta,d:s=>m.lado*m.t.semi(s,m.lado),mira:m.lado,grueso:.35,obra:'hormigon',minimo:.25,
    alto:(x,z)=>m.t.cota(m.t.eje.project(x,z).s)+.12,
