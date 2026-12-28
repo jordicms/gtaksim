@@ -347,7 +347,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    world.palms.actualizar(x,z,alcance)
    world.glow.update(x,z,1-light)
    nightLights(camera,1-light,graphics?.lighting??range>300)
-   graphics?.light?.(s.rhythm)
+   graphics?.light?.(s.rhythm,!!api.arrival)
    reflectionsAt(graphics?.reflections??range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
    tracks(s.lab)
    drawColliders(s.lab)

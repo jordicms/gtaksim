@@ -43,7 +43,7 @@ export function piloto(map,maps){
  // La tecla O, o `recorte=no` en la dirección, vuelven a dibujarlo todo para comparar.
  let recorta=new URLSearchParams(location.search).get('recorte')!=='no',tapa=true,oculto,fijas
  let casas,partes=[],reloj,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
- const fuera={},bombillas=[],obra=obras(),dentro=new Set()
+ const fuera={},bombillas=[],obra=obras(),dentro=new Set(),destino=new T.Vector3()
  let turno=0,ligero=false
  function residencia({x,z}){
    for(const c of calles){
@@ -98,21 +98,19 @@ export function piloto(map,maps){
      window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},tapar(v){tapa=v},repartir(v){oculto.repartir(v);fijas?.repartir(v)},get estado(){return {tapadas:oculto.tapadas,lista:oculto.lista,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes+oculto.pendiente},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
-   luz(rhythm,s){
+   luz(rhythm,s,llegando=false){
      const {sun,fill,renderer,camera}=ctx
      const p=s.player(),q=on&&!s.flight?1:0
+     // La cámara espera a 204 m de Sant Tomàs. Durante la bajada las
+     // prioridades siguen al jugador, pero la visibilidad sigue a la cámara.
+     const centro=!turno||llegando?destino.set(p[0],camera.position.y,p[1]):camera.position
      copas.actualizar(s.t,camera)
      if(q){
-       const {x,z}=camera.position
-       // En el primer dibujo ya están resueltos los enlaces y la partida.
-       // Preparar el suelo donde se juega, incluso si aún baja la cámara.
-       if(!turno){
-         terreno.ventana.seguir(p[0],p[1],1e4)
-         residencia({x:p[0],z:p[1]})
-       }else{
-         terreno.ventana.seguir(x,z,ritmo.prisa||.6,'cota')
-         if(turno%20===0||ritmo.prisa)residencia(camera.position)
-       }
+       const {x,z}=centro
+       // Cada losa de cota cubre 96 m. En el primer dibujo queda listo
+       // todo el radio visible en Eco (260 m) o Alta (450 m).
+       terreno.ventana.seguir(x,z,ritmo.prisa||.6,'cota',turno?-1:ligero?3:5)
+       if(turno%20===0||ritmo.prisa)residencia(centro)
        turno++
        // De camino, a ratos; si se llega de golpe, deprisa.
        if(obra.pendientes)turnos.trabaja('calles',enAlguna(x,z,60)?ligero?6:8:ligero?.8:1.2,ms=>obra.trabajar(performance.now()+ms))
@@ -120,8 +118,8 @@ export function piloto(map,maps){
      fijas?.activar(!!q&&recorta);fijas?.sujeta()
      sombras.actualizar(camera,!!q,s.speed>1)
      oculto.actualizar(camera,!!q&&recorta&&tapa&&!s.room)
-     casas.actualizar(camera,!!q,rhythm)
-     for(const p of partes)p.actualizar(rhythm,!!q)
+     casas.actualizar(camera,!!q,rhythm,centro)
+     for(const p of partes)p.actualizar(rhythm,!!q,centro)
      if(!q){reloj.apagar();renderer.toneMappingExposure=1.065;return}
      const dia=rhythm.light
      // El borde más suave lee más lejos en el mapa: con sol rasante, sin este

@@ -205,9 +205,9 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
  // la cámara; luego, lo que puede verse. Lo demás, al levantar el velo.
  let ronda=0
  const pideHasta=()=>!ritmo.prisa?PIDE:ronda?lejos+10:AL_LADO+2*DELANTE
- function acercarse(){
+ function acercarse(centro=ojo){
    const van=[]
-   for(const [grupo,q] of esperan){const d=aCaja(ojo.x,ojo.z,q);if(d<pideHasta())van.push([d,grupo])}
+   for(const [grupo,q] of esperan){const d=aCaja(centro.x,centro.z,q);if(d<pideHasta())van.push([d,grupo])}
    for(const [,grupo] of van.sort((a,b)=>a[0]-b[0]))llama(grupo)
  }
  function apuntar(grupo){
@@ -590,14 +590,14 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
    // Y esto no puede faltar: se vería al girarse nada más llegar.
    get alLado(){return faltan(junto,AL_LADO+DELANTE)+(ronda?0:enCola())},
    get bytes(){return cuenta.usado},
-   actualizar(camera,activa,rhythm){
+   actualizar(camera,activa,rhythm,centro=camera.position){
      if(!casas.length&&!altas.length&&!esperan.size)return
      activa=activa&&!this.apagada
      ojo.copy(camera.position);camera.getWorldDirection(frente);abrir(camera)
      // Un giro brusco o un cambio de vista se miran ya, sin esperar a su cuadro.
      const gira=frente.dot(mirado)<.99||ojo.distanceToSquared(mirador)>4
      // Lejos de las calles no hay nada que hacer.
-     if((!(llamadas++%20)||ritmo.prisa)&&esperan.size)acercarse()
+     if((!(llamadas++%20)||ritmo.prisa)&&esperan.size)acercarse(centro)
      const lista=alrededor()
      if(!lista.length&&!cola.length&&!altas.length)return
      if((!(cuadro++%20)||ritmo.prisa)&&!altas.length)repasar()

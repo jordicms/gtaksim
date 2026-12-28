@@ -131,8 +131,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  }
  // Lo que rodea al jugador, con margen para no ir y venir. Se mira cada pocos
  // cuadros y solo entran y salen los del borde.
- function residencia(){
-   const c=camera.position
+ function residencia(c){
    for(const l of locales){
      const d=Math.hypot(l.O.x-c.x,l.O.z-c.z)
      if(!l.pedido&&d<(l.portal?DE_PORTAL.entra:ENTRA)&&!(l.espera>cuadro&&d>l.desde-25)){l.pedido=true;cola.push(l.k)}
@@ -188,9 +187,9 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    camera.getWorldDirection(frente)
    return k=>{hacia.copy(locales[k].O).sub(camera.position);return hacia.lengthSq()<3600||hacia.dot(frente)>0}
  }
- function construir(limite){
+ function construir(limite,c){
    if(!cola.length)return
-   const c=camera.position,t=performance.now()
+   const t=performance.now()
    if(!mallas){preparar();if(performance.now()-t>=limite)return}
    // Primero lo más próximo; al llegar de un viaje, antes lo que se verá.
    const seVe=ritmo.prisa&&delante(),lugar=k=>locales[k].O.distanceToSquared(c)+(seVe&&!seVe(k)?1e6:0)
@@ -375,11 +374,11 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    // Y lo que se vería al girarse nada más llegar: 60 m, y lo que se mueve la cámara.
    get alLado(){return cola.filter(k=>locales[k].O.distanceToSquared(camera.position)<76*76).length},ranuras,
    activar(v){on=v},
-   actualizar(rhythm,viendo){
+   actualizar(rhythm,viendo,centro=camera.position){
      const si=on&&viendo
      if(bloques.length){const n=locales.length;leer();if(n!==locales.length)cuadricula()}
      if(!locales.length)return
-     if(si&&(cuadro%8===0||ritmo.prisa)){residencia();detalles=true}
+     if(si&&(cuadro%8===0||ritmo.prisa)){residencia(centro);detalles=true}
      if(si&&(cola.length||porMirar.length||mirando)){
        // Hasta que se ponga el escaparate sigue visible la fachada original.
        // Ni siquiera al abrir se reservan cuatro cuadros de 60 ms para tiendas.
@@ -388,7 +387,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
          const t=performance.now()
          mirar(ms)
          const queda=ms-performance.now()+t
-         if(queda>0)construir(queda)
+         if(queda>0)construir(queda,centro)
        },false,!asentado&&cola.length>0)
      }
      if(!mallas){cuadro++;return}
