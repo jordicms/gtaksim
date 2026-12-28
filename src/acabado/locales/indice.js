@@ -78,8 +78,14 @@ export function localesDe(bloque){
 // De lejos, lo que está casi pegado empata en profundidad y se ve lo último que se
 // dibuja: primero lo de más adentro.
 export function deFondoAFrente(g){
- const p=g.attributes.position,a=g.index.array,n=a.length/3,z=new Float32Array(n),antes=a.slice()
- for(let i=0;i<n;i++)z[i]=p.getZ(a[i*3])+p.getZ(a[i*3+1])+p.getZ(a[i*3+2])
+ const p=g.attributes.position,a=g.index.array,n=a.length/3,z=new Float32Array(n)
+ let ordenado=true
+ for(let i=0;i<n;i++){
+   z[i]=p.getZ(a[i*3])+p.getZ(a[i*3+1])+p.getZ(a[i*3+2])
+   if(i&&z[i]<z[i-1])ordenado=false
+ }
+ if(ordenado)return g
+ const antes=a.slice()
  const orden=Array.from({length:n},(_,i)=>i).sort((i,j)=>z[i]-z[j]||i-j)
  orden.forEach((k,i)=>{for(let j=0;j<3;j++)a[i*3+j]=antes[k*3+j]})
  return g
@@ -151,7 +157,6 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  // Pone la versión ligera entera o no pone nada.
  function entra(l,r){
    const puestas=[]
-   for(const n of ['fondo','obra'])if(r.geometrias[n])deFondoAFrente(r.geometrias[n])
    for(const [n,g] of [...Object.entries(r.geometrias),...r.cierre?[['cierre',r.cierre]]:[]]){
      const malla=n==='cierre'?'obra':n,id=meter(malla,g,l)
      if(id<0){for(const [m,i] of puestas)mallas[m].quitar(i);l.ids[0]={};l.cierre=undefined;return false}
@@ -196,7 +201,10 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      const {l,pasos}=medio,paso=pasos.next()
      if(!paso.done)continue
      medio=null;cola=cola.filter(k=>k!==l.k)
-     const r=paso.value;let cabe=entra(l,r)
+     // Ordenar una vez aunque haya que desalojar varias ranuras para que quepa.
+     const r=paso.value
+     for(const n of ['fondo','obra'])if(r.geometrias[n])deFondoAFrente(r.geometrias[n])
+     let cabe=entra(l,r)
      l.ocupa??=Object.entries(r.geometrias).map(([n,g])=>[n,g.attributes.position.count,g.index.count])
      // Si no cabe, deja su sitio el más lejano: lo que se tiene delante va primero.
      for(let v;!cabe&&(v=lejano(l));cabe=entra(l,r))aplazar(v)

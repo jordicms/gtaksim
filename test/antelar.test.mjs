@@ -46,7 +46,8 @@ test('se retira una malla pendiente y su material sigue disponible para otro sec
  assert.ok(!pinta(ahora));pasa(1)
  assert.deepEqual(pedidas,[ahora])
 })
-test('un barrido de fondo reparte incluso la lectura de la escena y termina en otro cuadro',()=>{
+test('un barrido de fondo reparte incluso la lectura de la escena y termina en otro cuadro',t=>{
+ t.mock.method(performance,'now',()=>0)
  const {pasa,pieza,pedidas}=taller(),modelo=pieza(-120)
  modelo.visible=false
  const grupo=new T.Group()

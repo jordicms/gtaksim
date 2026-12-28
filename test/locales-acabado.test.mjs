@@ -143,4 +143,6 @@ test('el interior se dibuja de dentro afuera, para que lo pegado no parpadee de 
  g.setAttribute('position',new T.Int16BufferAttribute([...cara(-50),...cara(-4000),...cara(-900),...cara(-4000)],3))
  g.setIndex([...Array(12).keys()]);deFondoAFrente(g)
  assert.deepEqual([...g.index.array],[3,4,5,9,10,11,6,7,8,0,1,2])
+ assert.equal(deFondoAFrente(g),g)
+ assert.deepEqual([...g.index.array],[3,4,5,9,10,11,6,7,8,0,1,2])
 })

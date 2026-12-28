@@ -227,8 +227,9 @@ test('Dos pulgares, cancelación parcial y giro de pantalla liberan el control c
    releasePointerCapture:id=>captured.delete(id)
  })
  const nodes={moveStick:el(),lookStick:el(),touch:el(),view:el(),aerial:el()}
- const touch=touchControls(name=>nodes[name],{active:()=>true,depart(){},look(){}})
- const event=(pointerId,clientX=60,clientY=60)=>({pointerId,clientX,clientY,button:0,preventDefault(){}})
+ const ordenes=[]
+ const touch=touchControls(name=>nodes[name],{active:()=>true,depart(){},look(){},entrada:t=>ordenes.push(t)})
+ const event=(pointerId,clientX=60,clientY=60)=>({pointerId,clientX,clientY,timeStamp:300+pointerId,button:0,preventDefault(){}})
  for(let i=0;i<20;i++){
    nodes.moveStick.onpointerdown(event(1))
    nodes.lookStick.onpointerdown(event(2))
@@ -245,6 +246,7 @@ test('Dos pulgares, cancelación parcial y giro de pantalla liberan el control c
    assert.deepEqual(touch.input({},false),{})
    assert.equal(captured.size,0)
  }
+ assert.deepEqual(ordenes,Array(20).fill(301),'solo cuenta el dedo que ha dado una orden de movimiento')
 })
 
 test('SW entrega el HTML antes de terminar de guardarlo y soporta una cuota agotada',async()=>{
