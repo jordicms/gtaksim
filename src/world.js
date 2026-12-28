@@ -45,6 +45,7 @@ import {eveningView} from './eveningView.js'
 import {buildPass} from './oliveresPassView.js'
 import {centre,centreRoad} from './centre.js'
 import {ejes,pasoRojo} from './viario/ejes.js'
+import {pintaCascoSur} from './viario/cascoSur.js'
 import {calzadas,cortando} from './cruces.js'
 import {townMap} from './townMap.js'
 import {station,lampSites} from './town.js'
@@ -350,6 +351,7 @@ export function buildWorld(scene,map,height,props,options={}){
     const a=nearRoad(main,-132,z,r=>!r.walk)
     for(let i=-3;i<=3;i++)block(white,a.x+i*cos(a.yaw),.035,a.z+i*sin(a.yaw),.45,.012,3.3,-a.yaw)
   }
+  if(town)pintaCascoSur(map,{strip,paint})
   for(const [x,z,a,w]of map.crossings||[]){
     if(lotRepainted(viario,x+','+z))continue
     if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a)||atCorteZebra(x,z))continue

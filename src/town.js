@@ -73,7 +73,8 @@ export function bayWidth(r,z,side){
  if(byCamins(r))return side<0||z> -35.1?1.91:0
  if(bySanguesa(r))return r.id===170564754&&side>0?0:1.93
  if(byOliveres(r)){
-   if(side>0)return z> -118.8&&z< -64.3?4.8:0
+   // Al sur del paso inferior la batería sigue por todo el borde del olivar.
+   if(side>0)return z> -118.8&&z< -64.3||z> -57.4?4.8:0
    return z>=-118.8?1.96:0
  }
  if(byTarrega(r))return 1.93
@@ -84,7 +85,8 @@ export function bayWidth(r,z,side){
  if(byColon(r)||byAlbeniz(r))return 1.94
  if(bySequiota(r))return Math.sign(side)===(r.id===23957522?1:-1)?1.96:0
  if(byBodolz(r)){
-   if(r.id===24020082)return z>252&&z<353&&side>0?2.03:0
+   // Entre Desert e Il·lustració se aparca a los dos lados.
+   if(r.id===24020082)return z>252&&z<353&&(side>0||z<297)?2.03:0
    return 2.03
  }
  if(r.id===23911143&&z> -230&&side<0)return 2.08
@@ -96,6 +98,8 @@ export function bayWidth(r,z,side){
 // Distances along each straight, in metres from the first survey point.
 // Use the party walls and gaps between entrances for the planting pits.
 // The kerbs are shared with the navigation and collision calculations.
+// Plazas en batería del olivar, cada 2,72 m, con huecos. `sin`: las de los contenedores.
+const olivar=(a,b,sin=[])=>Array.from({length:b-a},(_,i)=>a+i).filter(i=>i*7%12<7&&!sin.includes(i)).map(i=>+(7.6+i*2.72).toFixed(2))
 function frontageRow(r,a,k){
  // Quatre Camins narrows past the hotel. Leave space by the garage
  // doors and the three pots on the approach to Les Oliveres.
@@ -108,7 +112,7 @@ function frontageRow(r,a,k){
    if(r.id===170564754)return k>0?
      {cars:[],trees:[],lamps:[]}:
      {cars:[11.2,17.05,23.2,31.7,38.23,44.22,55.47,61.92],trees:[8,23,36,51,63.26,73.5],lamps:[]}
-   const cars=a[0]!==-1008.4?[]:k>0?[12.43,18.3,32.24,39.13,55.1]:[9.94,15.77,25.24,31.27,37.82,54.1,60.04,65.97]
+   const cars=a[0]!==-1008.4?[]:k>0?[12.43,18.3,32.24,39.13,55.1]:[18.7,25.24,31.27,37.82,54.1]
    return {cars,trees:[],lamps:[]}
  }
  if(byOliveres(r)){
@@ -116,8 +120,9 @@ function frontageRow(r,a,k){
      {cars:[7.6,10.32,13.04,18.48,29.36,32.08,46.56],across:true,trees:[],lamps:[],posts:[46.7,48.5,50.3]}:
      {cars:[7.4,13.91,31.77,49.19],trees:[],lamps:[7.05,24.27]}
    if(a[0]===-1142.9)return k>0?
-     {cars:[],trees:[],lamps:[32.74,63.31,102.2],benches:[11.85,43.12,82.08],posts:[4.8,6.52,8.24]}:
+     {cars:olivar(0,40,[26,27]),across:true,trees:[],lamps:[32.74,63.31,102.2],benches:[11.85,43.12,82.08],posts:[4.8,6.52,8.24]}:
      {cars:[8.13,27.73,39.03,48.94,62.45,69.92,88.39,94.08,101.89],trees:[],lamps:[25,66.58,108.13]}
+   if(a[0]===-1170.9)return {cars:k>0?olivar(0,27):[27,33.2,40.5,58],across:k>0,trees:[],lamps:[]}
    return {cars:[],trees:[],lamps:[]}
  }
  // There are two short arms behind the mesón. The street level changes
@@ -129,7 +134,7 @@ function frontageRow(r,a,k){
    if(a[0]===-1180.2)return row(k>0?[]:[8.7,14.4])
    if(a[0]===-1158.1)return row([])
    if(a[0]===-1134.8)return row(k>0?[8.7,14.9]:[10.5])
-   if(a[0]===-1099.8)return row(k>0?[10.4,17.09,24.84,33.05,56.74,63.14,73.81,80.52]:[12.4,19.37,30.73,36.76,55.25,61.34,69.57,77])
+   if(a[0]===-1099.8)return row(k>0?[10.4,17.09,24.84,33.05,56.74,63.14,73.81,80.52]:[12.4,19.37,30.73,36.76,55.25,61.34,67])
    return row([])
  }
  if(byTarrega(r)){
@@ -185,7 +190,7 @@ function frontageRow(r,a,k){
      {trees:[6.05,19.37,33.15,51.58,67.18,80],lamps:[11,48.04],benches:[14.32,25.65,60.9],cars:[5.51,30.55,36.98,53.01,70.54,78]}
  }
  if(r.id===23957833&&a[0]===-1025.3)return k>0?
-   {trees:[9.4,18.3,36.86,49,61.7,70.2],lamps:[14.8,53],cars:[11.8,48,66.2]}:
+   {trees:[9.4,18.3,36.86,49,61.7,70.2],lamps:[14.8,53],cars:[19.2,48,66.2]}:
    {trees:[9,17,28.17,36.35,48.2,59.7,66.32],lamps:[13.4,43.32],cars:[12]}
  if(r.id===23957833&&a[0]===-1121.5)return k>0?
    {trees:[10,22,39,48],lamps:[17.78,45.4],cars:[14,44]}:

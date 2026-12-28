@@ -107,7 +107,7 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,gravel,strip,paint}){
      const span=kind==='camins'?.95:.53
      strip(paving,a,b,span,k*(edge+span*.5+.29),-.005,'#be8472',.09)
      strip(paving,a,b,.186,k*(edge+span+.41),-.003,'#f5dab1',.047)
-     if(bay>4)for(let t=6.24;t<42;t+=2.72)
+     if(bay>4)for(let t=6.24;t<(road.id===586081335?l-6:42);t+=2.72)
        strip(paint,point(t),point(t+.096),bay-.15,k*(w+bay)*.5,.024,'#f8f6df')
    }
    if(kind==='bodolz'){

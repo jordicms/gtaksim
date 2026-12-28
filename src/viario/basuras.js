@@ -17,6 +17,13 @@ export const basuras={
   ['container',-1111.26,-195.08,.226,'gray'],
   ['container',-1111.63,-193.47,.226,'gray'],
   ['container',-1112,-191.85,.226,'gray'],
+  // Les Oliveres, en la batería del olivar.
+  ['container',-1166.1,17.75,.238,'gray'],
+  ['container',-1166.6,19.6,.238,'gray'],
+  // Guitarrista Tárrega, en la fila de los pares. En la foto hay cuatro: los dos
+  // grises quedarían delante de las entradas de la frutería y del local vecino.
+  ['container',-976.4,213.75,-1.571,'yellow'],
+  ['container',-974.6,213.75,-1.571,'green'],
   // Músic Albéniz, antes del paso de peatones.
   ['container',-901.41,281.41,-1.504,'blue'],
   ['litter',-1095.96,85.66,.178],
