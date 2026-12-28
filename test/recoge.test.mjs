@@ -17,3 +17,9 @@ test('la recogida no guarda memoria ni falla en un navegador viejo',async()=>{
  const transfer=ArrayBuffer.prototype.transfer
  try{delete ArrayBuffer.prototype.transfer;await recoge()}finally{if(transfer)Object.defineProperty(ArrayBuffer.prototype,'transfer',{value:transfer,configurable:true,writable:true})}
 })
+
+// El laboratorio usa la entrada de una vez, y nadie más: sin esto se rompe sin que se note.
+test('El laboratorio gráfico encuentra todo lo que importa',async()=>{
+ const {build}=await import('esbuild')
+ await build({entryPoints:['src/graphics/lab/main.js'],bundle:true,write:false,logLevel:'silent',loader:{'.webp':'empty','.gz':'empty'}})
+})

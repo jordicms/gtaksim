@@ -25,6 +25,7 @@ import {walkingAim} from './trips.js'
 import {crowd} from './litoral.js'
 import * as T from 'three'
 import {mundoPorPartes} from './world.js'
+import {deUna} from './recoge.js'
 import {guardado} from './guardado.js'
 import {prensa} from './prensa.js'
 import {laminas} from './art.js'
@@ -34,6 +35,8 @@ import {contactShadow} from './actors.js'
 import {diff,move,sin,PI} from './sim.js'
 import {clamp,dist,elevation} from './geo.js'
 
+// Entera de una vez, para el laboratorio gráfico.
+export const createView=(...todo)=>deUna(vistaPorPartes(...todo))
 export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  const graphics=options?.graphics,suave=!!options?.suave
  const renderer=new T.WebGLRenderer({canvas,antialias:!mobile||suave,powerPreference:'high-performance'})
