@@ -3,6 +3,7 @@
 // copy is final. The page and its companions are asked to the network
 // first: a new release arrives on the next visit and the stored copy
 // answers when the connection is missing or slow.
+const VERSION='BRISA_VERSION'
 const SHELL='brisa-app-v1',ZONES='brisa-zones-v1'
 const scope=self.registration.scope
 const home=new URL('index.html',scope).href
@@ -10,7 +11,8 @@ const sector=/\/zones\/([a-f0-9]{64})\.gz$/
 // Cache the selected poster on demand, without fetching the other orientation.
 // Both small previews are inline even on the first disconnected launch.
 // El móvil guarda estas tres a su tamaño. La página lo dice en la dirección.
-const movil=self.location?.search==='?movil'
+// También dice qué versión es: con cada una se instala esto de nuevo.
+const pide=new URLSearchParams(self.location?.search),movil=pide.has('movil')
 const fotos=chicas=>['relieve','cubiertas','huerta'].map(n=>n+(chicas?'-movil.webp':'.webp'))
 const companions=['manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png',...fotos(movil),'detalle.ktx2','llegada.gz',
  'carga-vuelo.webp','carga-torreon.webp','carga-villa.webp','carga-galeria.webp','carga-trinimar.webp','carga-centro.webp']
@@ -18,11 +20,13 @@ const companions=['manifest.webmanifest','icono-192.png','icono-512.png','icono-
 self.addEventListener('install',event=>{
  self.skipWaiting()
  event.waitUntil(caches.open(SHELL).then(async cache=>{
-   // Quien instala esto acaba de bajarse la página: vale esa misma copia. Con
-   // otra dirección se bajaría entera otra vez justo al empezar a jugar.
+   // Quien instala esto acaba de bajarse la página: vale esa misma copia, si es
+   // de esta versión. Con otra dirección se bajaría entera otra vez justo al
+   // empezar a jugar. Si la abierta es anterior, se guarda la nueva.
+   const misma=pide.get('v')===VERSION
    const open=(await self.clients.matchAll({includeUncontrolled:true,type:'window'}).catch(()=>[])).map(c=>c.url.split('#')[0])
      .find(url=>['','index.html'].includes(url.slice(scope.length).split('?')[0])&&url.startsWith(scope))
-   const page=await fetch(open||home,{cache:open?'force-cache':'default'}).catch(()=>null)
+   const page=await fetch(open||home,{cache:open&&misma?'force-cache':'reload'}).catch(()=>null)
    if(page?.ok)await cache.put(home,page).catch(()=>{})
    for(const name of companions)await cache.add(new URL(name,scope).href).catch(()=>{})
  }))
@@ -37,7 +41,9 @@ function fresh(event,key){
  // so loading the HTML never waits for a second complete copy in Cache API.
  const network=caches.open(SHELL).catch(()=>null).then(async cache=>{
    const old=await cache?.match(key).catch(()=>null)
-   const remote=fetch(event.request).then(response=>{
+   // La página se confirma siempre con la red: el navegador podría dar por
+   // buena durante minutos la que ya tenía.
+   const remote=(key===home?fetch(event.request.url,{cache:'no-cache'}):fetch(event.request)).then(response=>{
      const written=cache&&response.status===200?cache.put(key,response.clone()).catch(()=>{}):null
      return {response,written}
    })
@@ -47,7 +53,7 @@ function fresh(event,key){
  return network.then(({old,remote})=>{
    if(!old)return remote.then(({response})=>response)
    let timer
-   const late=new Promise(resolve=>{timer=setTimeout(resolve,key===home?3500:6000,old)})
+   const late=new Promise(resolve=>{timer=setTimeout(resolve,key===home?9000:6000,old)})
    return Promise.race([remote.then(({response})=>response.ok?response:old,()=>old),late])
      .finally(()=>clearTimeout(timer))
  })

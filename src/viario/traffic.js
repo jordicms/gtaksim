@@ -3,6 +3,7 @@ import {clamp,dist,move,segment,yaw} from '../geo.js'
 import {centre as turningCentre} from '../corte.js'
 import {inA,lotPoint} from './sections.js'
 import {edge,opening,outer} from './curbs.js'
+import {responde} from '../trazado/cinta.js'
 
 // Algunas bocas de una misma intersección se han cartografiado como
 // nudos separados. Comparten la prioridad, conservando el grafo del GPS.
@@ -272,7 +273,7 @@ export function laneGuide(runs,path,channels=[]){
 // People on a one-way street can use either footway. Preserve the same
 // side across changes in parking depth. A street with no footway is shared.
 export function pedestrianLines(runs,torreon,blocked,closures){
- const lines=[]
+ const lines=[],cerrado=closures&&responde(()=>closures)
  for(const r of runs.values())for(const k of [-1,1]){
    if(r.walkSide!=null&&k!==r.walkSide)continue
    if(r.kind==='lot'||r.kind==='aisle'&&k<0||r.kind==='peris'&&k<0||r.id===223025593||r.kind==='head'&&k<0)continue
@@ -296,8 +297,8 @@ export function pedestrianLines(runs,torreon,blocked,closures){
      // se acerca al eje hasta librarlo. En una calle sin acera comparte
      // la calzada. Si no cabe, el itinerario se corta.
      if(closures){
-       while(width>.3&&closures(...r.at(s,k*width),.46))width-=.1
-       if(closures(...r.at(s,k*width),.46)){finish();continue}
+       while(width>.3&&cerrado(...r.at(s,k*width),.46))width-=.1
+       if(cerrado(...r.at(s,k*width),.46)){finish();continue}
      }
      strip.push(r.at(s,k*width))
    }
@@ -311,6 +312,17 @@ export function pedestrianLines(runs,torreon,blocked,closures){
  // Do this once with the local spatial index. Walkers still check for a
  // moved car as they step. Never pick an isolated spawn between two pits.
  const clear=[]
+ let a,d,angle,n
+ // Los cuatro pasos que hay desde el punto `i` hasta el siguiente.
+ const libre=responde(()=>(x,z,i)=>{
+   for(let step=0;step<4;step++){
+     const p=move(a,angle,d*(i+step/4)/n)
+     // Three foot links in the source end on the motor ring itself.
+     // End the walk above the approach instead of spawning in traffic.
+     if(p[1]>142&&dist(p,turningCentre)<6.94||blocked(...p,.39))return false
+   }
+   return true
+ })
  for(const line of lines){
    let part=[]
    function finish(){
@@ -318,17 +330,12 @@ export function pedestrianLines(runs,torreon,blocked,closures){
      part=[]
    }
    for(let j=1;j<line.length;j++){
-     const a=line[j-1],b=line[j],d=dist(a,b),angle=yaw(a,b)
-     const n=Math.max(1,Math.ceil(d/1.49))
+     const b=line[j]
+     a=line[j-1];d=dist(a,b);angle=yaw(a,b)
+     n=Math.max(1,Math.ceil(d/1.49))
      for(let i=0;i<n;i++){
-       let free=true
-       for(let step=0;step<4;step++){
-         const p=move(a,angle,d*(i+step/4)/n)
-         // Three foot links in the source end on the motor ring itself.
-         // End the walk above the approach instead of spawning in traffic.
-         if(p[1]>142&&dist(p,turningCentre)<6.94||blocked(...p,.39)){free=false;break}
-       }
-       if(free)part.push(move(a,angle,d*i/n))
+       const q=move(a,angle,d*i/n)
+       if(libre(q[0],q[1],i))part.push(q)
        else finish()
      }
    }

@@ -28,7 +28,8 @@ import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walk
 import {survey,inlandPlan} from './survey.js'
 import {prepareSurfaces} from './surfaceMaps.js'
 import {surfaceMap} from './texture.js'
-import {simulation,jobs,rhythm,hhmm,days,diff} from './sim.js'
+import {momentos,momentoDe} from './momentos.js'
+import {simulation,jobs,hhmm,days,diff} from './sim.js'
 import {dist,clamp} from './geo.js'
 import {litoral} from './litoral.js'
 import {levante} from './levante.js'
@@ -56,7 +57,8 @@ const compare=diagnosticParams.get('ensayo')==='comparar'
 const soak=diagnosticParams.get('ensayo')
 const testing=['breve','30','60'].includes(soak)
 let run
-const diagnostic=window.brisaTools?.diagnostics($('view'))
+const diagnostic=window.brisaTools?.diagnostics($('view')),avisos=window.brisaAvisos
+avisos?.etapa('programa')
 const compareFrame=compare&&diagnostic?window.brisaTools.comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
 const coarse=testing||compare||matchMedia('(pointer:coarse)').matches||
  (navigator.maxTouchPoints>1&&matchMedia('(any-pointer:coarse)').matches)
@@ -88,6 +90,7 @@ addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})
 document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('input,a'))e.preventDefault()})
 import {visits} from './visits.js'
 import {pieza} from './acabado/pieza.js'
+import {abre} from './trazado/abre.js'
 let panelYa=false
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
 try{
@@ -457,12 +460,13 @@ function controls(){
  $('apply').onclick=()=>{
    const value=$('hour').valueAsNumber
    if(!Number.isFinite(value))return
-   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];s.incidents.reset();s.diversions.clear();resume()
+   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.ponHora(s.time);s.people=[];s.traffic=[];s.incidents.reset();s.diversions.clear();resume()
  }
  $('export').onclick=()=>{
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map,(key,value)=>key==='roofRecord'?undefined:value)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  visits.forEach(([name],i)=>button('tour',name,()=>{s.visit(i);shareLocation();resetCamera();resume();notice(name+' · R para volver al coche')},'','↗'))
+ for(const m of momentos)button('momentos',m.nombre,()=>{s.ponHora(s.rhythm.day*1440+m.h*60);resume();notice(m.nombre)}).dataset.momento=m.nombre
  button('times','Una avería en Ausiàs March',streetEvent,'Lunes · 17:17 · Observa el desvío y avisa al taller','Ir ▸').id='breakdown'
  button('times','Desvío en Santa Àgueda',diversionEvent,'Lunes · 17:17 · Sigue al compacto por Santa Rita y la Vinya','Ir ▸').id='diversion'
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
@@ -479,6 +483,13 @@ function controls(){
    location.assign(url)
  }
  $('showMobileLog').textContent=diagnostic?'Consultar diagnóstico':'Activar diagnóstico · reinicia el juego'
+ $('version').textContent=window.brisaVersion?.texto||''
+ $('avisosKey').parentElement.hidden=!avisos
+ if(avisos){
+   const pinta=()=>$('avisosKey').textContent='Avisos de fallos · '+(avisos.activos?'activados':'desactivados')
+   $('avisosKey').hidden=false;pinta()
+   $('avisosKey').onclick=()=>{avisos.cambia();pinta()}
+ }
  $('toDevice').onclick=()=>openTrafficTest(high)
  $('quality').onclick=()=>{high=!high;setPolicy('manual')}
  $('autoProfile').onclick=()=>setPolicy(policy==='auto'?'manual':'auto')
@@ -573,6 +584,7 @@ function menu(id){
  if(id==='trips')filterTrips(tripGroup)
  if(id==='world'){
    pictures.gallery()
+   for(const b of $('momentos').children)b.setAttribute('aria-pressed',b.dataset.momento===momentoDe(s.rhythm.h).nombre)
    $('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)
    $('venues').replaceChildren()
    for(const v of venues){
@@ -880,15 +892,20 @@ async function unpack(key){
  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
 }
 async function boot(){
+ avisos?.etapa('mapa')
  await brisaLoading.begun()
  // Se pide ya, mientras se traza la ciudad.
  const detalle=window.zones&&fetch('./detalle.ktx2')
  detalle?.catch(()=>{})
+ // Si no ha llegado tres segundos después que el mapa, se calcula aquí.
+ let conMapa
+ const hecho=abre(()=>unpack('trazado'),new Promise(sigue=>{conMapa=()=>setTimeout(sigue,3000)}))
  map=await (await unpack('pack')).json()
- linkAirport(map)
+ linkAirport(map);conMapa()
+ const trazado=await hecho
  const classic=location.hash==='#terrazas'
  if(classic)map.inland=inlandPlan(map)
- else map.street=survey(map)
+ else map.street=trazado.calles(()=>survey(map))
  text('edition',classic?'Ver Ferrandis residencial':'Ver Ferrandis con terrazas ficticias')
  $('edition').onclick=()=>{
    diagnostic?.request('Cambiar edición')
@@ -901,9 +918,13 @@ async function boot(){
  const onBike=new URLSearchParams(location.search).get('coche')===bike.id
  if(selectedCar)garage={...garage,id:selectedCar.id}
  const benchmarking=new URLSearchParams(location.search).get('medir')==='trafico'
- s=benchmarking?simulation(map):simulation(map,notice,records,garage)
+ const empieza=()=>benchmarking?simulation(map):simulation(map,notice,records,garage)
+ s=classic?empieza():trazado.juego(empieza)
  // La ciudad va sin tráfico por ahora. Con `?trafico` vuelven los coches en marcha.
  s.circula=benchmarking||new URLSearchParams(location.search).has('trafico')
+ // Y sin que corra la hora: la luz se queda en un momento del día. Con `?reloj` corre.
+ s.reloj=new URLSearchParams(location.search).has('reloj')
+ s.ponHora(s.time)
  try{s.bests=loadBests(JSON.parse(localStorage.getItem(climbKey)))}catch{}
  try{s.showGhost=localStorage.getItem('brisa-referencia-1')!=='false'}catch{}
  s.onBest=saved=>{try{localStorage.setItem(climbKey,JSON.stringify(saved))}catch{}}
@@ -920,7 +941,7 @@ async function boot(){
  s.onStamp=values=>{try{localStorage.setItem(stampsKey,JSON.stringify(values))}catch{}}
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
  text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Los materiales de los edificios proceden de Poly Haven (CC0). Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los '+trips.filter(t=>t.shop).length+' locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
- brisaLoading.step('Preparando la costa…')
+ brisaLoading.step('Preparando la costa…');avisos?.etapa('modelos')
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s,coarse)
  // Some phones refuse the preferred context and accept a plain one.
@@ -945,7 +966,7 @@ async function boot(){
      })
    ])
    window.ktx=null
-   brisaLoading.step('Iluminando las calles…')
+   brisaLoading.step('Iluminando las calles…');avisos?.etapa('ciudad')
    await new Promise(resolve=>requestAnimationFrame(resolve))
    // A GPU reset can also occur while decompressing the initial assets.
    // A half-initialised renderer cannot restore its scene. Keep the 2D game.
@@ -1006,7 +1027,7 @@ async function boot(){
  }
  if(params.get('fisica')==='rapier'){
    if(mission<0&&!place&&initial<0&&pin==null&&s.job>=0)s.free()
-   brisaLoading.step('Preparando el coche…')
+   brisaLoading.step('Preparando el coche…');avisos?.etapa('coche')
    await setContacts(true)
  }
  s.tick(.01);hud()
@@ -1021,6 +1042,12 @@ async function boot(){
      quality:mode=>{high=false;setPolicy(mode)},travel:id=>quick(trips.findIndex(t=>t.id===id)),finish:()=>menu('settings')})
  }
  if(view)diagnostic?.medir?.(reloj,view,s)
+ avisos?.etapa('bajada')
+ avisos?.mira(()=>{
+   if(!view?.arrival)avisos.etapa('jugando')
+   return {profile:profileName(),position:[...s.player()],dpr:devicePixelRatio,size:[$('view').width,$('view').height],
+     js:performance.memory?.usedJSHeapSize,...view?.renderer.info.memory,sectors:view?.stream.stats()}
+ })
  ready=true
  descent(!lost&&view,brisaLoading.flight(),$('hud'))
  if((!lost||flat)&&!document.hidden){
@@ -1036,11 +1063,11 @@ function keepOnDevice(){
  if(!sectors||!navigator.serviceWorker||!/^https?:$/.test(location.protocol)||diagnosticParams.has('sincache'))return
  const sw=navigator.serviceWorker,button=$('cacheSectors')
  sw.addEventListener('controllerchange',()=>diagnostic?.event('controllerchange'))
- sw.register(coarse?'./sw.js?movil':'./sw.js').then(async registered=>{
+ sw.register('./sw.js?'+(coarse?'movil&':'')+'v='+(window.brisaVersion?.id||'')).then(async registered=>{
    const registration=await sw.ready
    if(registration.scope!==registered.scope)return
    button.hidden=false
-   registration.active?.postMessage({prune:sectors,keep:['pack','levante','paseo','litoral','workerCode'].map(k=>window.zones[k]).filter(Boolean)})
+   registration.active?.postMessage({prune:sectors,keep:['pack','trazado','levante','paseo','litoral','workerCode'].map(k=>window.zones[k]).filter(Boolean)})
    button.onclick=()=>{
      button.disabled=true;button.textContent='Preparando sectores…'
      registration.active?.postMessage({sectors})
@@ -1054,7 +1081,7 @@ function keepOnDevice(){
    })
  }).catch(()=>diagnostic?.event('sw-unavailable'))
 }
-boot().catch(err=>{diagnostic?.event('startup-error',err?.name,true);console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
+boot().catch(err=>{diagnostic?.event('startup-error',err?.name,true);avisos?.event('startup-error',err);console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
 
 // Optional performance check for the current browser and display.
 let meter

@@ -1,3 +1,4 @@
+import {responde} from './trazado/cinta.js'
 import {costera} from './viario/n340/costeraIds.js'
 import {arbolado} from './arboladoCasco.js'
 import {chocanCasco} from './cascoPiezas.js'
@@ -237,7 +238,8 @@ export function townPlan(map,obstacles,parked,height){
  for(const bench of plaza.benches)obstacles.push({p:rotated(...bench,1.87,.55)})
  const [x,z]=plaza.fountain
  obstacles.push({p:rect(x-.34,z,1.81,4.65)})
- const hit=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<422).concat({p:station}))
+ let indice
+ const hit=(x,z,r)=>(indice??=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<422).concat({p:station})))(x,z,r)
  for(const r of map.roads){
    if(r.walk&&!bySegarra(r))continue
    if(r.w!==laneWidth(r))r.w=laneWidth(r)
@@ -265,9 +267,10 @@ export function townPlan(map,obstacles,parked,height){
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
    const pos=localPoint({a,b,l})
    if(r.id===23970425&&l>100)obstacles.push({p:[pos(7,-8.1),pos(107,-8.1),pos(107,-7.8),pos(7,-7.8)]})
-   const clear=([x,z],gap)=>!hit(x,z,gap)&&
+   const despejado=responde(()=>(x,z,gap)=>!hit(x,z,gap)&&
      !map.crossings.some(p=>Math.hypot(p[0]-x,p[1]-z)<4.35+gap)&&
-     !crossroads.some(q=>q.r!==r&&segment(x,z,q.a,q.b).d<q.r.w*.5+gap+.8)
+     !crossroads.some(q=>q.r!==r&&segment(x,z,q.a,q.b).d<q.r.w*.5+gap+.8))
+   const clear=([x,z],gap)=>despejado(x,z,gap)
    const yaw=Math.atan2(dx,-dz)
    const offset=side=>r.w*.5+bayWidth(r,(a[1]+b[1])*.5,side)
    for(const k of [-1,1]){
