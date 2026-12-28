@@ -1,3 +1,5 @@
+import {reloj} from '../../reloj.js'
+
 // Trabajos largos repartidos entre cuadros. Cada uno es un generador que para
 // a menudo. También la primera visita pasa por los turnos de montaje.
 // Milisegundos por cuadro mientras se llega de un viaje, detrás del velo. Con
@@ -52,8 +54,10 @@ export const turnos={
    const t=performance.now()
    // Una urgencia se puede adelantar al turno. Lo que emplee sale del
    // mismo presupuesto; si se agotó, otra urgencia solo da un paso.
-   f(ritmo.prisa||Math.min(limite,Math.max(0,libre()-gasto)))
+   const plazo=ritmo.prisa||Math.min(limite,Math.max(0,libre()-gasto))
+   f(plazo)
    const ms=performance.now()-t
+   reloj.turno?.(k,ms,plazo,urge)
    gasto+=ms;deuda=Math.min(24,deuda+ms);if(ms>1)ultimo=cuadro
    return true
  },
