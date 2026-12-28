@@ -169,6 +169,17 @@ Con el Mac libre y enchufado, dos pasadas por versión y 15 s jugando después d
 
 Ya jugando no se pierde casi nada en ninguna versión, así que lo de los sombreadores no se nota en un ordenador descargado. El 1 % de cuadros más lentos sube de 8–13 a 12–14 ms de juego, por debajo de los 16,7 que hay.
 
+## Trazado hecho al compilar
+
+Al abrir, el juego traza calles, aceras, plazas y mobiliario de todo el municipio. Casi todo ese tiempo son preguntas de sí o no: si cabe un coche, si pasa un peatón, si una farola estorba. Ahora las contesta la compilación (`scripts/trazado.mjs`) y el juego las lee:
+
+- 224.156 respuestas, una por bit, y las listas cortas que cuestan de calcular (bocas de calle, carriles arrimados). En total 51 KB más de descarga, y lo mismo dentro de `Brisa.html`.
+- Las coordenadas se rehacen al abrir, con todos sus decimales. El trazado entero (4,58 millones de datos) tiene la misma huella antes, al grabar y al leer.
+- La cinta se rehace en cada compilación: no hay ningún archivo guardado que se quede viejo. El juego comprueba la cuenta y los sitios de las preguntas y, si no cuadran, avisa en la consola y calcula todo como antes. También si el archivo no llega.
+- `?trazado=calcula` vuelve al cálculo entero. `scripts/acabado/arranca.mjs` compara los dos.
+
+Para quien toque el trazado no cambia nada. Si una comprobación nueva tarda, se envuelve con `responde` (sí o no) o `resultado` (una lista de números) de `src/trazado/cinta.js`. Solo vale para lo que se pregunta mientras se traza, no jugando.
+
 ## Árboles lejanos en ordenador
 
 Cada calle terminada pasa sus árboles al modelo bueno: de 278 a 918, y en Castelló 166 de los que entran en el cuadro están a más de 250 m. A más de 120 m llevan ahora 494 triángulos en vez de 1.324: sin ramitas y con menos hojas, más grandes. En 15 vistas del mismo instante cambia como mucho el 0,06 % de los puntos.

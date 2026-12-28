@@ -23,6 +23,9 @@ try{
  await page.goto(pathToFileURL(file).href,{waitUntil:'commit'})
  await page.waitForFunction(()=>window.ensayo?.ready&&document.querySelector('#load')?.hidden,null,{timeout:120000,polling:200})
  const loaded=(Date.now()-start)/1000
+ // Si no se lee, el juego lo calcula igual y solo se nota en que tarda más.
+ const trazado=await page.evaluate(()=>performance.getEntriesByType('measure').filter(m=>m.name.startsWith('trazado-')).map(m=>m.detail))
+ assert.deepEqual(trazado,['leído','leído'],'El trazado hecho al compilar no se ha leído')
  const read=()=>page.evaluate(()=>{const {s}=ensayo;return {kmh:s.speed*3.6,p:[...(s.foot||s.car)].slice(0,2),id:s.vehicle.id,foot:!!s.foot}})
  // En tiempo del juego: la máquina puede ir despacio.
  const play=async n=>{const t=await page.evaluate(()=>ensayo.s.t);await page.waitForFunction(([t,n])=>ensayo.s.t>=t+n,[t,n],{timeout:60000,polling:16})}

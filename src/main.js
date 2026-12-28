@@ -885,9 +885,11 @@ async function boot(){
  // Se pide ya, mientras se traza la ciudad.
  const detalle=window.zones&&fetch('./detalle.ktx2')
  detalle?.catch(()=>{})
- const hecho=abre(()=>unpack('trazado'))
+ // Si no ha llegado tres segundos después que el mapa, se calcula aquí.
+ let conMapa
+ const hecho=abre(()=>unpack('trazado'),new Promise(sigue=>{conMapa=()=>setTimeout(sigue,3000)}))
  map=await (await unpack('pack')).json()
- linkAirport(map)
+ linkAirport(map);conMapa()
  const trazado=await hecho
  const classic=location.hash==='#terrazas'
  if(classic)map.inland=inlandPlan(map)

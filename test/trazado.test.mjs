@@ -30,9 +30,12 @@ test('La cinta repite las respuestas sin buscarlas, y si no cuadra se calcula to
 })
 test('Con el interruptor o sin paquete, el trazado se calcula',async()=>{
  const {cinta}=graba(()=>prueba()),baja=async()=>new Response(junta([cinta,cinta]))
- const leido=await abre(baja,''),calculado=await abre(baja,'?trazado=calcula')
+ const leido=await abre(baja,undefined,''),calculado=await abre(baja,undefined,'?trazado=calcula')
  assert.equal(leido.calles(()=>prueba()).buscadas,0);assert.equal(leido.estado.modo,'leído')
  assert.equal(calculado.calles(()=>prueba()).buscadas,4000);assert.equal(calculado.estado.modo,'calculado')
+ // El archivo que no llega no deja el juego esperando.
+ const perdido=await abre(()=>new Promise(()=>{}),Promise.resolve(),'')
+ assert.equal(perdido.calles(()=>prueba()).buscadas,4000)
 })
 test('La ciudad leída es la calculada: coches, obstáculos, aceras y carriles',()=>{
  const data=JSON.parse(readFileSync('data/benicassim.json')),hecho=trazado(data)

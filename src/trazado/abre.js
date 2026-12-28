@@ -12,12 +12,15 @@ export function separa(bytes){
  return out
 }
 // Con `?trazado=calcula` se hace todo como antes, para comparar. Si el paquete no llega o
-// no es de este trazado, también.
-export async function abre(baja,busca=globalThis.location?.search??''){
+// no es de este trazado, también. `tope` es lo que se le espera: al cumplirse, se calcula.
+export async function abre(baja,tope,busca=globalThis.location?.search??''){
  let cintas=[]
  const estado={modo:'calculado'}
  if(new URLSearchParams(busca).get('trazado')!=='calcula')try{
-   cintas=separa(new Uint8Array(await (await baja()).arrayBuffer()))
+   const pide=baja().then(r=>r.arrayBuffer())
+   pide.catch(()=>{})
+   const bytes=await Promise.race([pide,tope?.then(()=>{throw Error('no ha llegado')})??pide])
+   cintas=separa(new Uint8Array(bytes))
    if(cintas.length===2)estado.modo='leído'
  }catch(error){console.warn('Trazado sin leer: '+error.message)}
  const avisa=error=>{estado.modo='calculado';console.warn('Trazado calculado de nuevo: '+error.message)}
