@@ -79,7 +79,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  const raiz=new T.Group(),mat=oficios(maps,small),letra=abecedario(small),locales=[],vistos=new WeakSet(),claves=new Set()
  raiz.name='Locales en volumen';scene.add(raiz)
  mat.u.abecedario.value=letra.textura;mat.u.sol.value=new T.Vector3(0,1,0)
- let on=true,mallas,cuadro=0,cola=[],pmrem,propio,asentado=false
+ let on=true,mallas,cuadro=0,cola=[],pmrem,propio,asentado=false,detalles=true
  const p=new T.Vector3(),q=new T.Vector3(),m4=new T.Matrix4()
  const media=small?[0]:[0,1]
 
@@ -174,9 +174,9 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  }
  function construir(limite){
    if(!cola.length)return
-   if(!mallas)preparar()
-   // Primero lo más próximo; al llegar de un viaje, antes lo que se verá.
    const c=camera.position,t=performance.now()
+   if(!mallas){preparar();if(performance.now()-t>=limite)return}
+   // Primero lo más próximo; al llegar de un viaje, antes lo que se verá.
    const seVe=ritmo.prisa&&delante(),lugar=k=>locales[k].O.distanceToSquared(c)+(seVe&&!seVe(k)?1e6:0)
    cola.sort((a,b)=>lugar(a)-lugar(b))
    do{
@@ -360,18 +360,28 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      const si=on&&viendo
      if(bloques.length){const n=locales.length;leer();if(n!==locales.length)cuadricula()}
      if(!locales.length)return
-     if(si&&(cuadro%8===0||ritmo.prisa))residencia()
+     if(si&&(cuadro%8===0||ritmo.prisa)){residencia();detalles=true}
      if(si&&(cola.length||porMirar.length||mirando)){
-       if(cuadro<4){mirar(Infinity);construir(ritmo.prisa||60)}
-       else turnos.trabaja('tiendas',asentado?1.5:6,ms=>{if(ritmo.prisa)ms*=3;const t=performance.now();mirar(ms);const queda=ms-performance.now()+t;if(queda>0)construir(queda)})
+       // Hasta que se ponga el escaparate sigue visible la fachada original.
+       // Ni siquiera al abrir se reservan cuatro cuadros de 60 ms para tiendas.
+       turnos.trabaja('tiendas',asentado?1.5:6,ms=>{
+         if(ritmo.prisa)ms*=3
+         const t=performance.now()
+         mirar(ms)
+         const queda=ms-performance.now()+t
+         if(queda>0)construir(queda)
+       },false,!asentado&&cola.length>0)
      }
      if(!mallas){cuadro++;return}
-     // Al llegar se levanta de golpe lo que se tiene al lado.
-     if(si&&!cola.length){if(!asentado){for(let i=0;i<6&&afinar(true);i++);asentado=true}else afinar(false)}
+     // Los interiores finos de ordenador también se pagan del mismo turno.
+     if(si&&!cola.length){
+       if(!small&&(obra||detalles))turnos.trabaja('escaparates',1.5,()=>{detalles=afinar(!!ritmo.prisa)})
+       asentado=true
+     }
      letra.subir()
      if(cuadro%20===0||ritmo.prisa){
        for(const o of scene.children)if(o.name.startsWith('Sector '))for(const m of o.children)if(m.isMesh&&!vistos.has(m)){vistos.add(m);porMirar.push(m)}
-       if(ritmo.prisa||cuadro<4)mirar(Infinity)
+       if(ritmo.prisa)mirar(Infinity)
        reflejo()
      }
      if(cuadro++%4===0||si!==activo){

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {warmPrograms} from '../src/programs.js'
+import {turnos} from '../src/acabado/piloto/obra.js'
 
 // Un dibujante de mentira: apunta qué se pide y qué se dibuja.
 function taller(){
@@ -11,7 +12,7 @@ function taller(){
    compile(q){q.traverse(o=>{pedidas.push(o);de.set(o.material,{currentProgram:{listo:false,isReady(){return this.listo}}})})}}
  const a=warmPrograms(renderer,scene,camera)
  const pinta=o=>{const n=dibujadas.length;renderer.renderBufferDirect(camera,scene,o.geometry,o.material,o,null);return dibujadas.length>n}
- const pasa=n=>{for(let i=0;i<n;i++)a.paso()}
+ const pasa=n=>{for(let i=0;i<n;i++){turnos.cuadro();a.paso()}}
  const pieza=z=>{const o=new T.Mesh(new T.BoxGeometry(),new T.MeshBasicMaterial());o.geometry.computeBoundingSphere();o.position.z=z;o.updateMatrixWorld();scene.add(o);return o}
  return {pinta,pasa,pieza,pedidas,listo:o=>{de.get(o.material).currentProgram.listo=true}}
 }
@@ -34,4 +35,26 @@ test('lo que está en la escena sin verse se va pidiendo solo',()=>{
  const {pasa,pieza,pedidas}=taller(),o=pieza(-300)
  o.visible=false;pasa(140)
  assert.deepEqual(pedidas,[o])
+})
+test('se retira una malla pendiente y su material sigue disponible para otro sector',()=>{
+ const {pasa,pieza,pinta,pedidas}=taller()
+ pasa(95)
+ const antes=pieza(-180)
+ assert.ok(!pinta(antes));antes.removeFromParent()
+ pasa(1);assert.deepEqual(pedidas,[])
+ const ahora=pieza(-115);ahora.material=antes.material
+ assert.ok(!pinta(ahora));pasa(1)
+ assert.deepEqual(pedidas,[ahora])
+})
+test('un barrido de fondo reparte incluso la lectura de la escena y termina en otro cuadro',()=>{
+ const {pasa,pieza,pedidas}=taller(),modelo=pieza(-120)
+ modelo.visible=false
+ const grupo=new T.Group()
+ modelo.parent.add(grupo)
+ for(let i=0;i<700;i++)grupo.add(new T.Group())
+ const final=pieza(-180);final.visible=false
+ grupo.add(final)
+ pasa(113)
+ assert.deepEqual(pedidas,[modelo])
+ pasa(5);assert.deepEqual(pedidas,[modelo,final])
 })

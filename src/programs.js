@@ -54,6 +54,7 @@ export function preparar(renderer,scene,camera,destino,vistos=new Map()){
        renderer.compile(uno,camera,scene)
        for(const m of [o.material].flat())faltan.push(renderer.properties.get(m).currentProgram)
      }while(cola.length&&performance.now()<fin)
+     uno.o=null
      renderer.setRenderTarget(antes)
      return false
    }
@@ -69,7 +70,7 @@ export function warmPrograms(renderer,scene,camera){
    const c=clase(o)
    let de=fichas.get(m)
    if(!de)fichas.set(m,de=new Map())
-   if(!de.has(c))de.set(c,{o,m,pedida:false,programa:null})
+   if(!de.has(c))de.set(c,{o:null,m,pedida:false,programa:null})
    return de.get(c)
  }
  function lejos(o,desde){
@@ -89,7 +90,7 @@ export function warmPrograms(renderer,scene,camera){
          // Pase lo que pase, a los TOPE cuadros se dibuja.
          if(!f.programa?.isReady()&&cuadros-f.desde<TOPE){cuenta.esperas++;return}
        }
-       f.lista=f.pedida=true
+       f.lista=f.pedida=true;f.o=null
      }
      estrenadas.set(o,m)
    }
@@ -98,8 +99,12 @@ export function warmPrograms(renderer,scene,camera){
  const uno={traverse(f){f(this.o)},traverseVisible(){}}
  function pide(f){
    const {o,m}=f
-   if(o.material!==m&&!Array.isArray(o.material))return
-   uno.o=o;renderer.compile(uno,camera,scene);cuenta.pedidos++
+   if(!o)return
+   // El material se reutiliza por toda la ciudad. Una vez encargado el
+   // programa, la ficha ya no debe conservar la malla de aquel sector.
+   f.o=null
+   if(!o.parent||(Array.isArray(o.material)?!o.material.includes(m):o.material!==m)){f.pedida=false;return}
+   uno.o=o;renderer.compile(uno,camera,scene);uno.o=null;cuenta.pedidos++
    f.programa=renderer.properties.get(m).currentProgram
    m.map?.userData.adelanta?.()
  }
@@ -127,13 +132,22 @@ export function warmPrograms(renderer,scene,camera){
    const fin=performance.now()+ms
    if(piden.length){
      do{const f=piden.shift();pide(f)}while(piden.length&&performance.now()<fin)
-   }else if(lista.length){
-     for(let n=TROZO;n&&lista.length;n--){
-       const o=lista.pop()
-       for(const m of Array.isArray(o.material)?o.material:[o.material]){const f=m&&ficha(o,m);if(f&&!f.pedida){f.pedida=true;piden.push(f)}}
-       if(n%64===0&&performance.now()>=fin)break
+     return
+   }
+   // Guardar solo la ruta hasta el siguiente hijo. Recorrer y guardar la
+   // escena entera de golpe dejaba fuera del plazo la recogida de mallas.
+   if(!lista.length){espera=0;lista.push({grupo:scene,i:0})}
+   for(let n=0;n<TROZO&&lista.length;n++){
+     if(n&&n%64===0&&performance.now()>=fin)break
+     const q=lista.at(-1),o=q.grupo.children[q.i++]
+     if(!o||q.grupo!==scene&&!q.grupo.parent){lista.pop();continue}
+     if(o.children.length)lista.push({grupo:o,i:0})
+     if(!(o.isMesh||o.isPoints||o.isLine))continue
+     for(const m of Array.isArray(o.material)?o.material:[o.material]){
+       const f=m&&ficha(o,m)
+       if(f&&!f.pedida){f.pedida=true;f.o=o;piden.push(f)}
      }
-   }else{espera=0;scene.traverse(o=>{if(o.isMesh||o.isPoints||o.isLine)lista.push(o)})}
+   }
  }
  return {paso,poner(v){activo=v},get estado(){return {...cuenta,piden:piden.length}}}
 }
