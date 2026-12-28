@@ -16,9 +16,11 @@ const barrotes=(h=1,c=hierro)=>({top:[h,'barras',c,1.75],noRim:true})
 // una puerta o un portón por casa.
 const casa=[hoja(0,1.1,1.5,tubo),porton(0,2.9,1.6,tubo,'barras'),hoja(0,1.1,1.5,tubo),porton(0,2.9,1.6,'#e8e6df','lamasBlancas')]
 const comunidad=(cp,n,o={})=>cerca(cp,n,'F'+cp,{wall:[.55,.24,blanco,'viejo',canto],...barrotes(.85,tubo),seto:[1.85,.7,.35,.5,'#4d7043'],pilar:[0,.34,1.65,blanco,canto],casas:[8.7,casa],...o})
+// En Ràdio Castelló el seto ha crecido por encima de la barandilla y la tapa.
+const crecido={seto:[2,.7,-.06,.5,'#4d7043']}
 const hileras=[
- ...comunidad(1554,0),...comunidad(1555,0),...comunidad(1556,0),...comunidad(1557,0),...comunidad(1558,0),...comunidad(1558,1),
- ...comunidad(1559,0),...comunidad(1560,0),...comunidad(1561,0),...comunidad(1562,0)
+ ...comunidad(1554,0),...comunidad(1555,0),...comunidad(1556,0),...comunidad(1557,0,crecido),...comunidad(1558,0),...comunidad(1558,1),
+ ...comunidad(1559,0,crecido),...comunidad(1560,0,crecido),...comunidad(1561,0),...comunidad(1562,0)
 ]
 // Manuel Sanchis Guarner y Vistabella.
 const guarner=[
@@ -68,12 +70,14 @@ const poniente=[
  ...amarilla(1583,{huecos:[hoja(3,1.1,1.65,verdes),porton(8.4,3,1.7,verdes,'barras')]}),
  ...amarilla(1584,{huecos:[hoja(3,1.1,1.65,verdes),porton(9.4,3.2,1.7,verdes,'barras')]}),
  ...amarilla(1585,{huecos:[hoja(3,1.1,1.65,verdes),porton(9.4,3.2,1.7,verdes,'barras')]}),
- ...cerca(1595,0,'E',{...muro(1.6,crema),pilar:dos(crema),huecos:[porton(8,3.4,1.85,nogal,'chapaVertical')]}),
+ // Vista de noviembre de 2024: murete salmón con reja gris.
+ ...cerca(1595,0,'V2024',{wall:[.85,.24,'#dba98f','viejo','#dba98f'],...barrotes(.9,'#8f979b'),pilar:dos('#dba98f'),huecos:[porton(8,3.4,1.85,nogal,'chapaVertical')]}),
  ...cerca(1595,1,'E',{...muro(1.6,crema),pilar:[0,.42,1.95,crema,canto],casas:[12,[porton(0,3.4,1.85,nogal,'chapaVertical'),hoja(0,1.1,1.8,nogal,'liston')]]}),
  ...cerca(1596,0,'E',{...muro(1.65)}),
- ...cerca(1596,1,'F1596',{wall:[1.15,.26,blanco,'viejo',canto],...blancas(.7),pilar:dos(),huecos:[porton(20,4,1.9,'#5d4038','barras'),hoja(8,1.1,1.8,'#5d4038','liston')]}),
+ // Rodeno con paños blancos.
+ ...cerca(1596,1,'F1596',{wall:[1,.3,'#a8705f','mamposteria',canto],...blancas(.85),pilar:[3.6,.5,1.95,'#a8705f',canto],pierFinish:'mamposteria',huecos:[porton(20,4,1.9,'#5d4038','barras'),hoja(8,1.1,1.8,'#5d4038','liston')]}),
  ...cerca(1600,0,'F1600',{...verde(2.1,.4),pilar:dos(),huecos:[porton(12.6,3.8,1.8,'#7d848a','barras')]}),
- ...cerca(1601,0,'E',{...muro(1.55,crema),pilar:[0,.42,1.9,crema,canto],huecos:[porton(5.7,3.4,1.85,nogal,'chapaVertical'),porton(34,3.4,1.85,nogal,'chapaVertical'),hoja(39,1.1,1.8,nogal,'liston')]}),
+ ...cerca(1601,0,'V2024',{wall:[.95,.26,'#e0d3b6','viejo',canto],...blancas(.75),pilar:[4.6,.5,1.9,'#d8c8a4',canto],pierFinish:'mamposteria',huecos:[porton(5.7,3.4,1.85,nogal,'chapaVertical'),porton(34,3.4,1.85,nogal,'chapaVertical'),hoja(39,1.1,1.8,nogal,'liston')]}),
  ...cerca(1606,0,'E',{...muro(1.55,crema),pilar:[0,.42,1.9,crema,canto],huecos:[porton(9,3.4,1.85,nogal,'chapaVertical'),porton(31,3.4,1.85,nogal,'chapaVertical'),hoja(38,1.1,1.8,nogal,'liston')]})
 ]
 // Avenida, lado del mar: torre, hileras y club de tenis.

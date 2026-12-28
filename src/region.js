@@ -40,7 +40,8 @@ import {pieles,piel,veteado} from './campo/roca.js'
 import {curvas,panelCurva} from './campo/curvas.js'
 import {rocas as cortes,piezas} from './campo/cunetas.js'
 import {canar,enCanar} from './campo/canar.js'
-import {penya,bordillo} from './campo/cunetasView.js'
+import {penya,bordillo,alcorque} from './campo/cunetasView.js'
+import {alcorques} from './flora/plantado/parque.js'
 import {weatheredStone} from './materials.js'
 import {urbanizacion} from './calleviva/tipos.js'
 import {bocas,boca,enTunel} from './campo/tunel.js'
@@ -100,7 +101,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],bocas:[],rocas:[],pieles:[],curvas:[],vias:false,pont:false,canas:false,cespedes:[],cortes:[],bordillos:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[],bocas:[],rocas:[],pieles:[],curvas:[],vias:false,pont:false,canas:false,cespedes:[],cortes:[],bordillos:[],alcorques:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -176,6 +177,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const piedraViva=weatheredStone(soil,0)
  for(const t of cortes())at(t.x,t.z).cortes.push(t)
  for(const t of piezas())at(t.x,t.z).bordillos.push(t)
+ for(const t of alcorques)at(t[0],t[1]).alcorques.push(t)
  for(const p of farolas)at(...p).features.push(['street_lamp',p])
  for(const p of bancos)at(...p).bancos.push(p)
  const enPuente=puentesVia(map,height),carril=(x,z)=>cotaCarril(x,z)??height(x,z)
@@ -416,6 +418,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(const p of cell.gomas)goma(b,p,apoyo)
   for(const t of cell.cortes)penya(b,piedraViva,t,apoyo,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.9))
   for(const t of cell.bordillos)bordillo(b,t,apoyo)
+  for(const t of cell.alcorques)alcorque(b,t,apoyo,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.9))
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.
   for(const [x,z,h] of cell.crowns){
