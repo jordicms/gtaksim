@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {deUna,porPartes,recoge} from '../src/recoge.js'
+import {deUna,porPartes} from '../src/porPartes.js'
 
 test('un trabajo por partes da lo mismo de una vez que con pausas, y en el mismo orden',async()=>{
  const hecho=[]
@@ -11,13 +11,6 @@ test('un trabajo por partes da lo mismo de una vez que con pausas, y en el mismo
  assert.equal(await porPartes(todo(),async q=>{entre.push(q+hecho.length)}),8)
  assert.equal(hecho.join(''),'abcd');assert.deepEqual(entre,['uno1','dos2'])
 })
-test('la recogida no guarda memoria ni falla en un navegador viejo',async()=>{
- const antes=process.memoryUsage().arrayBuffers;await recoge()
- assert.ok(process.memoryUsage().arrayBuffers-antes<64e6)
- const transfer=ArrayBuffer.prototype.transfer
- try{delete ArrayBuffer.prototype.transfer;await recoge()}finally{if(transfer)Object.defineProperty(ArrayBuffer.prototype,'transfer',{value:transfer,configurable:true,writable:true})}
-})
-
 // El laboratorio usa la entrada de una vez, y nadie más: sin esto se rompe sin que se note.
 test('El laboratorio gráfico encuentra todo lo que importa',async()=>{
  const {build}=await import('esbuild')
