@@ -533,10 +533,15 @@ function controls(){
  }
 }
 function showResolution(){
- $('clarity').hidden=!coarse||flat||!view||!!s.photos.lens
+ $('clarity').hidden=(!coarse&&policy!=='auto')||flat||!view||!!s.photos.lens
  if($('clarity').hidden)return
  const {width,height}=$('view')
  text('renderSize',width+' × '+height+' px')
+ $('clarity').querySelector('.clarity-pick').hidden=!coarse
+ if(!coarse){
+   text('clarityDetail','Automático ajusta la resolución y los efectos según la fluidez. Al recuperar el ritmo, vuelve a subir la calidad.')
+   return
+ }
  for(const option of document.querySelectorAll('[data-clarity]'))option.setAttribute('aria-pressed',String(option.dataset.clarity===clarity))
  text('clarityDetail',{
    auto:'Ajusta la resolución mientras juegas para mantener la fluidez.',
