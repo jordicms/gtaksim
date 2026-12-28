@@ -23,6 +23,8 @@ Referencia: vista pública de la calle de Google, tomas de noviembre de 2024 (Me
 | Pérez Bayer, de Correus al Pont de Ferro | Los plátanos de poniente, de más de ocho metros y copa abierta; medían menos de seis. A levante, la franja de césped entre el cordón y el aparcamiento y sus dieciséis plátanos |
 | Artola 12, Coloma 31 y pórtico de Coloma | Los tres aseos públicos blancos de rayas azules; el tercero, sobre tarima en la arena |
 
+Miradas en el juego, ya corregidas: Pérez Bayer desde la calzada de Z −430, hacia los puestos y hacia las copas; el paseo a la altura de Jimena; y los tres aseos. De cerca, las copas de los plátanos se cambiaban por el modelo de seto, con ramitas rojas: ahora tienen pieza y material propios.
+
 ## Estimado
 
 - Medidas por la posición de la cámara y la vista aérea, con uno o dos metros de margen.
@@ -37,6 +39,7 @@ Referencia: vista pública de la calle de Google, tomas de noviembre de 2024 (Me
 
 - El seto de hiedra sobre muro de piedra de la curva de la Corte y el zigzag amarillo de Ferrandis 120.
 - El aseo que el mapa pone en Pilar Coloma 40: ninguna foto lo enseña.
+- La terraza de toldos crema junto a Villa Dàvalos: vista desde Z −684, la de Jimena tiene pérgola verde con lamas crema y no se puede asegurar que sea la misma.
 - Una palmera de abanico para todo el juego.
 - El cartel grande de la promoción en Barcelona.
 - Tapia blanca con celosía de teja roja, portal, jardineras blancas y tres balizas en Castelló 4.
