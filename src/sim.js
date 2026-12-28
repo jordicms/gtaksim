@@ -127,6 +127,8 @@ export function network(map,blocked,roadAt){
  const back=flood('incoming'),main=[...flood('links')].filter(n=>back.has(n))
  if(main.length<60)throw Error('Red de tráfico desconectada')
  for(const n of main)n.main=true
+ // Solo servía para juntar los cruces al montar la red.
+ vertices.clear()
  function nearby(p,radius=2){
   let k=cell(...p),list=[]
   for(let i=-radius;i<=radius;i++)for(let j=-radius;j<=radius;j++){

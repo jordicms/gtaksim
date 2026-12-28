@@ -51,23 +51,48 @@ export function escribe(filas){
  todo.set(cabeza);todo.set(planos,cabeza.length);todo.set(cosas,cabeza.length+planos.length)
  return todo
 }
-export function lee(bytes,filas=[]){
+// Abre la tabla sin fabricar nada: todo queda en unas pocas listas de números, y cada
+// valor se saca al pedirlo. Entera eran 1,6 millones de objetos que en el teléfono se
+// quedaban toda la partida, para usar solo los de las casas de alrededor.
+export function abre(bytes){
  const [n,cuantos,altas,ancho,largo]=new Uint32Array(bytes.slice(0,CABEZA*4).buffer),p=bytes.subarray(CABEZA*4),n2=n*2,n3=n*3
  const [textos,numeros,formas,grupos]=JSON.parse(new TextDecoder().decode(p.subarray(n*4,n*4+largo)))
- const compuestos=new Array(cuantos);let i=0,f=0
- const sigue=()=>{const z=p[i]|p[n+i]<<8|p[n2+i]<<16|p[n3+i]<<24;i++;return f=f+(z>>>1^-(z&1))|0}
- const valor=f=>{const q=f>>>3;switch(f&7){case TEXTO:return textos[q];case NUMERO:return numeros[q];case COMPUESTO:return compuestos[q];case SUELTO:return sueltos[q];default:return q}}
- const columna=(l,a,b)=>{f=0;for(let j=a;j<b;j++)if(sigue()===HUECO)l[j].length++;else l[j].push(valor(f))}
- let base=0
- for(let g=0;g<grupos.length;g+=3){
-   const nombres=grupos[g]?formas[grupos[g]-1]:null,campos=grupos[g+1],fin=base+grupos[g+2]
-   for(let j=base;j<fin;j++)compuestos[j]=nombres?{}:[]
-   for(let k=0;k<campos;k++)if(nombres){const nombre=nombres[k];f=0;for(let j=base;j<fin;j++)compuestos[j][nombre]=valor(sigue())}
-   else columna(compuestos,base,fin)
-   base=fin
+ const dentro=new Int32Array(n),inicio=new Int32Array(cuantos+1),forma=new Uint16Array(cuantos);let i=0,sitio=0
+ const columnas=(desde,filas,campos)=>{for(let k=0;k<campos;k++)for(let j=0,f=0;j<filas;j++,i++){
+   const z=p[i]|p[n+i]<<8|p[n2+i]<<16|p[n3+i]<<24
+   dentro[desde+j*campos+k]=f=f+(z>>>1^-(z&1))|0
+ }}
+ for(let g=0,q=0;g<grupos.length;g+=3){
+   const campos=grupos[g+1],veces=grupos[g+2]
+   for(let j=0;j<veces;j++,q++){forma[q]=grupos[g];inicio[q]=sitio+j*campos}
+   columnas(sitio,veces,campos);sitio+=veces*campos
  }
- const primera=filas.length
- for(let j=0;j<altas;j++)filas.push([])
- for(let k=0;k<ancho;k++)columna(filas,primera,primera+altas)
- return filas
+ inicio[cuantos]=sitio;columnas(sitio,altas,ancho)
+ // `hechos`: para que lo repetido salga compartido, como estaba.
+ function valor(f,hechos){
+   const q=f>>>3
+   switch(f&7){case TEXTO:return textos[q];case NUMERO:return numeros[q];case SUELTO:return sueltos[q];case COMPUESTO:break;default:return q}
+   const ya=hechos?.get(q);if(ya)return ya
+   const a=inicio[q],b=inicio[q+1];let sale
+   if(forma[q]){const nombres=formas[forma[q]-1];sale={};for(let k=a;k<b;k++)sale[nombres[k-a]]=valor(dentro[k],hechos)}
+   else{sale=[];for(let k=a;k<b;k++)if(dentro[k]===HUECO)sale.length++;else sale.push(valor(dentro[k],hechos))}
+   hechos?.set(q,sale);return sale
+ }
+ // Un objeto que saca cada campo al leerlo, para repasar la tabla sin fabricarla. Solo
+ // vale para leer campos por su nombre: no se puede recorrer ni copiar con `...`.
+ const clases=[]
+ function clase(c){
+   const C=class{constructor(q){this._sitio=inicio[q]}}
+   formas[c].forEach((nombre,k)=>Object.defineProperty(C.prototype,nombre,{get(){return valor(dentro[this._sitio+k])}}))
+   return clases[c]=C
+ }
+ const casilla=(j,k)=>dentro[sitio+j*ancho+k]
+ return {altas,ancho,
+   valor:(j,k,hechos)=>valor(casilla(j,k),hechos),
+   ojea(j,k){const f=casilla(j,k),q=f>>>3;return (f&7)===COMPUESTO&&forma[q]?new (clases[forma[q]-1]??clase(forma[q]-1))(q):valor(f)}
+ }
+}
+export function lee(bytes){
+ const t=abre(bytes),hechos=new Map()
+ return Array.from({length:t.altas},(_,j)=>Array.from({length:t.ancho},(_,k)=>t.valor(j,k,hechos)))
 }
