@@ -1,3 +1,4 @@
+import {momentoDe} from './momentos.js'
 import {alivio} from './alivio.js'
 import {axis,walking} from './motion.js'
 import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedExit,laneAvailable,walker,followWalk} from './viario/traffic.js'
@@ -54,6 +55,11 @@ export function rhythm(m){
  const day=Math.floor(m/1440)%7,h=m%1440/60
  return {day,h,school:day<5&&h>=7.75&&h<9.5,party:((day===4||day===5)&&h>=20)||((day===5||day===6)&&h<4),
  beach:h>=9&&h<20.5,light:clamp(Math.min(h-6,21.5-h)/1.5,0,1)}
+}
+// Lo mismo, con la luz del momento del día más cercano. `h` sigue siendo la hora.
+function quieta(m){
+ const r=rhythm(m),{h}=momentoDe(r.h)
+ return {...r,sol:h,light:rhythm(h*60).light}
 }
 const cell=(x,z)=>Math.floor(x/50)+10000*Math.floor(z/50)
 export function network(map,blocked,roadAt){
@@ -203,7 +209,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const garageState=preferences(garage)
  const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
  // `circula` pone coches en marcha por la calle. El juego lo apaga desde main.js.
- const s={circula:true,bayDoor,incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
+ // `reloj` hace correr la hora en el paseo libre, y con ella el sol. También.
+ const s={circula:true,reloj:true,bayDoor,incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.guests=inland?.evening?.guests
  s.summerGuests=inland?.summer?.guests
@@ -368,7 +375,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   let p=move(pt.p,a,0,pt.e.r.via?lane(pt.e):centreLane(pt.e.r)?0:Math.min(2.4,pt.e.r.w*.22))
   if(!safe(p,1.35)||net.snap(p).d>pt.e.r.w*.48)p=pt.p.slice()
   s.speaker=null;s.crash=0;s.braking=false;s.event='';s.hint=null
-  refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.rhythm=rhythm(s.time)
+  refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];ritmo()
   bridge?.travel(pt.e.r);s.near=net.snap(p)
   if(s.guide)s.route=s.guide(p)
  }
@@ -465,6 +472,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   else travel(j.start)
   stage()
  }
+ const ritmo=()=>s.rhythm=(s.reloj?rhythm:quieta)(s.time)
+ // Pone la hora sin mover a nadie de sitio.
+ s.ponHora=t=>{s.time=(t%10080+10080)%10080;return ritmo()}
  function free(id){
   s.airReturn=null
   if(s.flight)s.pilot.leave(true)
@@ -931,7 +941,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  function tick(dt,keys={}){
   if(s.flight){
     if(s.dialog)return
-    s.t+=dt;s.time=(s.time+dt*.65)%10080;s.rhythm=rhythm(s.time)
+    s.t+=dt;s.time=(s.time+(s.reloj?dt*.65:0))%10080;ritmo()
     return s.pilot.advance(dt,keys)
   }
   if(s.readyToGo){
@@ -951,7 +961,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   if(s.tour)keys=s.tour.input(dt,keys)
   const clock=s.tour?s.tour.paused?0:(s.tour.evening||s.tour.galleries||s.tour.streets)?.24:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
-  s.t+=dt;s.time=(s.time+dt*clock)%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
+  // La del colegio cuenta con que lleguen las nueve.
+  s.t+=dt;s.time=(s.time+(s.reloj||s.job===1?dt*clock:0))%10080;ritmo();s.crash=Math.max(0,s.crash-dt*3)
   if(s.foot&&keys.lookX&&!s.tour)s.angle+=keys.lookX*dt
   if(s.room)return s.culture.tick(dt,keys)
   bridge?.update()
@@ -992,6 +1003,6 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  s.culture=culture(s,jobs,notify,advanceJob,stage,yaw)
  s.photos=photos(s,map,jobs,standAt,target,advanceJob,yaw)
  neighbours(s,move,sites)
- start(0);s.rhythm=rhythm(s.time)
+ start(0);ritmo()
  return s
 }
