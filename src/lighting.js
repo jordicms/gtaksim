@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {texture} from './art.js'
+import {preparar} from './programs.js'
 
 // Publish only complete cubes. While the next six faces are filled, glass
 // can still use the last complete view without reading its active target.
@@ -30,6 +31,10 @@ export function reflections(scene,renderer,car,world){
  const candidates=scene.children.filter(m=>m.isMesh&&(m.material.isMeshLambertMaterial||m.material.isMeshStandardMaterial)&&(m.boundingSphere||m.geometry.boundingSphere))
  world.dome.layers.enable(1)
  const last=new T.Vector3(1e6,0,0),lastSun=new T.Vector3()
+ // Cada sector trae materiales que este destino aún no ha dibujado. Se piden antes y,
+ // mientras llegan, los cristales siguen con la última vista completa.
+ const pedidos=new WeakMap()
+ let listos=null,esperan=0
  let face=6,lastDay=-1,lastTime=-1,lastRevision=-1
  function update(high,day,time,walker){
    if(!high){strength.value=0;lastDay=-1;return}
@@ -55,7 +60,11 @@ export function reflections(scene,renderer,car,world){
        else world.mountains.layers.disable(1)
      }
      face=0
+     esperan=0;listos=reset?null:preparar(renderer,scene,probe.children[0],back,pedidos)
    }
+   // Un segundo como mucho: si alguno se ha soltado, no se queda esperando.
+   if(listos&&esperan++<60&&!listos())return
+   listos=null
    if(face>=6||(!reset&&time>lastTime&&time-lastTime<.042))return
    lastTime=time
    const auto=renderer.shadowMap.autoUpdate,target=renderer.getRenderTarget()

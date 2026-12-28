@@ -14,7 +14,14 @@ export const loteC2={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
    if(sur)sur.tiles={color:'#f5e5cd',step:4.7,ink:'#b96d58'}
    if(corte)corte.tiles={color:'#f5e5cd',band:'#b46d5b',step:4.7,ink:'#b96d58'}
  },
- fittings({run,sign}){
+ fittings({run,sign,row}){
+   // Arbolado de Carles Sarthou, a los dos lados: posiciones de la vista pública de noviembre
+   // de 2024 cerca de la estación (x −700 a −540); el resto sigue el mismo ritmo, estimado.
+   const mar=run(37524041),monte=run(23958842)
+   row(monte,1,.62,'tree',[-512,-523,-583,-594,-605,-616,-627,-646,-676,-685,-712,-724,-748,-760,-772,-784])
+   row(monte,1,.62,'palm',[-533,-543,-552,-571.8,-655,-664,-736],6.2)
+   row(mar,1,.62,'tree',[-506,-517,-529,-541,-553,-578,-590,-602,-626,-638,-650,-674,-706,-718,-730,-754,-766,-778])
+   row(mar,1,.62,'palm',[-614,-662,-684,-742],5.6)
    sign(run(169409381),-719.2,4.14,'cross')
  },
  draw(vista){

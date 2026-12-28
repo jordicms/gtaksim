@@ -1,4 +1,6 @@
+import {costera} from './viario/n340/costeraIds.js'
 import {arbolado} from './arboladoCasco.js'
+import {chocanCasco} from './cascoPiezas.js'
 import {bulevard} from './parcelasB4/accesoBulevard.js'
 import {montornesPlan} from './montornes.js'
 import {miradorPlan} from './miradores.js'
@@ -45,7 +47,7 @@ export const plaza={
  benches:[[-985,-255.72,Math.PI-.09],[-984.6,-262.35,-.09],[-965,-244,Math.PI/2],[-964.5,-255,Math.PI/2],[-912.2,-246,-Math.PI/2]],
  // Bancos de ladrillo y palmeras del lado de Pérez Bayer, medidos en la foto.
  ladrillo:[[-920.38,-254.7,-.09],[-924.74,-252.7,-.09]],
- datileras:[[-917.3,-236.3,8.6],[-913.6,-242.3,7.4]],
+ datileras:[[-917.3,-236.3,8.6],[-913.6,-242.3,7.4],[-917.2,-239.8,7],[-914.1,-248.2,6.6]],
  lamps:[[-981.4,-255.3],[-988.45,-262.7],[-965.75,-257],[-912.85,-237.9]],
  fountain:[-990.85,-259.6]
 }
@@ -59,7 +61,7 @@ function rotated(x,z,yaw,w,d){
 export const localPoint=({a,b,l})=>(t,d)=>[a[0]+((b[0]-a[0])*t-(b[1]-a[1])*d)/l,a[1]+((b[1]-a[1])*t+(b[0]-a[0])*d)/l]
 // Shared by the renderer and the choice of a clear camera position.
 export function* lampSites(r,a,b,l){
- if(r.walk||r.w<6||l<8||a[0]<-2180||/trunk|motorway/.test(r.kind))return
+ if(r.walk||r.w<6||l<8||a[0]<-2180||costera.has(r.id)||/trunk|motorway/.test(r.kind))return
  const point=localPoint({a,b,l})
  for(let j=7;j<l;j+=41)yield point(j,r.w*.5+1)
 }
@@ -221,6 +223,7 @@ export function townPlan(map,obstacles,parked,height){
  obstacles.push({p:station},{p:rotated(...schoolGate,8.35,.61)})
  for(const [x,z] of parterre)obstacles.push({p:rect(x,z,.55,.55)})
  for(const [x,z] of planters)obstacles.push({p:rect(x,z,.85,.85)})
+ for(const p of chocanCasco())obstacles.push({p})
  for(const [x,z] of plaza.palms)obstacles.push({p:rect(x,z,.51,.51)})
  for(const [x,z] of plaza.datileras)obstacles.push({p:rect(x,z,.51,.51)})
  for(const b of plaza.ladrillo)obstacles.push({p:rotated(...b,2.1,.6)})

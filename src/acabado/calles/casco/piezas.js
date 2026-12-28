@@ -132,5 +132,11 @@ export function alcorqueRas(lejos){
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)p.i.push(v(i,j),v(i,j+1),v(i+1,j+1),v(i,j),v(i+1,j+1),v(i+1,j))
  return p.geometria('Alcorque enrasado')
 }
-export const formas={globo:[()=>globo(),()=>globo(true)],papelera:[()=>papelera(),()=>papelera(true)],columna:[()=>columna(),()=>columna(true)],esfera:[()=>esfera(),()=>esfera(true)],bancoPiedra:[bancoPiedra],macetaPalma:[()=>macetaPalma(),()=>macetaPalma(true)],maceta:[()=>maceta('#a39c90'),()=>maceta('#a39c90',true)],macetaNegra:[()=>maceta('#2b2f31'),()=>maceta('#2b2f31',true)],alcorqueRas:[()=>alcorqueRas(),()=>alcorqueRas(true)],bolardoNegro:[bolardoNegro],bolardoPiedra:[bolardoPiedra]}
+// Hoyo redondo a ras de suelo, con pletina y grava oscura.
+export function alcorqueRedondo(lejos){
+ const p=new Pieza(),L=lejos?12:28
+ p.torno([[.66,-.01],[.66,.012],[.63,.014],[.625,.006]],L,tinta('#6d6a62',.7))
+ return p.torno([[.63,.006],[.4,.014],[.16,.03],[0,.034]],L,tinta('#5b5a48',.98)).geometria('Alcorque redondo')
+}
+export const formas={alcorqueRedondo:[()=>alcorqueRedondo(),()=>alcorqueRedondo(true)],globo:[()=>globo(),()=>globo(true)],papelera:[()=>papelera(),()=>papelera(true)],columna:[()=>columna(),()=>columna(true)],esfera:[()=>esfera(),()=>esfera(true)],bancoPiedra:[bancoPiedra],macetaPalma:[()=>macetaPalma(),()=>macetaPalma(true)],maceta:[()=>maceta('#a39c90'),()=>maceta('#a39c90',true)],macetaNegra:[()=>maceta('#2b2f31'),()=>maceta('#2b2f31',true)],alcorqueRas:[()=>alcorqueRas(),()=>alcorqueRas(true)],bolardoNegro:[bolardoNegro],bolardoPiedra:[bolardoPiedra]}
 export const vidrios={globo:vidrioGlobo,columna:vidrioColumna}
