@@ -13,15 +13,20 @@ Referencia: vista pública de la calle de Google, tomas de noviembre de 2024 (Me
 | Plaza de la iglesia | Tarima baja junto al muro curvo, toldo de paños claros con cuatro pies y los dos bancos de ladrillo en su sitio |
 | Sant Tomàs | Las balizas amarillas de Z −315 están en realidad pasado el Trinquet, a los lados del paso de peatones |
 | Castelló | Aparcamiento en línea a poniente de Z 87 a 141 y de Z 168 a 209, con trece coches; árboles, farolas y bancos, detrás |
+| Barcelona | Cuatro palmeras, cuatro banderolas de obra y la baldosa de la esquina con Jorge Comín; esa esquina era de tierra |
+| Jaume I | La segunda palmera alta del jardín del 66; en la vista hay dos, no tres |
 | Castelló | Tres farolas altas del cruce de Z 455, en su sitio |
 
 ## Estimado
 
 - Medidas por la posición de la cámara y la vista aérea, con uno o dos metros de margen.
 - Altura del monumento (4,5 m), del toldo (5,3 m) y especie de las palmeras del jardín.
+- Las palmeras de Barcelona y Jaume I son de abanico; el juego solo tiene canaria y datilera, y se ha puesto la datilera con la copa pequeña. Distancia de las banderolas, a ojo.
 - Principio y fin del aparcamiento de Castelló y qué coches hay.
 
 ## Pendiente
 
+- Una palmera de abanico para todo el juego.
+- El cartel grande de la promoción en Barcelona.
 - Tapia blanca con celosía de teja roja, portal, jardineras blancas y tres balizas en Castelló 4.
 - El resto, en [por-cerrar.md](../por-cerrar.md).
