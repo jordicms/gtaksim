@@ -79,6 +79,7 @@ import {marjaleria} from './marjaleria.js'
 import {pinar} from './pinar.js'
 import {blockStream} from './stream.js'
 import {palmeral} from './flora/palmeral.js'
+import {palmeras} from './flora/plantado/palmeras.js'
 import {hileras,sueltos,medidas,orilla,muroMar,enElies} from './viario/hileras.js'
 import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
@@ -391,7 +392,7 @@ export function buildWorld(scene,map,height,props,options={}){
   if(town)eveningView({...shoreView,batch})
   heliopolis(shoreView)
   if(summer)summerView({...shoreView,batch,plan:summer})
-  terrersView(shoreView)
+  terrersView({...shoreView,gravel})
   corteView(shoreView)
   schoolView(shoreView)
   torreonView({...shoreView,gravel})
@@ -532,6 +533,7 @@ export function buildWorld(scene,map,height,props,options={}){
   })
   scene.add(bulbs)
   const updateBulbs=options.small?localBulbs(bulbs,lights):null
+  if(town)for(const [x,z,h] of palmeras)palms.planta({x,y:height(x,z),z,h,talla:.8,vence:.02,giro:x,especie:'datilera'})
   promenade.flush();batch.flush();palms.montar()
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
   const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time);anochece(1-light)}

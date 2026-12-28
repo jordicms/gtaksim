@@ -31,7 +31,7 @@ import {juegos} from './juegos.js'
 import {dibujaJuego,pergola,goma} from './juegosView.js'
 import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques.js'
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
-import {arbolado} from './flora/arbolado.js'
+import {arbolado,matasSueltas} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
 import {puentesVia,parreta,pilasVia} from './campo/puenteVia.js'
 import {libraNacional,barrancoVisto,enTrinchera,corta} from './viario/n340/via.js'
@@ -424,7 +424,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     tree(x,z,h,'garden')
   }
   // Árboles medidos en la ortofoto. Los cierres y las casas ya se miraron al medirlos.
-  for(let {x,z,h,r,kind,width,cerca=1} of [...medidos||[],...cell.arboles]){
+  for(let {x,z,h,r,kind,width,cerca=1} of [...medidos||[],...cell.arboles,...matasSueltas(cx,cz)]){
     if(++vuelta%25===0)yield
     // El cañar se midió como matas y olivos sueltos: allí van las cañas.
     if(canas&&kind!=='pine'&&enCanar(x,z))continue

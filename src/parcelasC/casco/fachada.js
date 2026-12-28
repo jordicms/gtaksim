@@ -163,6 +163,14 @@ function floor(face,run,text,n,s,last){
  })
 }
 const part=(run,i)=>run.parts.find(p=>p.i===i)
+// Una hilera que el Catastro da en un solo cuerpo: el color de cada casa, de izquierda a derecha.
+export function porCasas(casas,run,i){
+ const {u,l}=part(run,i),w=run.length/casas.length
+ return casas.flatMap((c,k)=>{
+   const a=Math.max(u,k*w),b=Math.min(u+l,(k+1)*w)
+   return b-a>.05?[[+((a+b)/2/l-u/l).toFixed(4),+(b-a).toFixed(3),color(c)]]:[]
+ })
+}
 
 // Tiled roofs over one volume. The plan is cut into the largest rectangles it
 // holds, so an L gets two crossing roofs instead of one that overhangs a yard.
@@ -321,6 +329,7 @@ function componer(lotes,salida,cp,source,s){
          if(caben.length)spec.ledges=caben;else delete spec.ledges
        }
        Object.assign(spec,cara.extra)
+       if(cara.casas)spec.strips=porCasas(cara.casas,runs.find(r=>r.edges.includes(i)),i)
      }else{
        spec.lightJoinery=true
        if(own.obraPatio)spec.finish=own.obraPatio

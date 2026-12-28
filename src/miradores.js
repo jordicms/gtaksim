@@ -57,7 +57,7 @@ export function miradorPlan(map,obstacles,parked){
    // Street View ends beside a closed sliding gate. Draw the leaf
    // alongside the wall so both directions and the fork stay usable.
    const a=-.532
-   for(const k of [-1,1])add('pier',-20.35+k*3.89*Math.cos(a),95.65-k*3.89*Math.sin(a),.62,.61,a,1)
+   for(const k of [-1,1])add('pier',-20.35+k*3.89*Math.cos(a),95.65-k*3.89*Math.sin(a),.16,.16,a,k<0?3:4)
    add('slider',-26.99,91.85,6.97,.156,a,1)
    line('chain',-24.07,93.04,-35.95,90.01,.261)
    trees([[-19.79,-7.2,.98],[-20.32,2.7,.87],[-10.48,17.74,1.12],[-.54,23.2,.95],[.42,30.18,.92],
