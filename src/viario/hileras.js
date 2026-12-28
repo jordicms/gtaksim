@@ -60,7 +60,10 @@ const altos=[1712,1724,1737,1749,1762,1775,1788,1801,1814].map((z,i)=>[i%3===1?'
 // de 2024: cruce de Barcelona con Jorge Comín y jardín de Jaume I 66. [x, z, altura del tronco]
 const abanicos=[[-714.5,-771,7.8],[-718.8,-777,6.6],[-706.9,-785.9,7.6],[-701.6,-787.2,6.2],[-462.9,-326.1,6.7]]
 const banderolas=[[-708.4,-793],[-700.5,-801.3],[-698.4,-803.8],[-696.7,-805.2]]
-export function sueltos({batch,props,plants,height,strip,paving}){
+export function sueltos({batch,props,plants,height,strip,paving,paint}){
+ // Ferrandis: eje continuo junto al paso del 120, leído en la vista de 2024.
+ const eje=[[-188.06,1563],[-190.8,1588.5],[-192.18,1602]]
+ for(let i=1;i<eje.length;i++)strip(paint,eje[i-1],eje[i],.145,0,.023,'#f9f3dd')
  for(const [x,z,h] of abanicos)props.palmeral?.planta({x,y:height(x,z),z,h,especie:'datilera',talla:.66,giro:x*3,vence:.03})
  // Baldosa crema con cintas rojas entre el jardín de la esquina y la avenida.
  const esquina=(t,d)=>[-711.2+.583*t-.812*d,-764.3-.812*t-.583*d]

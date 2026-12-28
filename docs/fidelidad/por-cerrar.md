@@ -12,7 +12,7 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 | Calle | Comparaciones | Lo que falta |
 |---|---|---|
 | Avinguda de Castelló | 2 | Tapia blanca con celosía de teja del número 4, sus jardineras y tres balizas |
-| Ferrandis Salvador, de la Torre a l'Eurosol | 2 | Seto alto de ciprés frente al 23, zona marcada de contenedores y eje continuo donde la foto lo enseña; en el 75, el bloque nuevo oscuro y los arbolitos rojos |
+| Ferrandis Salvador, de la Torre a l'Eurosol | 2 | Seto de hiedra sobre muro de piedra en la curva de la Corte y zigzag amarillo delante del 120 |
 | Passeig de Pérez Bayer | 2 | Plátanos más altos y abiertos |
 | Paseo de Pilar Coloma, de la Biblioteca a València | 2 | Situar la terraza de toldos crema junto a Villa Dàvalos |
 | Paseo de Pilar Coloma, de València al Voramar | 1 | La segunda; situar el aseo de rayas; la verja nueva de Villa Elisa ya está comprobada |
