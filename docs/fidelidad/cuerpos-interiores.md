@@ -26,6 +26,28 @@ El mapa busca cada edificio por el contorno del Catastro. Cuando el juego recort
 
 **Estimado:** el color de todos los cuerpos sin medir. No se ven en las fotos.
 
-## Lo que queda en el resto del municipio
+## El resto del municipio
 
-Primero se contaron 1.797, pero 290 tienen dibujo propio y no se habían reconocido. Quedaban 1.507: 89 de calle y 1.418 en parcelas y patios. De esos 1.507, 1.426 tienen todas sus caras medidas y con color; les falta el acabado de cerca. El trabajo sigue por tandas en [edificios-de-calle.md](edificios-de-calle.md), donde también están ya hechos el costado de les Oliveres, 41, y la cuña de pizarra de la parcela 1200.
+29 de diciembre de 2026. Eran 1.453 cuerpos y 19.537 m², el 1,6 % de la superficie construida. Solo quince pasan de 60 m².
+
+| | Cuerpos | m² |
+|---|---|---|
+| Se ven desde una calle o un camino: acabado ligero | 289 | 3727 |
+| Tapados por otros igual de altos: solo se les ve el tejado | 251 | 3350 |
+| Con modelo propio, ya terminados | 41 | 256 |
+| Sustituidos o quitados por otro dibujo | 7 | 167 |
+| No se ven desde ninguna calle | 856 | 11922 |
+| Sin medir | 9 | 115 |
+
+**Por qué estaban así.** No les faltaba dibujo: 1.386 ya tenían las caras medidas y el color de su foto. Las listas de las urbanizaciones miran hasta unos 40 m de la calle y estos quedan detrás, o encima, de otra casa. Ahora se ha mirado hasta 75 m.
+
+- **Acabado ligero** en 555 caras de esos 289: cajas de escalera, áticos, cocheras y costados que asoman. Ninguno pasa de 40 m².
+- **El bloque de nueve plantas de la parcela 3858** (10750, 10753, 10754 y 10759, 887 m²) era la mancha grande de Heliòpolis. Es el interior del edificio: no tiene pared al aire.
+- **Modelo propio:** los cuerpos de las hileras de Salines, Ramón y Cajal, Joaquim Turina, Machado y Delibes. Se han mirado las cuatro primeras en el juego y están terminadas; en Delibes no se ven.
+- **Seis parcelas del campo sin repasar**, dibujadas ahora: el almacén blanco de la 618, la casa de la 433, la de dos plantas de la 719 con su terraza, la caseta de la 724, los dos cuerpos en ruina de la 2322 y la caseta de la 509.
+
+**Estimado:** la 509 entera (el Catastro no tiene foto) y los lados que no salen en las fotos. El almacén de la 618 es algo mayor en la ortofoto y la caseta de la 509 está unos 5 m más al suroeste; se quedan donde los pone el mapa.
+
+**Sin medir:** 2096, 3671, 18744, 18745, 18752, 22064, 22419, 22425 y 22431. Solo se ven la 2096, encalada como en la ortofoto, y la 18745, de 2 m². Ninguna sale en una foto.
+
+Los que no se ven conservan su dibujo y su color, sin acabado.
