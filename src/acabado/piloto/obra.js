@@ -3,8 +3,8 @@
 // Milisegundos por cuadro mientras se llega de un viaje, detrás del velo. Con
 // cero, cada parte lleva su propio paso.
 export const ritmo={prisa:0}
-// Varias partes montan cosas en marcha: calles, fachadas, tiendas y los mapas del
-// suelo. Cada una con su tiempo, juntas pasaban del cuadro. En cada cuadro trabaja
+// Sectores, programas, calles, fachadas, tiendas y mapas del suelo comparten
+// tiempo. Con un plazo por tarea, juntos pasaban del cuadro. En cada cuadro trabaja
 // una: de las que lo pidieron en el anterior, la que lleva más sin hacerlo.
 let cuadro=0,suyo=null,aprieta=0,ultimo=-1e9
 const piden=new Map(),ultima=new Map()
@@ -26,7 +26,7 @@ export const turnos={
  // Se ha montado algo en el último segundo.
  get pendiente(){return cuadro-ultimo<60},
  cuadro(){
-   cuadro++;suyo=null;minimo=[...piden.values()].includes(true)?4:2
+   cuadro++;gasto=0;suyo=null;minimo=[...piden.values()].includes(true)?4:2
    deuda=ritmo.prisa?0:Math.max(0,deuda-libre())
    // Lo que más se ve va un cuadro sí y otro no; los demás se reparten el resto.
    const edad=k=>{const u=ultima.get(k)??-1;return piden.get(k)&&u<cuadro-1?-2:u}
@@ -43,7 +43,9 @@ export const turnos={
  trabaja(k,limite,f,urge=false,antes=false){
    if(!this.toca(k,urge,antes))return false
    const t=performance.now()
-   f(ritmo.prisa||Math.min(limite,libre()))
+   // Una urgencia se puede adelantar al turno. Lo que emplee sale del
+   // mismo presupuesto; si se agotó, otra urgencia solo da un paso.
+   f(ritmo.prisa||Math.min(limite,Math.max(0,libre()-gasto)))
    const ms=performance.now()-t
    gasto+=ms;deuda=Math.min(24,deuda+ms);if(ms>1)ultimo=cuadro
    return true
@@ -51,7 +53,7 @@ export const turnos={
  // `urge`: lo que ya hace falta no espera. `antes`: un turno de cada dos.
  toca(k,urge=false,antes=false){
    piden.set(k,antes)
-   if(!urge&&!ritmo.prisa&&(deuda>libre()||(suyo??=k)!==k))return false
+   if(!urge&&!ritmo.prisa&&(gasto>=libre()||deuda>libre()||(suyo??=k)!==k))return false
    ultima.set(k,cuadro);return true
  }
 }

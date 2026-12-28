@@ -1,5 +1,5 @@
 import {Sphere,Frustum,Matrix4} from 'three'
-import {ritmo} from './acabado/piloto/obra.js'
+import {ritmo,turnos} from './acabado/piloto/obra.js'
 
 // Three tira cada sombreador al soltar su último material y lo prepara otra vez
 // al volver, con un tirón. Son pocos y se repiten: se guardan ya preparados.
@@ -119,15 +119,21 @@ export function warmPrograms(renderer,scene,camera){
    if(renderer.info.programs!==programas){programas=renderer.info.programs;fichas=new WeakMap();estrenadas=new WeakMap();lista=[];piden=[];cuadros=0}
    if(!cuadros)primero()
    if(cuadros++<ARRANQUE)return
+   if(!piden.length&&!lista.length&&espera++<=CADA)return
+   // Un material que ya ha entrado en pantalla no espera un turno de fondo.
+   turnos.trabaja('programas',TIEMPO,prepararPendientes,!!piden[0]?.desde)
+ }
+ function prepararPendientes(ms){
+   const fin=performance.now()+ms
    if(piden.length){
-     const fin=performance.now()+(ritmo.prisa||TIEMPO)
      do{const f=piden.shift();pide(f)}while(piden.length&&performance.now()<fin)
    }else if(lista.length){
      for(let n=TROZO;n&&lista.length;n--){
        const o=lista.pop()
        for(const m of Array.isArray(o.material)?o.material:[o.material]){const f=m&&ficha(o,m);if(f&&!f.pedida){f.pedida=true;piden.push(f)}}
+       if(n%64===0&&performance.now()>=fin)break
      }
-   }else if(espera++>CADA){espera=0;scene.traverse(o=>{if(o.isMesh||o.isPoints||o.isLine)lista.push(o)})}
+   }else{espera=0;scene.traverse(o=>{if(o.isMesh||o.isPoints||o.isLine)lista.push(o)})}
  }
  return {paso,poner(v){activo=v},get estado(){return {...cuenta,piden:piden.length}}}
 }

@@ -182,6 +182,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  function draw(dt,mode,orbit,lift){
    if(encoge){encoge=false;buffer(range>300)}
    if(s.room)return post.render(interiors(s,dt,camera,mode,orbit,lift,range>300))
+   turnos.cuadro()
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
    if(shutter){
      shutter(s.bayDoor.open)
@@ -197,7 +198,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    world.updateBulbs?.(p[0],p[1],highFlight?1250:alcance)
    world.signs?.update(...p,highFlight?0:alcance)
    if(!highFlight)world.localShops.update(...p)
-   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:corto(graphics?.ground??(range>300?ranges.high:ranges.eco)),flying?.v??s.speed,flying?.a??a)
+   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:corto(graphics?.ground??(range>300?ranges.high:ranges.eco)),flying?.v??s.speed,flying?.a??a,turnos)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
    const pavement=s.foot&&!flying&&!s.photos.lens?footSurface:null

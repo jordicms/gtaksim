@@ -32,4 +32,18 @@ test('un parón guarda qué se hacía, y una pausa no cuenta',()=>{
  assert.equal(m.parones.length,1);assert.ok(m.total.ms<200)
 })
 test('sin diagnóstico no hay marcas',()=>assert.deepEqual(reloj,{pon:null,cuadro:null}))
+test('el diagnóstico separa los parones visibles del velo y el montaje urgente del fallo del trabajador',()=>{
+ let t=1,viaje=false,urgentes=0,reserva=0
+ const m=medidor(()=>t)
+ m.mirar(()=>({viaje,urgentes,reserva}))
+ m.cuadro(true)
+ const avanza=dt=>{m.cuadro(false);t+=dt;m.cuadro(true)}
+ avanza(16);urgentes++;avanza(55);reserva++;avanza(111)
+ viaje=true;avanza(900)
+ viaje=false;avanza(67);avanza(16)
+ assert.deepEqual(m.visible,{ms:265,n:5,parones:3,graves:1,peor:111,racha:2})
+ assert.deepEqual(m.parones[0].nuevo,['+1 paredes urgentes'])
+ assert.deepEqual(m.parones[1].nuevo,['+1 tareas sin trabajador'])
+ assert.equal(m.cadencia.max,900);assert.equal(m.cadenciaVisible.max,111)
+})
 test('dice el navegador sin más datos',()=>assert.equal(aparato('Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1'),'iPhone · Safari 27.0'))

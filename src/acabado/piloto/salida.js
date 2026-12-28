@@ -101,7 +101,6 @@ export function piloto(map,maps){
    luz(rhythm,s){
      const {sun,fill,renderer,camera}=ctx
      const p=s.player(),q=on&&!s.flight?1:0
-     turnos.cuadro()
      copas.actualizar(s.t,camera)
      if(q){
        const {x,z}=camera.position

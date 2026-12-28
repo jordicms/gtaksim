@@ -109,3 +109,22 @@ test('Un sector lejano se levanta a ratos, lo de cerca sale entero y lo empezado
  assert.ok(cuadros>2,'cuadros: '+cuadros);assert.equal(pasos.get('360,0'),6);assert.ok(puesto('2,0').name.endsWith('hecho'))
  stream.dispose();assert.equal(scene.children.length,0)
 })
+
+test('en marcha los sectores respetan el turno y a menos de 105 metros se garantiza el primer plano',t=>{
+ let ahora=0,pasos=0,urgente=false
+ t.mock.method(performance,'now',()=>ahora)
+ const turnos={trabaja(k,tope,hacer,urge){assert.equal(k,'sectores');urgente=urge;hacer(2)}}
+ const escena=new Scene(),r={draw:190,load:200,keep:250,detail:80}
+ const s=blockStream(escena,[{p:[[370,90],[380,94],[375,80]]}],function*(raiz,g){
+   if(!g.length)return
+   for(let i=0;i<8;i++){pasos++;ahora+=2;yield}
+   raiz.add(new Mesh(new BoxGeometry(),new MeshBasicMaterial()))
+ })
+ const hasta=x=>s.update(x,90,false,0,false,r,0,0,turnos)
+ s.approach(100,90,false,r,Infinity,true)
+ hasta(210)
+ assert.ok(urgente);assert.equal(pasos,1);assert.equal(escena.children.length,0)
+ hasta(211);assert.equal(pasos,2)
+ hasta(265);assert.equal(pasos,8);assert.equal(escena.children.length,1)
+ s.dispose()
+})

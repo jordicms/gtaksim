@@ -16,7 +16,8 @@ export const reparto=(cuenta,entre=1,desde=.05)=>Object.entries(cuenta).filter((
 export function medidor(ahora=()=>performance.now()){
  let tarea='espera',desde=ahora(),inicio=0,cuenta=vacia(),antes=null,mira=()=>({})
  const total={ms:0,n:0,parones:0,cuenta:vacia()},tramos=[],parones=[],ms=[]
- let va=0
+ const visible={ms:0,n:0,parones:0,graves:0,peor:0,racha:0},vistos=[]
+ let va=0,seguidos=0
  // En Safari este reloj va de milisegundo en milisegundo: un cuadro suelto sale
  // redondeado, pero la media de muchos es buena.
  function pon(t){
@@ -30,16 +31,26 @@ export function medidor(ahora=()=>performance.now()){
    if(!t||t.ms>=TRAMO){tramos.push(t={ms:0,n:0,parones:0,peor:0,cuenta:vacia(),sitio:ve.sitio});if(tramos.length>TRAMOS)tramos.shift()}
    for(const q of [total,t]){q.ms+=dura;q.n++;suma(q.cuenta,cuenta)}
    t.peor=Math.max(t.peor,dura);ms[va++%900]=dura
+   if(ve.viaje)seguidos=0
+   else{
+     vistos[visible.n++%900]=dura
+     visible.ms+=dura;visible.peor=Math.max(visible.peor,dura)
+     if(dura>PARON){
+       visible.parones++
+       if(dura>100)visible.graves++
+       visible.racha=Math.max(visible.racha,++seguidos)
+     }else seguidos=0
+   }
    if(dura>PARON){
      total.parones++;t.parones++
      const nuevo=[]
-     for(const [k,texto] of [['sectores','sectores'],['sombreadores','sombreadores'],['texturas','texturas'],['mallas','mallas']]){const d=(ve[k]??0)-(antes?.[k]??ve[k]??0);if(d>0)nuevo.push('+'+d+' '+texto)}
+     for(const [k,texto] of [['sectores','sectores'],['urgentes','paredes urgentes'],['reserva','tareas sin trabajador'],['sombreadores','sombreadores'],['texturas','texturas'],['mallas','mallas']]){const d=(ve[k]??0)-(antes?.[k]??ve[k]??0);if(d>0)nuevo.push('+'+d+' '+texto)}
      parones.push({cuando:Date.now(),ms:dura,cuenta,nuevo,viaje:ve.viaje,sitio:ve.sitio});if(parones.length>PARONES)parones.shift()
    }
    antes=ve
  }
  return {
-   pon,total,tramos,parones,
+   pon,total,tramos,parones,visible,
    cuadro(empieza){
      pon(empieza?'resto':'espera')
      if(!empieza)return
@@ -47,8 +58,9 @@ export function medidor(ahora=()=>performance.now()){
      inicio=desde;cuenta=vacia()
    },
    // Tras una pausa o con la pestaña escondida, el hueco no es de nadie.
-   reset(){inicio=0;antes=null;cuenta=vacia();desde=ahora()},
+   reset(){inicio=0;antes=null;seguidos=0;cuenta=vacia();desde=ahora()},
    mirar(f){mira=f},
+   get cadenciaVisible(){return vistos.length?distribution(vistos):null},
    get cadencia(){return ms.length?distribution(ms):null}
  }
 }
@@ -67,8 +79,8 @@ export function enchufa(m,view,s){
  con(gl,'texImage2D texSubImage2D texStorage2D texImage3D texSubImage3D texStorage3D compressedTexImage2D compressedTexSubImage2D compressedTexSubImage3D generateMipmap bufferData bufferSubData','subidas')
  con(gl,'compileShader linkProgram getProgramParameter getShaderParameter getProgramInfoLog getShaderInfoLog getActiveUniform getActiveAttrib','sombreadores')
  const velo=document.getElementById('velo')
- m.mirar(()=>{const {info}=renderer,p=s.player()
-   return {sectores:view.stream.stats().created,sombreadores:info.programs?.length??0,texturas:info.memory.textures,mallas:info.memory.geometries,
+ m.mirar(()=>{const {info}=renderer,p=s.player(),q=view.stream.stats()
+   return {sectores:q.created,urgentes:q.urgent,reserva:q.fallback,sombreadores:info.programs?.length??0,texturas:info.memory.textures,mallas:info.memory.geometries,
      viaje:!!velo?.classList.contains('puesto'),sitio:p.slice(0,2).map(Math.round)+(s.foot?' a pie':s.flight?' en vuelo':' a '+Math.round(Math.abs(s.speed)*3.6)+' km/h')}})
 }
 
@@ -88,6 +100,9 @@ export function informe(m,{view,s,perfil,gpu,sesion,anterior,mallas}){
  const fila=(nombre,q)=>nombre+': '+n1(1000*q.n/q.ms)+' imágenes/s · '+n1((q.ms-q.cuenta.espera)/q.n)+' ms de juego y '+n1(q.cuenta.espera/q.n)+' de espera'
  l.push('',fila('Toda la partida ('+n0(total.ms/1000)+' s)',total),'Por cuadro, en ms: '+reparto(total.cuenta,total.n))
  l.push('Entre cuadros: mitad '+n1(c.median)+' · peor 5 % '+n1(c.p95)+' · peor 1 % '+n1(c.p99)+' · máximo '+n1(c.max))
+ const v=m.visible,cv=m.cadenciaVisible
+ if(cv&&v.ms)l.push('A la vista · '+n0(v.ms/1000)+' s · más de 50 ms '+v.parones+' ('+n1(60000*v.parones/v.ms)+'/min) · más de 100 ms '+v.graves+' · seguidos '+v.racha+' · máximo '+n0(v.peor)+' ms',
+   'Últimos '+Math.min(900,v.n)+' cuadros visibles · p95 '+n1(cv.p95)+' ms · p99 '+n1(cv.p99)+' ms')
  const ultimo=tramos.at(-1)
  if(ultimo?.n>10)l.push('',fila('Ahora, en '+ultimo.sitio,ultimo),reparto(ultimo.cuenta,ultimo.n))
  const malos=tramos.filter(t=>t.n>10&&t!==ultimo).sort((a,b)=>b.ms/b.n-a.ms/a.n).slice(0,3)
