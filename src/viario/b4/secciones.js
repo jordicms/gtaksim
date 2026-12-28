@@ -121,8 +121,8 @@ export const aparcamiento=[
  // lado: la calzada se estrecha medio metro ahí para que la fila quepa hasta la acera.
  // Entre Z 5 y 21 las casas del plano salen un metro y no cabe. Frente a la cochera
  // del 34 se deja sitio para girar. Hasta Z 39 son el iglú y el contenedor; el corte de Z 60 es el vado del 25.
- [24011190,-1,24.5,39.2,1.86,'existing',-.5],[24011190,-1,39.8,60,1.86,'parallel',-.5],
- [24011190,-1,97,114,1.86,'parallel',-.5],[24011190,-1,168.5,185,1.86,'parallel',-.5],
+ [24011190,-1,24.5,39.2,1.86,'existing',-.45],[24011190,-1,39.8,60,1.86,'parallel',-.45],
+ [24011190,-1,97,114,1.86,'parallel',-.45],[24011190,-1,168.5,185,1.86,'parallel',-.45],
  [24011190,-1,298,320,1.9,'parallel',-.4],
  // Miquel Peris sur: las mismas bandas de A hasta el paso de la glorieta
  [24806992,-1,3,88,2.02],[246433480,1,8,80,4.65,'angle'],
