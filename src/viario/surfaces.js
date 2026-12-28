@@ -132,9 +132,11 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
    }
    if(r.tiles?.step){
      // `tramo`, lo que mide a lo largo cada paño de otro color.
-   const {step,ink,tramo=.22}=r.tiles
+   // `entre`, si solo los lleva un trozo de la calle, en X.
+   const {step,ink,tramo=.22,entre}=r.tiles
      for(let s=step/2;s<length-.28;s+=step)for(const k of [-1,1]){
        const d=edge(r,s,k),back=outer(r,s,k)
+       if(entre&&(at(s,0)[0]<entre[0]||at(s,0)[0]>entre[1]))continue
        if(!back||s+tramo>length||opening(r,s,k)||opening(r,s+tramo,k)||rise(r,s,k)<.11||rise(r,s+tramo,k)<.11||Math.abs(edge(r,s+tramo,k)-d)>.02)continue
        band(paving,s,s+tramo,k*(d+.16),k*back,rise(r,s,k)+.012,ink)
      }
@@ -156,7 +158,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
  }
  stationSquare({viario,asphalt,paving,paint,gravel,height,strip})
  cornerSurfaces({viario,paving,asphalt,height})
- pintaMediana(viario.runs,edge,asphalt,ground)
+ pintaMediana(viario.runs,edge,asphalt,ground,paint)
  // The three refuges are separated by the actual crossing, not one
  // raised wedge across the pedestrian path.
  const west=viario.runs.get(24806992),east=viario.runs.get(223025593)

@@ -113,7 +113,7 @@ export const glorietas=[
 export const aparcamiento=[
  // Leopoldo Querol: sigue el cordón oeste de A. Sin plazas ante el
  // local de la esquina de Tárrega, cuya llegada a pie cae en esa banda.
- [24011190,1,2,72,1.97],[24011190,1,98,148,1.97],[24011190,1,172,204,1.97],
+ [24011190,1,2,10.4,1.97],[24011190,1,10.4,14.4,1.97,'existing'],[24011190,1,14.4,57,1.97],[24011190,1,57,64.6,1.97,'existing'],[24011190,1,64.6,72,1.97],[24011190,1,98,148,1.97],[24011190,1,172,204,1.97],
  [24011190,1,232,266,1.97],
  // El zigzag amarillo ante la puerta de Z 302 va sin coches.
  [24011190,1,298,305.2,1.97,'existing'],[24011190,1,305.9,320,1.97],

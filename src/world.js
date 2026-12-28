@@ -363,7 +363,7 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
     const a=nearRoad(main,-132,z,r=>!r.walk)
     for(let i=-3;i<=3;i++)block(white,a.x+i*cos(a.yaw),.035,a.z+i*sin(a.yaw),.45,.012,3.3,-a.yaw)
   }
-  if(town)pintaCascoSur(map,{strip,paint})
+  if(town)pintaCascoSur(map,{strip,paint,asphalt})
   for(const [x,z,a,w]of map.crossings||[]){
     if(lotRepainted(viario,x+','+z))continue
     if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a)||atCorteZebra(x,z))continue
