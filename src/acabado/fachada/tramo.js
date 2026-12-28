@@ -162,7 +162,7 @@ export function fachadasDe(grupo){
 
 export function tramo({scene,renderer,world,camera:camara},maps,small,registro=registroSectores()){
  const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no',lados=pide.get('lados')!=='no',enteras=!corta||pide.get('altas')==='no'
- const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
+ const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta,small?null:world.environment),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const hechas=compacta&&enteras===!small&&pide.get('hechas')!=='no'&&globalThis.zones?montadas(globalThis.zones,small?'movil':'pc'):null
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
@@ -492,12 +492,18 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
  }
  // Reflejo y luz en sombra: se aprovecha la vista de la calle que el juego ya
  // va haciendo cara a cara para los escaparates. Donde no la hay (Eco y
- // móvil), se hace una propia y solo cambia con la luz del día.
+ // móvil), se hace una propia. Solo cambia con la luz del día y al llegar de un
+ // viaje: rehecha cada pocos metros, saltaban a la vez todas las fachadas que se
+ // veían. La calle de ahora mismo la reflejan los cristales de cerca.
+ let rehacer=true,viajando=false
+ const miradoDesde=new T.Vector3()
  function reflejo(dia,camera){
    if(cube.value){
      espera=0
-     if(cube.value===origen||performance.now()-ultimo<900)return
-     origen=cube.value;ultimo=performance.now()
+     if(ritmo.prisa?!viajando:ojo.distanceToSquared(miradoDesde)>3600)rehacer=true
+     viajando=!!ritmo.prisa;miradoDesde.copy(ojo)
+     if(cube.value===origen||!(rehacer||viajando||Math.abs(dia-luzEntorno)>.06)||performance.now()-ultimo<900)return
+     origen=cube.value;ultimo=performance.now();rehacer=false;luzEntorno=dia
      pmrem??=new T.PMREMGenerator(renderer)
      if(entorno?.userDataPropio){entorno.dispose();entorno=null}
      entorno=pmrem.fromCubemap(origen,entorno)
