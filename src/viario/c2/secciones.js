@@ -122,6 +122,8 @@ export const ensanches=[[169409381,-1,-720,-540,1.5,4.6],
 
 // Dos edificios asoman a la acera de Carles Sarthou.
 export const aceras=[
+ // L'Alameda: en la curva del final las casas salen a la acera.
+ [23977352,-1,(r,s)=>s>60.5?4.3:s>55?5.9:6.3],
  // Almadrava: el pilar de la esquina con la Corte deja 0,6 m de acera.
  [24002371,1,(r,s)=>s>123.2?3.2:5.5],
  [23958842,1,(r,s)=>s>157&&s<166?9.2:10.5],
