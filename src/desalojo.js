@@ -37,9 +37,9 @@ export function desalojo({ahora=()=>performance.now(),descanso=DESCANSO,porCuadr
        if(q.done){cola=null;break}
        const [g,f]=q.value
        if(f.sola===2||fijas.has(g))continue
-     f.sola=Math.max(f.sola,suelta?.(f.o)??0)
-     if(f.sola)continue
-     if(reloj-f.t<descanso)continue
+       f.sola=Math.max(f.sola,suelta?.(f.o)??0)
+       if(f.sola)continue
+       if(reloj-f.t<descanso)continue
        g.dispose()
        if(++n>=porCuadro)break
      }
