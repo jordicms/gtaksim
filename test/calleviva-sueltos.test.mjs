@@ -6,6 +6,8 @@ import {porCasas} from '../src/parcelasC/casco/fachada.js'
 import {lineFrame,lotPlan} from '../src/parcelasA/parcelas.js'
 import {trazado} from '../src/viario/carretera/trazado.js'
 import {segment} from '../src/geo.js'
+import {survey} from '../src/survey.js'
+import {edge,outer} from '../src/viario/curbs.js'
 
 const map=JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url)))
 test('los cierres sin finca siguen su calle, abren hacia dentro y no pisan otra ni un muro del mapa',()=>{
@@ -38,6 +40,22 @@ test('ningún cierre sin finca repite la tapia de una finca que sí está',()=>{
    const [x,z]=a.point(u)
    for(const b of fincas)assert.ok(segment(x,z,b.point(0),b.point(b.length)).d>1.1,`${a.id} repite ${b.id} en ${u} m`)
  }
+})
+test('ningún cierre sin finca pisa la acera de su calle',()=>{
+ const v=survey(map).viario,calles=new Map([v,...Object.values(v)].flatMap(l=>l?.runs instanceof Map?[...l.runs]:[]))
+ let mirados=0
+ for(const [id,k,desde,hasta,d] of sueltos){
+   const r=calles.get(id),eje=trazado(map.roads.find(q=>q.id===id).p)
+   if(!r)continue
+   for(let s=desde;s<=hasta;s++){
+     // La calle puede llevar un eje propio, algo apartado del que trae el mapa.
+     const q=r.project(...eje.at(s,k*d)),lado=Math.sign(q.offset)
+     if(q.s<.5||q.s>r.length-.5)continue
+     mirados++
+     assert.ok(Math.abs(q.offset)>=Math.max(edge(r,q.s,lado),outer(r,q.s,lado)),`${id} en ${s} m`)
+   }
+ }
+ assert.ok(mirados>500)
 })
 test('una hilera reparte el color por casas aunque la pared venga en varios lienzos',()=>{
  const run={length:15,parts:[{i:3,u:0,l:9},{i:2,u:9,l:6}]},c=['#111111','#222222','#333333']
