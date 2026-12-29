@@ -1,7 +1,8 @@
 import {marcasLote} from '../marcas.js'
-import {trazos,firmeSinAcera} from '../trazos.js'
+import {trazos,firmeSinAcera,reparte} from '../trazos.js'
 import {dibujaGlorietas,dibujaIsletas} from '../glorieta.js'
 import * as v from './secciones.js'
+import {pintaMohino,firmeRamales} from './mohino.js'
 
 export function dibuja(view){
  if(!view.viario.runs.size)return
@@ -9,6 +10,7 @@ export function dibuja(view){
  firmeSinAcera(view)
  const en=([x,z])=>[x,view.height(x,z)+.012,z]
  for(const p of v.cunas)for(let i=1;i<p.length-1;i++)view.asphalt.tri(en(p[0]),en(p[i]),en(p[i+1]),'#ffffff')
+ firmeRamales(view)
  dibujaGlorietas(v.glorietas,view);dibujaIsletas(v.isletas,view)
  // Ferrocarril: bordillo claro de la franja plantada que separa la bici, al oeste.
  for(const id of [v.ferroSur,v.ferroNorte]){
@@ -19,7 +21,12 @@ export function dibuja(view){
      view.strip(view.paving,r.at(s,3.65),r.at(e,3.65),.3,0,.1,'#e4e0d4')
    }
  }
- const {ceda,alto,treinta,rumbo,barra}=trazos(view)
+ const {ceda,alto,treinta,rumbo,barra,banda,orilla,aspa}=trazos(view)
+ pintaMohino(view)
+ for(const [id,a,b]of reparte(view.viario,[v.jaumeA,v.jaumeB,v.jaumeC],2733,2859))for(const k of [-1,1])banda(id,k,a,b)
+ // Apòstol Santiago: raya continua del lado del mar. El Palmeral y Ribalta: la de los coches.
+ orilla(v.apostol,-1);banda(v.palmeral,1,2790,2870);banda(v.ribaltaSur,-1,2710,2830)
+ aspa(v.palmeral,2701,2703.4,2.9,3.7)
  alto(v.fleming,-68,-3.6,3.4);alto(v.delicias,3015,-3.2,3.4);alto(v.xertMar,178,-1.2,1.7);alto(v.pobla,-105.5,-1.6,2.4)
  // Bandas sonoras delante de Ribalta.
  for(const x of [-28,-48,-62])for(const d of [0,.8,1.6])barra(v.fleming,x-d,-3.6,3.4,.3)

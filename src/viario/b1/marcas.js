@@ -17,6 +17,11 @@ export function marcasB1(view){
  // Las vallas y las balizas de ese cebreado no se ponen: ahí se forma la cola del colegio.
  // Mediterrània no lleva eje entre la Comba y Z 152. Desde ahí empieza el de la carretera.
  if(viario.runs.has(24883037))trazos(view).marca(24883037,0,{a:152,b:188,trazo:2.3,paso:6.2,w:.112})
+ if(viario.runs.has(25924252)){
+   const {zigzag,banda}=trazos(view)
+   zigzag(25924252,-1449,-1497,3.95,5.8,4.4)
+   banda(25924252,1,-1405,-1497,{fondo:2.15})
+ }
  const comba=viario.runs.get(23970425)
  if(comba){
    const {linea,marca,zigzag}=trazos(view)

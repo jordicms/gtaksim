@@ -40,7 +40,7 @@ export const calles=new Map([
  [ramonSur,[3.8,1.5,[[3045,.42],[3048,3.1]],'b1']],[forcall,[3.4,.38,1,'b1']],
  [servet,[3.2,.5,.6,'b1-ras']],[ibn,[3.8,1,.8,'b1-ras']],[toll,[4.4,.15,.75,'b1']],
  [mohinoMar,[7,1.45,1.5,'b1',[3.7,3.9]]],
- [mohinoA,avenida],[mohinoB,avenida],[mohinoC,avenida],[mohinoD,avenida],[mohinoE,[9,[[-345,3.9],[-303,3.9],[-297,2.05]],2.05,'b1-eje',[5.5,5.5]]],
+ [mohinoA,avenida],[mohinoB,avenida],[mohinoC,avenida],[mohinoD,avenida],[mohinoE,[9,[[-345,3.9],[-212,3.9],[-206,2.05]],2.05,'b1-eje',[5.5,5.5]]],
  // El Palmerar.
  [palmeral,[6.2,[[2880,1],[2937,1.2]],[[2770,1.8],[2778,5],[2876,5],[2890,1.9],[2925,1.9],[2937,2.1]],'b1',[3.8,6.1]]],
  [poblaO,[3.6,[[-303,.3],[-297,.6]],[[-350,1.1],[-256,.65]],'b1']],[benlliureO,[3.4,[[-310,1.4],[-235,.9]],.5,'b1']],
@@ -83,8 +83,12 @@ export const cunas=[[[-428,3124.5],[-419.5,3128],[-403,3135],[-413.5,3147],[-420
  [[-382.3,3183.5],[-389.5,3176.5],[-397,3170.5],[-388,3168.5],[-382,3165]],
  [[-912,2982.5],[-896.5,2991.5],[-903.5,3001]],[[-874,2953],[-878.3,2989],[-889,2988.5],[-878,2965]],[[-842,3003],[-869,2997.6],[-867.5,3009.5]],
  [[-884,3027],[-899.5,3021.5],[-909.5,3056],[-901.5,3059]]]
+// La mediana plantada entre los dos ramales de poniente, hasta donde empieza el cebreado.
+isletas.push({p:[[-916.7,2979.8],[-921.6,2977.7],[-926.9,2975.5],[-932.6,2974.2],[-938.9,2973.2],[-939.4,2976.3],[-933.4,2977.4],[-927.8,2978.4],[-922.3,2979.4],[-917.1,2980.7]],relleno:'#8f8a5e',capa:'gravel',loma:.12,plantas:[['mata',-921.9,2978.6,1.1,0],['mata',-925.1,2977.6,1.3,1],['mata',-928.7,2976.6,1.4,2],['mata',-932.5,2975.9,1.7,3],['mata',-936.3,2975.2,2,4]]})
 const m=medidas(calles),{fila}=m
 export const {perfiles,ensanches,aceras,bordillo,paso,fondo}=m
+// Mohíno: el carril bici va a ras de la calzada, así que el bordillo del campo queda detrás de él.
+ensanches.push([mohinoF,-1,-742.8,-436,1],[mohinoG,-1,-830,-742.8,1])
 export const guiadas=new Set(perfiles.keys())
 export const acceso=new Set([ribaltaViva,servet,ibn,morella,useres,alcoraSur,poblaP,vilanovaP,azuebar,vilafames,uixo,ports,portsNorte])
 export const sustituidas=new Set()

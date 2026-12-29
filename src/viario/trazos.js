@@ -68,8 +68,39 @@ export function trazos({viario:v,paint,strip}){
      linea(r.at(s,en(d,s)),r.at(t,en(e,t)),w)
    }
  }
- return {run,linea,flecha,marca,barra,rumbo,alto,ceda,treinta,aspa,zigzag,cebreado}
+ // Raya a trazos de la fila de coches. Va recta, a `fondo` metros del bordillo más
+ // estrecho del tramo, como las filas; `plaza`, cada cuánto lleva un tope.
+ function banda(id,k,a,b,{fondo=1.95,plaza=0}={}){
+   const r=run(id),[lo,hi]=[r.chain(a),r.chain(b)].sort((x,y)=>x-y)
+   let e=9
+   for(let s=lo;s<=hi;s+=2)if(!r.openings.some(o=>(!o.k||o.k===k)&&s>o.lo-1&&s<o.hi+1))e=Math.min(e,edge(r,s,k))
+   const d=k*(e-fondo)
+   marca(id,d,{a,b,trazo:1,paso:2,w:.11,corta:k})
+   if(plaza)for(let s=lo;s<hi;s+=plaza){
+     if(r.marks.some(m=>Math.abs(m.s-s)<3)||r.openings.some(o=>(!o.k||o.k===k)&&s>o.lo-.5&&s<o.hi+.5))continue
+     linea(r.at(s,d),r.at(s,k*(e-.1)),.1)
+   }
+ }
+ // Raya continua que sigue al bordillo, por fuera de la rigola.
+ function orilla(id,k,a,b,{sep=.45,w=.12}={}){
+   const r=run(id),[lo,hi]=a===undefined?[0,r.length]:[r.chain(a),r.chain(b)].sort((x,y)=>x-y)
+   for(let s=lo;s<hi-.05;s+=2.4){
+     const e=Math.min(hi,s+2.4),m=(s+e)/2
+     if(r.marks.some(t=>Math.abs(t.s-m)<3.4)||r.openings.some(o=>(!o.k||o.k===k)&&m>o.lo-.6&&m<o.hi+.6))continue
+     linea(r.at(s,k*(edge(r,s,k)-sep)),r.at(e,k*(edge(r,e,k)-sep)),w)
+   }
+ }
+ return {run,linea,flecha,marca,barra,rumbo,alto,ceda,treinta,aspa,zigzag,cebreado,banda,orilla}
 }
+
+// Una avenida partida en varias vías: los trozos que caen entre dos cotas.
+export const reparte=({runs},ids,desde,hasta)=>ids.flatMap(id=>{
+ const r=runs.get(id)
+ if(!r)return []
+ const [u,v]=[r.at(0)[r.axis],r.at(r.length)[r.axis]].sort((a,b)=>a-b),[lo,hi]=[desde,hasta].sort((a,b)=>a-b)
+ const [a,b]=[Math.max(lo,u),Math.min(hi,v)]
+ return b-a>.5?[[id,a,b]]:[]
+})
 
 // En los lados sin acera publicSurfaces solo pinta el ancho de la vía. Este
 // firme llega hasta el borde ensanchado y hasta el fondo de la fila de coches.

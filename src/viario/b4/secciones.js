@@ -135,6 +135,8 @@ export const aparcamiento=[
  [223025594,1,172,216,2],[223025594,1,128,165,4.5,'angle'],
  // Mossén Elíes: sigue la batería oeste de A
  [23957917,-1,6,95,4.58,'across'],
+ // Y la de levante, contra el muro del pabellón, partida por los árboles (ortofoto y foto de la calle).
+ ...[4.1,11.5,18.6,27.4,34.9,43.6,50.3,59.2,65.7,74.5,82.1].flatMap((z,i,l)=>i?[[23957917,1,l[i-1],z,4.58,'across']]:[]),
  [24035207,-1,292,352,2,'unpainted'],
  [1154856032,-1,-424,-324,4.5,'angle'],
  // Gran Avinguda: cordones de A, con sus mismas anchuras
@@ -158,7 +160,10 @@ const fondo=(...q)=>(r,s)=>{
 // Gregal: el paseo norte mide unos 6 m entre X ≈ −240 y −350.
 // La calzada este de Miquel Peris y su pasillo forman una sola banda de
 // asfalto: no hay acera entre ambos.
-export const aceras=[[24019527,-1,(r,s)=>s>40&&s<150?8:3.2],[223025593,1,()=>0],[246433481,-1,()=>0],[24806992,1,()=>0],
+export const aceras=[
+ // Elíes, a levante: hasta el muro, a 9,2 m del eje.
+ [23957917,1,(r,s)=>r.at(s)[1]<84?9.16:6.45],
+ [24019527,-1,(r,s)=>s>40&&s<150?8:3.2],[223025593,1,()=>0],[246433481,-1,()=>0],[24806992,1,()=>0],
  // Leopoldo Querol es más estrecha aquí que en A: las fachadas del este
  // quedan a 4 m del eje hasta Tárrega y a unos 3 m después.
  [24011190,-1,(r,s)=>s<22?3.1:s<86?4:s<104?3.85:s<124?4:s<187?3.9:s<216?2.55:s<265?3.3:s<277?2.4:4.85],

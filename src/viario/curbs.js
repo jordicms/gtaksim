@@ -56,7 +56,7 @@ const parkingA=[
  [24011190,1,-54.4,-22.1,1.97],
  // Junto al hostal, coches a los dos lados; siguen en el lote B4.
  [24011190,1,-8.8,-.9,1.97],[24011190,-1,-8.8,-.9,1.86,'parallel',-.45],
- [23957917,-1,-69.7,-2.2,4.58,'existing'],
+ [23957917,-1,-69.7,-2.2,4.58,'existing'],[23957917,1,-20.9,-12.95,4.58,'across'],[23957917,1,-11.25,-4.1,4.58,'across'],[23957917,1,-4.1,-1.5,4.58,'across'],
  [24002847,1,-180,-100,2,'unpainted'],[24003242,-1,-618.2,-544.5,1.84,'unpainted'],
  [467794289,1,-180,-138.08,2.01],[467794289,-1,-161.6,-138,2.08],
  [467794289,-1,-180,-162,2.17,'bus'],
@@ -113,6 +113,8 @@ export function trasdos(r,s,k){
    const wide=clamp((37-s)/5.5,0,1)
    return k<0?r.left+wide*(.61+.17*clamp((s-8)/18,0,1)):r.right+.735*wide
  }
+ // Elíes, junto al pabellón: la acera llega al muro donde hay batería.
+ if(r.kind==='elies'&&k>0)return r.right+2.71*clamp(24+r.at(s)[1],0,1)
  if(r.kind==='moll'&&k>0)return r.right+.72*clamp(Math.min((s-4)/13,(r.length-s)/15),0,1)
  return k<0?r.left:r.right
 }

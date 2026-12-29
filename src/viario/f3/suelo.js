@@ -2,6 +2,8 @@ import {marcasLote,carrilSobreAcera} from '../marcas.js'
 import {trazos,firmeSinAcera} from '../trazos.js'
 import {dibujaIsletas} from '../glorieta.js'
 import * as v from './secciones.js'
+import {pintaFleming} from './fleming.js'
+import {dibujaMediana} from './mediana.js'
 
 export function dibuja(view){
  if(!view.viario.runs.size)return
@@ -10,12 +12,17 @@ export function dibuja(view){
  const en=([x,z])=>[x,view.height(x,z)+.012,z]
  for(const p of v.cunas)for(let i=1;i<p.length-1;i++)view.asphalt.tri(en(p[0]),en(p[i]),en(p[i+1]),'#ffffff')
  dibujaIsletas(v.isletas,view)
- const {alto,treinta,marca,barra,cebreado,linea}=trazos(view)
+ const {alto,treinta,marca,barra,cebreado,linea,banda,orilla}=trazos(view)
+ pintaFleming(view)
+ // Apòstol Santiago: raya continua del lado del mar, que deja una senda junto a la tapia.
+ orilla(v.apostol,-1)
+ banda(v.mohinoC,1,88,-8);banda(v.mohinoC,-1,88,12)
  for(const z of [3411,3512,3664,3808,3922])treinta(v.apostol,z,-.6)
  alto(v.hierro,167,-2.6,2.6)
  // La Ratlla: el carril rojo, la raya entre las dos calzadas y las filas de coches.
  for(const [id,k]of [[v.camiR,-1],[v.camiRE,-1],[v.ratllaN,1],[v.ratllaGira,1]])carrilSobreAcera(view,144430428,id,k,v.enF3)
- marca(v.ratllaN,-4,{a:862,b:772});marca(v.ratllaN,-1.1,{a:862,b:772,trazo:1,paso:2});marca(v.ratllaN,2.75,{a:862,b:772,trazo:1,paso:2})
+ dibujaMediana(view)
+ marca(v.ratllaN,-1.1,{a:862,b:772,trazo:1,paso:2});marca(v.ratllaN,2.75,{a:862,b:772,trazo:1,paso:2})
  marca(v.ratllaS,1.4,{a:775,b:866,trazo:1,paso:2});marca(v.ratllaS,-2.2,{a:775,b:866,trazo:1,paso:2})
  marca(v.camiR,2.9,{a:560,b:697});marca(v.camiR,-2.8,{a:560,b:697});marca(v.camiRE,-2.8,{a:697,b:731})
  // Fleming se estrecha con franjas blancas; en la rotonda, las gotas de cada entrada.
