@@ -6,12 +6,13 @@ import {mobiliario} from '../src/calleviva/mobiliarioDatos.js'
 import {luces,mallaDeLuces,anochece} from '../src/calleviva/noche.js'
 import {piscinas} from '../src/laderas/piscinas.js'
 import {edge} from '../src/viario/curbs.js'
+import {correPieza} from '../src/viario/corridos.js'
 import {dist} from '../src/geo.js'
 
 const V=map.street.viario
 test('cada mueble de la lista se monta en su lote y choca',()=>{
  for(const [l,filas]of Object.entries(mobiliario)){
-   const faltan=filas.filter(([k,x,z])=>!V[l].sites.some(s=>s.kind===k&&dist(s.p,[x,z])<.02))
+   const faltan=filas.filter(([k,x,z])=>!V[l].sites.some(s=>s.kind===k&&dist(s.p,correPieza(k,[x,z]))<.02))
    // El reparto del lote manda: descarta el que ya no quepa, pero han de ser pocos.
    assert.ok(faltan.length<=filas.length*.05,l+' pierde '+faltan.length+' de '+filas.length+': '+faltan.slice(0,3).map(q=>q.slice(0,3).join(' ')).join('; '))
  }
