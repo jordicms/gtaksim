@@ -17,13 +17,15 @@ if web:
     for k,v in json.load(open(web[0]+'/docs/fidelidad/ciudad.json'))['propios'].items():est['ligeroPublicado' if k=='ligero' else 'publicado']|=set(v)
 COLOR={'publicado':('#ffc233','Completo, publicado'),'acabado':('#ff7a3d','Completo, unido'),
  'ramas':('#c77dff','Completo, en marcha'),
- 'ligeroPublicado':('#5b9dff','Ligero, publicado'),'ligero':('#a9cbff','Ligero, unido'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
+ 'ligeroPublicado':('#5b9dff','Ligero, publicado'),'ligero':('#a9cbff','Ligero, unido'),'oculto':('#56605f','No se ve desde la calle'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
 # Rótulos de lo que se está mejorando, aunque sus edificios ya estén publicados.
 MEJORA={'unido':('#ff7a3d','Mejoras unidas, sin publicar'),'marcha':('#c77dff','Mejoras en marcha')}
 area=lambda p:abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1])))/2
 B=[];suma=Counter();num=Counter()
 # Contornos del catastro que son suelo: pistas, patios y solares. No cuentan.
 suelo=set(L.get('suelo',()))
+# Cuerpos interiores que no se ven desde ninguna calle: se quedan como están.
+ocultos=set(L.get('ocultos',()))
 for n,b in enumerate(m['buildings']):
     if n in suelo:continue
     p=b['p'];x=sum(q[0] for q in p)/len(p);z=sum(q[1] for q in p)/len(p)
@@ -32,6 +34,7 @@ for n,b in enumerate(m['buildings']):
     elif n in est['ramas']:e='ramas'
     elif n in est.get('ligeroPublicado',()):e='ligeroPublicado'
     elif n in est.get('ligero',()):e='ligero'
+    elif n in ocultos:e='oculto'
     elif n in est['medido'] or f'{math.floor(x/180)},{math.floor(z/180)}' in sect:e='revisada'
     else:e='falta'
     s=area(p);suma[e]+=s;num[e]+=1;B.append((p,e,x,z))
@@ -52,7 +55,7 @@ for r in m['roads']:
     if r.get('walk'):continue
     gorda=r['kind'] in('trunk','primary','motorway')
     d.line([P(*p) for p in r['p']],fill='#55565c' if gorda or r['kind']=='secondary' else '#393a3f',width=S*2 if gorda else S)
-for orden in('falta','revisada','ligero','ligeroPublicado','ramas','acabado','publicado'):
+for orden in('falta','oculto','revisada','ligero','ligeroPublicado','ramas','acabado','publicado'):
     for p,e,*_ in B:
         if e==orden:d.polygon([P(*q) for q in p],fill=COLOR[e][0])
 usados=[]
