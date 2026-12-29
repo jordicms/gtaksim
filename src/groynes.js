@@ -3,6 +3,7 @@ import axes from '../data/espigones.json' with {type:'json'}
 import {dist,move,random,segment,yaw} from './geo.js'
 import {Batch} from './art.js'
 import {tideLine} from './strand.js'
+import {unaSubida} from './unaSubida.js'
 
 // OSM splits the offshore arm opposite the Torreón into three connected ways.
 // Keep the original references, joining the common ends only for drawing.
@@ -74,8 +75,8 @@ function alisada({data,width:w,height:h}){
  return {data:out,width:w,height:h}
 }
 export function shelfTexture(shore){
- const {data,width,height}=alisada(shelfGrid(shore))
- const tex=new T.DataTexture(data,width,height,T.RGFormat)
+ const carta=()=>alisada(shelfGrid(shore)),{data,width,height}=carta()
+ const tex=unaSubida(new T.DataTexture(data,width,height,T.RGFormat),()=>carta().data)
  tex.magFilter=tex.minFilter=T.LinearFilter
  tex.needsUpdate=true
  return tex

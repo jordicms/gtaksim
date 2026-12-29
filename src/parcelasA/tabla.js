@@ -51,10 +51,8 @@ export function escribe(filas){
  todo.set(cabeza);todo.set(planos,cabeza.length);todo.set(cosas,cabeza.length+planos.length)
  return todo
 }
-// Abre la tabla sin fabricar nada: todo queda en unas pocas listas de números, y cada
-// valor se saca al pedirlo. Entera eran 1,6 millones de objetos que en el teléfono se
-// quedaban toda la partida, para usar solo los de las casas de alrededor.
-export function abre(bytes){
+// Va aparte para que las respuestas no se queden con los bytes de los que salió: son 10 MB.
+function descifra(bytes){
  const [n,cuantos,altas,ancho,largo]=new Uint32Array(bytes.slice(0,CABEZA*4).buffer),p=bytes.subarray(CABEZA*4),n2=n*2,n3=n*3
  const [textos,numeros,formas,grupos]=JSON.parse(new TextDecoder().decode(p.subarray(n*4,n*4+largo)))
  const dentro=new Int32Array(n),inicio=new Int32Array(cuantos+1),forma=new Uint16Array(cuantos);let i=0,sitio=0
@@ -68,6 +66,13 @@ export function abre(bytes){
    columnas(sitio,veces,campos);sitio+=veces*campos
  }
  inicio[cuantos]=sitio;columnas(sitio,altas,ancho)
+ return {altas,ancho,textos,numeros,formas,dentro,inicio,forma,sitio}
+}
+// Abre la tabla sin fabricar nada: todo queda en unas pocas listas de números, y cada
+// valor se saca al pedirlo. Entera eran 1,6 millones de objetos que en el teléfono se
+// quedaban toda la partida, para usar solo los de las casas de alrededor.
+export function abre(bytes){
+ const {altas,ancho,textos,numeros,formas,dentro,inicio,forma,sitio}=descifra(bytes)
  // `hechos`: para que lo repetido salga compartido, como estaba.
  function valor(f,hechos){
    const q=f>>>3
