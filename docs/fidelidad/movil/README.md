@@ -315,6 +315,36 @@ Probado y retirado: guardar de las piezas repetidas solo los números que cambia
 
 En Heliòpolis, seis calles comparadas en Chrome móvil: las mismas mallas, piezas y triángulos. `faltas.mjs` no cubre el barrio, porque ninguna de sus 54 calles tiene lista de lo visible.
 
+### De quién es la memoria en Safari
+
+Medido el 29 de diciembre sobre `284ed117` con el inspector web del simulador, que da la lista de objetos con su nombre. Una pasada de cada, con la basura recogida: la página ocupaba 1.164 MB recién cargada y 1.245 a los diez minutos.
+
+| Dueño | Recién cargado | A los diez minutos |
+|---|---|---|
+| Bloques de números (tabla de arriba) | 262 MB | 230 MB |
+| Código compilado y sus datos | 180–250 MB | 225 MB |
+| Mallas y materiales de la escena, sin sus bloques | sin separar | 67 MB |
+| Mapa y plano de la ciudad | 62 MB | 62 MB |
+| Fachadas del acabado | sin separar | 22 MB |
+| Simulación y red de calles | 17 MB | 17 MB |
+| Trabajador que levanta los edificios | 32 MB | 13 MB |
+| Programa principal, sin compilar | 11 MB | 11 MB |
+| Caras medidas | 9 MB | 9 MB |
+| Frentes de los edificios | 9 MB | 9 MB |
+
+No suma el total. Lo demás son huecos entre objetos (unos 110 MB), memoria propia del navegador (otros 110), cosas pequeñas y una parte que Safari no enseña.
+
+- **El código compilado** es lo que baja la página cuando el sistema pide a Safari que suelte lo prescindible. Con el compilador apagado baja solo 19 MB. La mitad de lo que se ve son más de 240 funciones. Una página no puede pedir que se suelte.
+- **Soltarlo una vez a los 15 segundos** deja el recorrido de diez minutos en 1.031 MB de media y 1.319 de pico, frente a 1.135 y 1.442. Una pasada de cada.
+- **El primer minuto de juego** sube más que la carga: de unos 746 MB a 1.137.
+- **El trabajador** guarda 8 MB de objetos. Se puede cerrar y volver a abrir: atiende los encargos sin errores. Si se cierra sin reabrirlo, los hace el hilo del juego. En marcha tiene encargos casi siempre, así que cerrarlo no baja el pico.
+- **Los lienzos normales** no están en la página, sino en el proceso de la gráfica. Los de `willReadFrequently`, sí.
+
+Probado en copias y descartado:
+
+- **Todas las fachadas montadas de fábrica**, como en Castelló: media de 1.190 MB y pico de 1.475, igual que sin ellas. Además son 361 MB de archivos en vez de 2,5.
+- **El programa en un archivo aparte:** 12 MB menos. No está hecho.
+
 ### Diez minutos seguidos
 
 Una pasada de `429faae8`: el pico acumulado fue de 1.382, 1.403, 1.421 y 1.468 MB al acabar cada vuelta. Los objetos vivos casi no crecen desde el minuto cuatro (429 y 435 MB). Lo demás sube y baja en dientes de sierra, también parado. Lo más probable es que sea basura sin recoger; WebKit no dice qué hay dentro.
