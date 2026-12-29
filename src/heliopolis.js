@@ -52,8 +52,8 @@ export function mohinoFrontage(){
 }
 // Coches en fila del lado de tierra, vistos desde la calle en noviembre de 2024.
 // Los huecos son los cruces, las puertas y los dos tramos con el bordillo libre;
-// qué plazas están ocupadas es estimado.
-const puertas=[2877,3006,3042,3106.5,3163,3248,3278.7,3291,3309,3336.6,3365,3465,3506,3552,3589,3626,3652]
+// qué plazas están ocupadas es estimado. En Z 3514 deja su coche quien llega al Bassot.
+const puertas=[2877,3006,3042,3106.5,3163,3248,3278.7,3291,3309,3336.6,3365,3465,3506,3514,3552,3589,3626,3652]
 export function* plazas(crosses){
  for(let z=2856,i=0;z<endBassot-3;i++,z+=5.6){
    if([z-2.8,z,z+2.8].some(access)||z>3116&&z<3145||z>3389&&z<3452||

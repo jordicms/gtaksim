@@ -6,7 +6,7 @@ Referencia, solo mirada en la web y sin guardar ninguna foto: vista pública de 
 
 | Tramo | Qué |
 |---|---|
-| Z 2856 a 3670, lado de tierra | Fila de aparcamiento con 44 coches y sus rayas; no había ninguno. Libre en los cruces, las puertas, Z 3116 a 3145 y Z 3389 a 3452 |
+| Z 2856 a 3670, lado de tierra | Fila de aparcamiento con 42 coches y sus rayas; no había ninguno. Libre en los cruces, las puertas, la llegada al Bassot (Z 3514), Z 3116 a 3145 y Z 3389 a 3452 |
 | Z 2851 a 2905 | Tapia blanca lisa y larga; era un murete con barras negras |
 | Z 3000 a 3039 y 3301 a 3311 | Seto recortado sobre murete blanco; eran celosía marrón y lamas |
 | Z 3142 a 3163 | Tapia blanca lisa; eran lamas |
