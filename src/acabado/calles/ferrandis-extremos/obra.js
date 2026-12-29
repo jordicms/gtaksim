@@ -1,6 +1,6 @@
 import {offset,localPoint} from '../../../ratlla.js'
 import {OBRA as O} from '../ferrandis/obra.js'
-import {baldosa,TEJA} from '../ferrandis/firme.js'
+import {baldosa} from '../ferrandis/firme.js'
 import {murete,tubos} from '../ferrandis/muros.js'
 import {perfil} from '../../../viario/ferrandis-extremos/perfil.js'
 
@@ -8,18 +8,25 @@ import {perfil} from '../../../viario/ferrandis-extremos/perfil.js'
 // paseo, muro de la arena, farolas y cierres de parcela. La sección sale de
 // src/viario/ferrandis-extremos; aquí solo se le pone material y volumen.
 const {round,max,sin,cos,ceil,abs,PI,hypot,atan2}=Math
-const TIPOS={acera:[O.acera,'#ffffff'],botones:[O.botones,'#a8584a'],rojo:[O.carril,'#ffffff'],gris:[O.gres,'#7d7f7e'],verde:[O.gres,'#74896a'],paseo:[O.granito,'#c9c4b7'],bordillo:[O.granito,'#c4c0b6'],teja:[O.granito,TEJA],mar:baldosa(0)}
+const TIPOS={acera:[O.acera,'#ffffff'],botones:[O.botones,'#a8584a'],rojo:[O.carril,'#ffffff'],gris:[O.gres,'#7d7f7e'],verde:[O.gres,'#74896a'],paseo:[O.granito,'#c9c4b7'],bordillo:[O.granito,'#c4c0b6'],teja:[O.granito,'#b79c8c'],mar:baldosa(0)}
 export function plano({map},franja){
  const survey=map.street||map.inland,p=perfil(map,survey,franja)
  return {...p,*hacer(t){yield* suelo(t,p);yield* muro(t,p);yield* farolas(t,p,franja);yield* cierres(t,p)}}
 }
 function* suelo({o,height},{at,tramos}){
  let s=0,i=0
+ const alta=t=>t?.L.find(q=>q[0]==='teja'&&q[3]>.2)
  for(const {a,b,L} of tramos){
    if(++i%14===0)yield
    const p=at(a,0),q=at(b,0),l=hypot(q[0]-p[0],q[1]-p[1]),S=s;s+=l
    const punto=(t,d,y)=>{const [x,z]=at(t,d);return [x,height(x,z)+y,z]}
    const par=d=>Array.isArray(d)?d:[d,d]
+   // Testas del bordillo alto donde se corta en un paso.
+   const testa=alta({L})
+   if(testa)for(const [z,k,v] of [[a,0,tramos[i-2]],[b,1,tramos[i]]])if(!alta(v)){
+     const A=par(testa[1])[k],B=par(testa[2])[k],l=[punto(z,A,.02),punto(z,B,.02),punto(z,B,testa[3]),punto(z,A,testa[3])]
+     o.cara(k?l.reverse():l,O.granito,'#b79c8c')
+   }
    // Donde dos bandas se tocan a distinta altura, el canto que las une.
    const bandas=L.filter(q=>q[0]!=='canto')
    for(const [,,d,y] of bandas)for(const [,e,,h] of bandas){
@@ -107,6 +114,7 @@ const ESTILOS={
  gate:{chapa:'#5f6468'},slats:{chapa:'#7d7f7f'},
  pantalla:{base:[.35,O.liso,'#d8d2c4'],panel:[.35,2.1,'#eceae2']},celosia:{base:[1,O.liso,'#ebe4d7'],rejilla:'#bd7757',seto:1.9},'celosia-roja':{base:[1,O.plaqueta,'#a8614a'],rejilla:'#f1ede2',seto:1.9},reja:{base:[.95,O.liso,'#dcc7a9'],barras:[1.02,2.1,hierro],seto:1.7},
  listones:{base:[.92,O.liso,'#d1b695'],listones:[7,1.1,.143,'#99523a']},mohino:{base:[.47,O.liso,'#b39c80'],listones:[9,.56,.118,'#f1ede2'],seto:1.6},seto:{base:[.92,O.liso,'#e9decb'],barras:[1,1.6,hierro],seto:1.8},
+ 'malla-verde':{base:[.82,O.liso,'#eeeae0'],barras:[.88,1.44,'#3f5a49'],seto:1.6},'muro-liso':{base:[1.2,O.liso,'#eeeae0'],seto:1.7},
  balaustres:{base:[.85,O.liso,'#e8d9c1'],balaustres:1.45,seto:1.75},ladrillo:{base:[.8,O.plaqueta,'#a85e42'],listones:[6,.95,.159,'#ece6d6'],seto:1.7},'reja-gris':{base:[.8,O.liso,'#e8d9c1'],barras:[.88,1.85,'#6c7d7e'],seto:1.7},'listones-seto':{base:[.8,O.liso,'#e8d9c1'],listones:[6,.95,.159,'#79543f'],seto:1.7}
 }
 function* cierres({o,quita,plantas,height,small},{at,cierres}){

@@ -6,6 +6,7 @@ import {beachStrip} from './ratlla.js'
 import {ribbon} from './ribbon.js'
 import {streetFrame} from './coastProps.js'
 import {vestir} from './costa/playa.js'
+import {farolaLejana} from './costa/farola.js'
 import {hotelEnd,lawn,shoreWall,villasPlan} from './villas.js'
 import {summer} from './villasSummer.js'
 
@@ -156,8 +157,7 @@ function furniture(frame){
      for(let j=0;j<4;j++)b('#34231e',-.259-j*.031,0,.573+j*.127,.069,.113,l,0,0,.24)
    }else if(kind==='bin'){
      // Colgada de la farola: cubo negro con tapa.
-     rod('#2b3032',0,0,.56,.19,.72)
-     rod('#1f2426',0,0,.95,.21,.07)
+     rod('#262b2d',0,0,.59,.195,.78)
    }else if(kind==='atril'){
      for(const z of [-.27,.27])b('#c3c5c1',0,z,.38,.09,.8,.09)
      b('#eceae2',0,0,.85,.52,.05,.86,0,0,-.42)
@@ -168,15 +168,19 @@ function furniture(frame){
    }else if(kind==='abanico'){
      frame.props?.palmeral?.planta({x:p[0],y:height(p[0],p[1]),z:p[1],h:size,especie:'abanico',giro:p[1]*2.3,vence:.05*Math.sin(p[1]*1.7)})
      cast(1.9,1.9)
-   }else if(kind==='lamp'||kind==='candelabra'){
-     const full=kind==='candelabra',h=full?4.7:3.34
+   }else if(kind==='lamp'){
+     cast(1.14,1.14)
+     local(p,farolaLejana(),0xffffff,0,0,0,1,1,1)
+     lights.push([p[0],height(p[0],p[1])+3.63,p[1]])
+   }else if(kind==='candelabra'){
+     const h=4.7
      cast(1.14,1.14)
      rod(iron,0,0,.412,.12,.805)
      rod(iron,0,0,h/2,.055,h)
      for(const y of [.146,.781,h-.197])rod(steel,0,0,y,.145,.096)
-     for(const k of full?[-1,0,1]:[0]){
-       const y=h+(full&&!k?.48:0),x=k*.761
-       if(full)b(iron,x/2,0,y-.205,.058,.97,.072,0,0,-k*1.011)
+     for(const k of [-1,0,1]){
+       const y=h+(k?0:.48),x=k*.761
+       b(iron,x/2,0,y-.205,.058,.97,.072,0,0,-k*1.011)
        rod(iron,x,0,y,.21,.128)
        local(p,ball,'#fff5ce',x,0,y+.282,.197,.297,.197)
        for(const s of [-1,1])b(iron,x+.166*s,0,y+.263,.036,.526,.036,0,0,-s*.276)
