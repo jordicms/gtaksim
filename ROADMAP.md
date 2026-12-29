@@ -2,7 +2,7 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
-**Ahora mismo** la prioridad es cerrar Benicàssim con fidelidad a la ciudad real. Lo que falta y lo que viene después está en [Pendiente](#pendiente-a-28-de-diciembre-de-2026).
+**Ahora mismo** la ciudad está cerrada, a falta de la prueba larga en dos teléfonos. Lo que viene después está en [Pendiente](#pendiente-a-30-de-diciembre-de-2026).
 
 ## Prioridades de desarrollo
 
@@ -23,22 +23,22 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 **Validación de cada entrega.** El área técnica 1, repositorio, se aplica a todas las prioridades. Consulta [cómo repetir las pruebas y publicar](#repetir-y-publicar), los [criterios técnicos](#objetivos-por-área) y los [límites de la recreación](#cobertura-pendiente).
 
-### Pendiente, a 28 de diciembre de 2026
+### Pendiente, a 30 de diciembre de 2026
 
-El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/ciudad.png)). Lo que queda se ordena en tres fases. **La 1 está en marcha y se termina antes de empezar otra.** Las misiones actuales quedan aparcadas: se probarán otras ideas de juego sobre la base.
+El 61 % de lo construido tiene el acabado completo y el 38 %, el ligero, que es el elegido para las zonas menos transitadas; el 1 % restante no se ve desde la calle. Lo que queda se ordena en tres fases. **De la 1 solo falta la prueba en el teléfono.** Las misiones actuales quedan aparcadas: se probarán otras ideas de juego sobre la base.
 
 #### Fase 1 · Cerrar la ciudad
 
 | | Trabajo | Estado |
 |---|---|---|
 | 1 | Publicar la ronda de comparación con la ciudad real: Pont de Ferro, túnel del tren, N-340, Torre, Jaume I, Barcelona, paseo y urbanizaciones | Publicada el 28 de diciembre (`621fb3db`) |
-| 2 | Rotondas, enlaces y pasos de la autopista: siete rotondas con lo que distingue a cada una, la vía del tren por encima de los caminos y barandillas de los puentes. Falta el talud abierto de la AP-7 sobre la N-340 y Juvellús | Publicado el 28 de diciembre (`5021181d`); queda el talud |
-| 3 | Urbanizaciones: segunda comparación de Montornés, Les Palmes, Montemolino, El Refugi, La Bartola y Termalisme | Publicada (`5021181d`); quedan retoques |
-| 4 | Casco, villas y paseo: 17 calles cerradas, 23 a falta de algo y 29 sin comparar. [Lista calle por calle](docs/fidelidad/por-cerrar.md) | En marcha |
-| 5 | Edificios que siguen con el dibujo antiguo: el 5 % de lo construido, casi todo patios e interiores de manzana. Primero los 93 que dan a la calle en el casco y entre la Torre y el Voramar | En marcha |
-| 6 | Listas de lo que no se ve: rehacer las que faltan de las 130 calles y añadir 17 calles de paso | En marcha |
-| 7 | Fluidez al llegar a un sitio y en el paseo largo | En marcha |
-| 8 | **Probarla en un teléfono real** | Falta la prueba en el iPhone |
+| 2 | Rotondas, enlaces y pasos de la autopista: siete rotondas con lo que distingue a cada una, la vía del tren por encima de los caminos y barandillas de los puentes | Hecho. El talud abierto de la AP-7 sobre la N-340 y Juvellús sigue como muro: falta una foto desde la calzada |
+| 3 | Urbanizaciones: segunda comparación de Montornés, Les Palmes, Montemolino, El Refugi, La Bartola y Termalisme | Hecho |
+| 4 | Casco, villas y paseo. [Lista calle por calle](docs/fidelidad/por-cerrar.md), con las diferencias que se aceptan | Hecho |
+| 5 | Edificios que seguían con el dibujo antiguo | Hecho. Queda el 1 %, que no se ve desde la calle |
+| 6 | Listas de lo que no se ve: 138 calles | Hecho |
+| 7 | Fluidez al llegar a un sitio y en el paseo largo | Memoria del iPhone rebajada. Las medidas de fluidez están en pausa |
+| 8 | **Probarla en un teléfono real** | Aguantó una vez en el iPhone el 29 de diciembre. Falta la prueba larga, en iPhone y en Android |
 
 **Se da por cerrada cuando** cada zona ha pasado dos comparaciones con la ciudad real y no le quedan diferencias seguras, pasan `npm run check` y los ocho recorridos, y se juegan 20 minutos seguidos en un iPhone y en un Android sin reinicio.
 
