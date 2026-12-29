@@ -107,14 +107,14 @@ export const aparcamiento=[
  fila(ribaltaSur,-1,2803,2810),fila(ribaltaSur,-1,2823.5,2830),
  fila(ribalta,-1,3099,3085),fila(ribalta,-1,3042,3024),fila(ribalta,-1,2993,2983),fila(ribalta,-1,2977,2954),fila(ribalta,-1,2949,2922),
  fila(ribalta,-1,2919,2905),fila(ribalta,-1,2898,2886),fila(ribalta,-1,2873,2867),
- fila(ribalta,1,3194,3176),fila(ribalta,1,3150,3130),fila(ribalta,1,3107,3095),fila(ribalta,1,3079,3066),fila(ribalta,1,3047,3027),
+ fila(ribalta,1,3194,3176),fila(ribalta,1,3150,3130),fila(ribalta,1,3107,3101.5),fila(ribalta,1,3047,3027),
  fila(ribalta,1,2999,2978),fila(ribalta,1,2971,2965),fila(ribalta,1,2953,2934),fila(ribalta,1,2928,2922),fila(ribalta,1,2906,2900),
  fila(ribalta,1,2893,2877),fila(ribalta,1,2867,2861),
  fila(apostol,1,-153.4,-57.6),fila(apostol,1,-32.9,0.6),fila(apostol,1,8.2,22.8),fila(apostol,1,27.7,31.9),fila(apostol,1,49.2,61.7),
  fila(apostol,1,68.2,78.3),fila(apostol,1,84,91.6),fila(apostol,1,108.1,119.4),fila(apostol,1,124.4,143.3),fila(apostol,1,146.4,150.2),
  fila(apostol,1,159,170.3),fila(apostol,1,181,184.8),fila(apostol,1,191.7,212.5),fila(apostol,1,227,234.8),fila(apostol,1,237.2,244),
- fila(fleming,1,160,140),fila(fleming,1,129,108),fila(fleming,1,94,74),fila(fleming,1,26,14),fila(fleming,1,-21,-35),
- fila(fleming,1,-40,-56),fila(fleming,1,-88,-108),fila(fleming,1,-128,-136),fila(fleming,1,-163,-171),
+ fila(fleming,1,160,145.5),fila(fleming,1,129,108),fila(fleming,1,94,80),fila(fleming,1,26,14),fila(fleming,1,-21,-35),
+ fila(fleming,1,-88,-108),fila(fleming,1,-128,-136),fila(fleming,1,-163,-171),
  fila(fleming,-1,150,127),fila(fleming,-1,116,108),fila(fleming,-1,84,72),fila(fleming,-1,48,30),fila(fleming,-1,26,20),
  fila(fleming,-1,12,5),fila(fleming,-1,-3,-11),fila(fleming,-1,-34,-56),fila(fleming,-1,-108,-117),fila(fleming,-1,-150,-157),
  fila(pobla,-1,-153,-136),fila(pobla,-1,-127,-116),fila(pobla,1,-45,-33),fila(pobla,1,-20,-13),fila(pobla,1,-4,19),fila(pobla,1,30,44),
@@ -152,7 +152,7 @@ export const aparcamiento=[
  fila(traiguera,-1,-411,-430),fila(traiguera,-1,-449,-454),fila(traiguera,-1,-459,-465),fila(traiguera,-1,-475,-481),fila(traiguera,-1,-498,-508),
  fila(traiguera,-1,-517,-523),fila(traiguera,-1,-527,-533),fila(traiguera,-1,-555,-560),fila(traiguera,-1,-697,-711),fila(traiguera,1,-403,-409),
  fila(florida,-1,2995,2979),fila(florida,-1,2965,2959),fila(florida,-1,2939,2927),fila(florida,-1,2899,2893),fila(florida,-1,2884,2878),
- fila(florida,-1,2864,2853),fila(florida,-1,2779,2771),fila(florida,1,3017,3006),
+ fila(florida,-1,2864,2853),fila(florida,1,3017,3006),
  fila(alcora,-1,2797,2791),fila(alcora,1,2824,2811),fila(alcora,1,2797,2790),fila(alcora,1,2786,2780),
  fila(polpis,-1,-499,-492),fila(polpis,-1,-467,-461),fila(polpis,-1,-447,-441),fila(polpis,-1,-433,-427),fila(polpis,-1,-378,-372),
  fila(polpis,1,-487,-481),fila(polpis,1,-468,-462),
@@ -168,6 +168,8 @@ export const aparcamiento=[
  fila(benlloch,1,2867,2861),fila(benlloch,1,2792,2786),fila(jaumeA,-1,2753,2744),fila(jaumeB,-1,2810,2804),fila(jaumeC,1,2859,2852.5),
  fila(mohinoG,1,-770,-776),fila(mohinoG,1,-788,-794)
 ]
+// Donde hay contenedores en la fila (playa.js) no se aparca, pero el paso se aparta igual.
+for(const q of [[ribalta,1,3101,3096.5],[ribalta,1,3075,3065.5],[florida,-1,2778.5,2767.5],[fleming,1,143.5,141],[fleming,1,135,132.5],[fleming,1,79.5,77],[fleming,1,-45,-49.2],[fleming,1,-61,-63]])fila(...q)
 const abre=abreBocas(perfiles,enF2)
 // En los cruces oblicuos la acera entra en la otra calzada antes de la boca
 // recta. Se abre también cada tramo cuyo fondo pisa la calle vecina.
