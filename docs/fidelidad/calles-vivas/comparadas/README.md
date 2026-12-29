@@ -187,6 +187,6 @@ La acera sobre calzada baja de 2.946 a 1.584 m², la tierra de 1.168 a 820, las 
 - Los «huecos» son vías del mapa que el juego dibuja corridas, dentro de un recinto o de tierra. No falta calzada.
 - Junto a la autopista asoma alguna astilla de terreno en la vía 32815607 (−615, −2420) y en la Ratlla (−2391, 4551). Esa malla es propia de la obra de la AP-7.
 - Las bermas de grava del hospital, con una rendija de asfalto entre las dos, en (−1084, −574).
-- Los escalones entre piezas en cuestas y rotondas, casi todos de menos de 15 cm. Apenas han cambiado: 492 m² antes y 469 ahora.
+- Los escalones entre piezas en cuestas y rotondas, casi todos de menos de 15 cm. Los mayores, en los cruces de la Ferradura (−3304, 3192), con 66 cm, l'Esparreguera (−2848, 2455), con 54, y les Sureres (−2857, 2400), con 40, salen del relieve, que no se ha tocado. Apenas han cambiado: 492 m² antes y 469 ahora.
 
 **Estimado:** dónde acaba la tierra o el hormigón en cada cruce. Se ha tomado el borde de la calzada del juego.
