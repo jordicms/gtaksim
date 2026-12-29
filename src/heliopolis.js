@@ -194,7 +194,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
     b('#c17c67',z,5.32,.132,.88,.021,3.55)
   }
   if(Math.abs(z-beachZ)<.1)b('#a15a4e',z,-.8,.028,5.98,.016,3.78)
-  for(let i=0;i<11;i++)b(white,z,-3.31+i*.756,i<8?.043:.134,.405,.016,3.2)
+  for(let i=0;i<11;i++)b(white,z,-3.31+i*.756,i>7?.134:Math.abs(z-beachZ)<.1?.043:.024,.405,.016,3.2)
   crossingSign({place,pole},z,4.95)
  }
  for(let z=2811;z<endBassot-2;z+=13.35){
