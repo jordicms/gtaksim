@@ -16,7 +16,7 @@ Pasada la rotonda, la vista de la calle es anterior a la reforma: el suelo, el c
 | Serradal, toda la recta | La sección nueva: aparcamiento al mar, tierra con grava, carril rojo, paseo crema y césped con matas. Fuera la vía de servicio y el carril verde, que ya no existen |
 | Serradal, plaza (Z 4495 a 4582) | Mosaico azul y blanco, vía de autocares, jardineras de grava, mástiles y palmeras |
 | Eurosol a la rotonda | Bordillo del carril de dos escalones de piedra rojiza, cortado en los pasos; era uno bajo. Una sola raya blanca junto a él; había dos |
-| Pintor Tasio a la rotonda (Z 3684 a 4279) | Los árboles, en su sitio: eucaliptos grandes a los dos lados, 40 datileras y copas redondas bajas. Había una palmera cada once metros |
+| Pintor Tasio a la rotonda (Z 3684 a 4279) | Los árboles, en su sitio: eucaliptos grandes a los dos lados, 36 datileras y copas redondas bajas. Había una palmera cada once metros |
 | Z 3684 a 3748 | Murete blanco con malla verde y seto; era una balaustrada |
 | Z 3850 a 4014 | Muro blanco liso; eran lamas de madera |
 | Paseo | La farola de lejos y la papelera, en una pieza cada una |
