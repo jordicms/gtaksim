@@ -1,7 +1,8 @@
 // En el móvil, las mallas que llevan un rato sin verse salen de la gráfica. La
 // página guarda su copia: si vuelven a verse, se suben otra vez.
 const DESCANSO=45000,POR_CUADRO=2
-export function desalojo({ahora=()=>performance.now(),descanso=DESCANSO,porCuadro=POR_CUADRO}={}){
+// `suelta`: la malla deja su copia y ya no puede salir, porque no tendría con qué volver.
+export function desalojo({ahora=()=>performance.now(),descanso=DESCANSO,porCuadro=POR_CUADRO,suelta=null}={}){
  // Lo que se ha visto, y desde cuándo no. `fijas`: comparten algún dato con otra
  // forma, y soltar una dejaría a la otra sin él.
  const dentro=new Map(),fijas=new WeakSet(),mirada=new WeakSet(),dueno=new WeakMap()
@@ -24,7 +25,7 @@ export function desalojo({ahora=()=>performance.now(),descanso=DESCANSO,porCuadr
      if(f){f.t=reloj;return}
      if(!mirada.has(g))mira(g)
      if(o.isInstancedMesh||o.isBatchedMesh||o.isSkinnedMesh||g.morphAttributes?.position)return
-     dentro.set(g,{t:reloj});g.addEventListener('dispose',olvida)
+     dentro.set(g,{t:reloj,o,sola:0});g.addEventListener('dispose',olvida)
    },
    // Unas pocas por cuadro. Devuelve cuántas ha soltado.
    cuadro(){
@@ -35,7 +36,10 @@ export function desalojo({ahora=()=>performance.now(),descanso=DESCANSO,porCuadr
        const q=cola.next()
        if(q.done){cola=null;break}
        const [g,f]=q.value
-       if(reloj-f.t<descanso||fijas.has(g))continue
+       if(f.sola===2||fijas.has(g))continue
+       f.sola=Math.max(f.sola,suelta?.(f.o)??0)
+       if(f.sola)continue
+       if(reloj-f.t<descanso)continue
        g.dispose()
        if(++n>=porCuadro)break
      }

@@ -548,6 +548,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   b.flush()
   ground.paint=(root,grain)=>{
    const m=ground.flush(root,grain)
+   // El sombreador guarda este bloque mientras dure: que no se quede también con las listas.
+   ground.p=ground.uv=ground.colors=[]
    if(cx< -1800)smoothSlope(m.geometry,cx,cz,SIZE,ground.rejilla)
    for(const [i,...n] of ground.luces)n.forEach((v,k)=>m.geometry.attributes.normal.setXYZ(i+k,...v))
    ground.luces.length=0

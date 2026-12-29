@@ -203,9 +203,15 @@ export function blockStream(scene,buildings,build,zones,south=false){
    return {resident,blocks:live.size,queued:queue.length,created,released,...zones?.stats()}
  }
  function dispose(){for(const c of medios.values())retire(c);medios.clear();for(const c of live.values())retire(c);queue=[];lastX=Infinity;zones?.dispose()}
+ // Lo levantado se tira y se pide otra vez: las mallas que han soltado su copia no
+ // pueden volver solas a la gráfica.
+ function rehace(){
+   for(const c of [...medios.values(),...live.values()])retire(c)
+   medios.clear();queue=[];lastX=Infinity
+ }
  const shown=id=>{
    const cell=live.get(id)
    return !!cell?.root.visible&&!!cell.work?.installed()
  }
- return {update,approach,stats,reflections,dispose,shown}
+ return {update,approach,stats,reflections,dispose,rehace,shown}
 }

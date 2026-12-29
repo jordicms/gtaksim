@@ -14,6 +14,7 @@ import {falta} from '../piloto/zona.js'
 import {ritmo,turnos} from '../piloto/obra.js'
 import {guardarTapado} from '../piloto/sectores.js'
 import {RANURAS} from './ranuras.js'
+import {leida,LOCALES} from '../../copias.js'
 export {RANURAS}
 
 // Bajos comerciales con volumen: marcos, puertas, toldos, rótulos e interiores. Se quita con ?acabado=no.
@@ -287,7 +288,10 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  let mirando=null
  function mirar(ms){
    const fin=performance.now()+ms
-   while((mirando||porMirar.length)&&performance.now()<fin){mirando??=buscar(porMirar.shift());if(mirando.next().done)mirando=null}
+   while((mirando||porMirar.length)&&performance.now()<fin){
+     if(!mirando){const o=porMirar.shift();mirando=buscar(o);mirando.o=o}
+     if(mirando.next().done){leida(mirando.o,LOCALES);mirando=null}
+   }
  }
  function* buscar(o){
    if(!o.parent)return
