@@ -115,6 +115,7 @@ export function llamadas(renderer,scene,{movil=false}={}){
    if(activo&&(o.isInstancedMesh?o.count===0:o.isBatchedMesh&&o._multiDrawCount===0))return
    if(o.isInstancedMesh)g=activo?suya(o,g):g.madre??g
    const trozos=activo&&!grupo?enVista(o,camera):null
+   let subida
    if(trozos){
      const r=g.drawRange
      if(multi&&trozos.length>1){
@@ -122,9 +123,10 @@ export function llamadas(renderer,scene,{movil=false}={}){
        directo.call(renderer,camera,de,g,m,o,grupo);juntas=null
      }else for(const [desde,n] of trozos){r.start=desde;r.count=n;directo.call(renderer,camera,de,g,m,o,grupo)}
      r.start=0;r.count=Infinity
-   }else directo.call(renderer,camera,de,g,m,o,grupo)
-   // Después de dibujar: aquí ya está subida.
-   if(sale)sale.visto(o,g)
+   }else subida=directo.call(renderer,camera,de,g,m,o,grupo)
+   // Después de dibujar ya está subida, salvo que espere a su sombreador: si entonces
+   // soltara su copia, los índices no llegarían nunca y dejaría de verse.
+   if(sale&&subida!==false)sale.visto(o,g)
    const p=renderer.properties.get(m)
    m.turno=p.currentProgram?.id
    if(mirar&&p.uniforms?.pointLights&&m.lights!==false){

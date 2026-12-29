@@ -55,7 +55,7 @@ export function margenes(view){
      const rx=Math.atan2(height(...hasta)-height(...desde),u)
      const pieza=(q,y,d,h,long,c,g=rx)=>batch.add(box,c,q[0],height(...q)+y,q[1],d,h,long,-t,g)
      if(mar){
-       pieza(p,.129,.256,.33,u+.012,'#d7c6a9')
+       pieza(p,-.001,.256,.59,u+.012,'#d7c6a9')
        pieza(p,.946,.279,.134,u+.014,blanco)
        pieza(desde,.57,.27,.87,.234,'#e1d6be',0)
        for(let i=1;i<7;i++){
@@ -65,7 +65,7 @@ export function margenes(view){
          pieza(q,.805,.142,.094,.152,'#c7bfa9')
        }
      }else{
-       pieza(p,.233,w,.57,u+.01,base?'#efe9db':'#beac8f')
+       pieza(p,.103,w,.83,u+.01,base?'#efe9db':'#beac8f')
        pieza(p,.548,w+.024,.081,u-.012,blanco)
      }
      if(!base)continue

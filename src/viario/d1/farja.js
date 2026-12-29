@@ -38,7 +38,7 @@ export function margenes({viario,batch,height,palm,strip,paving,paint,asphalt}){
        batch.add(box,color,x,(h0+h1)/2+(h1-h0)*d/largo+h,z,b,v,r,-t,rx)
      }
      if(bajo){pieza(0,.18,w,.55,largo+.033,c,g);continue}
-     pieza(0,.117,w,.32,largo+.016,balaustre?'#c5bca4':'#aba89e',g)
+     pieza(0,-.013,w,.58,largo+.016,balaustre?'#c5bca4':'#aba89e',g)
      pieza(0,1.121,w,.107,largo+.019,c,g)
      pieza(-largo/2,.67,w,.97,w)
      if(balaustre){

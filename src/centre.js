@@ -156,8 +156,8 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  function lamp(x,z,kind){
    const old=kind==='tomas',round=kind==='bayer'||kind==='shared',h=old?4.07:round?3.9:5.11
    const color=old?iron:'#6b7779'
-   add(tube,color,x,z,h*.5,.062,h+.16,.062)
-   add(tube,color,x,z,.46,.115,1.08,.115)
+   add(tube,color,x,z,h*.5-.1,.062,h+.36,.062)
+   add(tube,color,x,z,.36,.115,1.28,.115)
    if(old){
      for(const y of [.22,.97,1.13,h-.39])add(tube,'#344140',x,z,y,.14,.103,.14)
      add(tube,iron,x,z,h-.28,.25,.075,.25)

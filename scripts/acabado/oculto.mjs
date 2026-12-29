@@ -128,6 +128,9 @@ const preparar=p=>p.evaluate(()=>{
  window.__mira=(puntos,LADO,lejos=0,solo=null)=>{
    const visto=new Set(),lista=new Set(),pedir=renderer.renderBufferDirect,{autoClear,shadowMap}=renderer,auto=shadowMap.autoUpdate,antes=renderer.getRenderTarget(),fr=new T.Frustum(),mm=new T.Matrix4()
    scene.updateMatrixWorld();scene.traverseVisible(o=>{if(F3.vale(o)&&o.layers.isEnabled(0))lista.add(o)})
+   // Las luces de las casas llevan de día el material apagado: ahora no se pintan, y no se
+   // puede decir que de noche no se vean. Lo apagado no se apunta (nocturnas.mjs).
+   for(const o of lista)if([o.material].flat().every(m=>!m.visible))lista.delete(o)
    const e=new T.Sphere()
    if(lejos)for(const o of lista){F3.firma(o);e.copy(o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(Math.hypot(e.center.x-puntos[0][0],e.center.z-puntos[0][2])-e.radius<lejos)lista.delete(o)}
    if(solo)for(const o of lista)if(!solo.has(o))lista.delete(o)
@@ -176,14 +179,17 @@ const mirar=(p,q)=>p.evaluate(async({i,j,LADO,primera,lejos,locales,cerca,sonda}
    return {hay:[...nombres.values()],ve:[...visto].map(o=>nombres.get(o)).filter(Boolean)}
  }
  const r=await mira()
- // Un local nuevo borra su dibujo antiguo, que va en una malla con otros. Si no
- // cabe o aún no está, el dibujo sigue: se mira también lo que se vería así.
+ // Un local o una fachada nuevos borran lo antiguo, que va en una malla con más cosas. Si
+ // no caben o aún no están, lo antiguo sigue: se mira también lo que se vería así. Una casa
+ // a media distancia tiene la suya o no según por dónde se llegue; a menos de CEDE metros
+ // la tiene siempre.
  if(locales){
-   const L=acabadoPiloto.partes.locales,solo=new Set(L.locales.flatMap(l=>[...l.tapados.keys()]))
-   L.activar(false)
+   const L=acabadoPiloto.partes.locales,F=acabadoPiloto.casas,CEDE=25
+   const solo=new Set([...L.locales,...F.casas.filter(c=>c.nivel>=0&&c.d>CEDE)].flatMap(l=>[...l.tapados.keys()]))
+   L.activar(false);F.activar(false)
    for(let k=0;k<8;k++)await cuadro()
    if(solo.size)r.ve.push(...(await mira(solo)).ve)
-   L.activar(true)
+   L.activar(true);F.activar(true)
    for(let k=0;k<8;k++)await cuadro()
  }
  return {medias,huella:h.huella,...r}

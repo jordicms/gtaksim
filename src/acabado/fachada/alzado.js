@@ -1,6 +1,6 @@
 import {axes,opening,rows} from '../../parcelasA/relieve.js'
 import {random} from '../../geo.js'
-import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS,LIBRETE} from './piezas.js'
+import {Taller,luzAmbiente,mezcla,multiplica,pano,aro,LAMAS,LIBRETE} from './piezas.js'
 import {MADERA,PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
 import {heredado} from './heredado.js'
@@ -59,7 +59,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0,calles}={}){
  for(const g of spec.loggias||[])for(let n=g.from??1;n<=(g.to??levels-1);n++){
    if(tienda&&!n)continue
    const y=n*level,x=at(g.t),fin=n===levels-1?height:y+level,l=Math.max(-mitad+.03,x-g.w/2),r=Math.min(mitad-.03,x+g.w/2)
-   logias.push({...g,n,y,x:(l+r)/2,w:r-l,l,r,b:g.walkIn&&!n?bajo:y+(g.wall??.13),t:fin-(g.soffit??.195),trim:spec.trim??blanco,casa:levels<3})
+   logias.push({...g,n,y,x:(l+r)/2,w:r-l,l,r,b:g.walkIn&&!n?bajo:y+(g.wall??.13),t:fin-(g.soffit??.195),trim:spec.trim??blanco,recerco:n?spec.frame:spec.surround,casa:levels<3})
  }
  // Dos terrazas que se juntan en la esquina: el hueco del fondo se aparta de
  // la otra para que las persianas no se crucen.
@@ -146,7 +146,11 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  if(spec.finish==='mamposteria')pared.c=spec.piedra&&spec.piedra!==spec.tone?spec.piedra:mezcla(tono,spec.reales?.[spec.tone]?.95:.72)
  // Lo mismo con el alicatado de cuadros: su lámina oscurecía el tono.
  if(spec.finish==='cuadro')pared.c=mezcla(tono,.7)
- const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:teñido(name,c),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
+ // Y con el ladrillo. En el móvil la casa cambia de versión a la vista, y la pared pasaba
+ // de rojo a rosado.
+ const cocido=(name,c)=>vida.funde&&name==='ladrillo'?multiplica(c,'#dbc7b3'):c
+ if(spec.finish==='ladrillo'&&!spec.reales?.[spec.tone])pared.c=cocido('ladrillo',tono)
+ const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:cocido(name,teñido(name,c)),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
  // Fajas corridas a la altura de cada forjado.
  if(spec.courses){
    const [c,v,w=.671,second=.248,lo=1,hi=levels]=spec.courses
@@ -359,7 +363,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    k.cara(VARIO,[[l,b,v-.06],[d,b,v-.06],[d,t,v-.06],[l,t,v-.06]],{c:'#3a3835',de:'yeso',a:.3})
    pano(k,[l,b,v+.05],[d,b,v+.05],alto,name==='rejilla'?'celosia':name,metal?.[0]==='#'&&paint==='#ffffff'?metal:paint)
  }else if(name in tablas)hojaLisa(k,{...q,name:'liston',paint:paint==='#ffffff'?tablas[name]:mezcla(paint,.9)})
- else if(name==='mallorquina'||name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet||name==='lamas'?.74:1.25,fondo:vida.chalet||name==='lamas'})
+ else if(name==='mallorquina'||name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet||name==='lamas'?.74:1,fondo:vida.chalet||name==='lamas'})
  else if(metal&&puerta)cancela(k,h,v,r)
  else{
    ventana(k,q)

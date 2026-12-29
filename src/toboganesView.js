@@ -182,7 +182,7 @@ export function slidesView(view,plan){
  for(const {p,end} of posts){
    const {t,y0}=kit(view,p),h=base+end-y0
    t(iron,0,0,h/2,.132,h+.12,.132)
-   t(stone,0,0,.134,.339,.426,.339)
+   t(stone,0,0,.04,.339,.614,.339)
    t(rail,0,0,h-.12,.224,.263,.224)
    t(yellow,0,0,h-.193,.227,.075,.227)
  }

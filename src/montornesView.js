@@ -53,8 +53,8 @@ function fence(view,f,{type,w,d,j},wire){
    const beam=(paint,level,t,depth=d,z=0)=>b(paint,x,z,level,len,t,depth,0,0,a)
    if(stop){
      const paint='#36556b'
-     b(paint,x0,0,y+1.958,.06,4.094,.071)
-     if(i===n-1)b(paint,x1,0,end+1.958,.06,4.094,.071)
+     b(paint,x0,0,y+1.808,.06,4.394,.071)
+     if(i===n-1)b(paint,x1,0,end+1.808,.06,4.394,.071)
      for(const level of [.09,1.996,3.98])beam(paint,h+level,.044)
      wire(f,x0,x1,y+.079,end+.079,paint,3.91)
    }else if(green){

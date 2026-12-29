@@ -10,6 +10,7 @@ import {alumbra} from './postes.js'
 import {reparteBasuras} from './basuras.js'
 import {anteUna} from './farolas.js'
 import {responde} from '../trazado/cinta.js'
+import {correPieza,dejoPieza} from './corridos.js'
 
 // Only fixed street furniture enters the solid index. An occupied bay
 // remains a car, so it can still be hit and moved in the usual game.
@@ -35,6 +36,8 @@ export function fixtures(plan,parked,obstacles,reserved,lote){
  })
  function add(kind,p,a=0,detail){
    const [w,l]=shape[kind],gap=Math.max(w,l)/2
+   if(dejoPieza(kind,p,q=>Math.max(...shape[q]??[0])/2+gap+.195))return
+   p=correPieza(kind,p)
    if(!cabe(p[0],p[1],kind,gap))return
    const item={kind,p,a,detail,gap}
    sites.push(item)

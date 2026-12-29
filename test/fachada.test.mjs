@@ -7,7 +7,9 @@ import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,claveDe,cantosDe,deEspaldas,alLado,duena,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
+import {fachadasDe,claveDe,cantosDe,deEspaldas,daSombra,alLado,duena,RESERVA,funde,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
+import {resume,acabados} from '../src/acabado/fachada/piezas.js'
+import {tonoDePuerta} from '../src/acabado/fachada/carpinteria.js'
 import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -150,4 +152,34 @@ test('lo que ya se pidió para un reflejo no se vuelve a pedir, y se espera a qu
  listo=true;assert.equal(uno(),true)
  assert.equal(pide()(),true);assert.equal(pedidos,2)
  pone();const otro=pide();assert.equal(otro(),false);assert.equal(otro(),true);assert.equal(pedidos,3)
+})
+test('De espaldas a una fachada, su sombra sigue puesta mientras se tiene cerca',()=>{
+ const sol=new Vector3(1,1,0).normalize(),alto=8
+ // Con el sol a 45 grados, la sombra de 8 m de alto llega a 8 m de la casa.
+ assert.equal(daSombra(new Vector3(-20,0,0),sol,alto,5),true)
+ assert.equal(daSombra(new Vector3(-300,0,0),sol,alto,5),false)
+ // Con el sol bajo se alarga y se ve desde más lejos.
+ assert.equal(daSombra(new Vector3(-140,0,0),sol,alto,5),false)
+ assert.equal(daSombra(new Vector3(-140,0,0),new Vector3(1,.08,0).normalize(),alto,5),true)
+})
+test('De lejos la moldura vuela lo mismo y la puerta tiene su color: al acercarse nada salta',()=>{
+ const perfil=[[0,0],[.03,.01],[.03,.09],[.075,.13],[.085,.19],[.15,.24],[.166,.31],[.166,.34]],corto=resume(perfil)
+ assert.equal(corto.length,4)
+ assert.equal(Math.max(...corto.map(q=>q[0])),.166)
+ assert.deepEqual([corto[0],corto[3]],[perfil[0],perfil[7]])
+ assert.equal(tonoDePuerta('#6b4a36'),'#6b4a36')
+ // Sin color, la madera de la lámina; uno claro la tiñe y queda algo más oscura.
+ for(const madera of ['#e6ccb2','#80563d']){
+   assert.equal(tonoDePuerta(undefined,madera),madera)
+   assert.equal(tonoDePuerta('#f8f6ee',madera)<madera,true)
+ }
+ assert.equal(tonoDePuerta(),'#e6ccb2')
+ // Cada material guarda como mucho dieciséis parejas de rugosidad y metal.
+ assert.ok(new Set(Object.values(acabados).map(String)).size<=16)
+ // En el móvil solo cambian los tonos: ni un vértice más que en la ligera del ordenador.
+ const cuantos=g=>Object.values(g).reduce((t,g)=>t+g.attributes.position.count,0)
+ for(const f of casas.slice(0,20)){
+   const m=medidas(f.block,f.i,f.spec,f)
+   assert.equal(cuantos(alzado(f.block,f.i,f.spec,{hoja,funde},false,m).geometrias),cuantos(alzado(f.block,f.i,f.spec,{hoja},false,m).geometrias))
+ }
 })

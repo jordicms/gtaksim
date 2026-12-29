@@ -565,7 +565,7 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
           // Delante de una puerta estorba: se corre hasta su pilar.
           const [fx,fz]=lejosDePuertas(lotPlan(map).rows,...aLaAcera(viario,x,z),(u,v)=>!mapIndex(u,v,.15)&&!enCalzada(viario,u,v))
           add(tube,'#374857',fx,2.62,fz,.072,5.24,.072)
-          add(tube,'#29363c',fx,.46,fz,.132,1.08,.132)
+          add(tube,'#29363c',fx,.32,fz,.132,1.36,.132)
           add(tube,'#434947',fx,5.18,fz,.27,.11,.27)
           add(cone,'#29363c',fx,5.77,fz,.48,.29,.48)
           lights.push([fx,height(fx,fz)+5.41,fz])

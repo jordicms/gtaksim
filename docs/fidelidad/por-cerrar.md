@@ -67,6 +67,15 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Cirerer de Pastor y Mas del Roig | El talud de tierra se dibuja con piedras bajas pardas | El relieve no se toca y no recoge un corte de un metro |
 | Senda del Retor | El invernadero de malla es solo su base con la malla de la calle | Su planta no está en el Catastro |
 
+## Diferencias que se aceptan al cerrar
+
+Se sabe que están mal y se dejan así en el cierre. Corregirlas mueve casas o calles.
+
+| Sitio | Qué queda distinto | Qué costaría |
+|---|---|---|
+| Avinguda del Serradal | El eje, hasta 131 m fuera de su sitio real | Mover la avenida y unas 65 villas de relleno; ninguna otra calle |
+| Detrás del Voramar | La ladera, más plana que la real | Cambiar el relieve: mueve calles y unos 127 edificios |
+
 ## Por cerrar, primero las más transitadas
 
 Casco, villas y paseo: ninguna; el 29 de diciembre de 2026 se cerraron las últimas.

@@ -6,12 +6,15 @@ import {mobiliario} from '../src/calleviva/mobiliarioDatos.js'
 import {luces,mallaDeLuces,anochece} from '../src/calleviva/noche.js'
 import {piscinas} from '../src/laderas/piscinas.js'
 import {edge} from '../src/viario/curbs.js'
+import {correPieza} from '../src/viario/corridos.js'
 import {dist} from '../src/geo.js'
+import {calles} from '../src/acabado/calles/indice.js'
+import {nocturnas,lleva,sin} from '../scripts/acabado/nocturnas.mjs'
 
 const V=map.street.viario
 test('cada mueble de la lista se monta en su lote y choca',()=>{
  for(const [l,filas]of Object.entries(mobiliario)){
-   const faltan=filas.filter(([k,x,z])=>!V[l].sites.some(s=>s.kind===k&&dist(s.p,[x,z])<.02))
+   const faltan=filas.filter(([k,x,z])=>!V[l].sites.some(s=>s.kind===k&&dist(s.p,correPieza(k,[x,z]))<.02))
    // El reparto del lote manda: descarta el que ya no quepa, pero han de ser pocos.
    assert.ok(faltan.length<=filas.length*.05,l+' pierde '+faltan.length+' de '+filas.length+': '+faltan.slice(0,3).map(q=>q.slice(0,3).join(' ')).join('; '))
  }
@@ -33,6 +36,13 @@ test('la luz de las casas se apaga de día y no gasta nada',()=>{
  anochece(0);assert.equal(m.material.visible,false)
  anochece(1);assert.equal(m.material.visible,true);assert.equal(m.material.opacity,1)
  assert.equal(m.material.blending,T.AdditiveBlending);assert.equal(m.material.userData.sharedBlock,true)
+})
+test('ninguna lista de lo visible esconde las luces de las casas',()=>{
+ // Las listas se hacen de día, con ellas apagadas: si una las lleva, de noche faltan.
+ const noche=nocturnas(map);assert.ok(noche.size>200)
+ const [una]=noche,l={nombres:`a ${una} b`,casillas:{'0,0':btoa(String.fromCharCode(0b110))}}
+ assert.deepEqual(lleva(l,noche),[una]);assert.deepEqual(sin(l,noche),{nombres:'a b',casillas:{'0,0':btoa(String.fromCharCode(0b10))}})
+ assert.deepEqual(calles.filter(c=>c.vista&&lleva(c.vista,noche).length).map(c=>c.id),[],'sácalas con node scripts/acabado/nocturnas.mjs quitar')
 })
 test('ninguna piscina puesta se monta sobre otra ni sobre una calle',()=>{
  const {aros,nuevas}=piscinas(map),centro=p=>[0,1].map(i=>p.reduce((t,a)=>t+a[i],0)/p.length)
