@@ -1,3 +1,4 @@
+import {box} from '../../art.js'
 import {vista,cierraObra} from '../carretera/vista.js'
 import {cuna,franja} from '../carretera/calzada.js'
 import {linea,paralela,cebreado,flecha,ceda} from '../carretera/marcas.js'
@@ -45,9 +46,10 @@ const defensas={
 // y la entrada al enlace del centro. Los extremos son estimados.
 const hormigon={
  troncoNorte:[[-2690,-2536,-1],[-2520,-2368,-1],[-2520,-2380,1],[-1958,-1878,-1],[-1864,-1792,-1],[-1958,-1882,1],[-1868,-1792,1],[-1480,-1322,-1]],
- entrada:[[60,205,-1],[60,205,1]],medio:[[240,395,-1],[245,498,1]],karts:[[803,903,-1]]
+ entrada:[[60,205,-1],[60,205,1]],medio:[[240,395,-1],[245,498,1]],karts:[[806,903,-1]]
 }
 // La nacional entre los dos troncos es de otro lote: aquí va su eje, para las barreras.
+const ejeKarts=trazado([[-1086,801.3],[-1081.6,832.3],[-1079.8,864.9],[-1081.8,911.5]])
 const ejeMedio=trazado([[-1213.3,239.9],[-1214.7,271],[-1207.2,386.8],[-1199.2,438.5],[-1194.2,463.2],[-1183.5,513.8]])
 // Murete de bloque con barandilla al pie del corte de roca (src/campo/roca.js), en metros del eje norte.
 const murete=[136,282,7.45]
@@ -63,8 +65,8 @@ const biondas=run=>{
 const tramo=(e,[a,b,k],q)=>{const [d,h]=[enZ(e,a),enZ(e,b)].sort((x,y)=>x-y);return [e,d,h,k*q,-k]}
 const enPuente=run=>{const e=cadena(s.troncoFinal,run);return pretiles.map(t=>tramo(e,t,6.5))}
 const barreras=run=>Object.entries(hormigon).flatMap(([n,l])=>{
- const e=n==='medio'?ejeMedio:cadena(n==='entrada'?[...s.troncoNorte,...s.empalmeD1]:n==='karts'?[24004567]:s[n],run)
- return e.length?l.map(t=>tramo(e,t,n==='medio'?5.75:5.95)):[]
+ const e=n==='medio'?ejeMedio:n==='karts'?ejeKarts:cadena(n==='entrada'?[...s.troncoNorte,...s.empalmeD1]:s[n],run)
+ return e.length?l.map(t=>tramo(e,t,n==='medio'?5.75:n==='karts'?6.35:5.95)):[]
 })
 // Muro bajo de piedra suelta, a poniente de los carriles laterales de Heliòpolis.
 const piedra=[[-1372.6,3297],[-1370.4,3262],[-1368.2,3228]]
@@ -85,6 +87,10 @@ export function dibujaTramos(base){
  troncoCorriente(v,fin,{semi:6,carril:3.6,berma:2,pisa,continua:solida(fin,[[3390,3480],[4080,4260],[4640,4920]])})
  for(const [e,desde,hasta,d,mira] of biondas(run))bionda(v,e,{desde,hasta,d,mira,paso:6})
  for(const [e,desde,hasta,d] of barreras(run))barrera(v,e,{desde,hasta,d,paso:5,modulo:6})
+ // Lamas verdes contra los faros sobre la barrera de los karts, hacia la ciudad.
+ for(const [e,desde,hasta,d] of barreras(run).slice(-1))for(let t=desde+.8;t<hasta-.6;t+=1.05){
+   const [x,y,z]=v.en(e.at(t,d));v.batch.add(box,'#3fa487',x,y+1.08,z,.3,.58,.05,-e.angle(t)+.4)
+ }
  {
    const [desde,hasta,d]=murete
    barrera(v,ejeNorte,{desde,hasta,d,alto:.85,recto:true,paso:3,modulo:4,color:'#a59d8d'})
