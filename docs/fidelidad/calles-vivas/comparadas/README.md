@@ -78,3 +78,21 @@ Diciembre de 2026. Las calles del centro que solo tenían una comparación, mira
 | Mestre Cubells, García Sangüesa y València | Lo que faltaba no cabe o no se ve | Nada |
 
 **Estimado:** el sitio exacto de cada coche, el alto de la valla y de los postes, y todos los tonos. Lo que se da por cerrado sin hacerlo está en [por-cerrar](../../por-cerrar.md).
+
+# Siete calles largas
+
+29 de diciembre de 2026. Comparadas desde 41 puntos con la vista pública y, para medir, con la ortofoto PNOA. Tras corregirlas se han vuelto a mirar 22 puntos del juego contra lo anotado de cada foto. La mitad de las fotos de calle se veían borrosas: de esas solo se han tomado rayas, árboles, farolas y cierres.
+
+| Calle | Qué se ha visto | Qué se ha cambiado |
+|---|---|---|
+| Carles Sarthou Carreres | Seto corrido y farolas de doble brazo en la mediana; al este, jardín con tres palmeras canarias | Las tres cosas. El seto se abre en las cebras y en los tres cruces; donde lo hay, la mediana ya no es acera |
+| Mediterrània | Sin eje al norte de la Comba; farolas solo al este; valla azul sobre murete por el lado de la vía | Fuera el eje, 19 farolas en su sitio y la valla, cortada en la estación y en el camino de Z 153 |
+| Ausiàs March | Tres hileras de palmeras, carril bici verde, contenedores en la batería, bordes a trazos en la subida | 45 palmeras, el color, los contenedores y las rayas. Fuera los olivos y las farolas puestos por regla |
+| Ferrocarril | Eje y bordes continuos en Z 315–397 y desde Z 2700; losa rojiza al este; bici gris en Z 986–1080 y desde Z 2610; farolas del lado de las casas | Todo ello, y el bordillo claro de la franja plantada del sur |
+| Frares | Al sur hay tierra, no acera; borde a trazos ante la explanada | Las dos cosas |
+| Violant de Casalduch | Cuatro palmeras canarias en los jardines del norte | Las palmeras |
+| Romerets | El barranco va seco, desde Romerets hasta la playa | Tierra en lugar de agua |
+
+**Estimado:** el alto de las palmeras, del seto y de la valla azul, las farolas de Ausiàs March y todos los tonos. La valla azul se ve en Z −150, 20 y 140; entre esos puntos se ha seguido la acera.
+
+En el juego las calzadas y los pasillos no siempre caen donde en la ortofoto: el mobiliario se arrima a la acera o a la mediana del juego, hasta dos metros de su sitio medido.

@@ -15,6 +15,8 @@ export function elementos({run,row,place,sign,add}){
  for(const x of [-704.3,-705.9])place(run(frares),x,4.4,'peg')
  // V29–34. Paso, límite de 30 y cuña de la bifurcación.
  for(const [x,z] of [[-733.1,903.6],[-734.4,902.3]])add('peg',[x,z])
+ // Tren: farolas entre la fila de coches y el muro del campo, por su sombra.
+ for(const z of [987.7,1003,1025,1047.2,1070])place(run(tren),z,5.12,'lamp')
  sign(run(frares),-716.2,4.35,'cross',true)
  sign(run(frares),-710.9,-4.5,'cross')
  // V33 y V35–40. Alcorques en la acera, detrás del cordón.

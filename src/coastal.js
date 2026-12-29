@@ -130,8 +130,9 @@ function adelfas({plan,plants,local}){
    }
  }
  fila([[-31.6,-1175.9],[-37.3,-1244.5]],1655,1.6,Infinity,34.3,1.86,1)
- // Villa Elisa: la hilera al sur de la verja, tan alta como el porche.
- fila([[-42.9,-1565],[-34.6,-1637.6]],1663,6.5,32.5,-9,2.25,1.35)
+ // Villa Elisa: una hilera a cada lado de la verja baja, tan altas como el porche.
+ fila([[-42.9,-1565],[-34.6,-1637.6]],1663,6.5,26.8,-9,2.25,1.35)
+ fila([[-42.9,-1565],[-34.6,-1637.6]],1664,45.6,66.4,-9,2.25,1.35)
 }
 
 function furniture(frame){
@@ -151,8 +152,22 @@ function furniture(frame){
        b(steel,.17,z,.261,.06,.476,.072,0,0,-.24)
        b(iron,0,z,.417,.64,.057,.066)
      }
-     for(let j=0;j<5;j++)b(j%2?'#845639':'#996843',.251-j*.118,0,.47,.108,.073,l)
-     for(let j=0;j<4;j++)b('#97633c',-.259-j*.031,0,.573+j*.127,.069,.113,l,0,0,.24)
+     for(let j=0;j<5;j++)b(j%2?'#2f201c':'#38261f',.251-j*.118,0,.47,.108,.073,l)
+     for(let j=0;j<4;j++)b('#34231e',-.259-j*.031,0,.573+j*.127,.069,.113,l,0,0,.24)
+   }else if(kind==='bin'){
+     // Colgada de la farola: cubo negro con tapa.
+     rod('#2b3032',0,0,.56,.19,.72)
+     rod('#1f2426',0,0,.95,.21,.07)
+   }else if(kind==='atril'){
+     for(const z of [-.27,.27])b('#c3c5c1',0,z,.38,.09,.8,.09)
+     b('#eceae2',0,0,.85,.52,.05,.86,0,0,-.42)
+     cast(.9,1.1)
+   }else if(kind==='ducha'){
+     b('#a07a4e',0,0,1.03,.16,2.1,.16)
+     b('#9a7650',.42,0,.04,1.2,.08,1.1)
+   }else if(kind==='abanico'){
+     frame.props?.palmeral?.planta({x:p[0],y:height(p[0],p[1]),z:p[1],h:size,especie:'abanico',giro:p[1]*2.3,vence:.05*Math.sin(p[1]*1.7)})
+     cast(1.9,1.9)
    }else if(kind==='lamp'||kind==='candelabra'){
      const full=kind==='candelabra',h=full?4.7:3.34
      cast(1.14,1.14)

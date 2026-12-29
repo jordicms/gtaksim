@@ -245,7 +245,8 @@ test('C7 · Baladres conserva cinco plazas de transferencia libres y un acceso c
    aPie([q.p,r.at(q.s,-4.87)])
  }
  assert.ok(b.sites.some(t=>t.kind==='bench'&&t.detail==='azul'))
- assert.equal(b.sites.filter(t=>t.kind==='planter').length,3)
+ // Tres junto a Baladres y el de Conde Bau 10 (vista pública de noviembre de 2024).
+ assert.deepEqual(b.sites.filter(t=>t.kind==='planter').map(t=>t.p[1]< -1300).sort(),[false,true,true,true])
  aPie(map.street.villas.paths.find(t=>t.id==='arena-1392.7').p)
 })
 

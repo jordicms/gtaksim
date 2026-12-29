@@ -214,6 +214,8 @@ function frontageRow(r,a,k){
 const sinFarola=[[-962.87,-297.02],[-992.8,-59.67],[-973.19,-342.37]]
 // Entradas de Marvic, Futur Cas, Macetas Pons y Asoko: un banco corrido las taparía.
 const sinBanco=[[-962,-304],[-962.6,-300.5],[-990.4,-101.9],[-990,-106.9]]
+// Avinguda de la Mediterrània: el pie de cada farola, por su sombra en la ortofoto. [Z]
+const farolasEstacio=[-192.3,-168.8,-144.8,-122.9,-103,-77.7,-35.4,-14.9,4.4,24.8,45.3,67.3,87.7,110.1,131.2,153,169.3]
 export function townPlan(map,obstacles,parked,height){
  const fixtures=[],streets=[],crossroads=[]
  if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
@@ -398,9 +400,11 @@ export function townPlan(map,obstacles,parked,height){
        }
        continue
      }
+     // Mediterrània solo tiene farolas al este, una cada veintipocos metros.
+     if(kind==='estacio'&&k>0)for(const z of farolasEstacio){const t=(z-a[1])*l/(b[1]-a[1]);if(t>0&&t<=l)add('lamp',t,.71,.34)}
      for(let t=k>0?7:13;t<l-2;t+=28){
        // En Santa Àgueda las farolas van contra el trasdós y dejan pasar.
-       add('lamp',t,kind==='bayer'?.36:r.id===46581987&&k>0?.98:.71,.34)
+       if(kind!=='estacio')add('lamp',t,kind==='bayer'?.36:r.id===46581987&&k>0?.98:.71,.34)
        if(kind!=='agueda'||k===1)add('tree',t+5.1,.94,kind==='bayer'?1.09:1.55)
        if(kind==='tomas')add('bench',t+8.8,.99,1.05)
      }

@@ -3,6 +3,7 @@ import {despejadas as cocheras,corridas,corre} from '../portones.js'
 import {llenaFilas} from '../filasCasco.js'
 import {marcasLote,carrilSobreAcera} from '../marcas.js'
 import {aceras as suelos,arbolado,carrilVerde} from '../muntaner.js'
+import {hilerasAusias,sinRegla} from './ausias.js'
 import {perfiles,acceso,sustituidas,limites,enB2,aparcamiento,pasos,bocas,aceras} from './secciones.js'
 
 // El carril bici de Muntaner sigue por la acera norte hasta Ausiàs March.
@@ -34,7 +35,7 @@ function mueblesDolors({row,run}){
 export const loteB2={profiles:perfiles,access:acceso,replaced:sustituidas,bounds:limites,inside:enB2,
  parking:aparcamiento,crossings:pasos,mouths:bocas,walks:aceras,draw:marcasB2,mapped:true,
  // Dolors pasa de una franja de casillas a la otra dentro del lote.
- merge:true,configure:suelos,fittings(f){mueblesDolors(f);arbolado(f,enB2)}}
+ merge:true,configure(plan){suelos(plan);sinRegla(plan)},fittings(f){mueblesDolors(f);arbolado(f,enB2);hilerasAusias(f)}}
 
 // Quatre Camins 24 (town.js). La fila es real, pero en noviembre de 2024 se
 // corta ante las persianas de los garajes, con el bordillo amarillo.
