@@ -28,6 +28,10 @@ test('las posturas y los colores vuelven bit a bit',()=>{
    assert.equal(o.instanceMatrix.count,200)
  }
 })
+test('las que solo se han leído se sueltan todas a la vez',()=>{
+ const l=Array.from({length:50},()=>lote());for(const o of l){aprieta(o.instanceMatrix);o.computeBoundingSphere()}
+ assert.ok(l.every(o=>abierta(o.instanceMatrix)));espera(31);assert.ok(l.every(o=>!abierta(o.instanceMatrix)))
+})
 test('lo que se mueve se conserva al volver a apretar',()=>{
  const o=lote(),a=o.instanceMatrix;aprieta(a)
  const m=new T.Matrix4().makeTranslation(7,8,9);o.setMatrixAt(3,m);a.needsUpdate=true

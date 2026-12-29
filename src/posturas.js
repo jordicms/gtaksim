@@ -4,7 +4,7 @@
 // cambian. Quien pide `array` recibe la tabla de siempre, bit a bit, y cuando lleva un
 // rato sin que nadie la pida se vuelve a apretar.
 // `posturas=no` en la dirección las deja enteras, para comparar.
-const MINIMO=1024,DESCANSO=240
+const MINIMO=1024,DESCANSO=240,LEIDA=30
 let activas=false,cuadro=0
 export function aprietaPosturas(v=true){activas=v&&new URLSearchParams(globalThis.location?.search).get('posturas')!=='no'}
 const abiertas=new Set(),fichas=new WeakMap()
@@ -83,18 +83,23 @@ export function aprieta(atributo){
    set(v){f.llena=v;f.version=NaN;f.t=cuadro;abiertas.add(f)}})
  return true
 }
-// Una por cuadro. Si entretanto han movido alguna pieza, se aprieta como haya quedado.
+// Las que solo se han leído (al subirlas o al medir sus bordes) se sueltan todas juntas
+// enseguida: la forma apretada sigue valiendo. Las que alguien ha movido esperan más y van
+// de una en una, porque hay que apretarlas otra vez.
 export function repasaPosturas(){
  cuadro++
+ let hecha=false
  for(const f of abiertas){
-   if(cuadro-f.t<DESCANSO)continue
+   const igual=f.version===f.atributo.version
+   if(cuadro-f.t<(igual?LEIDA:DESCANSO)||!igual&&hecha)continue
    abiertas.delete(f)
-   if(f.version!==f.atributo.version){
+   if(!igual){
+     hecha=true
      f.c=compacta(f.llena,f.atributo.itemSize);f.version=f.atributo.version
      // Ya no compensa: se queda entera, como una tabla corriente.
-     if(!f.c){Object.defineProperty(f.atributo,'array',{configurable:true,enumerable:true,writable:true,value:f.llena});fichas.delete(f.atributo);return}
+     if(!f.c){Object.defineProperty(f.atributo,'array',{configurable:true,enumerable:true,writable:true,value:f.llena});fichas.delete(f.atributo);continue}
    }
-   f.llena=null;return
+   f.llena=null
  }
 }
 // Para mirar por dónde cae cada pieza sin abrir la tabla: x y z de la pieza i.
