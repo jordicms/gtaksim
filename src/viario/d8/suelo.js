@@ -16,7 +16,8 @@ export function dibuja(view){
  const {gravel,height}=view
  marcasLote(view)
  firmeSinAcera(view)
- for(const filas of explanadas)plataforma(filas,gravel,height,'#b6b3aa',.01)
+ // Por encima de las vías que la cruzan: a la par, asomaba una junta oscura.
+ for(const filas of explanadas)plataforma(filas,gravel,height,'#b6b3aa',.03)
  puenteSeixa(view)
  const {marca}=trazos(view)
  // N-340 y acceso a Aquarama con la pintura de D2.

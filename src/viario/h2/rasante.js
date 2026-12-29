@@ -1,5 +1,6 @@
 import {centrados} from './ejes.js'
 import {centrados as centro} from '../h5/ejes.js'
+import {codo} from '../codo.js'
 
 // Las calles de Montornés cortan la ladera al bies: sobre el relieve del juego la de
 // Andròmeda se inclinaba un 30 % de lado a lado. Aquí cada calle va llana a lo ancho,
@@ -7,7 +8,8 @@ import {centrados as centro} from '../h5/ejes.js'
 // Las de la franja central (lote H5) van en la misma red, para que los cruces casen.
 // `terreno` es el relieve sin este corte. No importa nada de geo.js: geo.js lo usa.
 const LLANO=5.2,FUERA=12.5,PASO=2,LADO=24
-const caja=[-3520,-2700,2400,3630]
+// Al norte llega hasta donde acaba les Sureres, en Z 2397, y el corte se apaga pasado el cabo.
+const caja=[-3520,-2700,2380,3630]
 export const cercaMontornes=(x,z,m=0)=>x>caja[0]-m&&x<caja[1]+m&&z>caja[2]-m&&z<caja[3]+m&&cercania(x,z,m)<FUERA+m
 const suave=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
 const celda=(x,z)=>Math.floor(x/LADO)*10000+Math.floor(z/LADO)
@@ -88,11 +90,13 @@ function nivel(x,z,y){
    const cerca=new Map()
    for(const t of malla.get(celda(x,z))??[]){
      const u=x-t.x,w=z-t.z,f=Math.max(0,Math.min(1,(u*t.dx+w*t.dz)*t.inv)),d=(u-t.dx*f)**2+(w-t.dz*f)**2
-     if(d<FUERA*FUERA&&!(cerca.get(t.v)?.d<=d))cerca.set(t.v,{d,c:y[t.v][t.i-1]+(y[t.v][t.i]-y[t.v][t.i-1])*f})
+     if(d>=FUERA*FUERA)continue
+     if(!cerca.has(t.v))cerca.set(t.v,[])
+     cerca.get(t.v).push(Math.sqrt(d),y[t.v][t.i-1]+(y[t.v][t.i]-y[t.v][t.i-1])*f)
    }
    let suma=0,peso=0,menor=1e9
-   for(const {d,c}of cerca.values()){
-     const r=Math.sqrt(d),p=((FUERA-r)/(r+.4))**2
+   for(const l of cerca.values()){
+     const [r,c]=codo(l),p=((FUERA-r)/(r+.4))**2
      suma+=p*c;peso+=p;menor=Math.min(menor,r)
    }
    return {cota:suma/peso,menor}

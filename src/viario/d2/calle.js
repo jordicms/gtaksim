@@ -18,6 +18,8 @@ export function configura(plan,map){
  const losa={color:'#ddd0ba',ink:'#b5715c',band:'#b8705c',step:4.1}
  for(const id of [urbana,albacete,1551509162,vuelta,ida,...jaume,...ramales,torres,sufera,vives,mar])
    runs.get(id).tiles=losa
+ // En Frares la franja roja sigue recta junto a los aparcamientos.
+ for(const id of [vuelta,ida])runs.get(id).tiles={...losa,recta:true}
  runs.get(frares).tiles={color:'#bdb9ae'}
  // Al otro lado de cada límite la acera general está a ras de tierra.
  for(const [id,z] of [[lateral,720],[urbana,0],[vents,900]]){

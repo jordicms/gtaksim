@@ -23,6 +23,7 @@ import {civicCentre} from './civicView.js'
 import {vivero,pesoPropio} from './acabado/piloto/zona.js'
 import {rayaColon} from './viario/casco.js'
 import {ejes} from './viario/ejes.js'
+import {hoyo} from './viario/arrimo.js'
 import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 
 // Pavements are measured from the running lane. Keep the centre of the
@@ -135,12 +136,13 @@ function brick(){
  })
 }
 const treeScale=kind=>({desert:.745,segarra:.57,albeniz:.65,sequiota:.63,bodolz:.69,shared:.59,bayer:.67,comba:.83})[kind]??1
-export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,palm,materials,buildings,paving,strip,paint,asphalt}){
+export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,palm,materials,buildings,paving,strip,paint,asphalt,suelo=height}){
  const batch=new Batch(scene,112),rng=random(5198),stamp=contactPatch()
  const iron='#263636',white='#fffae8',bronze='#776956'
  const pt=(x,z,v=0)=>[x,height(x,z)+v,z]
  const add=(g,c,x,z,y,w,h,d,...args)=>batch.add(g,c,...pt(x,z,y),w,h,d,...args)
  const block=(...args)=>add(box,...args)
+ const alcorque=(x,z)=>{const [a,b,giro]=hoyo(suelo,x,z,.88);block('#7f6d54',x,z,-.022,a,.084,b,giro)}
  function letters(text,x,y,z,yaw,w,h,back,ink){
    const map=texture((c,a,b)=>{
      if(back){c.fillStyle=back;c.fillRect(0,0,a,b)}
@@ -174,7 +176,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    // La Pau lleva olivos jóvenes en alcorque, no árboles de copa redonda.
    if(kind==='shared'&&x>-945&&x<-870&&z>-133&&z<-125){
      const h=2.3+.35*rng();for(let i=0;i<5;i++)rng()
-     block('#7f6d54',x,z,-.022,.88,.084,.88)
+     alcorque(x,z)
      return void batch.add(props.Olivo,0xffffff,...pt(x,z,-.04),h*.34,h*.42,h*.34,x*3)
    }
    // Los naranjos de Els Dolors no pasan de tres metros.
@@ -192,7 +194,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    if(kind==='segarra'){
      add(tube,'#7c7772',x,z,.026,.577,.046,.577)
      add(tube,'#785d43',x,z,.047,.516,.043,.516)
-   }else block('#7f6d54',x,z,-.022,.88,.084,.88)
+   }else alcorque(x,z)
    for(let i=0;i<5;i++){
      const a=i*2.39+z,dx=Math.sin(a)*scale,dz=Math.cos(a)*scale
      copa(tube,'#736558',x+dx*.32,z+dz*.32,h-.24,.055,1.47,.055,a,.54)

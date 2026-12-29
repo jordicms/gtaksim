@@ -120,7 +120,8 @@ export function tapiz(obra,natural,{finas,medias=()=>false,paso=1.5,baja=.23,lad
      const [a,b]=h.c.eje.at(h.s),f=h.d>.01?(h.d-h.e+.015)/h.d:1
      x=a+(x-a)*f;z=b+(z-b)*f
    }
-   v=[x,obra.nivel(x,z,natural(x,z),true)-baja,z]
+   // `hunde` baja también los vértices sueltos que saldrían por encima de otra calle.
+   v=[x,obra.nivel(x,z,natural(x,z),true)-baja-(x===i*paso&&z===j*paso?hunde(x,z):0),z]
    if(vertices.size>4000)vertices.clear()
    vertices.set(k,v)
    return v

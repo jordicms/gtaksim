@@ -185,8 +185,44 @@ La acera sobre calzada baja de 2.946 a 1.584 m², la tierra de 1.168 a 820, las 
 **Se deja:**
 
 - Los «huecos» son vías del mapa que el juego dibuja corridas, dentro de un recinto o de tierra. No falta calzada.
-- Junto a la autopista asoma alguna astilla de terreno en la vía 32815607 (−615, −2420) y en la Ratlla (−2391, 4551). Esa malla es propia de la obra de la AP-7.
-- Las bermas de grava del hospital, con una rendija de asfalto entre las dos, en (−1084, −574).
-- Los escalones entre piezas en cuestas y rotondas, casi todos de menos de 15 cm. Los mayores, en los cruces de la Ferradura (−3304, 3192), con 66 cm, l'Esparreguera (−2848, 2455), con 54, y les Sureres (−2857, 2400), con 40, salen del relieve, que no se ha tocado. Apenas han cambiado: 492 m² antes y 469 ahora.
+- Escalones de menos de 25 cm entre piezas, en cuestas y rotondas.
 
 **Estimado:** dónde acaba la tierra o el hormigón en cada cruce. Se ha tomado el borde de la calzada del juego.
+
+## Escalones del relieve, segunda pasada
+
+Misma medida, contra la versión anterior sacada de git. Los escalones de más de 25 cm pasan de 21 a 8 y los de más de 20, de 62 a 37. Las casas y el eje de las calles no se han movido.
+
+| Sitio | Qué pasaba | Qué se ha hecho |
+|---|---|---|
+| La Ferradura (66 cm), l'Esparreguera (54) y otras curvas cerradas de Montornés | En el interior de la curva el suelo tomaba la cota del tramo más próximo y saltaba en la bisectriz | Pasa de una cota a otra poco a poco |
+| Barranc de l'Aigua y La Bartola | Lo mismo, tapado por el asfalto: el coche caía 76 y 53 cm | Igual. Quedan rampas, no escalones |
+| Final de les Sureres (40 cm) | El allanado de la calle acababa de golpe y dejaba un cortado | Llega hasta el final y se apaga después |
+| Vía de servicio del hospital y entrada a la gasolinera | La vía se hundía bajo la berma de la N-340 | Lleva la cota de la carretera. Junto al edificio el suelo sube hasta 1,2 m; sus ventanas quedan por encima |
+| La Parreta, junto a la autopista | La rampa del paso era más estrecha que la calle y la tierra tapaba el borde | La plataforma coge la calle entera |
+| Cruces en cuesta | Los paños largos de asfalto no seguían el suelo y se montaban unos en otros | Se parten donde el suelo se dobla |
+| Tierra y hormigón de La Bartola y El Refugi | El asfalto de debajo asomaba a parches | Baja seis centímetros |
+| Astillas de terreno en la vía 32815607 y la Ratlla | La malla fina de la autopista tapaba la calzada | Baja también esa malla, solo en el dibujo |
+
+Mirado en el juego en más de treinta puntos, casi todos antes y después. En la Ratlla queda alguna motita de tierra. En el hospital, el final de la vía de servicio corta la acera con una punta de tierra. Los ocho que pasan de 25 cm son cuestas fuertes (Solsida, Barranc, La Bartola, Molinàs), el bordillo de la plaza de Ferrandis Salvador, el paso de Oliveres, que son dos niveles, el arranque del camino de (−2029, 2203) y el enlace con la carretera del Desert en (−4604, 1249). En el arranque de les Creuetes (−4567, 2341) el asfalto se dobla hacia dentro y el oscurecido de rincones de la imagen (`src/optics.js`) deja unas franjas suaves; no se ha tocado.
+
+**Doctor Fleming ante Balaguer.** Quien gira va por su carril y los demás por los suyos, según las flechas de la calle. La cuña tiene ya sus 1,2 m. En Tasio y en los ramales de Balaguer los coches esperan más atrás: antes tapaban la boca y se formaban atascos de dos minutos.
+
+**Estimado:** el reparto entre quien gira y quien sigue, un tercio, y la medianera nueva entre las fincas 1984 y 1989, que antes no cabía por un escalón: su tono es el corriente.
+
+## Ocho retoques del suelo
+
+Los del repaso a ojo, mirados en el juego antes y después.
+
+| Sitio | Qué pasaba | Qué se ha hecho |
+|---|---|---|
+| Quatre Camins con Dolors | El adoquín de Dolors pintaba media calzada de Quatre Camins, con el borde en dientes | La calzada que cruza sigue siendo asfalto |
+| Carrer dels Frares | La franja roja iba en zigzag donde la acera se estrecha por el aparcamiento | Se mide desde la fachada y va seguida |
+| La Ferradura y les Sureres | El bordillo subía y bajaba respecto de la losa | Bordillo y franjas se apoyan en el mismo plano que la losa, en todas las calles |
+| Escriptor Barberà i Ceprià | La franja táctil se hundía en la acera y caía sobre la calle de al lado | Se apoya en la losa y no sale si pisa otra acera |
+| Carrer de la Comba y otros árboles pegados al bordillo | El alcorque asomaba como una tabla sobre la rigola | Se estrecha hasta el bordillo; si no cabe, queda bajo el tronco |
+| Miquel Peris i Segarra | Un triángulo de pintura suelto junto al paso | La mediana verde empieza un metro después |
+| Camino de (−1417, 1233) | Una junta oscura entre dos tiras de tierra | La explanada tapa la junta |
+| Carrer del Clot | Una raja de tierra en la acera | Ya no se ve: mirado de cerca y en planta, la acera llega al camino rosa sin hueco |
+
+Los postes de luz del Timonet no se ponen ya delante de una puerta: el generador mira las mismas puertas que la prueba.

@@ -13,6 +13,9 @@ const largo=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 // El Camí de Juvellús es más ancho que los demás, y donde acababa su rampa la tierra del
 // terraplén caía sobre los carriles. Sigue unos metros más, hasta el suelo que ya hay.
 const alarga={juvellus:{1:{p:[[-1357.9,-1421.7]],cota:[[16,48.1]]},'-1':{p:[[-1294.8,-1382.4]],cota:[[19,45.8],[26.9,45.42]]}}}
+// La Parreta del sur sale a una calle más ancha que sus rampas, que llega a 2,5 m de su eje, y el
+// borde quedaba en el talud. Pasada la boca, la plataforma coge la calle entera.
+const anchas={'parreta-sud':{pasada:17,semi:2.9}}
 // Camino de cada paso inferior: la rampa del monte, el cajón y la rampa del mar.
 function camino(p){
  const {bocas,fondo,ramas}=accesos[p.id],[A,B]=bocas
@@ -28,14 +31,17 @@ function camino(p){
  const sa=trazado([A,...monte.p]).length,sb=sa+largo(A,B),fin=bajo.length
  const filas=[...monte.cota.map(([s,y])=>[sa-s,y]).reverse(),...mar.cota.map(([s,y])=>[sb+s,y])].filter(([s],i,l)=>!i||s>l[i-1][0]+.05)
  const y=perfil(filas),paso=pasoMarco({eje,s0:p.s,cota,semi,talud,a:A,b:B,ancho:p.ancho,fondo})
- return {...p,paso,bajo,piso:y,fondo,sa,sb,fin,otras:[...monte.otras,...mar.otras].map(r=>({...r,eje:trazado(r.p),y:perfil(r.cota)}))}
+ // La anchura crece en dos metros para que la tierra no haga un corte.
+ const a=anchas[p.id],crece=t=>Math.max(0,Math.min(1,(t-a.pasada)/2)),ancha=(t,h)=>h+(a.semi-h)*crece(t)
+ return {...p,paso,bajo,piso:y,fondo,sa,sb,fin,semi:a?s=>ancha(sa-s,p.ancho/2):p.ancho/2,
+   otras:[...monte.otras,...mar.otras].map(r=>({...r,...a&&r.boca===1?{semi:s=>ancha(s,r.semi)}:{},eje:trazado(r.p),y:perfil(r.cota)}))}
 }
 const n340=inferiores.find(p=>p.id==='n340')
 export const pasos=inferiores.map(p=>{
  if(p!==n340)return camino(p)
  // Bajo el puente del norte pasa la N-340, con el eje y la rasante de su lote.
  const [a,b]=[ejeNorte2.p[3],ejeNorte2.p[4]],s0=ejeNorte2.project(...a).s,{fondo}=accesos.n340
- return {...p,paso:pasoMarco({eje,s0:p.s,cota,semi,talud,a,b,ancho:p.ancho,fondo}),bajo:trazado([a,b]),piso:s=>cotaNorte2(s+s0),fondo,otras:[]}
+ return {...p,paso:pasoMarco({eje,s0:p.s,cota,semi,talud,a,b,ancho:p.ancho,fondo}),bajo:trazado([a,b]),piso:s=>cotaNorte2(s+s0),fondo,semi:p.ancho/2,otras:[]}
 })
 // Lo que retienen las aletas al salir de una boca: el alto del talud de la autopista.
 for(const p of pasos){
@@ -80,7 +86,7 @@ export const obraAP=explanacion([
  {nombre:'N-340 bajo la autopista',eje:ejeNorte2,semi:[6.8,6.8],talud:.8,cota:cotaNorte2,fuerza:s=>Math.min(suave(84,104)(s),suave(286,262)(s))},
  carrerassa,...superiores.map(p=>p.corredor),
  ...pasos.flatMap(p=>[
-   {nombre:p.nombre,eje:p.bajo,semi:[p.ancho/2,p.ancho/2],talud:.6,desmonte:.8,cota:p.piso,pie:p.pie},
+   {nombre:p.nombre,eje:p.bajo,semi:[p.semi,p.semi],talud:.6,desmonte:.8,cota:p.piso,pie:p.pie},
    ...p.otras.map(r=>({nombre:p.nombre+', acceso',eje:r.eje,semi:[r.semi,r.semi],talud:.5,desmonte:.8,cota:r.y}))
  ])
 ])
