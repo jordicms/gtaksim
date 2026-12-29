@@ -24,6 +24,8 @@ export const entrance=(z,r=0)=>Math.abs(z-177.2)<3.54+r||Math.abs(z-213.2)<3.42+
 const lerp=(a,b,t)=>a+(b-a)*clamp(t,0,1)
 export const cycle=z=>lerp(3.28,4.45,(z-370)/14)+1.62*clamp((355-z)/13.5,0,1)
 export const curb=z=>z>crossBike?cycle(z)+1.15:lerp(7.99,6.05,(z-331)/10.5)
+// Al salir del cruce el carril bici es verde; después, rojo (noviembre de 2024).
+export const verdeHasta=359.5
 export const inlandCurb=z=>lerp(-5.4,-5.55,(z-322)/14)
 export const zebra=z=>Math.abs(z-279.8)<2.06
 const lightSites=[184,209,234,258,283,308,333,387]
