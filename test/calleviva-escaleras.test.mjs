@@ -47,3 +47,12 @@ test('ninguna cara sale con la normal a cero',()=>{
  for(const t of filas)escalera(s,t,suelo,hierro)
  assert.ok(n>5000)
 })
+test('el terreno dibujado no tapa las calzadas metidas en la ladera',()=>{
+ for(const id of [24266576,24266609,24450541]){
+   const r=data.roads.find(r=>r.id===id)
+   r.p.slice(1).forEach((b,i)=>{
+     const a=r.p[i],l=Math.hypot(b[0]-a[0],b[1]-a[1])
+     for(let s=1;s<l;s+=3){const x=a[0]+(b[0]-a[0])*s/l,z=a[1]+(b[1]-a[1])*s/l;assert.ok(suelo(x,z)<height(x,z),`${id}: ${x.toFixed(1)}, ${z.toFixed(1)}`)}
+   })
+ }
+})

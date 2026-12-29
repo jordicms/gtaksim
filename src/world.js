@@ -7,6 +7,7 @@ import {signCache} from './signCache.js'
 import {sceneSigns} from './art.js'
 import {tideSections} from './strand.js'
 import {publicSurfaces} from './viario/surfaces.js'
+import {recorte} from './viario/recorte.js'
 import {sueloCosturas} from './costuras/suelo.js'
 import {markings} from './viario/markings.js'
 import {parkingLines} from './viario/parking.js'
@@ -225,6 +226,26 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
     const luz=luzPaso((a[0]+b[0])/2,(a[1]+b[1])/2),p=(t,d)=>{d=Math.max(-luz,Math.min(luz,d));return atGround(a[0]+u*t-v*d,a[1]+v*t+u*d,y)}
     s.quad(p(-extend,offset-w/2),p(l+extend,offset-w/2),p(l+extend,offset+w/2),p(-extend,offset+w/2),color,l/6,1)
   }
+  // Como `strip`, pero se parte a lo largo y a lo ancho mientras se separe del terreno más de
+  // `tope`. Donde ondula, una pieza de nueve metros dejaba la acera encima del asfalto.
+  function pegado(s,a,b,w,offset,y,color,extend=0,tope=.012,v=0,h=1,fin=extend){
+    const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
+    if(l<.01)return
+    const u=dx/l,n=dz/l,m=[(a[0]+b[0])/2,(a[1]+b[1])/2],lados=[offset-w/2,offset,offset+w/2]
+    const cota=(p,d)=>height(p[0]-n*d,p[1]+u*d)
+    const A=lados.map(d=>cota(a,d)),B=lados.map(d=>cota(b,d)),M=lados.map(d=>cota(m,d))
+    if(l>9||l>1.2&&M.some((c,i)=>Math.abs(c-(A[i]+B[i])/2)>tope)){
+      // Las puntas conservan su prolongación: es la que cierra las curvas.
+      const e=Math.min(.18,extend)
+      pegado(s,a,m,w,offset,y,color,extend,tope,v,h,e);pegado(s,m,b,w,offset,y,color,e,tope,v,h,fin);return
+    }
+    if(w>1.6&&[A,B,M].some(c=>Math.abs(c[1]-(c[0]+c[2])/2)>tope)){
+      pegado(s,a,b,w/2,offset-w/4,y,color,extend,tope,v,h/2,fin);pegado(s,a,b,w/2,offset+w/4,y,color,extend,tope,v+h/2,h/2,fin);return
+    }
+    const luz=luzPaso(...m),p=(t,d)=>{d=Math.max(-luz,Math.min(luz,d));return atGround(a[0]+u*t-n*d,a[1]+n*t+u*d,y)}
+    s.quad(p(-extend,lados[0]),p(l+fin,lados[0]),p(l+fin,lados[2]),p(-extend,lados[2]),color,l/6,h,v)
+  }
+  const raya=(s,a,b,w,offset,y,color,extend=0)=>pegado(s,a,b,w,offset,y,color,extend,.006)
   const main=map.roads.filter(r=>/Ferrandis|Avinguda de Barcelona/.test(r.name))
   const corridor=height.corridor
   // Un seto de la avenida no cierra la calle que desemboca en ella.
@@ -245,7 +266,7 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
       if(!l)continue
       if(pass?.covers(road,i))continue
       if(kind){
-        centreRoad(road,kind,a,b,{asphalt,paving,gravel,strip:cortando(strip,road,cruzan(road,a,b)),paint})
+        centreRoad(road,kind,a,b,{asphalt,paving,gravel,strip:cortando(strip,road,cruzan(road,a,b),gravel),paint})
         continue
       }
       if(isPromenade(road.id,a,b)||onAvenue(road.id,a,b)||onCorte(road.id,a,b)){
@@ -278,12 +299,18 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
           const z=a[1]+dz*u+(start[1]*(1-u)+end[1]*u)*t
           return atGround(x,z,walk?-.084:corridor.distance(x,z)<3.65?-.045:.012)
         }
+        // La pista de tierra para en el asfalto de la calle de la que sale.
+        const corte=viario&&!walk&&recorte(viario,map.roads,road,'tierra')
         for(let i=0;i<steps;i++)for(let j=0;j<bands;j++){
           const points=[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)]
           if(walk)gravel.quad(...points,'#beaa84')
           else if(road.surface==='asphalt'||road.surface==='paved'||road.id===24271365){
             asphalt.quad(...points,'#f3eee6',1,1/bands,j/bands)
-          }else gravel.quad(...points,road.surface==='concrete'?'#c3b9a2':'#b09b7e')
+          }else{
+            const color=road.surface==='concrete'?'#c3b9a2':'#b09b7e',fuera=corte?.parte(points.map(([x,y,z])=>[x,z,y]),false)
+            if(!fuera)gravel.quad(...points,color)
+            else for(const f of fuera)for(let k=2;k<f.length;k++)gravel.tri(...[f[0],f[k-1],f[k]].map(([x,z,y])=>[x,y,z]),color)
+          }
         }
         continue
       }
@@ -291,9 +318,10 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
         const trail=/path|steps|track/.test(road.kind)
         const cycle=road.kind==='cycleway'
         if(!cycle||!map.street||!road.name.includes('Ferrandis')||a[1]>1045||a[1]<396)
-          strip(paving,a,b,w,0,cycle?.008:trail?-.06:-.085,cycle?tonoBici(road.id):trail?'#c3a475':'#dfd0b6',.4)
+          pegado(paving,a,b,w,0,cycle?.008:trail?-.06:-.085,cycle?tonoBici(road.id):trail?'#c3a475':'#dfd0b6',.4,cycle?.012:.03)
       }else if(road.sidewalk!=='no'&&!/motorway|trunk/.test(road.kind))
-        strip(paving,a,b,w+3.1,0,-.085,'#dbd2bd',.65)
+        // Solo a los lados: debajo del asfalto no se ve, y donde el terreno quiebra asomaba.
+        for(const k of [-1,1])pegado(paving,a,b,1.7,(w/2+.7)*k,-.085,'#dbd2bd',.65,.04)
       if(walk)continue
       const detailed=road.name.includes('Ferrandis')&&Math.min(a[1],b[1])>=650&&Math.max(a[1],b[1])<=1040&&Math.abs(a[0]+145)<60
       if(map.street&&(detailed||isSection(road,a,b)&&Math.min(a[1],b[1])>=396.6&&Math.max(a[1],b[1])<=1045)){
@@ -320,14 +348,14 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
           }
         }
       }
-      strip(asphalt,a,b,w,0,0,'#ffffff',Math.min(w*.31,l*.3))
+      pegado(asphalt,a,b,w,0,0,'#ffffff',Math.min(w*.31,l*.3))
       // Una calzada de carretera con dos carriles en el mismo sentido también lleva
       // bordes y discontinua; una calle de un solo sentido, no.
-      if(ejes(road,a,b,strip,paint))continue
+      if(ejes(road,a,b,raya,paint))continue
       if(w<5.7||road.one&&!(w>=6.6&&road.name.startsWith('Carretera ')))continue
-      for(const side of [-1,1])strip(paint,a,b,.115,(w/2-.45)*side,.019,'#f9f3dd')
+      for(const side of [-1,1])raya(paint,a,b,.115,(w/2-.45)*side,.019,'#f9f3dd')
       const at=t=>[a[0]+dx*t/l,a[1]+dz*t/l]
-      for(let d=1;d<l-1;d+=8)strip(paint,at(d),at(Math.min(l,d+3.75)),.145,0,.022,white)
+      for(let d=1;d<l-1;d+=8)raya(paint,at(d),at(Math.min(l,d+3.75)),.145,0,.022,white)
       if(main.includes(road)&&road.id!==55378185&&!detailed&&!(road.name.includes('Ferrandis')&&a[1]<397)&&!(map.street&&isSection(road,a,b))){
         if(orilla.has(road.id))muroMar({block,tapaBoca},a,b,w*.5+1.45)
         for(let d=5;d<l;d+=13){
@@ -394,7 +422,7 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
   let localSignals
   yield 'centro'
   if(viario){
-    const streetView={...shoreView,viario,gravel,batch}
+    const streetView={...shoreView,viario,red:viario,gravel,batch}
     solares(streetView)
     publicSurfaces(streetView)
     markings(streetView)

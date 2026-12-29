@@ -3,6 +3,7 @@ import {bike,edge,extra,opening,outer,rise,tiled} from './curbs.js'
 import {stationSquare} from './station.js'
 import {cornerSurfaces} from './junctions.js'
 import {pintada,pintaMediana} from './mediana.js'
+import {recorte} from './recorte.js'
 
 // Keep junctions, changes in section and both edges of each ramp as
 // explicit vertices. Do not interpolate a vertical kerb across a driveway.
@@ -20,7 +21,8 @@ function breaks(r){
  return [...new Set(cuts.filter(s=>s>=0&&s<=r.length))].sort((a,b)=>a-b)
 }
 
-export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}){
+// `red`, el viario entero: lo que pisa la calzada de otra calle se recorta (recorte.js).
+export function publicSurfaces({viario,red,map,asphalt,paving,paint,gravel,height,strip}){
  const ground=([x,z],h)=>[x,height(x,z)+h,z]
  const dot=(layer,p,r,y,color,n=12)=>{
    const at=i=>ground(move(p,i*2*Math.PI/n,r),y)
@@ -39,6 +41,16 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
      high?'#eecfae':kind==='low'?'#d8dce2':'#dfdcd6')
    const q=(s,d,y)=>{const [x,z]=at(s,d);return [x,alto(x,z)+y,z]}
    const band=(layer,a,b,d,e,h,c)=>layer.quad(q(a,d,h),q(b,d,h),q(b,e,h),q(a,e,h),c)
+   const ajena=red&&!r.deck&&kind!=='alameda'?recorte(red,map.roads,r):null
+   const pisa=(s,d)=>!!ajena&&ajena.dentro(...at(s,d))
+   // Lo mismo que un paño, sin lo que cae en otra calzada. Cada punto es [s, d, alto].
+   const recortado=(layer,puntos,c,acera)=>{
+     const trozos=ajena?.parte(puntos.map(([s,d,h])=>[...at(s,d),h]),acera)
+     if(!trozos)return false
+     const en=([x,z,h])=>[x,alto(x,z)+h,z]
+     for(const f of trozos)for(let i=2;i<f.length;i++)layer.tri(en(f[0]),en(f[i-1]),en(f[i]),c)
+     return true
+   }
    if(kind==='head'){
      // The circular apron is part of the street, clear of the last
      // parallel bay. Keep the kerb open over the whole lane mouth.
@@ -70,17 +82,17 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
      const a=steps[i-1],b=steps[i],m=(a+b)/2
      if(b-a<.0005)continue
      const floor=shared?.018:concrete?.016:.006
-     band(lane,a,b,-half,half,floor,color)
+     if(lane===asphalt||!recortado(lane,[[a,-half,floor],[b,-half,floor],[b,half,floor],[a,half,floor]],color))band(lane,a,b,-half,half,floor,color)
      for(const k of [-1,1]){
        const outside=outer(r,m,k)
        if(!outside)continue
        const x=edge(r,a,k),z=edge(r,b,k),d=edge(r,m,k),cycle=bike(r,m,k)
        const open=opening(r,m,k),base=half+extra(r,m,k)
-       if(base>half)band(lane,a,b,k*half,k*base,floor,color)
+       if(base>half&&(lane===asphalt||!recortado(lane,[[a,k*half,floor],[b,k*half,floor],[b,k*base,floor],[a,k*base,floor]],color)))band(lane,a,b,k*half,k*base,floor,color)
        if(open){
          // A recessed base under the mouth fills the strips between the
          // through street and the slightly oblique branch.
-         band(paving,a,b,k*half,k*outside,-.043,tile)
+         if(!recortado(paving,[[a,k*half,-.043],[b,k*half,-.043],[b,k*outside,-.043],[a,k*outside,-.043]],tile,true))band(paving,a,b,k*half,k*outside,-.043,tile)
          if(!cycle||kind==='corte'||m<5||high&&m<11||kind==='low'&&m>length-10)continue
        }
        if(cycle){
@@ -108,11 +120,15 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
        const walk=(l,u,c,lift=0,layer=paving)=>{
          // Donde la acera acaba, su trasdós muere en el bordillo y no
          // cruza la calzada hasta el eje.
-         const inner=(s,e,y,f)=>q(s,k*(e+Math.max(0,outer(r,s,k)-e)*f),y+lift)
-         layer.quad(inner(a,x,h,l),inner(b,z,j,l),inner(b,z,j,u),inner(a,x,h,u),c)
+         const inner=(s,e,y,f)=>[s,k*(e+Math.max(0,outer(r,s,k)-e)*f),y+lift],p=[inner(a,x,h,l),inner(b,z,j,l),inner(b,z,j,u),inner(a,x,h,u)]
+         if(!recortado(layer,p,c,true))layer.quad(...p.map(v=>q(...v)),c)
        }
        if(!shared){
-         paving.quad(q(a,k*x,.002),q(b,k*z,.002),q(b,k*z,j),q(a,k*x,h),'#8f918c')
+         // La cara del bordillo se queda en el borde de la otra calzada.
+         for(let n=ajena&&(pisa(a,k*x)||pisa(b,k*z)||pisa(m,k*d))?Math.ceil((b-a)/.35):1,i=0;i<n;i++){
+           const [u,v]=[i/n,(i+1)/n],s=a+(b-a)*u,t=a+(b-a)*v,e=x+(z-x)*u,f=x+(z-x)*v
+           if(n===1||!pisa((s+t)/2,k*(e+f)/2))paving.quad(q(s,k*e,.002),q(t,k*f,.002),q(t,k*f,h+(j-h)*v),q(s,k*e,h+(j-h)*u),'#8f918c')
+         }
          walk(0,1,k<0&&r.tiles?.izquierda||tile)
          const lip=Math.min(.59,.157/(outside-d))
          walk(0,lip,'#f3f0de',.008)
@@ -139,13 +155,13 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
        if(r.tiles.lado&&r.tiles.lado!==k)continue
        const d=edge(r,s,k),back=outer(r,s,k)
        if(entre&&(at(s,0)[0]<entre[0]||at(s,0)[0]>entre[1]))continue
-       if(!back||s+tramo>length||opening(r,s,k)||opening(r,s+tramo,k)||rise(r,s,k)<.11||rise(r,s+tramo,k)<.11||Math.abs(edge(r,s+tramo,k)-d)>.02)continue
+       if(!back||s+tramo>length||pisa(s+tramo/2,k*(d+back)/2)||opening(r,s,k)||opening(r,s+tramo,k)||rise(r,s,k)<.11||rise(r,s+tramo,k)<.11||Math.abs(edge(r,s+tramo,k)-d)>.02)continue
        band(paving,s,s+tramo,k*(d+.16),k*back,rise(r,s,k)+.012,ink)
      }
    }
    if(old||shared){
      for(let s=1.6;s<length-.36;s+=old?4.22:3.58)for(const k of [-1,1]){
-       if(opening(r,s,k)||rise(r,s,k)<.103&&!shared)continue
+       if(opening(r,s,k)||rise(r,s,k)<.103&&!shared||pisa(s+.1,k*edge(r,s,k)))continue
        const d=edge(r,s,k),outside=k<0?r.left:r.right
        if(Math.abs(d-edge(r,s+.22,k))>.02)continue
        const h=rise(r,s,k)

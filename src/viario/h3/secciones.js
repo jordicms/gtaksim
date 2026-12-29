@@ -33,7 +33,7 @@ export const sustituidas=new Set()
 export const glorietas=[],islas=[],pasos=[],bocas=abreBocas(perfiles,dentro)
 // Un coche suelto, visto en la ortofoto. La plaza mide 6 m.
 const coche=(id,k,s)=>fila(id,k,s-3,s+3)
-export const aparcamiento=[[camiVell,1,82],[camiVell,-1,253.1],[roig,1,17.1],[cantereres,1,102.1],[cirererAlto,-1,36],[ferrer,1,135]].map(q=>coche(...q))
+export const aparcamiento=[[camiVell,1,82],[camiVell,-1,242],[roig,1,17.1],[cantereres,1,98.8],[cirererAlto,-1,36],[ferrer,1,135]].map(q=>coche(...q))
 
 // Firme de otro color: [vía, desde, hasta, ancho, color]. Hormigón claro rayado en las
 // cuestas del Puro, viejo en Safanoriero y Barranc, y tierra al final de Cantereres.

@@ -10,7 +10,14 @@ export function dibuja(view){
  marcasLote(view)
  firmeSinAcera(view)
  const en=([x,z])=>[x,view.height(x,z)+.012,z]
- for(const p of v.cunas)for(let i=1;i<p.length-1;i++)view.asphalt.tri(en(p[0]),en(p[i]),en(p[i+1]),'#ffffff')
+ // En trozos de tres metros: enteras se separaban del terreno y tapaban las isletas pintadas.
+ const cuna=(a,b,c)=>{
+   const l=[Math.hypot(b[0]-a[0],b[1]-a[1]),Math.hypot(c[0]-b[0],c[1]-b[1]),Math.hypot(a[0]-c[0],a[1]-c[1])],i=l.indexOf(Math.max(...l))
+   if(l[i]<3)return view.asphalt.tri(en(a),en(b),en(c),'#ffffff')
+   const [p,q,r]=[[a,b,c],[b,c,a],[c,a,b]][i],m=[(p[0]+q[0])/2,(p[1]+q[1])/2]
+   cuna(p,m,r);cuna(m,q,r)
+ }
+ for(const p of v.cunas)for(let i=1;i<p.length-1;i++)cuna(p[0],p[i],p[i+1])
  firmeRamales(view)
  dibujaGlorietas(v.glorietas,view);dibujaIsletas(v.isletas,view)
  // Ferrocarril: bordillo claro de la franja plantada que separa la bici, al oeste.

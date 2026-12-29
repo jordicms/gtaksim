@@ -357,9 +357,10 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const cubo=world?.environment?.cube?.value
    // Con otra gráfica, el de antes está vacío.
    if(otra())pmrem=propio=null
-   if(cubo&&cubo!==propio?.origen){
+   const vuelta=world?.environment?.vuelta?.value
+   if(cubo&&vuelta!==propio?.origen){
      pmrem??=new T.PMREMGenerator(renderer)
-     propio={origen:cubo,mapa:pmrem.fromCubemap(cubo,propio?.mapa)}
+     propio={origen:vuelta,mapa:pmrem.fromCubemap(cubo,propio?.mapa)}
      mat.ambiente(propio.mapa.texture)
    }
  }
