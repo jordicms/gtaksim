@@ -3,7 +3,7 @@ import {finca} from './fachada.js'
 // el final de Santa Àgueda.
 const F='Catastro, foto de fachada de abril de 2017'
 
-finca(1120,F,{tone:'#b7b1a6',trim:'#96705a',b:'P1#negro G2.2#gris',a:'~V1.3#pardo',vuela:'V1.2#pardo V1.4#ocre V1.2#ocre',mirador:'#b9b4aa',teja:'alero',vueloAlero:.35,pared:'#aeaba4',vol:{312:{tone:'#b78a69',obra:'mamposteria',b:'_7 G2.4#gris _.6',a:'',teja:undefined,liso:true}}})
+finca(1120,F,{tone:'#b7b1a6',trim:'#96705a',b:'P1#negro G2.2#gris',a:'~V1.3#pardo',vuela:'V1.2#pardo V1.4#ocre V1.2#ocre',mirador:'#b9b4aa',teja:'alero',vueloAlero:.35,pared:'#aeaba4',vol:{312:{tone:'#b0987e',obra:'pelado',b:'_7 G2.4#gris _.6',a:'',teja:undefined,liso:true}}})
 finca(1119,F,{tone:'#b9bbb9',trim:'#e6d6a8',b:'P1#gris R1.4x1.1#blanco G2.8#blanco R2.2x1.3#blanco',a:'~V1.7x1.1#blanco',marco:'#ecdfb6',zocalo:['#46525f',1.1,'alicatado'],franja:'#ecdfb6',teja:'alero',vueloAlero:.55,pared:'#dcdad4'})
 finca(1118,F,{tone:'#db988b',trim:'#f2efe6',b:'R1.7x1.6#negro P1.2#negro',a:'V2.3x1.6#claro',bajo:['#a8573f',3,'ladrillo'],zocalo:['#8b7460',.8],marco:'#e9eff2',teja:'alero',vueloAlero:.3})
 finca(1117,F,{tone:'#cbb193',trim:'#d9d4ca',obra:'ladrillo',b:'V1.8x.8#negro P1.2#negro V2.8x1#blanco',a:'B2.4#blanco B3#blanco v.6x1.4',hierro:'claro',hoja:'vidrio',v:'blanco',liso:false,remate:['ático',.8],pared:'#c6c2b8'})
@@ -38,7 +38,7 @@ finca(6153,F,{tone:'#b1ada2',trim:'#98948a',b:'~V1.7x.9#gris O3#4d6b46',a:'~V1.7
 finca(1137,F,{tone:'#f0efea',trim:'#dad7ce',b:'V1.3#3f79ad _1.5 O2#a87a4b _1',bb:'_6',liso:true,azotea:'#bdb6a9'})
 finca(6152,F,{tone:'#c5bdac',trim:'#a59d8d',b:'O1.7#7f8790',bb:'~v.7',a:'',liso:true,azotea:'#8f8a80'})
 finca(6313,F,{tone:'#963134',trim:'#efece6',b:'R1.9x1.6#blanco P1#gris R1.2x1.1#blanco',bb:'~R1.2x1.5#blanco',a:'V2x1.7#blanco V1.3#blanco V1.3#blanco',aa:'~V1.3#blanco',marco:'blanco',zocalo:['#6f4b52',.9],reja:'blanco'})
-finca(6312,F,{tone:'#e6d29c',trim:'#d8c186',b:'~G3#gris P1.1#gris',bb:'~G3#gris V1.1',a:'~M2.4 V1.3',aa:'~M2.4 V1.3',mirador:'#e6d29c',bajo:['#a97955',3.1,'ladrillo'],hoja:'persiana',v:'blanco',teja:'alero',vueloAlero:.45,aire:.8})
+finca(6312,F,{tone:'#e6d29c',trim:'#d8c186',b:'~G3#gris P1.1#gris',bb:'~G3#gris V1.1',a:'~M2.4 V1.3',aa:'~M2.4 V1.3',mirador:'#e6d29c',bajo:['#a5876b',3.1,'ladrillo'],hoja:'persiana',v:'blanco',teja:'alero',vueloAlero:.45,aire:.8})
 finca(1124,F,{tone:'#a83f3d',trim:'#efe5c5',obra:'ladrillo',b:'O2.6#pardo P1.2#gris O3.2#pardo',a:'~V1.7#claro V1.4#claro',bandas:['#efe1b4',.55,.1,.1],bajo:['#ecd798'],zocalo:['#b7a89c',1],franja:'#7d3b33'})
 finca(1125,F,{tone:'#aeada7',trim:'#98968f',b:'P1#carbon O2.6#claro _1',bb:'P1#carbon',liso:true})
 finca(1127,F,{tone:'#8a4a3b',trim:'#ecdcae',obra:'ladrillo',b:'~V1.4#claro P1.1#claro v.6',bb:'~P1.1#claro G2.4#claro V1.2#claro',a:'~M2 V1.2#claro',aa:'~M2 V1.2#claro',mirador:'#efeee9',hoja:'persiana',aire:.9,remate:['ático',.7,3,'#ecd9a4'],teja:'alero',vueloAlero:.35})
