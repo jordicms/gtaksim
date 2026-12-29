@@ -1,6 +1,7 @@
 import {desalojo} from './desalojo.js'
 import {suelta as copia} from './copias.js'
 import {losas} from './losas.js'
+import {graficaNueva} from './graficaNueva.js'
 import {BatchedMesh,BufferGeometry,ShaderChunk,Vector3} from 'three'
 
 // Three manda en cada cuadro mucho que no cambia nada en pantalla, y en un
@@ -99,7 +100,8 @@ export function llamadas(renderer,scene,{movil=false}={}){
  const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas(),sale=movil&&desalojo({suelta:copia}),enVista=losas(scene)
  // Las losas a la vista van en una sola orden, como las piezas de un lote: con una
  // por losa, el ordenador repetía cientos de veces la preparación de cada malla.
- const gl=renderer.getContext?.(),multi=gl?.getExtension?.('WEBGL_multi_draw'),suelta=gl?.drawArrays
+ const gl=renderer.getContext?.(),pide=()=>gl?.getExtension?.('WEBGL_multi_draw'),suelta=gl?.drawArrays,otra=graficaNueva(renderer)
+ let multi=pide()
  let juntas=null
  if(multi)gl.drawArrays=function(modo,desde,n){
    if(!juntas)return suelta.call(gl,modo,desde,n)
@@ -134,6 +136,8 @@ export function llamadas(renderer,scene,{movil=false}={}){
  const vistas=[]
  renderer.render=function(sc,camera){
    mirar=true
+   // La orden de la gráfica perdida ya no dibuja nada, y sin avisar: faltaban los montes y la arena.
+   if(otra())multi=pide()
    if(!activo||sc!==scene||scene.children===vistas)return render.call(renderer,sc,camera)
    conLoVisto(()=>render.call(renderer,sc,camera))
    if(sale)sale.cuadro()

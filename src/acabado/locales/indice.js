@@ -14,6 +14,7 @@ import {falta} from '../piloto/zona.js'
 import {ritmo,turnos} from '../piloto/obra.js'
 import {guardarTapado} from '../piloto/sectores.js'
 import {RANURAS} from './ranuras.js'
+import {graficaNueva} from '../../graficaNueva.js'
 import {leida,LOCALES} from '../../copias.js'
 export {RANURAS}
 
@@ -167,7 +168,10 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  }
  // Se vuelve a probar en unos segundos, o antes si uno se acerca 25 m.
  function aplazar(l){
-   despedir(l);l.espera=cuadro+600;l.desde=Math.hypot(l.O.x-camera.position.x,l.O.z-camera.position.z)
+   // Desde el mismo sitio que `residencia`: con la ciudad abierta desde otro juego, la
+   // cámara puede estar lejos del centro, y volvían a probar sin parar.
+   const [x,z]=s?.ciudad?s.foot:[camera.position.x,camera.position.z]
+   despedir(l);l.espera=cuadro+600;l.desde=Math.hypot(l.O.x-x,l.O.z-z)
  }
  // Con 8 m de margen, para que dos locales no se turnen sin parar. El que está
  // tan lejos que aún no se ve no le quita el sitio a nadie.
@@ -345,11 +349,14 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  }
  // El reflejo de la calle lo prepara la sesión de fachadas; si no está, uno propio.
  let casas
+ const otra=graficaNueva(renderer)
  function reflejo(){
    casas??=scene.children.find(o=>o.name==='Fachadas en volumen')
    const e=casas?.children.map(o=>o.material?.envMap).find(Boolean)
    if(e)return mat.ambiente(e)
    const cubo=world?.environment?.cube?.value
+   // Con otra gráfica, el de antes está vacío.
+   if(otra())pmrem=propio=null
    if(cubo&&cubo!==propio?.origen){
      pmrem??=new T.PMREMGenerator(renderer)
      propio={origen:cubo,mapa:pmrem.fromCubemap(cubo,propio?.mapa)}

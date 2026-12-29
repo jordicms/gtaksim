@@ -1,6 +1,6 @@
 import {marcasLote} from '../marcas.js'
 import {trazos,firmeSinAcera} from '../trazos.js'
-import {redondas,parretaO,palmes,pobla} from './secciones.js'
+import {redondas,parretaO,palmes,pobla,sureres,carrasca} from './secciones.js'
 
 export function dibuja(view){
  if(!view.viario.runs.size)return
@@ -21,4 +21,6 @@ export function dibuja(view){
  treinta(parretaO,102.4,-1,true,4)
  for(const [s,d]of [[38.8,-.3],[367.8,1.8],[437.8,.3],[611.8,1.1]])treinta(palmes,s,d)
  alto(pobla,5,-3,-.2,true)
+ // Raya del borde, amarillenta en les Sureres y blanca junto a la tierra de Carrasca.
+ orilla(sureres,1,282,398,{sep:.3,w:.13,c:'#e2d9a8'});orilla(carrasca,1,340,449,{sep:.2,w:.11})
 }

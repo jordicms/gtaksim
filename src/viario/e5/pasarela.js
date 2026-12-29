@@ -57,6 +57,7 @@ export function pasarela(s,base,terreno){
      if(q&&q.f>.12&&q.f<.42)return false
      return true
    },
+   aPie(v){const era=[base.aPie(v===undefined?v:v?.[0]??null),arriba];if(v!==undefined)arriba=!!v?.[1];return era},
    exit(){base.exit();arriba=false},travel(r){base.travel(r);arriba=false},board(v){base.board(v);arriba=false}}
 }
 

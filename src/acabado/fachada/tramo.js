@@ -10,6 +10,7 @@ import {ritmo,turnos} from '../piloto/obra.js'
 import {registroSectores,fichasPorSector,guardarTapado,avisaFallo} from '../piloto/sectores.js'
 import {lejania as aCaja} from '../piloto/zona.js'
 import {preparar} from '../../programs.js'
+import {graficaNueva} from '../../graficaNueva.js'
 import {montadas} from './montadas.js'
 import {leida,FACHADAS} from '../../copias.js'
 
@@ -510,7 +511,10 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
  // veían. La calle de ahora mismo la reflejan los cristales de cerca.
  let rehacer=true,viajando=false
  const miradoDesde=new T.Vector3()
+ const otra=graficaNueva(renderer)
  function reflejo(dia,camera){
+   // El de antes ha vuelto vacío y los cristales saldrían negros: se hace otro ya.
+   if(otra()){pmrem=entorno=origen=previo=previoEn=null;luzEntorno=-9;ultimo=-1e4;espera=40;rehacer=true}
    if(cube.value){
      espera=0
      if(ritmo.prisa?!viajando:ojo.distanceToSquared(miradoDesde)>3600)rehacer=true

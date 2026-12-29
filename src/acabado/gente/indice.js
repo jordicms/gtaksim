@@ -63,9 +63,9 @@ export function montar({scene,renderer,camera,map,s,small}){
      // Al salir de la zona, este cuadro todavía es nuestro: el juego no los ha puesto.
      const p=s.player(),era=relevo.gente;relevo.gente=enZona(p,dentroZona?25:0);dentroZona=relevo.gente||era
      mesas?.actualizar(camera,dentroZona,rhythm.h)
-     const alcance=(small?62:112)*alivio.gente,sillas=(small?42:70)*alivio.gente
+     const alcance=(small?62:112)*alivio.gente,sillas=s.ciudad?.sinGente?0:(small?42:70)*alivio.gente
      const seVe=aPie(p)
-     if(s.foot&&!s.flight&&!s.photos?.lens){
+     if(s.foot&&!s.flight&&!s.photos?.lens&&!s.ciudad){
        // A pie: la misma persona que va en la bici. En primera persona, su sombra.
        avatar.p=s.foot;avatar.a=s.facing??s.angle;vecinos.enPie(avatar,s,dt,0,seVe?1:2)
      }

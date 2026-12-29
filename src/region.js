@@ -69,6 +69,7 @@ import {paintDrive,steppedGarden} from './painterGarden.js'
 import {rocFront} from './rocGardens.js'
 import {partyWalls} from './partyWalls.js'
 import {gardenDivider} from './dividerView.js'
+import {velo} from './niebla.js'
 export const green={verge:'#bfae8a',airstrip:'#aeac72',lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
 const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
 // The survey marks the whole seasonal channel as water. Keep its exact
@@ -82,10 +83,11 @@ export function landColour(k,p){
  return green[k]
 }
 function terrainFog(shader){
+ const encima=velo(shader)
  shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
    float haze=1.-exp(-.00065*max(vFogDepth-42.,0.));
    vec3 hillTint=fogColor*vec3(.73,.84,.93);
-   gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze);
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze);${encima}
  `)
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[],scene,small=false){

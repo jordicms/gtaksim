@@ -59,5 +59,7 @@ export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  joinCuts(plan)
  plan.signals=[...plan.stops,...plan.lots.flatMap(l=>l.stops??[])]
  plan.channels=plan.lots.flatMap(l=>[...l.runs.values()].filter(r=>r.guide))
+ // Solo sirve para trazar: jugando nadie pregunta por él.
+ delete plan.closures
  return plan
 }

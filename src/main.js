@@ -52,7 +52,8 @@ const events=[
 ]
 const recordsKey='brisa-1'
 const diagnosticParams=new URLSearchParams(location.search)
-let lost=false,ready=false,resizeTimer,restorePending=false
+let lost=false,ready=false,resizeTimer,restorePending=false,seguida=false
+const pierde=perdidas()
 const clock=frameLoop(loop)
 const compare=diagnosticParams.get('ensayo')==='comparar'
 const soak=diagnosticParams.get('ensayo')
@@ -90,6 +91,7 @@ document.addEventListener('dblclick',e=>e.preventDefault())
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})
 document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('input,a'))e.preventDefault()})
 import {visits} from './visits.js'
+import {perdidas} from './graficaNueva.js'
 import {pieza,FalloCarga} from './acabado/pieza.js'
 import {abre} from './trazado/abre.js'
 import {ponCaras} from './parcelasA/alzados.js'
@@ -867,7 +869,8 @@ function wakeGame(){
  if(restorePending){
    restorePending=false
    view?.restored()
-   if(coarse){policy='stable';high=false}
+   // Se vuelve con la calidad que había, salvo que el teléfono la pierda otra vez enseguida.
+   if(coarse&&seguida){policy='stable';high=false}
    $('contextStatus').hidden=true
  }
  resize()
@@ -882,6 +885,7 @@ function lifecycle(canvas){
  document.addEventListener('resume',wakeGame)
  canvas.addEventListener('webglcontextlost',event=>{
    event.preventDefault()
+   seguida=pierde(performance.now(),document.hidden)
    lost=true;suspendGame()
    $('contextStatus').hidden=flat
    if(flat)wakeGame()

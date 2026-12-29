@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {unaSubida} from './unaSubida.js'
 
 // Decode the relief once. The normal texture and roughness map are shared by all sectors.
 export function relief(data,w,h,gain){
@@ -18,9 +19,9 @@ export function relief(data,w,h,gain){
 }
 export function stoneMaterial(map,kind,glow){
  const {width:w,height:h}=map.image
- const image=map.image.getContext('2d').getImageData(0,0,w,h)
  const road=kind==='road'
- const normals=new T.DataTexture(relief(image.data,w,h,road?.006:.005),w,h)
+ const pinta=()=>relief(map.image.getContext('2d').getImageData(0,0,w,h).data,w,h,road?.006:.005)
+ const normals=unaSubida(new T.DataTexture(pinta(),w,h),pinta)
  normals.wrapS=normals.wrapT=T.RepeatWrapping
  normals.flipY=true;normals.generateMipmaps=true
  normals.minFilter=T.LinearMipmapLinearFilter;normals.magFilter=T.LinearFilter

@@ -1,6 +1,8 @@
 # La ciudad como base para otros juegos
 
-29 de diciembre de 2026. Plan para que otros juegos (vista desde arriba, con niebla, estilo dibujo animado) usen Benicàssim sin las misiones de Brisa. Aquí no se ha cambiado código. Las cuentas salen de los `import` del juego compilado sobre `a0af086b`.
+29 de diciembre de 2026. Cómo pueden otros juegos (vista desde arriba, con niebla, estilo dibujo animado) usar Benicàssim sin las misiones de Brisa, y qué falta para separarla del todo. Las cuentas salen de los `import` del juego compilado sobre `a0af086b`.
+
+**Hechos los pasos 1 y 2:** la prueba `test/frontera.test.mjs` y la entrada `src/ciudad.js`. Los pasos 3 a 7 esperan a que lo decida el usuario.
 
 ## En resumen
 
@@ -53,42 +55,46 @@ Importaciones de la ciudad hacia el juego:
 
 Hay otra dependencia que no sale en los `import`: el dibujo recibe `s`, el estado entero de la partida. `render.js` lee 28 cosas suyas, y muchas no existirán en otro juego (`photos`, `lab`, `race`, `tour`, `job`). Es el corte más largo.
 
-## 2. Entrada limpia
+## 2. La entrada
 
 Un archivo, `src/ciudad.js`, y nada más se importa desde fuera:
 
 ```js
-const ciudad=await abreCiudad({lienzo,sitio:[x,z],hora:11.5,momentos,alcance:260,niebla:{densidad,color},
-  vida:{gente:true,aparcados:true,jugador:false},movil,datos:'./ciudad/',alAvanzar})
-ciudad.centro(x,z)                       // alrededor de dónde se carga y se detalla
-ciudad.camara                            // la de Three.js: la mueve el juego
-ciudad.altura(x,z); ciudad.suelo(x,z)    // terreno; y con acera y puentes, para los pies
-ciudad.libre(x,z,radio)                  // si se cabe
-ciudad.mueve(cuerpo,dx,dz)               // andar resbalando por las paredes
-ciudad.calles.cerca(x,z)                 // la calle más próxima
-ciudad.ponHora(h); ciudad.ponAlcance(m); ciudad.ponNiebla({densidad,color})
-ciudad.pon(objeto,{choca:poligono}); ciudad.quita(objeto)
-ciudad.pinta(dt); ciudad.mide(ancho,alto); ciudad.cierra()
-ciudad.creditos                          // hay que enseñarlos
+import {abreCiudad} from '…/src/ciudad.js'
+const ciudad=await abreCiudad({lienzo,datos:'./ciudad/',sitio:[x,z],hora:11.5,alcance:110,
+  niebla:{densidad:.03,color:'#b9c2c4'},vida:{gente:true,aparcados:true},alAvanzar:texto=>{}})
 ```
 
-Lo que hace hoy `juego-nuevo/src/ciudad.js` y lo que falta:
+| | Qué hace |
+|---|---|
+| `centro(x,z)` | Alrededor de dónde se carga, se detalla y se dibuja. Se llama en cada cuadro |
+| `camara` | La de Three.js. La coloca el juego antes de pintar; la ciudad no la toca |
+| `altura(x,z)`, `suelo(x,z)`, `suelo(personaje)` | El terreno; con acera y puentes; en el piso en el que está ese personaje |
+| `libre(x,z,radio)`, `hueco(x,z,radio)` | Si se cabe, y el sitio libre más próximo |
+| `mueve(personaje,dx,dz)` | Anda con choques y resbala por las paredes. El personaje es `{x,z,radio}`; se le actualizan `x`, `z` e `y`. Puede haber varios, cada uno en su piso de un puente |
+| `calle(x,z)` | Nombre, ancho, eje y rumbo de la vía más próxima |
+| `ponHora(h,dia)`, `ponReloj(minutos)`, `hora` | La hora, y cuánto corre por segundo. Con `momentos` al abrir se cambian los del sol |
+| `ponAlcance(metros)` | Lo que se dibuja y lo que se carga: 95 m más en Alta y 75 m en Eco |
+| `ponNiebla({densidad,color})` | Con color tapa el cielo. Sin nada vuelve la bruma de Brisa |
+| `pon(objeto,{choca})`, `quita(objeto)` | Objetos propios. `choca` es una lista de esquinas o `{x,z,radio}` |
+| `pinta(dt)`, `mide(ancho,alto)` | Dibuja un cuadro; cambia el tamaño |
+| `montando`, `sectores` | Si falta algo a la vista por levantar, y cuánto hay cargado |
+| `await llega()` | Al abrir o tras un salto: monta deprisa lo que se ve, 15 s como mucho. Va detrás de la portada del juego |
+| `creditos` | El primero, siempre a la vista. Los demás, en algún sitio del juego |
 
-| Necesidad | Hoy | Falta |
-|---|---|---|
-| Abrir | Repite el arranque de `main.js` con 12 archivos sueltos | Los pasos que ahorran memoria en el móvil (`abrePozo`, `sueltaPlano`, `guardaLejos`), la espera por partes y recuperarse si se pierde la gráfica |
-| Página | Tres elementos escondidos para que el dibujo encuentre sus botones | Que no busque nada en la página, y que use el tamaño del lienzo y no el de la ventana |
-| Cámara | Usa `vista.arrival`, el enganche del vuelo de llegada | Un enganche propio. En el móvil, este deja sin comprimir 1.100 m más de suelo |
-| Centro | Se carga alrededor del jugador de Brisa | Poder decirlo. Con la cámara lejos del jugador se cargaría otro sitio |
-| Altura | `map.street.height`: solo el terreno | Acera y puentes |
-| Choques | `s.walkable`, atado al nivel del jugador | Preguntar por cualquier personaje y añadir obstáculos propios |
-| Hora | `s.ponHora` | Nada. `ponMomentos` va antes de abrir |
-| Alcance | Escribe en `alivio.dibujo` | Que baje también lo que se carga. Hoy solo baja lo que se dibuja: se siguen cargando 335 m en Eco y 545 m en Alta |
-| Niebla | La pisa en cada cuadro y busca el cielo entre los objetos | Una opción de verdad |
-| Objetos propios | `escena.add`. Por el código, les valen las sombras guardadas | Quitar la figura del jugador de Brisa |
-| Mover al jugador | `s.tick`, que lleva las misiones dentro | `mueve`, sin partida |
-| Compilar | Saca `zones` y `graphicsPack` contando llaves en `index.html` | Un `web/ciudad.json` que los traiga |
-| Cerrar | No se puede | Soltar escena, trabajador y avisos |
+`npm run build` deja en `web/` lo que hay que copiar a la carpeta `datos`: `ciudad.json`, `zones/`, `detalle.ktx2` y las imágenes `relieve`, `cubiertas` y `huerta`, con sus versiones `-movil`. `ciudad.json` no se publica con Brisa. El otro juego se compila con esbuild y el añadido `sinListas` de `scripts/listas.mjs`.
+
+**Muestra:** `ejemplos/ciudad.js`, con vista desde arriba, niebla, un personaje y un cono con choque. Se compila con `node ejemplos/compila.mjs`. `node scripts/entrada.mjs` la abre en un navegador y comprueba que anda, choca, pinta y se recupera, con sus reflejos, si se pierde la gráfica.
+
+**En Brisa no cambia nada.** Comparado con fotos iguales en seis sitios: lo único que varía son los reflejos, que ya variaban de una vez a otra sin tocar nada. Quien abre la ciudad así deja un objeto en `s.ciudad`, y `render.js`, `graphics/game.js` y el acabado solo miran ahí si existe.
+
+Pendiente:
+
+- **Cerrar.** No se puede soltar la ciudad sin cerrar la página.
+- **Gente que anda y tráfico.** Los mueve la partida de Brisa, que aquí está parada. Sí sale la gente de las terrazas, la playa y las plazas.
+- **Móvil.** No bajan solos los puntos ni el alcance cuando va lento, como hace Brisa.
+- **Escaparates.** En una calle llena no caben todos: los que sobran se quedan con la fachada sencilla y vuelven a probar cada 10 s. Con la cámara a más de 125 m no sale ninguno.
+- **`juego-nuevo`** sigue con su propio archivo: pasará a este al cambiar de versión.
 
 Tres límites que conviene aceptar en la primera versión:
 
@@ -102,8 +108,8 @@ Cada paso es una entrega y Brisa queda jugable al acabarlo. Conviene empezar con
 
 | | Paso | Pruebas que lo protegen | Riesgo |
 |---|---|---|---|
-| 1 | **Poner la frontera.** Una prueba que lee los `import` y lleva la lista de excepciones de hoy. Solo puede encoger | La propia prueba | Ninguno |
-| 2 | **Entrada y `ciudad.json`** sobre el código de hoy, con centro, cámara, niebla y alcance propios. `juego-nuevo` pasa a usarla | `loading`, `graphics-game`, `momentos`, `stream`. Nueva: abrir la entrada en un navegador, andar y pintar | Bajo. Brisa no la usa todavía |
+| 1 ✓ | **Poner la frontera.** Una prueba que lee los `import` y lleva la lista de excepciones de hoy. Solo puede encoger | La propia prueba | Ninguno |
+| 2 ✓ | **Entrada y `ciudad.json`** sobre el código de hoy, con centro, cámara, niebla y alcance propios | `entrada`, `loading`, `graphics-game`, `momentos`, `stream` y `node scripts/entrada.mjs` | Bajo. Brisa no la usa todavía |
 | 3 | **Cortar las 16 importaciones** | `trazado`, `streets`, `familias`, `viario-continuidad`, `shops`, `nord`, `vehicles`, `airfield` | Bajo. Las listas tienen que salir en el mismo orden: si no, cambian los aparcados |
 | 4 | **Partir `sim.js`:** choques, puentes, red, aparcados y hora a la ciudad. `simulation()` los recibe hechos | `trazado`, `game`, `contact`, `carretera`, `traffic`, `sin-trafico`, `trips` y `npm run conduccion` | **Alto.** Las respuestas del trazado se guardan al compilar y se leen por orden al abrir. Lo que salga de `simulation()` tiene que seguir dentro de esa lectura: si no, se recalcula y tarda más, o falla al abrir |
 | 5 | **Partir `render.js`:** la ciudad dibuja con centro, hora, tiempo y vida. Coche, cámaras, ruta e interiores pasan a una capa del juego | `graphics-game`, `acabado-piloto`, `acabado-coches`, `gente`, `daylight`, `antelar`, `envios`, y fotos iguales en seis sitios | **Alto.** El orden en cada cuadro importa: luz, acabado, sombras |
@@ -112,11 +118,11 @@ Cada paso es una entrega y Brisa queda jugable al acabarlo. Conviene empezar con
 
 Los pasos 1 y 2 bastan para empezar otro juego en ordenador. Con el 6, Brisa y los demás usan la misma puerta y no se estropea sin que se note. El 7 lo dejaría fuera.
 
-Decisiones pendientes:
+Decisiones tomadas de partida, a falta de que el usuario diga otra cosa:
 
-- **Dónde vive la ciudad.** Recomiendo este mismo repositorio, fijado por versión como hace `juego-nuevo`. Sacarla a otro obliga a mantener dos copias mientras se termina.
-- **Si la gente de las terrazas y los coches aparcados son ciudad.** Aquí se tratan como ciudad que se puede apagar (`vida`).
+- **Dónde vive la ciudad.** En este mismo repositorio, fijado por versión como hace `juego-nuevo`. Sacarla a otro obliga a mantener dos copias mientras se termina.
+- **La gente de las terrazas y los coches aparcados** son ciudad que se puede apagar (`vida`).
 
 ## Qué no se ha comprobado
 
-No se ha ejecutado `juego-nuevo` con el código de hoy: está fijado en `2864601d`, 118 cambios atrás. Los límites de la cámara, el alcance y los objetos propios salen de leer el código. Falta medir en un iPhone cuánta memoria se ahorra al cargar menos metros.
+No se ha ejecutado `juego-nuevo` con el código de hoy. No se ha probado la entrada en un iPhone, ni medido cuánta memoria se ahorra al cargar menos metros.

@@ -42,3 +42,5 @@ export const firmes=[[puro,36,214,4.7,claro],[puro,346,422,4.7,claro],[safanorie
  [xiva,8,38,4.8,claro],[cantereres,158,199,4.6,tierra],[pinar,0,82,3.1,tierra],[solsida,20,92,3.4,viejo]]
 // Remiendos de asfalto nuevo del Camí Vell: [vía, desde, hasta, centro, ancho].
 export const remiendos=[[camiVell,14,35,-1.2,2],[camiVell,36,49,-1.1,2.2],[camiVell,65,75,-.9,2.2],[safanoriero,2.4,11,.1,2.4],[barranc,287,291,.4,1.3]]
+// Parches de hormigón claro en media calzada: [vía, desde, hasta, centro, ancho].
+export const parches=[[camiVell,28,72,1.4,1.8],[camiVell,83,96,1.4,1.8],[camiVell,160,166,1.6,1.3],[roig,403,406,-1.2,1.2],[roig,460,467,1.5,.9]]

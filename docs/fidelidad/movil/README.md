@@ -275,6 +275,46 @@ La carga en Chrome móvil no cambia: 11,4 y 10,4 s antes, 10,7 y 10,8 ahora, alt
 
 Ida y vuelta dos veces por Sant Tomàs, Castelló y Heliòpolis: al volver están las mismas casas, se ven las mismas y esconden en total los mismos trozos que en `tercera` al volver. En Sant Tomàs ocho casas se reparten de otra forma 255 trozos, con el mismo total. En las fotos no se ve diferencia. `faltas.mjs movil`, veinte sitios de Sant Tomàs y Castelló: ninguna falta. No se ha medido cuánto tarda en montarse una fachada al sacar las caras de la tabla.
 
+### Los bloques de números
+
+Quién tiene los bloques de números, en Chrome móvil con `a0af086b`. En total son 324 MB recién cargado y 320 a los diez minutos, tras veinte paradas.
+
+| Dueño | Recién cargado | A los diez minutos | ¿Se relee? |
+|---|---|---|---|
+| Suelo y calles puestos | 73 MB | 52 MB | Sí: al acabar cada calle y al guardarlos |
+| Texturas de datos | 42 MB | 42 MB | Las fijas, nunca; escaparates y rótulos se reescriben a trozos |
+| Suelo lejano, comprimido | 28 MB | 34 MB | Sí, es la única copia |
+| Piezas repetidas | 30 MB | 30 MB | Los colores, nunca; las posturas, al acabar una calle |
+| Caras medidas | 21 MB | 21 MB | La mitad era el archivo de origen, que no se releía |
+| Edificios por sectores | 13 MB | 20 MB | Sí, por las fachadas y los locales |
+| Índices de edificios | 19 MB | 18 MB | Sí, salvo uno de 1,6 MB |
+| Otras mallas sueltas | 19 MB | 17 MB | Sin separar |
+| Montes, arena y mallas de kilómetros | 14 MB | 14 MB | La arena, solo para subirla; los montes, sin separar |
+| Cierres y jardines de fincas | 8 MB | 7 MB | Solo mientras se montan las fachadas |
+
+Se ha quitado, en teléfono y en ordenador:
+
+- **El archivo de las caras** (`src/parcelasA/tabla.js`), unos 10 MB que se quedaban sujetos sin querer.
+- **Las texturas fijas, tras subirlas** (`src/unaSubida.js`): relieve de los suelos, fondo del mar y arena, unos 11 MB en el teléfono. Si se pierde la gráfica, se calculan otra vez.
+- **El índice de cierres del plano** (`src/viario/plan.js`), 1,6 MB que solo sirven para trazar.
+
+**En Safari no se nota.** Estas medidas llevan también las piezas apretadas, que luego se han quitado:
+
+| | Media | Pico |
+|---|---|---|
+| Cuatro minutos, antes, dos pasadas | 1.168 y 1.147 MB | 1.363 y 1.307 MB |
+| Cuatro minutos, ahora, dos pasadas | 1.117 y 1.155 MB | 1.254 y 1.319 MB |
+| Diez minutos, antes, dos pasadas | 1.196 y 1.221 MB | 1.490 y 1.491 MB |
+| Diez minutos, ahora, dos pasadas | 1.209 y 1.220 MB | 1.491 y 1.555 MB |
+
+Los bloques bajan algo de media, de 260 a 243 MB en la última pareja, pero el total no. La carga en Chrome móvil no cambia: 14,0 y 14,3 s antes, 14,4 y 15,1 ahora, con el ordenador muy cargado; en otra tanda más tranquila, 10,4 y 11,9 antes, 10,2 y 12,3 ahora.
+
+Perder y recuperar la gráfica en Chrome móvil da lo mismo que en `tercera`: la foto cambia un 12,5 % de los puntos en las dos. En las dos también, el pavimento de Sant Tomàs sale menos nítido después y no se recupera al viajar y volver. Corregido luego: ver «Al recuperar la gráfica».
+
+Probado y retirado: guardar de las piezas repetidas solo los números que cambian. Ahorraba 6 MB recién cargado y 8 tras cuatro barrios.
+
+En Heliòpolis, seis calles comparadas en Chrome móvil: las mismas mallas, piezas y triángulos. `faltas.mjs` no cubre el barrio, porque ninguna de sus 54 calles tiene lista de lo visible.
+
 ### Diez minutos seguidos
 
 Una pasada de `429faae8`: el pico acumulado fue de 1.382, 1.403, 1.421 y 1.468 MB al acabar cada vuelta. Los objetos vivos casi no crecen desde el minuto cuatro (429 y 435 MB). Lo demás sube y baja en dientes de sierra, también parado. Lo más probable es que sea basura sin recoger; WebKit no dice qué hay dentro.
@@ -287,6 +327,23 @@ Al recorrer la ciudad, Safari da a veces `undefined is not a function` al leer u
 
 El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. Falta verlo en el teléfono.
 
+## Al recuperar la gráfica
+
+Si el teléfono quita la gráfica y la devuelve, el juego tiene que volver como estaba. Fallaban cuatro cosas:
+
+| Qué se veía | Causa | Arreglo |
+|---|---|---|
+| Pavimento menos nítido el resto de la partida | `main.js` pasaba siempre a Máxima estabilidad: de 526 × 1139 puntos a 390 × 844 | Se conserva la calidad. Solo baja si se pierde dos veces en diez minutos jugando (`perdidas` en `src/graficaNueva.js`) |
+| Cristales oscuros, también tras andar | El reflejo de la calle se pinta una vez en la gráfica y volvía vacío | `tramo.js` y `locales/indice.js` lo hacen de nuevo |
+| Sin montes al fondo, en Heliòpolis y Montornés | `llamadas.js` guardaba la orden de dibujar varios trozos de la gráfica perdida: no dibujaba ni avisaba. La usan las mallas de kilómetros | Se pide otra vez |
+| Sombra lejana vacía un momento, en ordenador (visto en el código, no en foto) | Solo se rehacía la cercana | `restored` rehace las dos |
+
+Mirado en Chrome con perfil móvil, en Sant Tomàs, el paseo, Heliòpolis y Montornés, de frente y de lado: antes de perderla, al volver y tras andar 70 m y regresar. Los mismos puntos en pantalla, y el reflejo y los montes en su sitio. Entre foto y foto cambia de 0 a 1,3 % de los puntos. En el paseo, de lado, un 5 % muy suave: el reflejo nuevo se hace donde está el jugador, y el primero se hizo donde empezó. En ordenador, Sant Tomàs y Montornés cambian de 0 a 2,2 %.
+
+En Sant Tomàs sale a veces un 9 %: es la imagen con un punto más de ancho (527 en vez de 526). Three redondea distinto según lo último que haya hecho. No se nota.
+
+Falta verlo en un iPhone.
+
 ## Estimado
 
 - El freno del procesador imita a un teléfono: no es un teléfono. El informe del iPhone es de una versión sin estos cambios y no separa procesador y gráfica.
@@ -296,7 +353,7 @@ El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. 
 
 - Contra `cf5a4a10`, el procesador del móvil gasta de 0,6 a 1,25 ms más por cuadro a freno 4.
 - En los primeros 15 segundos se pierden de 3 a 7 cuadros más que en `cf5a4a10`, aunque el tirón más largo baja de unos 425 a entre 239 y 301 ms.
-- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. El pico va por 1.300–1.470. Las mallas del suelo y las calles (de 53 a 69 MB) siguen en la página por si el teléfono pierde la gráfica: no hay quien las rehaga.
+- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. El pico va por 1.250–1.560. Los bloques de números ya no son el camino: suman unos 250 MB, frente a unos 800 de objetos y demás memoria del programa. Las mallas del suelo y las calles (de 53 a 69 MB) siguen en la página por si el teléfono pierde la gráfica: no hay quien las rehaga.
 - La primera vez que salen los rótulos `kinesis` hay un parón de 46–82 ms a freno 4.
 - La lámina de escaparates lejanos pierde algo de detalle. A 30 y 60 m no se aprecia; en una calle con muchas tiendas juntas no se ha mirado.
 

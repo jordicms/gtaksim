@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {isDeepStrictEqual} from 'node:util'
 import {surveyedFaces,edgeId,elevations} from '../src/parcelasA/alzados.js'
-import {escribe,lee} from '../src/parcelasA/tabla.js'
+import {setFlagsFromString} from 'node:v8'
+import {runInNewContext} from 'node:vm'
+import {abre,escribe,lee} from '../src/parcelasA/tabla.js'
 import {surveyedFaces as registro} from '../src/parcelasA/registro.js'
 import {caras} from '../scripts/caras.mjs'
 
@@ -15,6 +17,12 @@ test('la tabla vuelve igual, con huecos, ceros negativos y valores compartidos',
  assert.deepEqual(Object.keys(sale[0][4]),['b','a'])
  assert.equal(sale[0][4],sale[2][4][1]);assert.notEqual(sale[0],sale[1])
  assert.throws(()=>escribe([[()=>1]]));assert.throws(()=>escribe([[NaN]]))
+})
+test('la tabla abierta no se queda con los bytes de los que ha salido',async()=>{
+ setFlagsFromString('--expose_gc');const recoge=runInNewContext('gc')
+ let bytes=escribe([[1,'a',[2.5]]]);const queda=new WeakRef(bytes.buffer),t=abre(bytes);bytes=null
+ await new Promise(r=>setTimeout(r));recoge()
+ assert.equal(queda.deref(),undefined);assert.deepEqual(t.valor(0,2),[2.5])
 })
 test('las caras que lee el juego son las que fabrica el código, en el mismo orden',()=>{
  const map=JSON.parse(readFileSync('data/benicassim.json')),filas=lee(caras(map))

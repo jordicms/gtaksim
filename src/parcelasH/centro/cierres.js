@@ -8,7 +8,8 @@ const abiertos=new Set([])
 // Calles que cruzan el linde: [finca, x, z, medio ancho].
 const pasos=[]
 // Portones estimados que caían sobre un muro medianero: se corren hasta dejarlo a un lado.
-const portones=new Map([['2148/0',5.2],['2149/0',4.3]])
+// En Melodia tapaban la puerta los contenedores y en Les Palmes, un espejo de tráfico.
+const portones=new Map([['2148/0',5.2],['2149/0',4.3],['1769/0',6.6],['2376/0',6.8]])
 const corridas=[...lindes].map(([cp,[lineas,puertas,patios]])=>[cp,[lineas,puertas.map(p=>portones.has(cp+'/'+p[0])&&p[2]>3?[p[0],portones.get(cp+'/'+p[0]),p[2]]:p),patios]])
 export const limitesHCentro=tramos('h-centro',vallas,corridas,abiertos,pasos)
 // Vallas del mapa que entraban en la calzada: la punta de una finca en mitad del Coscoll,

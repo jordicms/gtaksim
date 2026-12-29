@@ -41,6 +41,9 @@ import {clamp,dist,elevation} from './geo.js'
 export const createView=(...todo)=>deUna(vistaPorPartes(...todo))
 export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  const graphics=options?.graphics,suave=!!options?.suave
+ // Solo la tiene quien abre la ciudad desde otro juego (src/ciudad.js): su cámara, su
+ // tamaño, su niebla, y sin el coche ni la figura de Brisa. En Brisa no existe.
+ const fuera=s.ciudad,ancho=()=>fuera?.ancho??innerWidth,alto=()=>fuera?.alto??innerHeight
  const renderer=new T.WebGLRenderer({canvas,antialias:!mobile||suave,powerPreference:'high-performance'})
  const holdPrograms=keepPrograms(renderer)
  const camera=new T.PerspectiveCamera(59,1,.12,11500),scene=new T.Scene()
@@ -124,7 +127,7 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  let resolution
  function buffer(high){
    const lens=s.photos.lens
-   const w=lens?900:innerWidth,h=lens?600:innerHeight,dpr=lens?1:graphics?.resolution??resolution.value
+   const w=lens?900:ancho(),h=lens?600:alto(),dpr=lens?1:graphics?.resolution??resolution.value
    if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)||renderer.getPixelRatio()!==dpr)
      renderer.setDrawingBufferSize(w,h,dpr)
    post.resize(graphics?.post?.enabled??high)
@@ -132,13 +135,13 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  function resize(high,mode='auto',stage,maxPixels){
    if(!high||graphics?.reflections===false)reflectionsAt.release()
    range=graphics?.ground?.draw??(high?450:260)
-   const profile=displayProfile({mobile,high,mode,suave,stage,maxPixels,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,zoom:mobile?pageZoom({width:innerWidth,height:innerHeight,screen:globalThis.screen}):1})
+   const profile=displayProfile({mobile,high,mode,suave,stage,maxPixels,width:ancho(),height:alto(),dpr:devicePixelRatio,zoom:mobile?pageZoom({width:innerWidth,height:innerHeight,screen:globalThis.screen}):1})
    if(graphics?.stable){
-     const top=Math.min(1,devicePixelRatio,Math.sqrt(780000/Math.max(1,innerWidth*innerHeight)))
+     const top=Math.min(1,devicePixelRatio,Math.sqrt(780000/Math.max(1,ancho()*alto())))
      resolution=adaptiveScale({steps:[top*.75,top*.85,top],start:1})
    }else resolution=adaptiveScale(profile)
    buffer(high)
-   camera.aspect=s.photos.lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
+   camera.aspect=s.photos.lens?1.5:ancho()/alto();camera.updateProjectionMatrix()
    renderer.shadowMap.enabled=graphics?.shadows??high;renderer.shadowMap.type=T.PCFShadowMap
  }
  function adapt(ms,active,sube=false){
@@ -230,6 +233,10 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
    const density=(range<300?.0056:.00345)/alivio.dibujo*(1.-.56*mountains)*(1.-coastHaze*.34)
    scene.fog.density=T.MathUtils.lerp(density,range>300?.00125:.00194,air)
    scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
+   if(fuera?.niebla){
+     scene.fog.density=fuera.niebla.densidad
+     if(fuera.niebla.color)scene.fog.color.copy(fuera.niebla.color)
+   }
    const car=fleet.select(s,carHeight)
    const cycling=!!s.vehicle.bike&&!s.foot
    fleet.cycle.shadows=range>300
@@ -252,9 +259,10 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
    const pose=s.lab?.pose
    car.place(s.car,s.foot?s.parkAngle:a,carHeight,pose)
    shadow.visible=!s.vehicle.bike&&(!pose||(pose.up>.96&&pose.y-ground<.18))
+   if(fuera)fleet.root.visible=shadow.visible=false
    showRamp(s.lab?.engine&&s.lab.ramp)
    const era=reloj.pon?.('figuras')
-   actors(s,dt,range>300,first||!!flying);impacts(s,inside)
+   actors(s,dt,range>300,first||!!flying||!!fuera);impacts(s,inside)
    reloj.pon?.(era)
    parcel.visible=s.job===0&&s.step===1
    rack.visible=s.job===0&&s.step===2
@@ -292,10 +300,11 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
    // La bici abre un poco el campo de visión al correr.
    const wide=cycling&&!flying&&!lens?fleet.cycle.widen(s,dt):0
    const fov=wide+(flying?(mode===3?camera.aspect<1?94:78:mode===2?60:63):shot?shot.fov:first?(camera.aspect<1?88:69):inside?cycling?camera.aspect<1?86:70:76:59-17*inspect)
-   if(camera.fov!==fov||camera.near!==(inside?.045:.12)){
+   if(!fuera&&(camera.fov!==fov||camera.near!==(inside?.045:.12))){
      camera.fov=fov;camera.near=inside?.045:.12;camera.updateProjectionMatrix()
    }
-   if(flying)aircraft.frame(camera,flying,mode,orbit,lift,heading)
+   if(fuera)camera.updateMatrixWorld()
+   else if(flying)aircraft.frame(camera,flying,mode,orbit,lift,heading)
    else if(lens){
      const {look,height:h}=lens.subject
      camera.position.set(p[0],ground+1.79,p[1])
@@ -336,7 +345,8 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
    }
    arrival?.place(camera,dt)
    graphics?.camera?.(camera)
-   const {x,z}=camera.position
+   // Desde fuera se mide alrededor del centro: la cámara puede estar muy alta.
+   const {x,z}=fuera?{x:p[0],z:p[1]}:camera.position
    dome.position.copy(camera.position)
    for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
    // Los centros van en una tabla seguida: son miles, y mirar pieza por pieza
@@ -355,7 +365,7 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
    world.palms.actualizar(x,z,alcance)
    world.glow.update(x,z,1-light)
    nightLights(camera,1-light,graphics?.lighting??range>300)
-   graphics?.light?.(s.rhythm,!!api.arrival)
+   graphics?.light?.(s.rhythm,!!api.arrival||!!fuera)
    reflectionsAt(graphics?.reflections??range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
    tracks(s.lab)
    drawColliders(s.lab)
@@ -411,15 +421,18 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
    const y=s.room?0:playerHeight()(...p)+(footSurface?.(p)||0)
    point.set(p[0],y+h,p[1]).project(camera)
    if(point.z< -1||point.z>1)return
-   return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
+   return [(point.x+1)*ancho()/2,(1-point.y)*alto()/2]
  }
  let preview
  // La bajada enseña desde lo alto 1100 m más de lo que se ve a pie.
- const guardaLejos=()=>guarda?.antesDeEmpezar(...s.player(),range*alivio.dibujo+15+1100)
- const api={guardaLejos,menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,guarda,aprieta,
+ const guardaLejos=()=>guarda?.antesDeEmpezar(...s.player(),range*alivio.dibujo+15+(fuera?0:1100))
+ // La altura a la que pisa quien está en s.foot.
+ const pisa=p=>{const h=playerHeight();return h(...p)+(h!==upper&&s.bridge.pavement(p)||footSurface(p)||0)}
+ const api={guardaLejos,pisa,dome:world.dome,menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,guarda,aprieta,
    restored(){
      post.resize(false);aprieta?.restaura()
-     sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
+     // La cercana y la de lejos: las dos vuelven vacías.
+     for(const {shadow} of scene.children.filter(o=>o.isDirectionalLight)){shadow.map?.dispose();shadow.map=null;shadow.needsUpdate=true}
      reflectionsAt.release()
      mirrors.reset()
      preview?.dispose();preview=null

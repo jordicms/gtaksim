@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {random,lineX} from '../geo.js'
 import {alcanceGLSL} from './olas.js'
+import {unaSubida} from '../unaSubida.js'
 
 // Arena pisada. Rojo y verde, inclinación; azul, claridad; alfa, la pasada del
 // tractor que limpia: el peine y las dos rodadas. Una lámina, 4 × 4 metros.
@@ -64,7 +65,7 @@ export function pixelesArena(n=LADO){
  return out
 }
 function lamina(){
- const t=new T.DataTexture(pixelesArena(),LADO,LADO)
+ const t=unaSubida(new T.DataTexture(pixelesArena(),LADO,LADO),pixelesArena)
  t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true
  t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=8
  t.needsUpdate=true

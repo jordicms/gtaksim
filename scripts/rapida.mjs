@@ -18,7 +18,7 @@ const since=args.find(a=>a.startsWith('--desde='))?.slice(8)||'main'
 const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).split('\n').filter(Boolean)
 
 // Conducir, caminar, chocar, cargar y el móvil. Poco más de un segundo cada una.
-const basic=['game','bici','rapier','loading','llegada','zones','stream','mobile-engine','mobile-alerts','viario-continuidad','litoral','familias']
+const basic=['game','bici','rapier','loading','llegada','zones','stream','mobile-engine','mobile-alerts','viario-continuidad','litoral','familias','frontera']
 // Un cierre o una calle nuevos pueden tapar una llegada lejos de su módulo.
 const rules=[
  [/^src\/(parcelas|viario)|^data\/(calles|benicassim|plots)/,['streets','familias','viario-continuidad']],

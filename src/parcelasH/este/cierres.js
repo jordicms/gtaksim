@@ -9,5 +9,7 @@ import {tramos} from '../../parcelasG/cierres.js'
 const abiertos=new Set(['2910/1','2664/4','2664/5','101/1','101/2','101/3','2357/0','2357/1','2357/2','2357/3','2357/4','2357/5','2357/6'])
 // Calles que cruzan el linde: [finca, x, z, medio ancho].
 const pasos=[]
-export const limitesHEste=tramos('h-este',vallas,lindes,abiertos,pasos)
+// La señal de la esquina del Mirador quedaba delante del portón, que es estimado.
+const corridas=[...lindes].map(([cp,[lineas,puertas,patios]])=>[cp,[lineas,cp===2895?puertas.map(([j,,w])=>[j,3.4,w]):puertas,patios]])
+export const limitesHEste=tramos('h-este',vallas,corridas,abiertos,pasos)
 export const cortesHEste=cortesLindes

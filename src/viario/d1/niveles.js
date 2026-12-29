@@ -170,5 +170,6 @@ export function niveles(s,base,terreno){
    grade(q){if(cercaDesnivel(...q,0)||cercaPaso(...q,0)||cercaObra(...q))return heightFor(s)},
    travel(r){base.travel(r);coche=pasos.some(p=>superior(p,r));pie=false;update()},
    exit(){base.exit();pie=coche},
+   aPie(v){const era=[base.aPie(v===undefined?v:v?.[0]??null),pie];if(v!==undefined)pie=!!v?.[1];return era},
    board(v){base.board(v);coche=high(v);pie=false;update()}}
 }

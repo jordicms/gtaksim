@@ -1,8 +1,8 @@
 // Cierres de La Parreta y Montornés que eran estimados y ya se han mirado desde la calle
-// (vista pública de noviembre de 2024 y, en los trozos sin foto nueva, la anterior). Dan a la
-// Parreta, Les Palmes, la Pobla, Ample, Terrerola y Riu Ebre. Forma y despiece, de la foto;
+// (vista pública de noviembre de 2024 y, en los trozos sin foto nueva, la anterior). Primero
+// las avenidas y después las calles interiores. Forma y despiece, de la foto;
 // las alturas, aproximadas. Lo visto manda sobre lo estimado en vallas.js.
-const cal='#f8f6f0',tapa='#e9e6dd',negro='#34383a',pardo='#4a3a30',gris='#8d9193',verde='#a9c492',malla='#4f6b57'
+const cal='#f8f6f0',crema='#e8dfca',hormigon='#b9b8b2',rojiza='#ad8e85',teja='#8f695d',ocre='#cdb58a',pizarra='#4c5053',botella='#3f5a4c',plomo='#6f7d88',tapa='#e9e6dd',negro='#34383a',pardo='#4a3a30',gris='#8d9193',verde='#a9c492',malla='#4f6b57'
 const arena='#c4b9a4',dorada='#c9b795'
 const muro=(h,c=cal)=>[h,.213,c],laja=(h,c=arena)=>[h,.313,c,'laja'],obra=(h,c)=>[h,.213,c,'ladrillo']
 const pilar=(h,c=cal,paso=4.8,acabado)=>[.413,h,c,tapa,acabado,paso]
@@ -19,15 +19,58 @@ const este=[
  [2474,{muro:laja(1.3,'#ad8e85'),jamba:pilar(1.5,'#ad8e85',4.8,'laja'),seto:seto(1.95),hoja:[pardo,'barras',1.713]}],
  [2468,{muro:obra(1,'#a8705c'),reja:reja(1,1.4,'celosia',cal),pilar:pilar(1.5,'#a8705c',4.8,'ladrillo'),hoja:barrotes(cal)}],
  [2469,{muro:laja(.6),reja:reja(.6,1.1,'barras',cal),pilar:pilar(1.3,arena,4.8,'laja'),seto:seto(1.8),hoja:[cal,'lisa',1.6]}],
- [2704,{muro:laja(.5),reja:reja(.5,1.6,'liston',pardo),pilar:pilar(1.7,arena,4.8,'laja'),hoja:[pardo,'liston',1.7]},[0,1]]
+ [2704,{muro:laja(.5),reja:reja(.5,1.6,'liston',pardo),pilar:pilar(1.7,arena,4.8,'laja'),hoja:[pardo,'liston',1.7]},[0,1]],
+ // Avinguda de la Parreta, junto a Riu Miño
+ [2384,{muro:muro(.75,pizarra),reja:reja(.75,1.6,'lamas',pizarra)}],
+ // Barranquet, els Olivos, les Hayas i Arbocers
+ [2613,{muro:muro(1.1,crema),seto:seto(1.5)}],
+ [2617,{muro:muro(.6),pilar:pilar(1),seto:seto(1.5)},[5]],
+ [2617,{muro:muro(.25),seto:seto(1.7)},[2,3]],
+ [2624,{muro:muro(.7),reja:reja(.7,1.2,'celosia','#ece2c4')},[1]],
+ [2624,{muro:muro(.8),seto:seto(1.3),hoja:[pizarra,'lisa',1.6]},[0]],
+ [2657,{muro:obra(.85,teja),reja:reja(.85,1.45,'liston','#8a5a4a'),jamba:pilar(1.6,teja,4.8,'ladrillo')}],
+ [2658,{muro:muro(1.1),hoja:[cal,'lisa',1.6]}],
+ [2659,{muro:muro(.5),pilar:pilar(1.2),seto:seto(1.3)}],
+ [2625,{muro:muro(.5),seto:seto(1.6)},[3]],
+ [2626,{muro:muro(.9),reja:reja(.9,1.4,'alambre',gris),seto:seto(1.9)},[7]],
+ [2632,{muro:muro(1.3,'#ece4d4')}],
+ [2699,{muro:muro(.35),seto:seto(1.5)},[0]],
+ [2699,{muro:muro(.4),seto:seto(1.9)},[2]],
+ [2712,{muro:laja(.6),seto:seto(1.8)}],
+ [2713,{muro:laja(.5),seto:seto(1.7)}],
+ [2715,{muro:muro(.9,crema),jamba:pilar(1.6,arena,4.8,'laja'),seto:seto(1.5),hoja:['#8f8678','liston',1.6]}],
+ // Tarongers y Llimeres
+ [2684,{muro:laja(.75),reja:reja(.75,1.4,'chapa',cal)}],
+ [2685,{muro:muro(.5),pilar:pilar(1.5),seto:seto(2),hoja:[cal,'lisa',1.5]}],
+ [2686,{muro:muro(.6),seto:seto(1.3)}],
+ [2687,{muro:muro(1.4)}],
+ [2635,{muro:laja(.4,'#b5b1a8'),seto:seto(1.6)}],
+ [2636,{muro:laja(1.1,'#b9b5ac'),reja:reja(1.1,1.6,'chapa',cal)},[0,1]],
+ [2636,{muro:muro(.5,'#ddd6c6'),reja:reja(.5,1.4,'chapa',cal),pilar:pilar(1.5,'#ddd6c6')},[2]],
+ [2689,{muro:obra(.6,teja),reja:reja(.6,1.3,'lamas',botella),pilar:pilar(1.45,teja,4.8,'ladrillo'),hoja:['#b5b8b9','lamas',1.5]}],
+ [2692,{muro:laja(1.4,dorada)}],
+ [2638,{muro:muro(.9),reja:reja(.9,1.6,'chapa',botella),pilar:pilar(1.7),hoja:[gris,'lisa',1.7]}],
+ [2639,{muro:muro(1.4)}],
+ // El final de la Pobla, Piteres, Tomillar, Mirador, Xops y los sueltos
+ [2666,{muro:laja(.6,'#cfc8b8'),reja:reja(.6,1.35,'barras',negro),pilar:pilar(1.5,'#cfc8b8',4.8,'laja')},[4,5,6,7,8,9]],
+ [2666,{muro:muro(.15,hormigon),seto:seto(1.5)},[0,1,2,3]],
+ [2666,{muro:muro(.15,hormigon),seto:seto(1.9)},[12]],
+ [2666,{muro:muro(.15,hormigon),seto:seto(1.3)},[13,14,15]],
+ [2706,{muro:muro(1.3,'#d8bc8a'),pilar:pilar(1.45,cal),hoja:[negro,'lisa',1.6]}],
+ [2644,{muro:obra(1.15,'#a8705c'),pilar:pilar(1.25)}],
+ [2647,{muro:muro(.8,'#cfa58c'),reja:reja(.8,1.5,'chapa','#3d5248'),pilar:pilar(1.6,'#cfa58c'),hoja:[cal,'lisa',1.6]}],
+ [2700,{muro:muro(1.7,'#cdb273'),jamba:pilar(1.8,'#a07f6f',4.8,'ladrillo')}],
+ [2709,{muro:muro(.5),reja:reja(.5,1.5,'barras',cal),pilar:pilar(1.6),hoja:barrotes(cal)}],
+ [35,{muro:muro(1.3,hormigon)}],
+ [949,{muro:muro(.5),reja:reja(.5,1.2,'celosia',cal),pilar:pilar(1.35)}]
 ]
 const centro=[
  // Avinguda de la Parreta
  [2136,{muro:laja(.5,'#c0b196'),pilar:pilar(1.35,cal,4.2),seto:seto(1.9)},[0,1,2]],
- [2207,{muro:muro(.55,'#c9c2b6'),reja:reja(.55,1.45,'barras',cal),pilar:pilar(1.5,'#98604f',4.2,'ladrillo'),seto:seto(1.35)},[0,1,2,3]],
- [2390,{muro:muro(.85),reja:reja(.85,1.45,'lamas','#4c5053'),pilar:pilar(1.35,cal,4.4),hoja:['#4c5053','lamas',1.6]},[1,2]],
- [2391,{muro:muro(.85,'#8f5450'),reja:reja(.85,1.35,'celosia','#ece2c4'),pilar:pilar(1.4,'#8f5450',4.2),hoja:barrotes(negro,1.5)},[0,1]],
- [2395,{muro:muro(.5,'#dcd7cc'),reja:reja(.5,1.65,'brezo','#4a3f38'),jamba:pilar(1.8),hoja:['#4a3f38','liston',1.6]},[1,2]],
+ [2207,{muro:muro(.55,'#c9c2b6'),reja:reja(.55,1.45,'barras',cal),pilar:pilar(1.5,'#98604f',4.2,'ladrillo'),seto:seto(1.35)},[0,1,2,3,4]],
+ [2390,{muro:muro(.85),reja:reja(.85,1.45,'lamas','#4c5053'),pilar:pilar(1.35,cal,4.4),hoja:['#4c5053','lamas',1.6]},[0,1,2]],
+ [2391,{muro:muro(.85,'#8f5450'),reja:reja(.85,1.35,'celosia','#ece2c4'),pilar:pilar(1.4,'#8f5450',4.2),hoja:barrotes(negro,1.5)},[0,1,2]],
+ [2395,{muro:muro(.5,'#dcd7cc'),reja:reja(.5,1.65,'brezo','#4a3f38'),jamba:pilar(1.8),hoja:['#4a3f38','liston',1.6]},[0,1,2]],
  [2411,{muro:muro(.6,'#c3a18f'),reja:reja(.6,1.35,'lamasBlancas',cal),jamba:pilar(1.5,'#b9b8b2'),hoja:blanca(1.5)}],
  [2397,{muro:muro(.55),pilar:pilar(1.2,cal,4.2),seto:seto(1.7),hoja:['#55585b','lamas',1.7]}],
  // Avinguda de les Palmes
@@ -55,7 +98,80 @@ const centro=[
  [2491,{muro:[1.9,.213,'#c2a48c','ladrillo','#a8553f'],jamba:pilar(2,'#c2a48c',4.8,'ladrillo'),hoja:[pardo,'lisa',1.9]}],
  [2489,{muro:obra(.75,'#8f6552'),reja:reja(.75,1.7,'lamasBlancas',cal),pilar:pilar(1.8,'#8f6552',4.8,'ladrillo'),hoja:blanca()}],
  [2487,{muro:muro(.25,'#b9b8b2'),reja:reja(.25,1.15,'barras','#3f6a55'),pilar:pilar(1.3,cal,5),hoja:barrotes('#3f6a55',1.5)}],
- [2477,{muro:muro(.75,'#ddd6c6'),reja:reja(.75,1.25,'barras',negro),pilar:pilar(1.4,'#ddd6c6'),seto:seto(1.9),hoja:[gris,'lamas',1.5]}]
+ [2477,{muro:muro(.75,'#ddd6c6'),reja:reja(.75,1.25,'barras',negro),pilar:pilar(1.4,'#ddd6c6'),seto:seto(1.9),hoja:[gris,'lamas',1.5]}],
+ // Mimosas y Melodia
+ [2018,{muro:laja(1.3,ocre),seto:seto(1.4)}],
+ [2021,{muro:muro(.35),seto:seto(1.8),hoja:['#8a6a4e','liston',1.6]}],
+ [2022,{muro:laja(.35),pilar:pilar(1.3),seto:seto(2.2)}],
+ [1815,{muro:muro(.6),reja:reja(.6,1,'liston',pardo),pilar:pilar(1.15,teja,4.8,'ladrillo'),seto:seto(1.9)}],
+ [1816,{muro:muro(1.2)}],
+ [1819,{muro:muro(.2,hormigon),seto:seto(1.3)}],
+ [2028,{muro:laja(.35),reja:reja(.35,1.3,'chapa',cal),pilar:pilar(1.45,arena,4.8,'laja')}],
+ // Riu Duero, Riu Miño y Riu Tajo
+ [2136,{muro:muro(.6)},[3]],
+ [2138,{muro:laja(.6),reja:reja(.6,1.4,'lamas',pizarra),pilar:pilar(1.55,arena,4.8,'laja')}],
+ [2139,{muro:muro(.9),reja:reja(.9,1.4,'celosia','#ece2c4')}],
+ [2141,{muro:muro(.7),reja:reja(.7,1.2,'barras',negro),pilar:pilar(1.35)}],
+ [2142,{muro:muro(.6,'#d3c6ae'),reja:reja(.6,1.5,'lamasBlancas',cal)}],
+ [2148,{muro:muro(1,crema),reja:reja(1,1.35,'brezo','#4a3f38')}],
+ [2149,{muro:obra(.7,'#b07a5c'),reja:reja(.7,1.4,'lamasBlancas',cal)}],
+ [2154,{muro:muro(.6),reja:reja(.6,1.4,'celosia',cal)}],
+ [2155,{muro:muro(1.2)}],
+ [2156,{muro:muro(1.1,ocre)}],
+ [2157,{muro:muro(.9),reja:reja(.9,1.5,'barras',negro),seto:seto(1.7)}],
+ [2159,{muro:muro(.8,'#c39a6c'),reja:reja(.8,1.4,'chapa',cal),pilar:pilar(1.5,'#a07f6f',4.8,'ladrillo')}],
+ [2160,{muro:muro(.6),seto:seto(1.6)}],
+ [2191,{muro:muro(.5),reja:reja(.5,1.5,'lamas',pizarra)}],
+ [2131,{muro:muro(.8,'#cfae74'),reja:reja(.8,1.3,'chapa',cal),pilar:pilar(1.4,'#cfae74')}],
+ [2133,{muro:muro(.5),reja:reja(.5,1.5,'lamas',negro)}],
+ [2134,{muro:muro(.5,crema),reja:reja(.5,1.3,'lamas',pizarra),pilar:pilar(1.45)}],
+ [2208,{muro:muro(.5,crema),reja:reja(.5,1.2,'celosia',cal)}],
+ [2210,{muro:muro(.5),reja:reja(.5,1.3,'lamas',pardo),seto:seto(2)}],
+ // Guadiana, Jabalón, Adelfas, els Pins, els Geranis, Margallons y Margarides
+ [2252,{muro:muro(.8,'#cfc9bd')},[0,1,2,3,4,5,6,7]],
+ [2252,{muro:muro(1.1,'#d3c8b4'),seto:seto(1.9)},[8]],
+ [2401,{muro:muro(.3),reja:reja(.3,1,'balaustre',cal),pilar:pilar(1.1),seto:seto(2.4)}],
+ [2402,{muro:obra(.8,'#8f6552'),reja:reja(.8,1.4,'lamasBlancas',cal),pilar:pilar(1.5,'#8f6552',4.8,'ladrillo'),hoja:blanca()}],
+ [2367,{muro:muro(.7,'#ddd0b8'),reja:reja(.7,1.4,'chapa','#8d99a5'),pilar:pilar(1.5,'#ddd0b8')}],
+ [2379,{muro:laja(.8,dorada),seto:seto(2.3)},[0]],
+ [2430,{muro:muro(1.9,'#dedbd3')},[1]],
+ [2431,{muro:obra(.25,'#8f6552'),reja:reja(.25,1,'celosia','#ddd8ca'),pilar:pilar(1.15,'#8f6552',4.8,'ladrillo'),seto:seto(1.6)}],
+ [2434,{muro:laja(.3),pilar:pilar(1.4,ocre),seto:seto(1.6)},[0,1]],
+ [2434,{muro:muro(2.1,ocre)},[2]],
+ [2435,{muro:muro(.15,hormigon),seto:seto(2)},[0,3]],
+ [2435,{muro:laja(.5,rojiza),seto:seto(2.2)},[6,7,8,9]],
+ [2443,{muro:muro(.7,'#9a9a98')},[0,1,2,3,4]],
+ [2445,{muro:muro(1.2,'#e0cfa4'),hoja:['#a9b6c0','lisa',1.6]}],
+ [2448,{muro:muro(.2,plomo),reja:reja(.2,1,'barras',negro),pilar:pilar(1.2,'#ddd3bd')},[1]],
+ [2455,{muro:laja(.5,'#c2a79b'),seto:seto(2.2)},[0]],
+ [2455,{muro:laja(.8,rojiza),seto:seto(1.8)},[2]],
+ // El Bosc y els Àlbers
+ [2479,{muro:muro(.15,hormigon),seto:seto(1.5)},[0,2,4]],
+ [2481,{muro:muro(.15,hormigon),seto:seto(1.4)}],
+ [2482,{muro:muro(.4),reja:reja(.4,1.2,'barras',negro),pilar:pilar(1.35),seto:seto(1.6)}],
+ [2496,{muro:muro(.4),pilar:pilar(1.1),seto:seto(1.5)}],
+ [2507,{muro:muro(.6,'#8d8a85'),seto:seto(1.9)},[0]],
+ [2508,{muro:muro(1.3)},[1]],
+ [2425,{muro:laja(1.1,'#c9b79a'),seto:seto(2.3)},[0]],
+ [2511,{muro:muro(.3,hormigon),seto:seto(1.9)},[3]],
+ [2513,{muro:[1.2,.213,cal,undefined,'#a8705c']},[0,1]],
+ // Sureres, Carrasca, l’Esparreguera y Coscoll
+ [2515,{muro:laja(1.8)}],
+ [2521,{muro:muro(1.2,'#b98f84')},[0]],
+ [2521,{muro:laja(.5,rojiza),seto:seto(1.5)},[1,2,3]],
+ [2522,{muro:muro(.3,hormigon),seto:seto(1.8)},[0,1,3,4,5,6]],
+ [2522,{muro:laja(.8,rojiza),reja:reja(.8,1.6,'alambre',gris),seto:seto(1.4)},[7,8]],
+ [2555,{muro:laja(1.1),seto:seto(2.4)}],
+ [2557,{muro:laja(.5),reja:reja(.5,1.3,'barras',negro)}],
+ [2559,{muro:laja(.8),reja:reja(.8,1.45,'liston',pardo),pilar:pilar(1.6,arena,4.8,'laja')}],
+ [2563,{muro:muro(1.9,'#875f5a'),hoja:['#5d6f8a','barras',1.9]},[1,2,3,4]],
+ [2565,{muro:muro(.35,crema),seto:seto(1.6)}],
+ [2552,{muro:laja(.5),seto:seto(1.5)}],
+ [2669,{muro:muro(.6),seto:seto(2)}],
+ [2671,{muro:muro(.5,hormigon),reja:reja(.5,1.3,'liston','#6b4a36'),hoja:['#7d5646','lisa',1.6]}],
+ [2672,{muro:laja(.8),reja:reja(.8,1.3,'barras',negro),pilar:pilar(1.45,arena,4.8,'laja'),seto:seto(1.6)}],
+ [2678,{muro:obra(.8,'#a07f6f'),reja:reja(.8,1.5,'barras',negro),seto:seto(1.7)}],
+ [2680,{muro:muro(.7),reja:reja(.7,1.5,'barras',negro),pilar:pilar(1.65),hoja:[plomo,'lisa',1.6]}]
 ]
 const montornes=[
  // Avinguda de la Parreta
@@ -64,9 +180,9 @@ const montornes=[
  [2297,{muro:muro(.5),seto:seto(1.6)},[1,2]],
  [2306,{muro:muro(.2,'#b9b8b2'),reja:reja(.2,1.1,'alambre',malla),seto:seto(1)},[1,2]],
  // La pista de tenis: muro de piedra y malla alta.
- [2308,{muro:laja(.9,'#c9bfae'),reja:reja(.9,3.1,'alambre',gris)},[0,1]],
+ [2308,{muro:laja(.9,'#c9bfae'),reja:reja(.9,3.1,'alambre',gris)},[0,1,2]],
  [2287,{muro:muro(1.1,'#d3bfa0'),reja:reja(1.1,1.75,'lamasBlancas',cal)},[2,3]],
- [2286,{muro:laja(.5),reja:reja(.5,1.5,'lamasBlancas',cal)},[0,1,2]],
+ [2286,{muro:laja(.5),reja:reja(.5,1.5,'lamasBlancas',cal)},[0,1,2,3]],
  [2285,{muro:muro(.2,'#dcc08c'),seto:seto(2.1)},[2,3]],
  // Carrer Ample
  [2285,{muro:obra(.75,'#9f7560'),reja:reja(.75,1.6,'lamasBlancas',cal),pilar:pilar(1.7,'#9f7560',4.8,'ladrillo'),hoja:blanca()},[0,1]],
@@ -75,21 +191,106 @@ const montornes=[
  [2283,{muro:laja(.45,'#a98c7e'),reja:reja(.45,1.65,'lamasBlancas',cal),pilar:pilar(1.8,'#a98c7e',4.8,'laja'),hoja:blanca()}],
  [2037,{muro:laja(.35,'#cfc4ae'),jamba:pilar(1.1,'#cfc4ae',4.8,'laja'),seto:seto(2),hoja:barrotes(negro,1.2)}],
  [2038,{muro:laja(.3,'#cfc4ae'),reja:reja(.3,1,'barras',negro),seto:seto(1.75)},[0,1]],
- [1920,{muro:laja(.6,'#cfc8b8'),pilar:pilar(1.5,'#cfc8b8',4.8,'laja'),seto:seto(1.55)},[1,2]],
+ [1920,{muro:laja(.6,'#cfc8b8'),pilar:pilar(1.5,'#cfc8b8',4.8,'laja'),seto:seto(1.55)},[0,1,2]],
  // Terrerola y Riu Ebre
  [2221,{muro:muro(1.65),seto:seto(1.8)},[1]],
- [2225,{muro:laja(.8,dorada),seto:seto(1.3)},[1,2,3,4,5,6]],
+ [2225,{muro:laja(.8,dorada),seto:seto(1.3)},[0,1,2,3,4,5,6]],
  [2122,{muro:muro(.4),pilar:pilar(1),seto:seto(2.1),hoja:blanca()}],
- [2226,{muro:obra(.95,'#a07f6f'),pilar:pilar(1.15,'#a07f6f',4.8,'ladrillo'),seto:seto(2.1)},[0]],
+ [2226,{muro:obra(.95,'#a07f6f'),pilar:pilar(1.15,'#a07f6f',4.8,'ladrillo'),seto:seto(2.1)},[0,1]],
  [2224,{muro:muro(.4),reja:reja(.4,1.3,'alambre',gris),seto:seto(1.7)},[0,1]],
- [2234,{muro:muro(.25,'#e6dfcd'),seto:seto(1.5)},[1,2]],
- [2229,{muro:muro(.15,'#cdb794'),seto:seto(2.1)},[0,1]],
- [2041,{muro:laja(.5,dorada),seto:seto(1.9)},[1,2]]
+ [2234,{muro:muro(.25,'#e6dfcd'),seto:seto(1.5)},[0,1,2]],
+ [2229,{muro:muro(.15,'#cdb794'),seto:seto(2.1)},[0,1,2]],
+ [2041,{muro:laja(.5,dorada),seto:seto(1.9)},[0,1,2]],
+ // Mimosas y Melodia
+ [2195,{muro:muro(.5),reja:reja(.5,1,'barras',cal),seto:seto(1.7)},[0,1,2]],
+ [2195,{muro:muro(1)},[3,4]],
+ [2196,{muro:laja(.7),reja:reja(.7,1.4,'barras',negro),pilar:pilar(1.55,arena,4.8,'laja'),seto:seto(1.6),hoja:['#b5b8b9','lisa',1.6]}],
+ [2197,{muro:muro(.7,ocre),reja:reja(.7,1.5,'lamas',gris)}],
+ [1872,{muro:laja(.45),seto:seto(1.7)},[0]],
+ [1872,{muro:muro(.4,ocre),seto:seto(1.8),hoja:[cal,'lisa',1.6]},[2,3,4,5]],
+ [2026,{muro:laja(1.6),seto:seto(1.8)}],
+ [2024,{muro:laja(1,'#c9c2b6'),seto:seto(1.3),hoja:['#8f5450','barras',1.6]}],
+ [2023,{muro:muro(.3),pilar:pilar(1.3),seto:seto(1.9)}],
+ [2033,{muro:muro(.6),reja:reja(.6,1,'liston','#8f5450'),pilar:pilar(1.1),seto:seto(1.9)},[0,1,2]],
+ [2033,{muro:muro(.9),reja:reja(.9,1.3,'liston','#7d5646'),pilar:pilar(1.4),seto:seto(1.8)},[4]],
+ [1822,{muro:laja(1,'#cfc8b8'),reja:reja(1,1.35,'barras',negro),pilar:pilar(1.5,arena,4.8,'laja')}],
+ [1813,{muro:muro(.95,'#ddd3bd'),reja:reja(.95,1.55,'chapa','#66717b'),pilar:pilar(1.7,'#ddd3bd'),hoja:['#66717b','lamas',1.6]}],
+ [2030,{muro:laja(.6),seto:seto(1.6)}],
+ // Timonet y Andròmeda
+ [1804,{muro:laja(.8,dorada),reja:reja(.8,1.5,'chapa',cal),seto:seto(1.7),hoja:[pizarra,'lisa',1.6]},[0,1]],
+ [1804,{muro:laja(.9,dorada),reja:reja(.9,1.3,'liston','#8a7462'),pilar:pilar(1.45,dorada,4.8,'laja'),seto:seto(1.6)},[2]],
+ [1805,{muro:muro(1.2)}],
+ [1808,{muro:laja(1.1),seto:seto(1.7),hoja:[gris,'lisa',1.6]}],
+ [1809,{muro:laja(1.2,'#cfc8b8'),seto:seto(1.5)}],
+ [1810,{muro:muro(.5),reja:reja(.5,1.45,'lamas',pizarra),hoja:['#8a6a4e','liston',1.6]}],
+ [1827,{muro:muro(1.6,crema)},[2]],
+ [1887,{muro:laja(.8),reja:reja(.8,1.3,'liston',pardo),pilar:pilar(1.45,arena,4.8,'laja'),seto:seto(1.6),hoja:[plomo,'lisa',1.6]}],
+ [1971,{muro:muro(.4,crema),jamba:pilar(1.6,arena,4.8,'laja'),seto:seto(1.7)}],
+ [1962,{muro:muro(.2,hormigon),reja:reja(.2,1.6,'alambre',gris)}],
+ [1963,{muro:laja(.7),reja:reja(.7,1.3,'barras',negro),pilar:pilar(1.45,arena,4.8,'laja'),seto:seto(1.4)}],
+ // Sirio, els Teuladins, Amunt y la Costa de les Perdius
+ [1869,{muro:laja(1.2,'#d9cfbb'),pilar:pilar(1.4),hoja:[negro,'lisa',1.6]}],
+ [1882,{muro:laja(.8),seto:seto(1.9)}],
+ [1895,{muro:laja(.2),seto:seto(1.4)},[0,2,3]],
+ [1895,{muro:muro(1.1)},[5]],
+ [1896,{muro:muro(.4,crema),pilar:pilar(1.1,crema),seto:seto(1.2)}],
+ [1881,{muro:muro(.5),reja:reja(.5,1.2,'chapa',botella)},[0,1]],
+ [1881,{muro:muro(.8,'#dcd7cc'),reja:reja(.8,1.5,'lamas',botella)},[3,4]],
+ [1880,{muro:muro(.7,'#cfc9bd'),seto:seto(1.5)},[0]],
+ [1880,{muro:laja(.7,hormigon),reja:reja(.7,1,'celosia',cal),seto:seto(1.6)},[3]],
+ [1875,{muro:laja(1),reja:reja(1,1.5,'lamas',gris)},[0,1]],
+ [1875,{muro:laja(1.4),seto:seto(1.9)},[4]],
+ [1876,{muro:laja(.8,dorada),seto:seto(1.8)}],
+ [1927,{muro:laja(.8,dorada),reja:reja(.8,1.5,'chapa',cal),pilar:pilar(1.6,dorada,4.8,'laja')}],
+ [1923,{muro:obra(.7,teja),reja:reja(.7,1.4,'chapa','#3d5248'),pilar:pilar(1.55,teja,4.8,'ladrillo'),hoja:['#3d5248','lisa',1.6]},[0]],
+ [1923,{muro:muro(1,'#7a5957'),reja:reja(1,1.7,'alambre','#5f8a6c')},[3]],
+ // Ferradura, el Pi Gros, la Via Làctia y Molta Pau
+ [1940,{muro:laja(.5,rojiza),reja:reja(.5,1,'liston',pardo),pilar:pilar(1.1,rojiza,4.8,'laja')}],
+ [1941,{muro:laja(.5,rojiza),reja:reja(.5,1,'liston',pardo),pilar:pilar(1.1,rojiza,4.8,'laja')},[0]],
+ [1941,{muro:laja(.9,'#77716a'),reja:reja(.9,1.45,'chapa',cal),pilar:pilar(1.55,'#77716a',4.8,'laja')},[1,2,3,4,5,6]],
+ [1943,{muro:laja(.9,dorada),reja:reja(.9,1.5,'liston','#7d5646')}],
+ [1966,{muro:laja(.35,'#d9cfbb'),seto:seto(2.3)}],
+ [1968,{muro:muro(1,'#cdb273')}],
+ [1969,{muro:muro(.5,ocre),seto:seto(1.6)}],
+ [2043,{muro:laja(.35),seto:seto(1.4)}],
+ [2046,{muro:muro(1.4),hoja:blanca(1.5)}],
+ [2245,{muro:muro(1.6)}],
+ [2238,{muro:laja(.4,dorada),reja:reja(.4,1.35,'chapa',gris),seto:seto(1.8)},[2,3,6]],
+ [2040,{muro:muro(.3),seto:seto(1.3)}],
+ [2038,{muro:laja(.5),jamba:pilar(1.6,arena,4.8,'laja'),seto:seto(1.7)},[2]],
+ [2220,{muro:muro(.25),seto:seto(1.7)}],
+ [2221,{muro:muro(1.3),hoja:[pardo,'lisa',1.7]},[0]],
+ // Coll de la Mola, la Guatla, Garbí y Riu Sil
+ [2172,{muro:muro(.6),seto:seto(1.7)}],
+ [2174,{muro:muro(.3),reja:reja(.3,1.1,'liston',pardo),pilar:pilar(1.25)}],
+ [2175,{muro:laja(.8,hormigon),reja:reja(.8,1.2,'chapa',cal)}],
+ [2177,{muro:laja(.8,hormigon),reja:reja(.8,1.2,'chapa',cal)}],
+ [2185,{muro:laja(.9),seto:seto(1.4),hoja:[negro,'lisa',1.7]},[0]],
+ [2185,{muro:laja(1.2,'#c9c2b6'),seto:seto(1.5)},[3]],
+ [2233,{muro:muro(1.2,'#dedbd3'),hoja:['#9aa598','lisa',1.5]}],
+ [2224,{muro:muro(.3),reja:reja(.3,1,'brezo','#6b5646')},[2]],
+ [2200,{muro:muro(.5),reja:reja(.5,1.7,'lamas','#3f454c'),hoja:['#3f454c','lamas',1.7]}],
+ [2217,{muro:muro(.6),reja:reja(.6,1.2,'chapa',gris)}],
+ // Riu Segura, Riu Xúquer, Riu Túria, Riu Guadiana y Riu Jabalón
+ [2287,{muro:muro(.5,hormigon),reja:reja(.5,1.4,'lamasBlancas',cal),pilar:pilar(1.55,'#9f7560',4.8,'ladrillo'),hoja:blanca()},[0,1]],
+ [2288,{muro:muro(1.3),hoja:[plomo,'lisa',1.8]},[0,1]],
+ [2288,{muro:laja(.3),seto:seto(1.9)},[2,3]],
+ [2288,{muro:muro(.4),jamba:pilar(1.5),seto:seto(1.7),hoja:[pardo,'barras',1.5]},[4,5]],
+ [2290,{muro:laja(1.3,'#ddd0b8'),hoja:[negro,'lisa',1.6]}],
+ [2306,{muro:muro(1.1)},[0]],
+ [2292,{muro:muro(.9,'#d5d8dc'),reja:reja(.9,1.15,'celosia','#ddd3bd'),hoja:['#6b4a36','liston',1.6]}],
+ [2293,{muro:muro(.15,hormigon),seto:seto(1.8)}],
+ [2297,{muro:muro(.35),seto:seto(1.4)},[0]],
+ [2241,{muro:laja(1,dorada),reja:reja(1,1.4,'chapa',cal)}],
+ [2310,{muro:muro(.9,'#ddd6c6'),seto:seto(1.5)},[0,1,2,3]],
+ [2310,{muro:laja(.5),seto:seto(1.7)},[9]]
 ]
 export function vistaCalle(vallas,zona){
- for(const [cp,st,lineas]of {este,centro,montornes}[zona]){
+ for(const [cp,visto,lineas]of {este,centro,montornes}[zona]){
    const v=vallas.get(cp)
    if(!v)throw Error('Sin cierre en '+cp)
+   // Si de la puerta no se vio nada, se queda la hoja estimada.
+   const st={hoja:v.st.hoja,...visto}
    if(lineas)v.frentes={...v.frentes,...Object.fromEntries(lineas.map(j=>[j,st]))}
    else Object.assign(v,{st,source:'V'})
  }
