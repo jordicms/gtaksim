@@ -51,6 +51,8 @@ export function crossingSign({place,pole},z,off){
   const b=(...args)=>place(box,...args),ink='#29393d'
   pole(z+1.9,off,2.91)
   b(blue,z+1.9,off,2.62,.76,.76,.07)
+  // Por detrás la chapa va sin pintar.
+  b('#9ea4a6',z+1.858,off,2.62,.76,.76,.02)
   for(let i=0;i<10;i++)b(white,z+1.94,off,2.36+i*.055,.64-i*.061,.058,.02)
   place(ball,ink,z+1.96,off,2.66,.047,.048,.025)
   for(const s of [-1,1]){

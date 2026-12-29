@@ -48,7 +48,7 @@ export function paseo({z0,z1,cada=0,cubos=[],papeleras=[],propio}){
      else if(kind==='candelabra'){
        o.poste(p,O.metal,'#23282b',0,0,.03,.8,.16,8,.1);o.poste(p,O.metal,'#2f3639',0,0,.8,4.9,.062,10,.05)
        for(const k of [-1,1])o.tubo([[0,4.05],[k*.3,4.2],[k*.62,4.18],[k*.76,4.45]].map(([x,y])=>{const a=p[2];return [p[0]+x*Math.cos(a),height(p[0],p[1])+y,p[1]-x*Math.sin(a)]}),.026,O.metal,'#23282b',6)
-       for(const k of [-1,0,1])cabeza(o,p,k*.761,4.62+(k?0:.4),small)
+       for(const k of [-1,0,1])cabeza(o,p,k*.761,0,k?4.45:4.89,small)
        quita(p,2.3,.8,-.1,6)
      }else if(kind==='seat'){banco(o,p,l,small);quita(p,.8,l+.1,.1,1.3)}
      else if(kind==='bin'){papelera(o,p,0,0);quita(p,.5,.5,.1,1.1)}
