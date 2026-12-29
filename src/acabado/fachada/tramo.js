@@ -10,6 +10,7 @@ import {ritmo,turnos} from '../piloto/obra.js'
 import {registroSectores,fichasPorSector,guardarTapado,avisaFallo} from '../piloto/sectores.js'
 import {lejania as aCaja} from '../piloto/zona.js'
 import {preparar} from '../../programs.js'
+import {sinVivos} from '../../reflejoCerca.js'
 import {graficaNueva} from '../../graficaNueva.js'
 import {montadas} from './montadas.js'
 import {leida,FACHADAS} from '../../copias.js'
@@ -164,7 +165,7 @@ export function fachadasDe(grupo){
 
 export function tramo({scene,renderer,world,camera:camara},maps,small,registro=registroSectores()){
  const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no',lados=pide.get('lados')!=='no',enteras=!corta||pide.get('altas')==='no'
- const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta,small?null:world.environment),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
+ const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta,small?null:world.environment),{cube,vuelta}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const hechas=compacta&&enteras===!small&&pide.get('hechas')!=='no'&&globalThis.zones?montadas(globalThis.zones,small?'movil':'pc'):null
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
@@ -519,11 +520,11 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
      espera=0
      if(ritmo.prisa?!viajando:ojo.distanceToSquared(miradoDesde)>3600)rehacer=true
      viajando=!!ritmo.prisa;miradoDesde.copy(ojo)
-     if(cube.value===origen||!(rehacer||viajando||Math.abs(dia-luzEntorno)>.06)||performance.now()-ultimo<900)return
-     origen=cube.value;ultimo=performance.now();rehacer=false;luzEntorno=dia
+     if(vuelta.value===origen||!(rehacer||viajando||Math.abs(dia-luzEntorno)>.06)||performance.now()-ultimo<900)return
+     origen=vuelta.value;ultimo=performance.now();rehacer=false;luzEntorno=dia
      pmrem??=new T.PMREMGenerator(renderer)
      if(entorno?.userDataPropio){entorno.dispose();entorno=null}
-     entorno=pmrem.fromCubemap(origen,entorno)
+     entorno=pmrem.fromCubemap(cube.value,entorno)
      return mat.ambiente(entorno.texture)
    }
    if(espera++<40||Math.abs(dia-luzEntorno)<.2)return
@@ -538,9 +539,10 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
    const {autoUpdate,needsUpdate}=renderer.shadowMap,antes=entorno
    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false
    raiz.visible=false
+   const vuelven=sinVivos(scene)
    entorno=pmrem.fromScene(scene,.007,.2,6200,{size:64,position:q.copy(camera.position)})
    entorno.userDataPropio=true
-   raiz.visible=true
+   vuelven();raiz.visible=true
    Object.assign(renderer.shadowMap,{autoUpdate,needsUpdate})
    mat.ambiente(entorno.texture);antes?.dispose();luzEntorno=dia;origen=null
  }

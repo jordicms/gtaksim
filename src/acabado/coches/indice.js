@@ -118,7 +118,7 @@ export function montar({scene,camera,renderer,map,world,s,small}){
      for(const o of viejas)o.visible=false
      camera.updateMatrixWorld();cono.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
      const p=s.player(),noche=1-rhythm.light
-     flota.empieza();manchas=0;propio(p,noche)
+     flota.empieza();manchas=0;propio(p,noche);flota.chapa.mias=flota.chapa.listas[1].n
      // Los de cerca primero, por si no caben todos.
      const quietos=s.cerca??s.parked
      if(quietos)for(let i=0;i<quietos.length;i++)calle(quietos[i],p,noche)

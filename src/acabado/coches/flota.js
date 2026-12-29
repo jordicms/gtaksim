@@ -36,12 +36,16 @@ class Tanda extends T.Mesh{
    Object.assign(this,{isBatchedMesh:true,_multiDrawInstances:null,_colorsTexture:null,colorTexture:null,_matricesTexture:flota.tabla})
    const n=flota.maximo
    this.listas=[0,1].map(()=>{const id=new Uint32Array(32*Math.ceil(n/32));return {id,textura:tabla(id,32,id.length/32,T.RedIntegerFormat,T.UnsignedIntType,'R32UI'),starts:new Int32Array(n),counts:new Int32Array(n),n:0}})
-   this.usa(0)
+   this.usa(0);this.sinMio=new Int32Array(n)
  }
  usa(i){const l=this.listas[i];this._indirectTexture=l.textura;this._multiDrawStarts=l.starts;this._multiDrawCounts=l.counts;this._multiDrawCount=l.n}
  mete(k,i,[a,c]){const l=this.listas[k],b=this.flota.ancho;l.id[l.n]=i;l.starts[l.n]=a*b;l.counts[l.n++]=c}
  onBeforeRender(r,s,camera){this.usa(this.flota.principal&&camera!==this.flota.principal?1:0)}
- onBeforeShadow(){this.usa(1)}
+ // En la sombra de lejos no va el coche del jugador, que son las primeras piezas.
+ onBeforeShadow(r,o,camera,luz){
+   this.usa(1);if(!(luz.right>60&&this.mias))return
+   this.sinMio.set(this._multiDrawCounts);this.sinMio.fill(0,0,this.mias);this._multiDrawCounts=this.sinMio
+ }
 }
 export class Flota{
  constructor(scene,uniforms,{piezas=640,small=false}={}){
@@ -55,7 +59,7 @@ export class Flota{
    if(typeof createImageBitmap!=='undefined')Promise.all([geometria(),lamina(lam,small)]).then(([g])=>{this.chapa.geometry=this.lunas.geometry=g;this.ancho=g.index.array.BYTES_PER_ELEMENT;this.listo=true;this.alListo?.()}).catch(()=>{})
  }
  set capa(n){this.chapa.layers.enable(n);this.lunas.layers.enable(n)}
- empieza(){this.usadas=0;for(const t of [this.chapa,this.lunas])for(const l of t.listas)l.n=0}
+ empieza(){this.usadas=this.chapa.mias=0;for(const t of [this.chapa,this.lunas])for(const l of t.listas)l.n=0}
  // Reserva una ficha con su matriz y devuelve dónde empieza, o −1 si no caben más.
  ficha(m){
    if(this.usadas>=this.maximo)return -1

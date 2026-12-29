@@ -53,7 +53,7 @@ test('Las traslaciones inferiores a un texel no arrastran las sombras',()=>{
 test('El reflejo cambia al mover el coche, saltar de hora y volver de Eco, sin mezclar caras',()=>{
  const scene=new T.Scene(),sky=atmosphere(),frames=[]
  const dome=new T.Mesh(new T.SphereGeometry(),new T.ShaderMaterial({uniforms:sky}));scene.add(dome)
- const environment={cube:{value:null},strength:{value:0},night:{value:0}}
+ const environment={cube:{value:null},strength:{value:0},night:{value:0},vuelta:{value:0}},partes=[]
  const world={environment,dome,stream:{stats:()=>({revision:1}),reflections:()=>{}}}
  const car={paint:new T.MeshStandardMaterial(),glass:new T.MeshStandardMaterial(),root:new T.Group()}
  const original=new T.WebGLRenderTarget(1,1)
@@ -63,7 +63,15 @@ test('El reflejo cambia al mover el coche, saltar de hora y volver de Eco, sin m
    coordinateSystem:T.WebGLCoordinateSystem,xr:{enabled:false},shadowMap:{autoUpdate:true},
    getRenderTarget:()=>target,getActiveCubeFace:()=>0,getActiveMipmapLevel:()=>0,
    setRenderTarget:(t,f)=>{target=t;face=f},
-   render:()=>{
+   render:escena=>{
+     // El fundido escribe en la que leen los cristales, y solo con la nueva acabada.
+     if(escena!==scene){
+       const {nueva,parte}=escena.children[0].material.uniforms
+       assert.ok(!environment.cube.value||environment.cube.value===target.texture)
+       assert.notEqual(nueva.value,target.texture);assert.equal(frames.length%6,0)
+       if(face===0)partes.push(parte.value)
+       return
+     }
      assert.notEqual(environment.cube.value,target.texture)
      assert.equal(renderer.shadowMap.autoUpdate,false)
      assert.equal(!!renderer.shadowMap.needsUpdate,[0,12,18].includes(frames.length))
@@ -75,6 +83,8 @@ test('El reflejo cambia al mover el coche, saltar de hora y volver de Eco, sin m
  updateSky(sky,10,1,0);draw(true,1,0)
  const first=environment.cube.value
  assert.deepEqual(frames,[0,1,2,3,4,5])
+ // La primera entra entera.
+ assert.deepEqual(partes,[1]);assert.equal(environment.vuelta.value,1)
  car.root.position.x=4
  // Lo nuevo espera a su sombreador: ni una cara, y sigue la vista de antes.
  for(let i=1;i<=3;i++){
@@ -88,12 +98,19 @@ test('El reflejo cambia al mover el coche, saltar de hora y volver de Eco, sin m
    assert.equal(target,original)
  }
  draw(true,1,.6)
- assert.notEqual(environment.cube.value,first)
- assert.equal(frames.length,12)
- updateSky(sky,18,1,.61);draw(true,1,.61)
+ assert.equal(frames.length,12);assert.equal(partes.length,1)
+ // La siguiente entra poco a poco, sin cambiar de textura ni empezar otra a medias.
+ for(let i=1;i<=6;i++){
+   assert.equal(environment.vuelta.value,1)
+   car.root.position.x+=.5;draw(true,1,.6+i*.1001)
+   assert.equal(environment.cube.value,first);assert.equal(frames.length,12);assert.equal(target,original)
+ }
+ assert.ok(partes[1]>.1&&partes[1]<.2&&partes.slice(1).every((p,i,l)=>!i||p>l[i-1])&&partes.at(-1)===1)
+ assert.equal(environment.vuelta.value,2)
+ updateSky(sky,18,1,1.31);draw(true,1,1.31)
  assert.equal(frames.length,18)
- draw(false,1,.62);assert.equal(environment.strength.value,0)
- draw(true,1,.63);assert.equal(environment.strength.value,1)
+ draw(false,1,1.32);assert.equal(environment.strength.value,0)
+ draw(true,1,1.33);assert.equal(environment.strength.value,1)
  assert.equal(frames.length,24)
  assert.equal(renderer.shadowMap.autoUpdate,true)
  assert.equal(target,original)

@@ -1,15 +1,17 @@
 import * as T from 'three'
 import {texture} from './art.js'
 import {preparar} from './programs.js'
+import {fundido} from './fundido.js'
 
-// Publish only complete cubes. While the next six faces are filled, glass
-// can still use the last complete view without reading its active target.
+// The next six faces are filled apart. Once complete, they fade into the view
+// that glass reads, which never changes texture nor jumps.
+const FUNDE=.6,DEPRISA=.2
 export function reflections(scene,renderer,car,world){
- const buffer=()=>new T.WebGLCubeRenderTarget(128,{type:T.UnsignedByteType,generateMipmaps:false})
- let front=buffer(),back=buffer()
+ const buffer=depthBuffer=>new T.WebGLCubeRenderTarget(128,{type:T.UnsignedByteType,generateMipmaps:false,depthBuffer})
+ const front=buffer(false),back=buffer(true),funde=fundido(renderer)
  const probe=new T.CubeCamera(.28,5400,back)
  probe.layers.set(1)
- const {cube:environment,strength,night}=world.environment
+ const {cube:environment,strength,night,vuelta}=world.environment
  const sky=world.dome.material.uniforms
  for(const model of car.cars||[car])for(const [mat,amount] of [[model.paint,.26],[model.glass,.52]]){
   mat.customProgramCacheKey=()=> 'brisa-reflection-'+amount
@@ -36,6 +38,11 @@ export function reflections(scene,renderer,car,world){
  const pedidos=new WeakMap()
  let listos=null,esperan=0
  let face=6,lastDay=-1,lastTime=-1,lastRevision=-1
+ // Lo que falta de fundido, en segundos.
+ let queda=0
+ // La sombra del jugador solo está en el mapa de cerca: el reflejo usa el de lejos.
+ const sol=scene.children.find(o=>o.isDirectionalLight)
+ let lejana
  function update(high,day,time,walker){
    if(!high){strength.value=0;lastDay=-1;return}
    const pos=walker||car.root.position,d=last.distanceTo(pos)
@@ -44,7 +51,7 @@ export function reflections(scene,renderer,car,world){
    const dir=day>.03?sky.sunDir.value:sky.moonDir.value
    const alignment=lastSun.dot(dir)
    const reset=d>35||Math.abs(lastDay-day)>.22||alignment<.984
-   if(reset||face>=6&&(settled||d>2.5||Math.abs(day-lastDay)>.04||alignment<.99992)){
+   if(reset||face>=6&&!queda&&(settled||d>2.5||Math.abs(day-lastDay)>.04||alignment<.99992)){
      last.copy(pos);lastSun.copy(dir);lastDay=day;lastRevision=state.revision
      probe.position.copy(pos);probe.position.y+=1.55
      world.stream.reflections(pos)
@@ -59,8 +66,15 @@ export function reflections(scene,renderer,car,world){
        if(pos.y>45)world.mountains.layers.enable(1)
        else world.mountains.layers.disable(1)
      }
-     face=0
+     face=0;queda=0
      esperan=0;listos=reset?null:preparar(renderer,scene,probe.children[0],back,pedidos)
+   }
+   if(queda){
+     const dt=time-lastTime,parte=dt>0?Math.min(1,dt/queda):1
+     funde(back,front,parte);lastTime=time
+     queda=parte<1?queda-dt:0
+     if(!queda)vuelta.value++
+     return
    }
    // Un segundo como mucho: si alguno se ha soltado, no se queda esperando.
    if(listos&&esperan++<60&&!listos())return
@@ -73,8 +87,10 @@ export function reflections(scene,renderer,car,world){
    // The probe renders before the main camera. Its PCF sampler needs a
    // comparison texture on the first frame and a fresh map after a jump.
    if(reset)renderer.shadowMap.needsUpdate=true
-   const oldStrength=strength.value
+   const oldStrength=strength.value,sombra=sol?.shadow.intensity
    strength.value=0
+   lejana??=scene.children.find(o=>o.name==='Sombras lejanas')
+   if(sol&&lejana?.shadow.map&&lejana.shadow.intensity)sol.shadow.intensity=-1
    try{
      if(reset){
        probe.renderTarget=back
@@ -90,16 +106,18 @@ export function reflections(scene,renderer,car,world){
      renderer.setRenderTarget(target,activeFace,level)
      renderer.shadowMap.autoUpdate=auto
      strength.value=oldStrength
+     if(sol)sol.shadow.intensity=sombra
    }
    if(face===6){
-     const old=front;front=back;back=old
+     if(reset||!environment.value){funde(back,front,1);vuelta.value++}
+     else queda=d>6?DEPRISA:FUNDE
      environment.value=front.texture;strength.value=1
    }
  }
  update.release=()=>{
    if(!environment.value&&face===6)return
    front.dispose();back.dispose()
-   environment.value=null;strength.value=0;lastDay=lastTime=-1;face=6
+   environment.value=null;strength.value=0;lastDay=lastTime=-1;face=6;queda=0
  }
  return update
 }
