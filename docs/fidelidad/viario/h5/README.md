@@ -10,6 +10,7 @@ H5 cose los dos lados de Montornés: X −16, Z 13 a 19, y X −20 a −17, Z 13
 | Esparreguera, Coscoll, Bosc, Àlbers, Sureres | Igual. La cuesta de les Sureres baja llana de lado a lado. |
 | Riu Guadiana, Riu Sénia y Riu Jabalón | Asfalto y dos aceras. |
 | Riu Tajo, Riu Miño y Riu Duero | Igual, con la acera de Tajo a su ancho en los dos lotes. |
+| Carrasca y Sureres | Carrasca, sin acera a la izquierda al principio y con borde de tierra a la derecha al final. Las dos, con su raya de borde. |
 | Avenidas de la Pobla y de la Parreta | Siguen con la sección de la Parreta este. |
 | Mimosas y Melodia | Un solo eje con el lado oeste. Ya no se estrechan en X −2880. |
 | Ample, Terrerola, Riu Ebre, Riu Tajo y la Parreta | Tenían el ancho del mapa. Ahora llevan calzada y aceras medidas. En Riu Ebre los coches aparcados quedan en la calzada, y las farolas de Ebre y Terrerola, contra la tapia. |
@@ -23,10 +24,7 @@ H5 cose los dos lados de Montornés: X −16, Z 13 a 19, y X −20 a −17, Z 13
 - Anchos, con ±0,3 m, y farolas cada 30 m.
 - El corte de la ladera. El relieve del juego no trae los muros de contención.
 - Los accesos particulares, de 3 a 4 m.
-
-## Pendiente
-
-- Los coches aparcados de estas calles.
+- El sitio de los coches que tapaban una puerta, corridos unos metros.
 
 ## Comprobado
 

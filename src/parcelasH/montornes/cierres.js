@@ -9,8 +9,12 @@ const abiertos=new Set([])
 const pasos=[[1823,-3012.4,3547.1,3.3],[1890,-3300.86,3282.1,2.1]]
 // Portones estimados que caían sobre un muro medianero: se corren hasta dejarlo a un lado.
 // La puertecita de la 2238, también estimada, quedaba detrás del banco del Carrer Ample.
-const portones=new Map([['1827/2',4.2],['1888/0',4.65],['1895/5',4.5],['1898/0',4.75],['1800/0',3.95]])
-const corridas=[...lindes].map(([cp,[lineas,puertas,patios]])=>[cp,[lineas,puertas.map(p=>portones.has(cp+'/'+p[0])&&p[2]>3?[p[0],portones.get(cp+'/'+p[0]),p[2]]:cp===2238&&p[0]===0&&p[2]<3?[0,p[1]+1.6,p[2]]:p),patios]])
+const portones=new Map([['1827/2',4.2],['1888/0',4.65],['1895/5',4.5],['1898/0',4.75],['1800/0',3.95],
+ // Con un espejo de tráfico o una señal delante.
+ ['2399/0',5.2],['1808/0',5.9],['2047/0',5.5]])
+// El portón de 2195, que es estimado, pasa a Sirio: en Mimosas tenía la señal de la esquina.
+const portillos=new Map([['2047/0',1.3]])
+const corridas=[...lindes].map(([cp,[lineas,puertas,patios]])=>[cp,[lineas,puertas.map(p=>cp===2195&&p[0]===2?[3,3.45,p[2]]:portones.has(cp+'/'+p[0])&&p[2]>3?[p[0],portones.get(cp+'/'+p[0]),p[2]]:portillos.has(cp+'/'+p[0])&&p[2]<3?[p[0],portillos.get(cp+'/'+p[0]),p[2]]:cp===2238&&p[0]===0&&p[2]<3?[0,p[1]+1.6,p[2]]:p),patios]])
 export const limitesHMontornes=tramos('h-montornes',vallas,corridas,abiertos,pasos)
 // Timonet: el muro del mapa va pegado a la cochera y dejaba asomar el marco de su puerta.
 // Molta Pau: un trozo suelto de muro que entraba en la calzada.

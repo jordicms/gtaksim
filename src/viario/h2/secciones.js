@@ -38,7 +38,7 @@ export const calles=new Map([
  // Delante del club la calzada mide 4,4 m y la acera 1,72.
  [perdius,[4.4,[[0,1.75],[14,1.1]],[[0,0],[2,0],[12,1.1]],'b1',[[[0,2.2],[14,3.3]],[[0,2.4],[14,3.3]]]]],
  [sirioA,calle],[sirioB,calle],[sirioC,calle],[mola,calle],[cassim,[5,1,1,'b1',[3.2,3.2]]],
- [teuladins,calle],[mimosas,calle],[melodia,calle],[timonet,calle],[timonetSur,[4.6,.6,1,'b1',[2.8,2.8]]],[amunt,calle],
+ [teuladins,calle],[mimosas,calle],[melodia,calle],[timonet,[5.4,acera,[[0,acera],[326,acera],[330,0]],'b1',[3.9,[[0,3.9],[326,3.9],[330,3.4]]]]],[timonetSur,[4.6,.6,1,'b1',[2.8,2.8]]],[amunt,calle],
  [quinta,[5,1,0,'b1',[3.2,2.9]]],
  [ample,[6.6,[[88,1.6],[91,1.9],[98,1.9],[101,1.6]],1.6,'b1',[3.9,3.9]]],[terrerola,[5.4,1.7,1.3,'b1',[3.2,3.7]]],[ebre,[5.4,1.2,.9,'b1',[3.6,4.2]]],
  [tajo,[3.8,.5,.7,'b1',[2.7,2.7]]],[parreta,[4,1.5,.6,'b1',[3,3]]],

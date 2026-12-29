@@ -19,6 +19,7 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
   - Ajuntament: pavimento rojo a los dos lados del paso del aparcamiento de Metge Segarra, X −1071.
   - Moscatell: la tapia vieja es de verdad un muro viejo, ahora en tono de ladrillo desconchado. Los coches quedan como estimados.
 - **La Parreta y Montornés, las de entrada:** avinguda de la Parreta, les Palmes, la Pobla, Ample, Terrerola y Riu Ebre ([ficha 13](acabado-salida/comparar-con-la-realidad-13.md)). El Barranquet, Ferradura, Riu Tajo y la Melodia ya coincidían.
+- **La Parreta y Montornés, las de dentro:** Sureres, Carrasca, Llimeres, Mimosas, Andròmeda, Timonet y Tarongers, y los cierres del resto de calles ([ficha 14](acabado-salida/comparar-con-la-realidad-14.md)).
 
 ### Dado por estimado en las cerradas
 
@@ -58,7 +59,9 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Apòstol Santiago | La raya del lado del mar donde no hay foto | Se ve igual en los tres trozos medidos, a lo largo de toda la calle |
 | Gran Avinguda Jaume I, sur | Sin arbolitos ni isletas rojas en las esquinas de Z 2430 | Se ven en la ortofoto, pero no su forma |
 | La Ratlla | La mediana, de 0,9 m; en la ortofoto mide alrededor de un metro | Es lo que cabe entre las dos calzadas del plano |
-| La Parreta, Palmes y la Pobla | Sin dos rayas sueltas de la Parreta ni las palmeras con isleta del final de la Pobla; tres fincas con cierre estimado | Las rayas no se sabe qué son; la isleta cae en el eje por el que circula el juego; las fincas no tienen foto útil |
+| La Parreta, Palmes y la Pobla | Sin dos rayas sueltas de la Parreta ni las palmeras con isleta del final de la Pobla | Las rayas no se sabe qué son; la isleta cae en el eje por el que circula el juego |
+| Llimeres, entrada | Sin acera a la derecha en los primeros 130 m; en la calle hay una franja estrecha | El linde de la finca 262 llega al bordillo |
+| La Parreta y Montornés | Diez frentes con cierre estimado: 1773, 1922, 2173, 2298, 2380, 2392, 2432, 2499, 2643 y 2704 | Un coche los tapa, la foto sale borrosa o no pasa por delante |
 | Avinguda de Montemolino | Sin la torre vieja de piedra junto a la entrada, sin muro a la derecha entre los metros 411 y 428 ni el poste del metro 315 | La torre no está en el Catastro; en el plano hay una casa donde va el muro y el poste cae en el corte de roca |
 | Mas de Xiva | Sin el muro gris con paneles oscuros de los metros 45 a 87 | Se ve de refilón y no se distingue dónde empieza y acaba |
 | El Refugi | Las baterías de contenedores de Mas del Roig, Mas de Ferrer y Cirerer de Pastor; los postes, sin cable | No se ve ningún contenedor en las fotos miradas, pero tampoco se ve la calle entera; el tendido no se puede seguir |
@@ -69,17 +72,7 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 
 Casco, villas y paseo: ninguna; el 29 de diciembre de 2026 se cerraron las últimas.
 
-La Parreta y Montornés, segunda tanda. Se han mirado una vez y son calles interiores:
-
-| Calle | Qué se ve distinto |
-|---|---|
-| Sureres | Le faltan la raya blanca del borde derecho y su seto |
-| Carrasca | No tiene acera a la izquierda y a la derecha solo una franja estrecha |
-| Llimeres | Franja estrecha y clara en vez de acera; maleza a la izquierda |
-| Mimosas | A la derecha, seto alto sobre murete blanco |
-| Andròmeda | Muro de piedra seca a la izquierda |
-| Timonet | A la izquierda, arcén con adelfas y sin acera |
-| Tarongers | Cierres y aceras, por comparar una segunda vez |
+La Parreta y Montornés: ninguna; se cerraron el mismo día.
 
 ## Sin referencia válida
 
