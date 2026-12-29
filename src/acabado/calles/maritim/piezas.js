@@ -15,11 +15,12 @@ export function murete(o,q,l){
 // Farola de fundición: basa acampanada, fuste liso con anillos y farol de
 // cristal, más ancho arriba, bajo una tapa plana. Fotos de 2018 y 2024.
 export function farol(o,q,h=3.34,{x=0,z=0,suelo=0,ligera=false}={}){
- const n=ligera?6:12,P=(r,y)=>[r,y+suelo]
+ const n=ligera?5:12,P=(r,y)=>[r,y+suelo]
  const torno=(perfil,c,lados=n)=>o.tubo(perfil.map(([,y])=>punto(o,q,x,z,y)),perfil.map(([r])=>r),O.metal,c,lados)
+ if(ligera){torno([P(.17,.03),P(.12,.12),P(.1,.8),P(.055,.86),P(.05,h-.3),P(.11,h-.02)],negro);cabeza(o,q,x,z,h+suelo,ligera);return}
  torno([P(.17,.03),P(.17,.09),P(.135,.11),P(.125,.34),P(.1,.42),P(.092,.7),P(.115,.74),P(.115,.8),P(.07,.86)],negro,8)
  torno([P(.058,.85),P(.05,h-.3)],negro2)
- if(!ligera)for(const y of [1.02,h-.42])torno([P(.052,y-.03),P(.074,y-.012),P(.074,y+.012),P(.052,y+.03)],negro)
+ for(const y of [1.02,h-.42])torno([P(.052,y-.03),P(.074,y-.012),P(.074,y+.012),P(.052,y+.03)],negro)
  torno([P(.05,h-.32),P(.075,h-.24),P(.05,h-.16),P(.11,h-.06),P(.115,h-.02)],negro)
  cabeza(o,q,x,z,h+suelo,ligera)
 }

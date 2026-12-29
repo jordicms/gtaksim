@@ -56,8 +56,9 @@ export function* fences(){
    if(z>4103&&z<4140)continue
    // Shop access to the lower level of number 268, beside the main gate.
    if(sideRoad(z)||gate(z)||Math.abs(z-3752)<3.15||Math.abs(z-3761.9)<4.4||z>3943&&z<3954)continue
-   const style=z<3748||z>4110&&z<4172?'white':z<3788||z>4180&&z<4245?'brick':
-     z<3850||z>4014&&z<4100?'rail':'garden'
+   // Malla verde y muro liso: vistos desde la calle en noviembre de 2024.
+   const style=z<3748?'malla':z>4110&&z<4172?'white':z<3788||z>4180&&z<4245?'brick':
+     z<3850||z>4014&&z<4100?'rail':z<4014?'muro':'garden'
    yield {a,b,z,style}
  }
 }

@@ -15,6 +15,8 @@ export const propias={
    'los-jijonencos-ferrandis-salvador'(m){const t=m.textos.find(t=>t.s==='JIJONENCOS');if(t){t.z=42;t.max=262;t.fuente='bold 42px Georgia'}},
    // Cornisas rectas que se leían como toldos de lona; en cuatro tapaban el nombre.
    ...Object.fromEntries(['bierzo-galicia','pizzeria-pinarlandia','bonterra-resort','hotel-vista-alegre','selma-junior','burger-king'].map(id=>[id,m=>{m.toldos=false}])),
+   // El costado a Santa Rita es ocre, como el resto del bajo de la finca (6292).
+   'puente-rejas'(m){for(const q of m.muro)q.c='#dcc38c'},
    ...castello.modelo,
    ...terra.modelo,
    ...casco.modelo

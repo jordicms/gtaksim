@@ -3,7 +3,7 @@ import * as v from './secciones.js'
 import {centro} from './mediana.js'
 
 const cada=(a,b,paso)=>{if(a===b)return [a];const n=Math.max(1,Math.round(Math.abs(b-a)/paso));return Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)}
-export function elementos({run,row,sign,place}){
+export function elementos({run,row,sign,place,light}){
  const farolas=(id,k,a,b,paso=26,d='tapia')=>{if(run(id))row(run(id),k,d,'lamp',cada(a,b,paso))}
  // Fleming, Bassot, Tasio y Balaguer: báculos junto al bordillo.
  farolas(v.flemingC,-1,3726,3350,31,.5);farolas(v.flemingS,-1,3946,3846,33,.5)
@@ -21,6 +21,8 @@ export function elementos({run,row,sign,place}){
   [v.murillo,-1,-75,150],[v.soler,-1,5,158],[v.zuloaga,-1,90,150],[v.cati,-1,62,172],[v.calig,-1,82,176],[v.montanejos,-1,68,184],
   [v.camaron,1,-125,-18],[v.peman,1,-262,-226],[v.blasco,1,3812,3865],[v.azorin,-1,-398,-284],[v.azorinE,1,-265,-222],[v.miroE,1,-254,-215],[v.benaventeE,1,-248,-208],
   [v.blaumar,1,3592,3862],[v.tamarits,1,3592,3672],[v.balaguerO,1,-292,-410],[v.villamalur,1,-205,-60]])farolas(id,k,a,b,36)
+ // Mohíno con Pintor Castell: los dos semáforos de brazo que se ven en la calle. Las fases son del juego.
+ light(run(v.mohinoO),167,1,'avenue',[2.7],4.62);light(run(v.serradalN),3308,1,'torre',[3.9],5.7)
  // La Ratlla: los árboles del paseo del norte y báculos en los dos lados.
  if(run(v.ratllaN))row(run(v.ratllaN),1,4.4,'tree',[777,787,797,810,818,826,835.5,841.5,852.5,861,867.5])
  // Los plátanos de Fleming en la acera de levante y las farolas de dos brazos de la mediana de la Ratlla.
