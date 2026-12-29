@@ -6,6 +6,7 @@ import {footprint} from '../ratlla.js'
 import {quedaLibre} from '../calleviva/libres.js'
 import {arrimado,cierraElPaso} from '../calleviva/estrechos.js'
 import {trafficModel} from '../vehicles.js'
+import {correCoche,dejoCoche} from './corridos.js'
 import {edge} from './curbs.js'
 import {inA,lotPoint,lotAngle} from './sections.js'
 import {responde} from '../trazado/cinta.js'
@@ -47,7 +48,8 @@ export function park(plan,map,parked,obstacles,reserved){
  function record(slot,compact,libre=false,visto=false){
    const {p,a,id,k,s,row=0}=slot
    // A gate added at the station must not reshuffle the cars at the beach.
-   const i=10000+Math.round(s*10+row*100)+k*291
+   // El que se corre ante una puerta conserva su modelo y su pintura.
+   const i=10000+Math.round((slot.de??s)*10+row*100)+k*291
    slot.occupied=visto||!slot.blue&&!libre&&(i*47+id)%13<7
    slots.push(slot)
    if(!slot.occupied)return
@@ -59,15 +61,15 @@ export function park(plan,map,parked,obstacles,reserved){
  // Si en `sitio` se puede aparcar.
  let sitio
  const vale=responde(()=>()=>{
-   const {r,k,s,p,a,oblique,across,visto,fila}=sitio
+   const {r,k,s,en,p,a,oblique,across,visto,fila}=sitio
    if(map.crossings.some(q=>Math.abs(p[0]-q[0])<4.5&&dist(p,q)<4.5))return false
    const along=oblique?1.52:2.17
    if([p,move(p,a,along),move(p,a,-along)].some(q=>reserved(q,.98)))return false
    if(quedaLibre(r.id,k,s)||visto&&cierraElPaso(fila))return false
    if(visto&&llegadas.some(q=>dist(p,q)<5&&roza(...q,move(p,a,2.1),move(p,a,-2.1),2.35)))return false
    const hueco=oblique?2.89:across?2.3:5.31
-   if(parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))return false
-   return !r.cuts.some(c=>c.k===k&&Math.abs(c.s-s)<c.width/2+2.55)
+   if(dejoCoche(...fila.slice(0,2),hueco)||parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))return false
+   return !r.cuts.some(c=>c.k===k&&Math.abs(c.s-en)<c.width/2+2.55)
  })
  for(const r of plan.runs.values())for(const {lo,hi,width,k,type,inset=0} of r.bays){
    if(type==='existing'||type==='bus'||r.id===23911143)continue
@@ -80,13 +82,14 @@ export function park(plan,map,parked,obstacles,reserved){
    const visto=type==='visto',n=visto?Math.max(1,Math.round((end-start)/5.3)):Math.floor((end-start)/step)
    const cada=visto?Math.max(5.36,(end-start)/n):(end-start)/n
    for(let j=0;j<n;j++){
-     const s=(start+end)/2+(j-(n-1)/2)*cada
+     const de=(start+end)/2+(j-(n-1)/2)*cada
      // The front corner of a car exiting the square sweeps the opposite
      // kerb at Querol. Leave a gap facing the mouth of that arm.
-     if(r.id===24011190&&Math.abs(s-r.chain(-41.3))<3.49)continue
-     if(r.id===169409381&&s>89&&s<96)continue // recycling, north of the bus stop
-     if(r.id===467794289&&k<0&&s>52)continue
-     const linea=r.w/2+inset+width,fila=r.at(s,k*(linea-width/2))
+     if(r.id===24011190&&Math.abs(de-r.chain(-41.3))<3.49)continue
+     if(r.id===169409381&&de>89&&de<96)continue // recycling, north of the bus stop
+     if(r.id===467794289&&k<0&&de>52)continue
+     const linea=r.w/2+inset+width,fila=r.at(de,k*(linea-width/2))
+     const corre=correCoche(...fila.slice(0,2)),s=de+corre
      // La fila va recta por el punto más estrecho. Donde así no cabe otro coche, este se
      // arrima a su bordillo.
      const orilla=visto&&arrimado(fila)?Math.min(linea+.6,Math.max(linea,Math.min(...[-2.4,-1.2,0,1.2,2.4].map(t=>edge(r,Math.min(r.length,Math.max(0,s+t)),k))))):linea
@@ -94,10 +97,10 @@ export function park(plan,map,parked,obstacles,reserved){
      const reverse=!map.roads.find(o=>o.id===r.id).one&&k<0
      const angle=oblique?(reverse?1:k)*.977:across?(reverse?-k:k)*Math.PI/2:0
      const a=axis+(reverse?Math.PI:0)+angle
-     sitio={r,k,s,p,a,oblique,across,visto,fila}
+     sitio={r,k,s:de,en:s,p,a,oblique,across,visto,fila}
      if(!vale(p[0],p[1]))continue
      // A space must be usable even if it is empty in this session.
-     record({id:r.id,p,a,s,k,axis,angle,width,step:(end-start)/n,...(type==='pmr'?{blue:true}:{})},oblique||across||width<1.98,type==='libre',visto)
+     record({id:r.id,p,a,s,k,...(corre?{de}:{}),axis,angle,width,step:(end-start)/n,...(type==='pmr'?{blue:true}:{})},oblique||across||width<1.98,type==='libre',visto)
    }
  }
  // Public car park, not the private supermarket forecourt. The blue
