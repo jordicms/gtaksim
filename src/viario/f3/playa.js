@@ -7,7 +7,7 @@ import {moro,nino,bassot,tasio,balaguer,mohinoB,serradalN,serradal,flemingN,apos
 // Contenedores: [vía, lado, metros del eje, [cota, color], …]. «iglú» es el del vidrio.
 // El sitio se ve en la ortofoto; el color, salvo en Balaguer, es estimado.
 const contenedores=[
- [bassot,1,4.4,[482.4,'gray'],[480.2,'gray'],[476.2,'yellow'],[473.4,'blue']],
+ [bassot,1,4.4,[482.4,'gray'],[480.2,'gray'],[478.2,'yellow'],[473.4,'blue']],
  [tasio,-1,4.75,[500.2,'gray'],[498.3,'gray'],[496.4,'gray'],[494.5,'yellow'],[492.6,'blue']],
  [balaguer,1,4.3,[634.6,'iglú'],[632.4,'blue'],[630.5,'blue']],
  // En la calle empiezan en Z 3383; aquí taparían los porches de esa casa y van contra la tapia siguiente.
@@ -16,7 +16,7 @@ const contenedores=[
 export function muebles({run,row,place}){
  for(const [id,k,d,...l]of contenedores)for(const [n,c]of l)if(run(id))place(run(id),n,k*d,c==='iglú'?'recycle':'container',c==='iglú'?undefined:c)
  // Moró y Niño Perdido: árboles jóvenes en alcorque, vistos en la ortofoto y en la calle.
- for(const [id,k,...l]of [[moro,-1,3259,3284.8,3296.5,3309.6,3319.8,3332.3],[moro,1,3248.3,3288.9,3307.8,3324.6,3330.7],[nino,1,3246.8,3258,3269,3289.6,3301.5]])if(run(id))row(run(id),k,.6,'tree',l,'small')
+ for(const [id,k,...l]of [[moro,-1,3259,3284.8,3296.5,3309.6,3319.8,3334],[moro,1,3248.3,3288.9,3307.8,3324.6,3330.7],[nino,1,3245.6,3258,3269,3289.6,3301.5]])if(run(id))row(run(id),k,.6,'tree',l,'small')
  // Los pinos de la acera de tierra del Serradal.
  if(run(serradal))row(run(serradal),-1,.9,'tree',[3432,3420.6,3413,3405,3395,3384,3376])
 }

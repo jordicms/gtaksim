@@ -5,14 +5,15 @@ import {moro,nino,mohinoMar,ribalta,pobla,poblaI,florida,traiguera,xert,benlliur
 // Las calles de Heliòpolis centro que bajan a la playa y las que las cruzan, leídas en la
 // ortofoto enderezada (±0,5 m) y en las fotos de la calle.
 // Contenedores que en la ortofoto parecían coches: [vía, lado, [cota, color], …], pegados al
-// bordillo. El sitio se ve; el color es estimado y «iglú» es el del vidrio.
+// bordillo. El sitio se ve, y se corre hasta dos metros o tres donde el juego tiene una puerta;
+// el color es estimado y «iglú» es el del vidrio.
 const contenedores=[
- [ribalta,1,[3099.7,'gray'],[3097.7,'gray'],[3075.3,'blue'],[3073.3,'gray'],[3071.2,'gray'],[3069.1,'gray'],[3066.7,'iglú']],
- [florida,-1,[2775.7,'gray'],[2773.9,'gray'],[2771.7,'iglú'],[2769.4,'yellow']],
- [fleming,1,[142.4,'gray'],[133.6,'gray'],[78,'gray'],[-42.8,'gray'],[-44.6,'gray'],[-62,'gray']]
+ [ribalta,1,[3099.7,'gray'],[3097.7,'gray'],[3073.6,'blue'],[3071.9,'gray'],[3070.2,'gray'],[3068.5,'gray'],[3066.8,'iglú']],
+ [florida,-1,[2777.3,'gray'],[2775.5,'gray'],[2773.5,'iglú'],[2768.8,'yellow']],
+ [fleming,1,[142.4,'gray'],[133.6,'gray'],[78,'gray'],[-46.2,'gray'],[-48,'gray'],[-62,'gray']]
 ]
 // Árboles jóvenes en alcorque, vistos en la ortofoto y en la calle: [vía, lado, …cotas].
-const alcorques=[[moro,-1,3211.7,3223,3233.5],[moro,1,3203.8,3230.8],[nino,1,3216.4]]
+const alcorques=[[moro,-1,3211.7,3221.5,3233.5],[moro,1,3203.8,3230.8],[nino,1,3216.4]]
 export function muebles({run,row,place}){
  for(const [id,k,...l]of alcorques)if(run(id))row(run(id),k,.6,'tree',l,'small')
  for(const [id,k,...l]of contenedores){

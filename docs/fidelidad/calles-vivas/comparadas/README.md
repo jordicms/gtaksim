@@ -139,6 +139,6 @@ En Ribalta, Florida, Bassot, Tasio, Balaguer y Fleming el juego aparcaba coches 
 
 Curva, Senillar, Chapí, Serrano, Sigalero, Millars, Marjal, Jardí, Delícies, Polpís y Traiguera se han mirado y no tenían diferencias seguras.
 
-**Estimado:** el color de los contenedores, salvo los de Balaguer; hasta dónde llega el amarillo en Ribalta y Florida; el alto de los árboles.
+**Estimado:** el color de los contenedores, salvo los de Balaguer; su sitio, corrido hasta tres metros donde el juego tiene una puerta; hasta dónde llega el amarillo en Ribalta y Florida; el alto de los árboles.
 
 **Pendiente:** lo que no cabe o no se distingue está en [por-cerrar](../../por-cerrar.md).

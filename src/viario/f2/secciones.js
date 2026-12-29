@@ -114,7 +114,7 @@ export const aparcamiento=[
  fila(apostol,1,68.2,78.3),fila(apostol,1,84,91.6),fila(apostol,1,108.1,119.4),fila(apostol,1,124.4,143.3),fila(apostol,1,146.4,150.2),
  fila(apostol,1,159,170.3),fila(apostol,1,181,184.8),fila(apostol,1,191.7,212.5),fila(apostol,1,227,234.8),fila(apostol,1,237.2,244),
  fila(fleming,1,160,145.5),fila(fleming,1,129,108),fila(fleming,1,94,80),fila(fleming,1,26,14),fila(fleming,1,-21,-35),
- fila(fleming,1,-47.5,-55),fila(fleming,1,-88,-108),fila(fleming,1,-128,-136),fila(fleming,1,-163,-171),
+ fila(fleming,1,-88,-108),fila(fleming,1,-128,-136),fila(fleming,1,-163,-171),
  fila(fleming,-1,150,127),fila(fleming,-1,116,108),fila(fleming,-1,84,72),fila(fleming,-1,48,30),fila(fleming,-1,26,20),
  fila(fleming,-1,12,5),fila(fleming,-1,-3,-11),fila(fleming,-1,-34,-56),fila(fleming,-1,-108,-117),fila(fleming,-1,-150,-157),
  fila(pobla,-1,-153,-136),fila(pobla,-1,-127,-116),fila(pobla,1,-45,-33),fila(pobla,1,-20,-13),fila(pobla,1,-4,19),fila(pobla,1,30,44),
@@ -169,7 +169,7 @@ export const aparcamiento=[
  fila(mohinoG,1,-770,-776),fila(mohinoG,1,-788,-794)
 ]
 // Donde hay contenedores en la fila (playa.js) no se aparca, pero el paso se aparta igual.
-for(const q of [[ribalta,1,3101,3096.5],[ribalta,1,3076.5,3065.5],[florida,-1,2777,2768.5],[fleming,1,143.5,141],[fleming,1,135,132.5],[fleming,1,79.5,77],[fleming,1,-41.5,-46],[fleming,1,-61,-63]])fila(...q)
+for(const q of [[ribalta,1,3101,3096.5],[ribalta,1,3075,3065.5],[florida,-1,2778.5,2767.5],[fleming,1,143.5,141],[fleming,1,135,132.5],[fleming,1,79.5,77],[fleming,1,-45,-49.2],[fleming,1,-61,-63]])fila(...q)
 const abre=abreBocas(perfiles,enF2)
 // En los cruces oblicuos la acera entra en la otra calzada antes de la boca
 // recta. Se abre también cada tramo cuyo fondo pisa la calle vecina.
