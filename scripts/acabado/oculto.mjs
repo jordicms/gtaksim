@@ -128,6 +128,9 @@ const preparar=p=>p.evaluate(()=>{
  window.__mira=(puntos,LADO,lejos=0,solo=null)=>{
    const visto=new Set(),lista=new Set(),pedir=renderer.renderBufferDirect,{autoClear,shadowMap}=renderer,auto=shadowMap.autoUpdate,antes=renderer.getRenderTarget(),fr=new T.Frustum(),mm=new T.Matrix4()
    scene.updateMatrixWorld();scene.traverseVisible(o=>{if(F3.vale(o)&&o.layers.isEnabled(0))lista.add(o)})
+   // Las luces de las casas llevan de día el material apagado: ahora no se pintan, y no se
+   // puede decir que de noche no se vean. Lo apagado no se apunta (nocturnas.mjs).
+   for(const o of lista)if([o.material].flat().every(m=>!m.visible))lista.delete(o)
    const e=new T.Sphere()
    if(lejos)for(const o of lista){F3.firma(o);e.copy(o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(Math.hypot(e.center.x-puntos[0][0],e.center.z-puntos[0][2])-e.radius<lejos)lista.delete(o)}
    if(solo)for(const o of lista)if(!solo.has(o))lista.delete(o)
