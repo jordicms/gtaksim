@@ -3,7 +3,6 @@ import {skyDome} from './sky.js'
 import * as T from 'three'
 import {random} from './geo.js'
 import {maciza,pradera,losaVerde,esVerde} from './flora/seto.js'
-import {aprieta} from './posturas.js'
 export const {sin,cos,PI}=Math
 export const tau=PI*2
 export const box=new T.BoxGeometry(),cone=new T.ConeGeometry(1,1,10),tube=new T.CylinderGeometry(1,1,1,12),ball=new T.IcosahedronGeometry(1,1)
@@ -112,7 +111,6 @@ export class Batch {
       const n=items.length
       mesh.instanceMatrix.array.set(items.m.subarray(0,n*16))
       mesh.instanceColor=new T.InstancedBufferAttribute(items.c.slice(0,n*3),3)
-      aprieta(mesh.instanceMatrix);aprieta(mesh.instanceColor)
       if(shape.userData.furniture)for(let i=0;i<n;i++)bindProp(mesh,i,this.tmp.matrix.fromArray(items.m,i*16),shape.userData.furniture)
       mesh.userData.detail=this.size<100;mesh.castShadow=mesh.receiveShadow=!shape.userData.contact;this.scene.add(mesh)
     }

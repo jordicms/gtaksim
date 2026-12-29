@@ -8,7 +8,6 @@ import {calcos,celda} from './calcos.js'
 import {enPunto,enTramo} from './plano.js'
 import {calles} from '../calles/indice.js'
 import {formaDe} from '../forma.js'
-import {lugares} from '../../posturas.js'
 import {formasAvenida,sitiosAvenida,eraDeAvenida,vidrioBrazo} from './avenida.js'
 
 const {PI,cos,sin,hypot,abs,round,max,min}=Math
@@ -84,9 +83,8 @@ export function cajaDe({instanceMatrix:a,count}){
  let c=cajas.get(a)
  if(c&&c.version===a.version&&c.count===count)return c
  c={version:a.version,count,x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity}
- const {x:X,z:Z}=lugares(a)
- for(let i=0;i<count;i++){
-   const x=X(i),z=Z(i)
+ for(let k=0;k<count*16;k+=16){
+   const x=a.array[k+12],z=a.array[k+14]
    if(x<c.x0)c.x0=x
    if(x>c.x1)c.x1=x
    if(z<c.z0)c.z0=z
@@ -109,15 +107,13 @@ export function almacen(){
          const c=cajaDe(o)
          if(!(c.x1>x0&&c.x0<x1&&c.z1>z0&&c.z0<z1)){if((vistas+=20)>6000){vistas=0;yield}continue}
        }
-       let fila,e
+       const e=o.instanceMatrix.array
+       let fila
        vistas+=o.count+20
        if(vistas>6000){vistas=0;yield}
-       const {x:X,z:Z}=lugares(o.instanceMatrix)
        for(let i=0;i<o.count;i++){
-         const k=i*16,x=X(i),z=Z(i)
-         if(!(x>x0&&x<x1&&z>z0&&z<z1)||!dentro(x,z))continue
-         e??=o.instanceMatrix.array
-         if(!prueba(o,x,e[k+13],z,e,k))continue
+         const k=i*16,x=e[k+12],z=e[k+14]
+         if(!(x>x0&&x<x1&&z>z0&&z<z1)||!dentro(x,z)||!prueba(o,x,e[k+13],z,e,k))continue
          fila??={o,i:[],m:[]};fila.i.push(i);fila.m.push(e.slice(k,k+16))
        }
        if(fila)lista.push(fila)

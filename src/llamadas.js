@@ -1,6 +1,5 @@
 import {desalojo} from './desalojo.js'
 import {suelta as copia} from './copias.js'
-import {repasaPosturas} from './posturas.js'
 import {losas} from './losas.js'
 import {BatchedMesh,BufferGeometry,ShaderChunk,Vector3} from 'three'
 
@@ -137,7 +136,7 @@ export function llamadas(renderer,scene,{movil=false}={}){
    mirar=true
    if(!activo||sc!==scene||scene.children===vistas)return render.call(renderer,sc,camera)
    conLoVisto(()=>render.call(renderer,sc,camera))
-   if(sale){sale.cuadro();repasaPosturas()}
+   if(sale)sale.cuadro()
  }
  // Preparar un sombreador recorre la escena en busca de las luces.
  renderer.compile=function(que,camera,de=null){
