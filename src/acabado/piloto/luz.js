@@ -3,14 +3,15 @@ import {anchorShadow} from '../../sky.js'
 
 // Segunda capa de sombras. La de siempre sigue dando el detalle a 36 m; esta
 // cubre 150 m con menos resolución. Es una luz apagada que solo aporta su mapa:
-// el sol lee las dos y pasa de una a otra en el borde de la primera.
+// el sol lee las dos y pasa de una a otra en el borde de la primera. Con la del sol en
+// negativo solo se lee la lejana, donde no está el jugador: así se dibuja el reflejo.
 const bucle='#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )'
 const capas=`#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS == 2 && ( UNROLLED_LOOP_INDEX == 0 )
 		if(directLight.visible && receiveShadow){
 			vec4 cercaP=vDirectionalShadowCoord[0],lejosP=vDirectionalShadowCoord[1];
 			DirectionalLightShadow cercaS=directionalLightShadows[0],lejosS=directionalLightShadows[1];
 			vec2 borde=abs(cercaP.xy/cercaP.w-.5)*2.;
-			float paso=smoothstep(.78,.97,max(borde.x,borde.y))*lejosS.shadowIntensity;
+			float paso=(cercaS.shadowIntensity<0.?1.:smoothstep(.78,.97,max(borde.x,borde.y)))*lejosS.shadowIntensity;
 			float tapa=1.;
 			if(paso<1.)tapa=getShadow(directionalShadowMap[0],cercaS.shadowMapSize,cercaS.shadowIntensity,cercaS.shadowBias,cercaS.shadowRadius,cercaP);
 			if(paso>0.){

@@ -60,7 +60,7 @@ export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey,
  const signEnd=(1-signStart/atlasSize(shops)[1]).toFixed(7)
  const grain=compressed||detailMap()
  grain.colorSpace=T.NoColorSpace
- const env={cube:{value:null},strength:{value:0},night:{value:0}}
+ const env={cube:{value:null},strength:{value:0},night:{value:0},vuelta:{value:0}}
  function building(shader){
    reflect(shader,env)
    shader.uniforms.renderGrain={value:grain}

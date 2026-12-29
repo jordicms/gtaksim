@@ -18,6 +18,7 @@ import {inBay} from './ferrocarril.js'
 import {playerCars} from './roadCars.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
+import {sinSombraLejana} from './reflejoCerca.js'
 import {updateSky,sunlight,flightLight} from './sky.js'
 import {solQuieto,saltaHora} from './momentos.js'
 import {footHeight} from './paseo.js'
@@ -94,6 +95,8 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  const rack=new T.Group();fleet.root.add(rack);luggage(rack,0,.313,.34)
  const path=new T.InstancedMesh(new T.CylinderGeometry(.13,.14,.026,10),new T.MeshBasicMaterial({color:'#ffe777',transparent:true,opacity:.88}),65)
  path.frustumCulled=false;scene.add(path)
+ for(const o of [fleet.root,path,goal,parcel])o.userData.jugador=true
+ sinSombraLejana(fleet.root)
  const obj=new T.Object3D()
  let heading=s.angle,range=450
  const culled=[...world.buildings]

@@ -344,6 +344,29 @@ En Sant Tomàs sale a veces un 9 %: es la imagen con un punto más de ancho (527
 
 Falta verlo en un iPhone.
 
+## Los reflejos de los cristales
+
+- **El jugador no sale.** En móvil el reflejo se hace una vez, desde la cámara, y llevaba delante al ciclista: oscurecía los escaparates de Sant Tomàs. Ahora se hace sin él, sin su vehículo y sin nada de lo que se mueve (`sinVivos`). En ordenador salía su sombra en el suelo: el reflejo lee ahora el mapa de sombras de lejos, donde el jugador no está (`sinSombraLejana`).
+- **Sin saltos al acercarse.** En ordenador, los cristales a menos de 16 m cambiaban de golpe cada 2,5 m. Ahora la vista nueva se funde con la anterior en 0,6 s, o en 0,2 s si se va deprisa, sobre la misma textura (`src/fundido.js`). No hay texturas nuevas. En móvil el reflejo no cambia al andar.
+
+Mirado en Sant Tomàs, el paseo y Heliòpolis, de 44 a 4 m de una fachada, metro a metro, con el ciclista quieto en cada uno. En Sant Tomàs, en ordenador, lo más que cambia de un cuadro al siguiente:
+
+| Metros | Antes | Ahora |
+|---|---|---|
+| 41 | 0,88 % | 0,12 % |
+| 26 | 1,53 % | 0,09 % |
+| 10 | 0,81 % | 0 |
+| 7 | 1,48 % | 0,76 % |
+| 4 | 5,14 % | 0 |
+
+A 7 m queda el tono de la copa del árbol, que no es un reflejo.
+
+Pendiente, visto de paso y sin tocar:
+
+- El borde de la sombra de un edificio aparece y desaparece al andar por Sant Tomàs, en ordenador (a 23 y 30 m de la cervecería). Pasaba igual antes.
+- En el reflejo de ordenador, las casas con fachada en volumen salen sin paredes, con el tejado en el aire.
+- En Heliòpolis, las molduras de una casa cambian de golpe al pasar a la versión de cerca.
+
 ## Estimado
 
 - El freno del procesador imita a un teléfono: no es un teléfono. El informe del iPhone es de una versión sin estos cambios y no separa procesador y gráfica.
