@@ -90,16 +90,18 @@ export function makeTiles(){
        line('#4c3021',10,[2,256],[2,34],[27,24],[63,14],[128,8],[193,14],[229,24],[254,34],[254,256])
      },
      portal(){
-       bg('#312921')
+       // Madera muy clara: encima va el color apuntado de cada puerta. Con una oscura, las
+       // marrones salían negras y las blancas, marrones.
+       bg('#6b5d52')
        for(const x of [15,135]){
-         rect('#674735',x,7,106,237)
+         rect('#c6a88e',x,7,106,237)
          for(let i=0;i<2;i++){
-           rect('#1d2b2e',x+8+i*47,16,42,110);rect('#4e7378',x+10+i*47,19,37,85)
-           rect('#486366',x+10+i*47,65,37,39)
+           rect('#3b4e53',x+8+i*47,16,42,110);rect('#86adb6',x+10+i*47,19,37,85)
+           rect('#789aa1',x+10+i*47,65,37,39)
            for(let j=0;j<3;j++)rect('#262927',x+15+i*47+j*13,15,3,111)
          }
-         rect('#3f251d',x+8,137,90,98);rect('#825136',x+11,140,84,92)
-         rect('#664031',x+16,143,74,85)
+         rect('#94735f',x+8,137,90,98);rect('#e0c4aa',x+11,140,84,92)
+         rect('#cdae94',x+16,143,74,85)
        }
        rect('#ecbf7e',106,113,6,35);rect('#cd9652',101,129,20,5)
      },

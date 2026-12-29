@@ -1,4 +1,4 @@
-import {mezcla,pano} from './piezas.js'
+import {mezcla,entre,pano} from './piezas.js'
 import {MADERA,PIEDRA,REVOCO,LADRILLO,VARIO,ventana,portal,mallorquina,hojaLisa,reja} from './carpinteria.js'
 import {baranda,balcon,liso} from './vuelos.js'
 
@@ -194,13 +194,15 @@ export function logia(k,g,r,encendida){
    else if(name==='arco'){
      madera&&q.puerta?portal(k,q):ventana(k,{...q,name:madera?'nogal':'oscura',cortina:false})
      arqueado(k,u,a,yy,h,v+.05,madera?trim:paint??trim,inside)
-   }else if(name==='mallorquina')mallorquina(k,{...q,v:v+.04})
+   }else if(name==='mallorquina')mallorquina(k,{...q,v:v+.04,blanca:true})
    else if(name==='liston'||name==='seccional')hojaLisa(k,q)
    else ventana(k,q)
-   // Recerco de obra en las casas bajas; en los bloques va enrasado.
+   // Recerco de obra en las casas bajas; en los bloques va enrasado. Si nadie ha
+   // apuntado su color, apenas se aparta del muro: de lejos esa casa no lo lleva.
    if(g.casa&&name!=='arco'){
-     for(const s of [-1,1])k.caja(PIEDRA,{u:u+s*(a/2+.045),y:yy,w:.09,h,v0:-hondo,v1:v+.055,o:{c:trim},sin:'at'})
-     k.caja(PIEDRA,{u,y:yy+h,w:a+.18,h:.09,v0:-hondo,v1:v+.06,o:{c:trim}})
+     const c=g.recerco??entre(lining,trim,.35)
+     for(const s of [-1,1])k.caja(PIEDRA,{u:u+s*(a/2+.045),y:yy,w:.09,h,v0:-hondo,v1:v+.055,o:{c},sin:'at'})
+     k.caja(PIEDRA,{u,y:yy+h,w:a+.18,h:.09,v0:-hondo,v1:v+.06,o:{c}})
    }
    if(metal)reja(k,{x:u,w:a,b:yy,t:yy+h},metal[0]==='#'?metal:undefined,'reja',v+.05)
  }

@@ -1,4 +1,4 @@
-import {mezcla,multiplica,pano,LAMAS,LIBRETE,PLIEGUES} from './piezas.js'
+import {mezcla,entre,multiplica,pano,LAMAS,LIBRETE,PLIEGUES} from './piezas.js'
 export const MADERA='madera',PIEDRA='piedra',REVOCO='revoco',LADRILLO='ladrillo',VARIO='vario',VIDRIO='vidrio',MATE='mate',HIERRO='hierro'
 const forja='#26282b'
 
@@ -24,11 +24,15 @@ export function ventana(k,{x,w,b,h,v,name,paint,puerta,r,encendida,cortina=r()<.
  if(!k.fino){
    // De lejos bastan el marco en un plano, un cristal por hoja y la persiana.
    k.cara(m,[[x-w/2,b,v-.02],[x+w/2,b,v-.02],[x+w/2,t,v-.02],[x-w/2,t,v-.02]],o)
+   // Lo que se ve por el cristal: a medias la cortina y el cuarto, según lo echada que esté.
+   // En el móvil no hay versión de cerca: el cristal tira a azul, como en la fachada sencilla.
+   const cuarto=encendida?'#8a7a66':'#3f3d3a',dentro=cortina?entre(cuarto,encendida?'#b09a78':'#8f897d',Math.min(1,lado)):cuarto
+   const visto=k.funde?entre(dentro,encendida?'#5f7b84':'#4a7488',.6):dentro
    if(!tapa)for(let j=0;j<hojas;j++){
      const u0=x-w/2+g+ancho*j+l,u1=u0+ancho-2*l,y0=b+g+l+panel,y1=Math.min(t-g-l,fin+.05)
      if(u1-u0<.05||y1-y0<.05)continue
      const q=z=>[[u0,y0,z],[u1,y0,z],[u1,y1,z],[u0,y1,z]]
-     k.cara(VARIO,q(v-.012),{c:cortina?(encendida?'#b09a78':'#8f897d'):encendida?'#8a7a66':'#3f3d3a',de:encendida?'encendido':'yeso',a:.45})
+     k.cara(VARIO,q(v-.012),{c:visto,de:encendida?k.funde?'encendido':'lejana':'yeso',a:.45})
      k.cara(e.vidrio??VIDRIO,q(v),{a:1,...e.vidrio&&{c:'#a9c0ba'}})
    }
    if(baja>.02)enrollable(k,x,w-.03,t-.01,v+.03,(h-.02)*baja,lama,r)
@@ -63,7 +67,7 @@ export function enrollable(k,x,w,t,v,baja,color,r,m=VARIO,paso=.047){
  k.caja(VARIO,{u:x,y:t-n*paso-.03,w,h:.034,v0:v-.02,v1:v+.007,o:{c:mezcla(color,.8),de},sin:'tid'})
 }
 // Postigos de lamas fijas, cerrados sobre el hueco.
-export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca,fondo}){
+export function mallorquina(k,{x,w,b,h,v,paint,tono=1,blanca,fondo}){
  const c=paint&&paint!=='#ffffff'?mezcla(paint,tono):blanca?'#dedbd2':'#6b4a38',m=MADERA,n=2,a=w/n,l=.07
  // Lo oscuro que asoma por las juntas; sin él se ve el muro claro de detrás.
  // Con fondo, las lamas son mates: lacadas devolvían el sol y salían blancas.
@@ -74,7 +78,7 @@ export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca,fondo}){
    for(const y of [b,b+h*.46,b+h-l])k.caja(m,{u,y,w:a-2*l,h:l,v0:v-.04,v1:v,o:{c},sin:'id'})
    for(const [y0,y1] of [[b+l,b+h*.46],[b+h*.46+l,b+h-l]]){
      const q=Math.max(1,Math.round((y1-y0)/.052))
-     k.cara(VARIO,[[u-a/2+l,y0,v-.018],[u+a/2-l,y0,v-.018],[u+a/2-l,y1,v-.018],[u-a/2+l,y1,v-.018]],{c,de:fondo?'goma':'lacado',uv:[[LIBRETE,0],[LIBRETE,0],[LIBRETE,q],[LIBRETE,q]]})
+     k.cara(VARIO,[[u-a/2+l,y0,v-.018],[u+a/2-l,y0,v-.018],[u+a/2-l,y1,v-.018],[u-a/2+l,y1,v-.018]],{c,de:fondo||k.funde?'goma':'lacado',uv:[[LIBRETE,0],[LIBRETE,0],[LIBRETE,q],[LIBRETE,q]]})
    }
  }
 }
@@ -101,14 +105,23 @@ export function alicantina(k,h,balcon,r){
  }
  k.caja(MADERA,{u:x,y:h.t+.015,w:w+.04,h:.055,v0:.02,v1:.075,b:.006,o:{c:'#8f6842'}})
 }
+// La puerta lleva el color apuntado. Los claros tiñen la madera de la lámina, que no es
+// la misma en la puerta recta que en la de arco.
+export function tonoDePuerta(paint,madera='#e6ccb2'){
+ if(!paint||paint==='#ffffff')return madera
+ const n=parseInt(paint.slice(1),16),luz=((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255
+ return luz>.5?multiplica(madera,paint):paint
+}
 // Puerta de casa de dos hojas: cuarterones abajo y cristal con reja arriba.
-export function portal(k,{x,w,b,h,v},c='#80563d'){
+export function portal(k,{x,w,b,h,v,name,paint},c=tonoDePuerta(paint,name==='arco'?'#80563d':undefined)){
+ // De lejos no hay cuarto detrás: un paño oscuro en vez de un cristal que deja ver el muro.
+ const luna=(ps)=>k.fino?k.cara(VIDRIO,ps,{a:1}):k.cara(VARIO,ps,{c:'#36474f',de:'lacado',a:.6})
  const n=w<1.15?1:2,t=b+h,alto=Math.min(h,2.25),g=.07
  for(const s of [-1,1])k.caja(MADERA,{u:x+s*(w/2-g/2),y:b,w:g,h,v0:v-.05,v1:v+.03,b:.006,o:{c,veta:'y'}})
  k.caja(MADERA,{u:x,y:t-g,w:w-2*g,h:g,v0:v-.05,v1:v+.03,b:.006,o:{c}})
  if(h-alto>.2){
    k.caja(MADERA,{u:x,y:b+alto-g,w:w-2*g,h:g,v0:v-.05,v1:v+.02,b:.006,o:{c}})
-   k.cara(VIDRIO,[[x-w/2+g,b+alto,v-.02],[x+w/2-g,b+alto,v-.02],[x+w/2-g,t-g,v-.02],[x-w/2+g,t-g,v-.02]],{a:1})
+   luna([[x-w/2+g,b+alto,v-.02],[x+w/2-g,b+alto,v-.02],[x+w/2-g,t-g,v-.02],[x-w/2+g,t-g,v-.02]])
  }
  const top=b+alto-g,a=(w-2*g)/n,l=.1
  for(let j=0;j<n;j++){
@@ -117,7 +130,7 @@ export function portal(k,{x,w,b,h,v},c='#80563d'){
    for(const [y,q] of [[b+.01,.17],[b+.88,.12],[top-l,l-.004]])k.caja(MADERA,{u,y,w:a-2*l,h:q,v0:z-.045,v1:z,b:.007,o:{c}})
    k.caja(MADERA,{u,y:b+.18,w:a-2*l,h:.7,v0:z-.045,v1:z-.01,b:.035,o:{c:mezcla(c,.93),veta:'y'}})
    const u0=u-a/2+l,u1=u+a/2-l,y0=b+1,y1=top-l
-   k.cara(VIDRIO,[[u0,y0,z-.03],[u1,y0,z-.03],[u1,y1,z-.03],[u0,y1,z-.03]],{a:1})
+   luna([[u0,y0,z-.03],[u1,y0,z-.03],[u1,y1,z-.03],[u0,y1,z-.03]])
    pano(k,[u0,y0,z-.012],[u1,y0,z-.012],y1-y0,'barras',forja)
  }
  k.tubo(VARIO,[[x+(n>1?.06:w*.3),b+.95,v+.045],[x+(n>1?.06:w*.3),b+1.3,v+.045]],.013,{c:'#c9a35c',de:'laton'})

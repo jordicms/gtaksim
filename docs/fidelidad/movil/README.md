@@ -391,11 +391,65 @@ Mirado en Sant Tomàs, el paseo y Heliòpolis, de 44 a 4 m de una fachada, metro
 
 A 7 m queda el tono de la copa del árbol, que no es un reflejo.
 
-Pendiente, visto de paso y sin tocar:
+## Lo que cambiaba de golpe al acercarse
 
-- El borde de la sombra de un edificio aparece y desaparece al andar por Sant Tomàs, en ordenador (a 23 y 30 m de la cervecería). Pasaba igual antes.
-- En el reflejo de ordenador, las casas con fachada en volumen salen sin paredes, con el tejado en el aire.
-- En Heliòpolis, las molduras de una casa cambian de golpe al pasar a la versión de cerca.
+- **Sombra que se encogía (ordenador).** Al quedar la cámara detrás de una fachada, esa fachada se quitaba también del mapa de sombras: su cornisa dejaba de dar sombra y el borde saltaba. Ahora sigue en él mientras su sombra pueda verse a menos de 70 m (`daSombra`, en `tramo.js`). Las sombras siguen siendo las nueve de siempre. En móvil el sol no da sombra, así que no pasaba.
+- **Molduras.** La versión ligera recortaba el vuelo al 80 %, y al llegar la de cerca crecían. Ahora usa los cuatro puntos del perfil que menos lo deforman (`resume`, en `piezas.js`): mismo vuelo, mismas caras. Pasaba en todas las fachadas con cornisa, no solo en Heliòpolis.
+- **Ventanas encendidas (ordenador).** En la versión ligera no tienen cuarto detrás: de día les daba el sol y salían de color crema, y de cerca oscuras. Ahora se oscurecen de día (`lejana`, en `piezas.js`); de noche alumbran igual. Son una de cada tres.
+- **Colores en el móvil.** Es lo que más se veía: al pasar de la fachada sencilla a la de volumen, las puertas iban de casi negras a claras, los cristales de azul a crema, las mallorquinas blancas a marrones, el ladrillo de rojo a rosado, y salían recercos del color de las fajas que nadie había apuntado. Todo se acerca ahora a la sencilla.
+- **Casas sin paredes en los cristales.** En ordenador la vista de los cristales dibuja también las fachadas en volumen. En móvil vuelven las antiguas mientras se hace la vista. No hay texturas ni memoria nuevas: en móvil se vuelven a subir, una vez, 0,6 MB de búferes que ya estaban.
+
+Lo que cambia de un cuadro al siguiente, andando metro a metro hacia una fachada, en parte de la pantalla:
+
+| Sitio | Metros | Antes | Ahora |
+|---|---|---|---|
+| Sant Tomàs, ordenador (sombra) | 31 | 2,27 % | menos de 0,15 % |
+| | 30 | 4,16 % | 0,58 % |
+| | 29 | 1,60 % | 0,67 % |
+| | 23 | 1,91 % | menos de 0,15 % |
+| Casco, Carrer dels Dolors, ordenador (cornisa) | 11 | 3,27 % | menos de 0,15 % |
+| | 10 | 5,12 % | 0,24 % |
+| Heliòpolis, ordenador (cornisa y ventanales) | 78 | 7,46 % | 0,34 % |
+| | 36 | 2,92 % | 1,57 % |
+| | 8 | 5,43 % | 0,49 % |
+| Paseo, ordenador | el peor | 0,48 % | 0,56 % |
+| Paseo, móvil (colores de la casa) | 33 | 6,64 % | menos de 0,15 % |
+| | 31 | menos de 0,15 % | 1,34 % |
+
+El metro exacto en que una casa cambia de versión varía de una pasada a otra. Por eso se ha comparado también cada fachada consigo misma, con la cámara quieta:
+
+| Diferencia media | Antes | Ahora |
+|---|---|---|
+| Ligera y de cerca, ordenador, 26 fachadas (puntos que cambian) | 4,4 % | 3,4 % |
+| De ellas, en Heliòpolis (7) | 4,6 % | 2,7 % |
+| Sencilla y de volumen, móvil, 131 fachadas (puntos que cambian) | 23,5 % | 20,5 % |
+| Tono de puertas y ventanas en el móvil, sobre 255 | 20,7 | 16,5 |
+
+Las dos versiones del móvil siguen siendo dos dibujos distintos: baja el salto de color, no desaparece.
+
+### Las puertas de la lámina
+
+La casilla `portal` de `src/parcelasA/azulejos.js` era de madera oscura y encima se teñía con el color apuntado: las puertas marrones (14.631) salían negras y las claras (2.426), marrones. Ahora la madera es muy clara y cada una sale con el suyo. La de arco no se toca, que ya se veía bien: lo que sobraba era el oscurecido que llevaba la de volumen en el móvil, y se ha quitado.
+
+Salto de claridad de una versión a la otra, sobre 255, en las puertas rectas que se ven enteras o en parte:
+
+| Puertas | Móvil, antes | Móvil, ahora | Ordenador, antes | Ordenador, ahora |
+|---|---|---|---|---|
+| Oscuras (23 y 32) | 28,6 | 20,4 | 21,0 | 15,7 |
+| Claras (7 y 4) | 8,1 | 7,3 | 4,7 | 13,7 |
+| Sin color (3 y 6) | 6,4 | 15,2 | 7,3 | 19,7 |
+
+En las claras y las sin color el salto sube en ordenador: antes las dos versiones eran igual de oscuras. Mirado en Montornés, Heliòpolis sur y Montemolino de día, y en las dos primeras de noche, en móvil y en ordenador: de día las puertas se leen, algo granates; de noche no cambia nada. En El Refugi las vistas cayeron sobre el terreno y no enseñan ninguna puerta.
+
+Estimado: los tonos de puertas, cristales y ladrillo en el móvil están ajustados a ojo sobre 131 fachadas de siete calles, no sobre fotos de cada casa.
+
+Pendiente:
+
+- Las persianas de madera de la lámina antigua siguen más oscuras que las de volumen.
+- Las 82 puertas rectas sin color apuntado (casi todas en el casco) salían de madera oscura y ahora salen de madera clara, en las dos versiones. Falta darles color; el que se usa por defecto está en `src/parcelasA/relieve.js`.
+- El zócalo de piedra cambia de dibujo, y la madera de lamas sigue algo más clara en volumen.
+- La copa de algún árbol y el interior de los locales lejanos cambian un poco al acercarse.
+- En móvil, el reflejo es el de donde se empezó o de la última hora de luz, no el de la calle por la que se va.
 
 ## Estimado
 

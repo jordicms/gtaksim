@@ -249,6 +249,9 @@ export function oficios(maps,compacta=false,corta=false,viva=null){
      .replace('#include <color_fragment>',`
        #include <color_fragment>
        float pendiente=0.;
+       // De día, una ventana sin cuarto detrás recibía el sol de lleno y salía de color
+       // crema; de cerca se ve oscura. De noche alumbra igual.
+       if(vOficio.y<.25&&vOficio.x<.92)diffuseColor.rgb*=mix(.32,1.,noche);
        ${lamas}`)
      .replace('#include <normal_fragment_maps>',`
        #include <normal_fragment_maps>
