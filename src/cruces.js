@@ -39,12 +39,13 @@ export function fuera(p,q,offset,cruzan){
  return libres
 }
 // `strip` con esa regla: lo que asoma por encima del asfalto se corta.
-export function cortando(strip,road,cruzan){
+// Un firme que no es asfalto (adoquín u hormigón) también para en la calle mayor.
+export function cortando(strip,road,cruzan,tierra){
  if(!cruzan.length)return strip
  const propia=adoquinada(road),mayores=cruzan.filter(c=>!adoquinada(c.r)&&c.r.w>=road.w)
  return (capa,p,q,w,offset,y,color,extra)=>{
    const eje=Math.abs(offset)+w/2<=road.w/2+.01
-   const contra=eje?propia?mayores:[]:y>=.008?cruzan:[]
+   const contra=eje?propia||tierra&&capa===tierra?mayores:[]:y>=.008?cruzan:[]
    const libres=contra.length?fuera(p,q,offset,contra):null
    const l=Math.hypot(q[0]-p[0],q[1]-p[1])
    if(!libres||libres.length===1&&libres[0][0]===0&&libres[0][1]===l)return strip(capa,p,q,w,offset,y,color,extra)

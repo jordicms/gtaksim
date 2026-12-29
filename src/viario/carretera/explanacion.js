@@ -83,11 +83,11 @@ export function explanacion(corredores,{llano=()=>0}={}){
 // cuadrado de lado `lado` con esquina en (x, z) y devuelve false si no le toca.
 // `medias(x, z)` marca, entre las finas, las celdas que pueden ir a doble paso: el
 // borde recto de una carretera larga gasta así la cuarta parte.
-export function tapiz(obra,natural,{finas,medias=()=>false,paso=1.5,baja=.23,lado=6}){
+export function tapiz(obra,natural,{finas,medias=()=>false,paso=1.5,baja=.23,lado=6,hunde=()=>0}){
  const vertices=new Map(),n=Math.round(lado/paso)
  const gruesa=(a,b)=>!finas((a+.5)*lado,(b+.5)*lado)
  const media=(a,b)=>medias((a+.5)*lado,(b+.5)*lado)
- const esquina=(a,b)=>{const [x,z]=[a*lado,b*lado];return [x,obra.nivel(x,z,natural(x,z))-baja,z]}
+ const esquina=(a,b)=>{const [x,z]=[a*lado,b*lado];return [x,obra.nivel(x,z,natural(x,z))-baja-hunde(x,z),z]}
  const entre=(p,q,t)=>p.map((v,k)=>v+(q[k]-v)*t)
  function costura(i,j){
    const [u,w]=[i/n,j/n],[a,b]=[Math.floor(u),Math.floor(w)]

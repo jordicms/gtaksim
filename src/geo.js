@@ -6,6 +6,7 @@ import {nivelParreta,cercaObra} from './viario/n340/nivel.js'
 import {conSierra,conParreta} from './viario/ap7/relieve.js'
 import {conTunel} from './campo/tunel.js'
 import {rasante as nivelMontornes,cercaMontornes} from './viario/h2/rasante.js'
+import {bajoCalzada} from './calleviva/lecho.js'
 import {sinEspigon} from './viario/d2/rasante.js'
 import {sinEntrante} from './viario/d5/rasante.js'
 import {terraplen} from './viario/c8/terraplen.js'
@@ -374,5 +375,5 @@ export function elevation(map){
    if(montornes&&cercaMontornes(x,z))return montornes(x,z)
    const h=suelo(x,z)
    return cercaGimeno(x,z,0)?subida(x,z,h):cercaObra(x,z)?nivelParreta(x,z,h):h
- },suelo,{lecho:(x,z)=>montornes&&cercaMontornes(x,z)?montornes(x,z):cercaObra(x,z)?nivelParreta(x,z,suelo(x,z)):(suelo.lecho??suelo)(x,z),natural:suelo})
+ },suelo,{lecho:(x,z)=>(montornes&&cercaMontornes(x,z)?montornes(x,z):cercaObra(x,z)?nivelParreta(x,z,suelo(x,z)):(suelo.lecho??suelo)(x,z))-bajoCalzada(x,z),natural:suelo})
 }
