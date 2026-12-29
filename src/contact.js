@@ -1,8 +1,8 @@
 // Plan-view body envelopes in metres, excluding wing mirrors. The traffic
 // seed selects the same model as litoral.js. Mass estimates are in tonnes.
-import {fleet,streetModel} from './vehicles.js'
+import {body,fleet} from './coches.js'
+export {body,parkedAt} from './coches.js'
 export const gt=fleet[0].size
-export const body=v=>streetModel(v).size
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]
 const axes=a=>[[Math.sin(a),-Math.cos(a)],[Math.cos(a),Math.sin(a)]]
 function radius(n,axes,size){
@@ -29,13 +29,6 @@ const add=(p,n,d)=>[p[0]+n[0]*d,p[1]+n[1]*d]
 const limit=(v,m)=>Math.max(-m,Math.min(m,v))
 const velocity=(v,f)=>v.slide||[f[0]*v.v,f[1]*v.v]
 const stationary=v=>v.parked||v.waiting||v.damage>=1
-
-export function parkedAt(v,x,z,r,size){
- const dx=x-v.p[0],dz=z-v.p[1]
- if(Math.abs(dx)>3+r||Math.abs(dz)>3+r)return false
- const [l,w]=size||body(v),c=Math.cos(v.a),s=Math.sin(v.a)
- return Math.max(0,Math.abs(dx*c+dz*s)-w)**2+Math.max(0,Math.abs(dx*s-dz*c)-l)**2<=r*r
-}
 
 // Los aparcados, repartidos en casillas de 16 m. Buscar entre los dos mil de
 // la ciudad por cada paso de cada peatón se llevaba media simulación.

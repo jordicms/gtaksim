@@ -1,6 +1,5 @@
-import {clamp,diff,dist,move,yaw} from '../geo.js'
-import {ahead} from '../pursuit.js'
-import {canCross,signalDistance} from './traffic.js'
+import {ahead,clamp,diff,dist,move,yaw} from '../geo.js'
+import {canCross,signalDistance} from './semaforos.js'
 
 // The pedestrian route joins the public walks to the actual ends of the
 // zebra crossings. It is not the reverse of the one-way driving route.

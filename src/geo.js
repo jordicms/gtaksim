@@ -377,3 +377,13 @@ export function elevation(map){
    return cercaGimeno(x,z,0)?subida(x,z,h):cercaObra(x,z)?nivelParreta(x,z,h):h
  },suelo,{lecho:(x,z)=>(montornes&&cercaMontornes(x,z)?montornes(x,z):cercaObra(x,z)?nivelParreta(x,z,suelo(x,z)):(suelo.lecho??suelo)(x,z))-bajoCalzada(x,z),natural:suelo})
 }
+// Look ahead in metres, including across short links of the polyline.
+export function ahead(path,i,q,reach){
+ let aim=[q.x,q.z]
+ for(let j=i+1;j<path.length;j++){
+   const d=dist(aim,path[j])
+   if(d>reach)return aim.map((v,k)=>v+(path[j][k]-v)*reach/d)
+   reach-=d;aim=path[j]
+ }
+ return aim
+}

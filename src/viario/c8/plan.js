@@ -1,5 +1,4 @@
 import {rect} from '../../geo.js'
-import {trips} from '../../trips.js'
 import {perfiles,acceso,sustituidas,limites,enC8,aparcamiento,pasos,bocas,guiadas,aceras,chaflanes} from './secciones.js'
 import {ejes,traza} from './trazas.js'
 import {portones} from '../portones.js'
@@ -10,8 +9,8 @@ import {dibuja} from './suelo.js'
 
 // Los tres viajes de las fachadas se incorporaron después del
 // inventario. Reservar su punto fijo de llegada al aparcar.
-const llegadas=new Set(['la-reja-de-alger','los-arcos-de-dinamarca','las-casas-de-gozalbo'])
-const libres=trips.filter(t=>llegadas.has(t.id)).map(t=>({p:rect(...t.point,1.34,1.34)}))
+// La reja de l'Alger, los arcos de Dinamarca y las casas de Gozalbo.
+const libres=[[-354.64,-1455.59],[-472.233,-1449.839],[-386,-1458.55]].map(p=>({p:rect(...p,1.34,1.34)}))
 
 export const loteC8={
  profiles:perfiles,access:acceso,replaced:sustituidas,bounds:limites,inside:enC8,

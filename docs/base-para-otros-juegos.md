@@ -2,13 +2,13 @@
 
 29 de diciembre de 2026. Cómo pueden otros juegos (vista desde arriba, con niebla, estilo dibujo animado) usar Benicàssim sin las misiones de Brisa, y qué falta para separarla del todo. Las cuentas salen de los `import` del juego compilado sobre `a0af086b`.
 
-**Hechos los pasos 1 y 2:** la prueba `test/frontera.test.mjs` y la entrada `src/ciudad.js`. Los pasos 4 a 7 esperan a que lo decida el usuario.
+**Hechos los pasos 1, 2 y 3:** la prueba `test/frontera.test.mjs`, la entrada `src/ciudad.js` y el corte de las 16 importaciones. Los pasos 4 a 7 esperan a que lo decida el usuario.
 
 **Hay dos maneras de usar la ciudad:** un recorte, que es una carpeta de archivos (apartado 0), o `src/ciudad.js`, que es la ciudad de Brisa funcionando (apartado 2).
 
 ## En resumen
 
-- **La ciudad ya está casi suelta.** El mapa y el suelo no importan `sim.js` en ningún sitio. Hay 16 importaciones de la ciudad hacia el juego por cortar, y casi todas piden una función pequeña o una lista de puntos.
+- **La ciudad ya está casi suelta.** El mapa y el suelo no importan `sim.js` en ningún sitio. Tampoco importa ya nada del juego, salvo en los archivos que llevan de los dos y están sin partir (`sim.js`, `render.js`, `litoral.js`).
 - **Lo difícil son dos archivos:** `src/sim.js`, que junta los choques con las misiones, y `src/render.js`, que junta el dibujo de la ciudad con el coche, las cámaras y las marcas de misión.
 - **Separar no hará la ciudad más ligera.** De 13 MB de programa, lo que es solo juego son unos 0,2 MB. Lo que se gana es orden y una entrada que no cambia. La memoria del iPhone es otro trabajo.
 - **Orden recomendado:** primero la entrada, sobre el código de hoy. Después se corta por detrás, sin que los otros juegos lo noten.
@@ -136,18 +136,21 @@ Nombres que engañan:
 | `vehicles.js`, `contact.js`, `impactView.js`, `aircraft.js` | Medidas y color de los aparcados, avionetas quietas | Garaje, golpes, avioneta que vuela |
 | `viario/traffic.js`, `paseo.js`, `art.js` | Semáforos, líneas de paso, aceras, piezas | Carriles y frenadas; bancos que se rompen |
 
-### Lo que hay que cortar
+### Lo que se ha cortado
 
-Importaciones de la ciudad hacia el juego:
+Eran 16 importaciones de la ciudad hacia el juego. No queda ninguna, y `test/frontera.test.mjs` no deja que vuelvan. El juego sigue encontrando cada nombre donde estaba.
 
-| Quién | Qué pide | Arreglo |
-|---|---|---|
-| `viario/parking.js`, `filasCasco.js`, `c8/plan.js` | `trips` (185 KB) y `venues`, para no aparcar sobre una llegada | Una lista de puntos en `src/llegadas.js`, que usen los dos |
-| `corte.js`, `viario/parking.js`, `ferrocarril.js`, `acabado/coches` | Modelo, medidas y color de `vehicles` | Un archivo de coches aparcados |
-| `viario/sites.js` | `parkedAt` de `contact` | Con el anterior |
-| `viario/route.js`, `lote.js`, `plan.js`, `signs.js` | Semáforos y líneas de paso de `viario/traffic`; `ahead` de `pursuit` | Pasarlas al lado de la ciudad |
-| `art.js` | `bindProp` de `impactView` | Que el juego lo enganche desde fuera |
-| `pinar.js` | `clubAircraft` de `aircraft` | Separar las avionetas quietas |
+| Qué pedía la ciudad | Dónde está ahora |
+|---|---|
+| Los viajes y los interiores, para no aparcar sobre una llegada | `src/llegadas.js`, con los puntos en `data/llegadas.json` |
+| Modelo, medidas, color y choque de los coches parados | `src/coches.js` |
+| Semáforos | `src/viario/semaforos.js` |
+| Por dónde anda la gente | `src/viario/peatones.js` |
+| El punto de delante en un recorrido (`ahead`) | `src/geo.js` |
+| Las avionetas aparcadas | `src/avioneta.js` |
+| Apuntar bancos y papeleras que se derriban | Lo hace el registro que pasa el juego, con `engancha` |
+
+`data/llegadas.json` sale de los viajes con `npm run llegadas`, que va dentro de `npm run comercios`. Si se añade un viaje y no se pasa, la prueba lo dice.
 
 Hay otra dependencia que no sale en los `import`: el dibujo recibe `s`, el estado entero de la partida. `render.js` lee 28 cosas suyas, y muchas no existirán en otro juego (`photos`, `lab`, `race`, `tour`, `job`). Es el corte más largo.
 
@@ -204,9 +207,9 @@ Cada paso es una entrega y Brisa queda jugable al acabarlo. Conviene empezar con
 
 | | Paso | Pruebas que lo protegen | Riesgo |
 |---|---|---|---|
-| 1 ✓ | **Poner la frontera.** Una prueba que lee los `import` y lleva la lista de excepciones de hoy. Solo puede encoger | La propia prueba | Ninguno |
+| 1 ✓ | **Poner la frontera.** Una prueba que lee los `import` y llevaba la lista de excepciones. Ya está vacía | La propia prueba | Ninguno |
 | 2 ✓ | **Entrada y `ciudad.json`** sobre el código de hoy, con centro, cámara, niebla y alcance propios | `entrada`, `loading`, `graphics-game`, `momentos`, `stream` y `node scripts/entrada.mjs` | Bajo. Brisa no la usa todavía |
-| 3 | **Cortar las 16 importaciones** | `trazado`, `streets`, `familias`, `viario-continuidad`, `shops`, `nord`, `vehicles`, `airfield` | Bajo. Las listas tienen que salir en el mismo orden: si no, cambian los aparcados |
+| 3 ✓ | **Cortar las 16 importaciones** | `trazado`, `streets`, `familias`, `viario-continuidad`, `shops`, `nord`, `vehicles`, `airfield` | Bajo. Las listas tienen que salir en el mismo orden: si no, cambian los aparcados |
 | 4 | **Partir `sim.js`:** choques, puentes, red, aparcados y hora a la ciudad. `simulation()` los recibe hechos | `trazado`, `game`, `contact`, `carretera`, `traffic`, `sin-trafico`, `trips` y `npm run conduccion` | **Alto.** Las respuestas del trazado se guardan al compilar y se leen por orden al abrir. Lo que salga de `simulation()` tiene que seguir dentro de esa lectura: si no, se recalcula y tarda más, o falla al abrir |
 | 5 | **Partir `render.js`:** la ciudad dibuja con centro, hora, tiempo y vida. Coche, cámaras, ruta e interiores pasan a una capa del juego | `graphics-game`, `acabado-piloto`, `acabado-coches`, `gente`, `daylight`, `antelar`, `envios`, y fotos iguales en seis sitios | **Alto.** El orden en cada cuadro importa: luz, acabado, sombras |
 | 6 | **Brisa entra por `src/ciudad.js`.** `main.js` deja de montar la ciudad por su cuenta | `npm run check` y los recorridos de publicar | Medio. Toca el arranque del móvil: hay que probarlo en un iPhone |

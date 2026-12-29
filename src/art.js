@@ -1,4 +1,3 @@
-import {bindProp} from './impactView.js'
 import {skyDome} from './sky.js'
 import * as T from 'three'
 import {random} from './geo.js'
@@ -111,7 +110,8 @@ export class Batch {
       const n=items.length
       mesh.instanceMatrix.array.set(items.m.subarray(0,n*16))
       mesh.instanceColor=new T.InstancedBufferAttribute(items.c.slice(0,n*3),3)
-      if(shape.userData.furniture)for(let i=0;i<n;i++)bindProp(mesh,i,this.tmp.matrix.fromArray(items.m,i*16),shape.userData.furniture)
+      // Lo que se puede derribar lo apunta el juego, si lo hay.
+      if(shape.userData.furniture)for(let i=0;i<n;i++)shape.userData.furniture.engancha(mesh,i,this.tmp.matrix.fromArray(items.m,i*16))
       mesh.userData.detail=this.size<100;mesh.castShadow=mesh.receiveShadow=!shape.userData.contact;this.scene.add(mesh)
     }
     this.list.clear()

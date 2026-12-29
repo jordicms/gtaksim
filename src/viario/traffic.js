@@ -1,9 +1,8 @@
 import {maniobra} from './maniobras.js'
 import {clamp,dist,move,segment,yaw} from '../geo.js'
-import {centre as turningCentre} from '../corte.js'
-import {inA,lotPoint} from './sections.js'
-import {edge,opening,outer} from './curbs.js'
-import {responde} from '../trazado/cinta.js'
+import {inA} from './sections.js'
+export {phase,canCross,signalDistance} from './semaforos.js'
+export {pedestrianLines} from './peatones.js'
 
 // Algunas bocas de una misma intersección se han cartografiado como
 // nudos separados. Comparten la prioridad, conservando el grafo del GPS.
@@ -109,51 +108,6 @@ function mandatoryTurn(node,id,exit){
    entries.push({via,forward:at===e.from})
    via=to
  }
-}
-
-// Timing is simulated. The lamps, queues and walking permissions share the
-// clock. Allow time to clear the crossing before releasing the other stream.
-export function phase(group,t){
- const u=t%46
- if(group==='avenue')return u<21?'green':u<24?'amber':'red'
- return u<26?'red':u<40?'green':u<43?'amber':'red'
-}
-export function canCross(group,t){
- const u=t%46
- return group==='avenue'?u>=26&&u<30:u>=1&&u<13
-}
-export function signalDistance(stops,v,t){
- // Un STOP levantado en un ramal de sentido único usa la misma línea
- // que se pinta. No se reserva el cruce hasta detenerse detrás de ella.
- const road=v.e?.r.via
- const stop=road?.stop&&(!road.stopFromEnd||v.from===v.e.to)&&
-   (!road.stopFromStart||v.from===v.e.from)&&road.stop
- if(!stop)v.atStop=null
- else{
-   const a=yaw(v.from.p,v.to.p)
-   const gap=(stop[0]-v.p[0])*Math.sin(a)+(v.p[1]-stop[1])*Math.cos(a)
-   if(gap>0&&gap<24){
-     if(v.atStop?.line!==stop)v.atStop={line:stop}
-     if(gap<=3.35&&v.v<.15)v.atStop.since??=t
-     // Una vez parado, mantener el coche quieto. Recalcular el
-     // margen de frenado al bajar la velocidad lo hacía avanzar
-     // unos centímetros durante la propia espera del STOP.
-     if(v.atStop.since==null)return Math.max(0,gap-2.95-v.v*.22)
-     if(t-v.atStop.since<.7)return 0
-   }
- }
- const [x,z]=v.p
- for(const {a,p,group} of stops){
-   if(Math.abs(x-p[0])>46||Math.abs(z-p[1])>46)continue
-   if(Math.cos(a-v.a)<.86)continue
-   const c=Math.cos(a),s=Math.sin(a)
-   const ahead=(p[0]-x)*s+(z-p[1])*c
-   if(ahead<1.6||ahead>45||Math.abs((p[0]-x)*c+(p[1]-z)*s)>5.27)continue
-   const state=phase(group,t)
-   if(state==='green'||state==='amber'&&ahead<2.8+v.v*v.v/9)continue
-   return Math.max(0,ahead-2.95)
- }
- return Infinity
 }
 
 // Distances to the right of the direction of travel. At Gran the
@@ -270,79 +224,6 @@ export function laneGuide(runs,path,channels=[]){
  return guide
 }
 
-// People on a one-way street can use either footway. Preserve the same
-// side across changes in parking depth. A street with no footway is shared.
-export function pedestrianLines(runs,torreon,blocked,closures){
- const lines=[],cerrado=closures&&responde(()=>closures)
- for(const r of runs.values())for(const k of [-1,1]){
-   if(r.walkSide!=null&&k!==r.walkSide)continue
-   if(r.kind==='lot'||r.kind==='aisle'&&k<0||r.kind==='peris'&&k<0||r.id===223025593||r.kind==='head'&&k<0)continue
-   let strip=[]
-   function finish(){
-     if(strip.length>6)lines.push(strip)
-     strip=[]
-   }
-   for(let s=1.5;s<r.length-1.5;s+=1.46){
-     if(opening(r,s,k)||r.kind==='alameda'&&s>r.length-5.3){finish();continue}
-     const d=edge(r,s,k),outside=outer(r,s,k)
-     let width=d
-     if(outside){
-       // A continuous pedestrian line, even in front of empty bays.
-       for(const b of r.bays)if(b.k===k)width=Math.max(width,r.w/2+(b.inset||0)+b.width)
-       width+=clamp((outside-width)*.65,.42,2.1)
-       // Between the plane trees and the municipal pool hedge.
-       if(k<0&&r.kind==='high'&&s>136&&s<204)width=5.26
-     }else width=r.kind==='alameda'?1.2:d-(r.walkSide?.32:.49)
-     // Un cierre medido puede entrar en la banda inferida. El peatón
-     // se acerca al eje hasta librarlo. En una calle sin acera comparte
-     // la calzada. Si no cabe, el itinerario se corta.
-     if(closures){
-       while(width>.3&&cerrado(...r.at(s,k*width),.46))width-=.1
-       if(cerrado(...r.at(s,k*width),.46)){finish();continue}
-     }
-     strip.push(r.at(s,k*width))
-   }
-   finish()
- }
- // Keep pedestrians on the mapped bridge, timber walk and beach links
- // when the player is by the sea, and on the central path at la Corte.
- for(const path of torreon?.paths??[])lines.push(path.p)
- if(runs.has(1075174454))lines.push([lotPoint(-13.3,0),lotPoint(16,0)])
- if(!blocked)return lines
- // Do this once with the local spatial index. Walkers still check for a
- // moved car as they step. Never pick an isolated spawn between two pits.
- const clear=[]
- let a,d,angle,n
- // Los cuatro pasos que hay desde el punto `i` hasta el siguiente.
- const libre=responde(()=>(x,z,i)=>{
-   for(let step=0;step<4;step++){
-     const p=move(a,angle,d*(i+step/4)/n)
-     // Three foot links in the source end on the motor ring itself.
-     // End the walk above the approach instead of spawning in traffic.
-     if(p[1]>142&&dist(p,turningCentre)<6.94||blocked(...p,.39))return false
-   }
-   return true
- })
- for(const line of lines){
-   let part=[]
-   function finish(){
-     if(part.length>=7)clear.push(part)
-     part=[]
-   }
-   for(let j=1;j<line.length;j++){
-     const b=line[j]
-     a=line[j-1];d=dist(a,b);angle=yaw(a,b)
-     n=Math.max(1,Math.ceil(d/1.49))
-     for(let i=0;i<n;i++){
-       const q=move(a,angle,d*i/n)
-       if(libre(q[0],q[1],i))part.push(q)
-       else finish()
-     }
-   }
-   finish()
- }
- return clear
-}
 // Un lote grande reparte cientos de aceras. Se sortea solo entre las que
 // pasan cerca, o la mayoría de los intentos caen fuera del alcance.
 const cercanas=new WeakMap()

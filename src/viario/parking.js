@@ -1,11 +1,10 @@
 import {buildingIndex,dist,move,rect,roza} from '../geo.js'
-import {trips} from '../trips.js'
-import {venues} from '../venues.js'
+import {aPie,enCoche,puertas} from '../llegadas.js'
 import {approachTomas,tomasDoors} from '../santTomas.js'
 import {footprint} from '../ratlla.js'
 import {quedaLibre} from '../calleviva/libres.js'
 import {arrimado,cierraElPaso} from '../calleviva/estrechos.js'
-import {trafficModel} from '../vehicles.js'
+import {trafficModel} from '../coches.js'
 import {correCoche,dejoCoche} from './corridos.js'
 import {edge} from './curbs.js'
 import {inA,lotPoint,lotAngle} from './sections.js'
@@ -18,7 +17,7 @@ export function reservations(map,obstacles,plan,fronts,inside=inA,local=o=>o.p.s
  const inA=inside
  // Street and shop arrival pins are *derived* from the obstacle index.
  // Feeding those pins back into the index changes the next bake.
- const arrivals=trips.filter(t=>!t.street&&!t.shop&&t.walk&&inA(...t.walk)).map(t=>({p:rect(...t.walk,1.02,1.02)}))
+ const arrivals=aPie.filter(p=>inA(...p)).map(p=>({p:rect(...p,1.02,1.02)}))
  // These prescribed approaches (including Femavi) predate the trip
  // directory. Use the fixed door frames, not a previous generated pin.
  for(const id of Object.keys(tomasDoors)){
@@ -26,7 +25,7 @@ export function reservations(map,obstacles,plan,fronts,inside=inA,local=o=>o.p.s
    if(inA(...p))arrivals.push({p:rect(...p,1.02,1.02)})
  }
  // Indoor visits have their own door coordinates, independent of trips.
- for(const {door} of venues)if(inA(...door))arrivals.push({p:rect(...door,2.46,2.46)})
+ for(const door of Object.values(puertas))if(inA(...door))arrivals.push({p:rect(...door,2.46,2.46)})
  const walks=plan.marks.map(m=>[move(m.p,m.a,0,-m.from),move(m.p,m.a,0,m.far)])
  const driveways=plan.gates.map(g=>[g.door,plan.runs.get(g.id).at(g.s),g.width/2])
  const pasos=[...walks.map(([a,b])=>({a,b,w:1.66,extra:0})),...driveways.map(([a,b,w])=>({a,b,w,extra:.16}))]
@@ -43,8 +42,6 @@ export function reservations(map,obstacles,plan,fronts,inside=inA,local=o=>o.p.s
 
 export function park(plan,map,parked,obstacles,reserved){
  const slots=[]
- // Los puntos fijos donde aparece el coche del jugador quedan libres.
- const llegadas=trips.filter(t=>!t.street&&!t.shop&&t.point).map(t=>t.point)
  function record(slot,compact,libre=false,visto=false){
    const {p,a,id,k,s,row=0}=slot
    // A gate added at the station must not reshuffle the cars at the beach.
@@ -66,7 +63,7 @@ export function park(plan,map,parked,obstacles,reserved){
    const along=oblique?1.52:2.17
    if([p,move(p,a,along),move(p,a,-along)].some(q=>reserved(q,.98)))return false
    if(quedaLibre(r.id,k,s)||visto&&cierraElPaso(fila))return false
-   if(visto&&llegadas.some(q=>dist(p,q)<5&&roza(...q,move(p,a,2.1),move(p,a,-2.1),2.35)))return false
+   if(visto&&enCoche.some(q=>dist(p,q)<5&&roza(...q,move(p,a,2.1),move(p,a,-2.1),2.35)))return false
    const hueco=oblique?2.89:across?2.3:5.31
    if(dejoCoche(...fila.slice(0,2),hueco)||parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))return false
    return !r.cuts.some(c=>c.k===k&&Math.abs(c.s-en)<c.width/2+2.55)

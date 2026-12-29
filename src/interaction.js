@@ -1,4 +1,5 @@
 import {fittings,brokenAt} from './contact.js'
+import {bindProp} from './impactView.js'
 import {rung} from './bici.js'
 
 const medidas=[2.27,.94]
@@ -193,5 +194,6 @@ export function furniture(){
    }
    moving.clear();changed.clear();pieces.length=scraps.length=0
  }
- return {register,apunta,suelta,tick,reset,blocks,pieces,scraps}
+ const registro={register,apunta,suelta,tick,reset,blocks,pieces,scraps,engancha:(mesh,i,matrix)=>bindProp(mesh,i,matrix,registro)}
+ return registro
 }

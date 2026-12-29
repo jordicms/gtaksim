@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {elevation} from '../../geo.js'
 import {suspension} from '../../suspension.js'
-import {streetColor,streetModel} from '../../vehicles.js'
+import {streetColor,streetModel} from '../../coches.js'
 import {cabecera} from './modelos.js'
 import {Flota,TEXELES} from './flota.js'
 import {relevo,sube} from '../../relevo.js'

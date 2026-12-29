@@ -1,6 +1,6 @@
 import {dist} from '../geo.js'
 import {footprint} from '../ratlla.js'
-import {parkedAt} from '../contact.js'
+import {parkedAt} from '../coches.js'
 import {lotAngle,lotPoint} from './sections.js'
 import {edge,opening,outer} from './curbs.js'
 import {storefrontView} from '../shopPaths.js'

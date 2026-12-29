@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {Batch,box,tube,ball,label,texture} from './art.js'
-import {clubAircraft} from './aircraft.js'
+import {clubAircraft} from './avioneta.js'
 import {move,yaw,dist,random,collides,segment} from './geo.js'
 import {airport,stripLength,stripAngle,runwayPoint as runway,coastLength,beachPoint,coastAngle,gate,gateWalk,wing,planeStand,standAngle,gateBooth} from './airfield.js'
 

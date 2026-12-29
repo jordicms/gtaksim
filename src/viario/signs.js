@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {Surface,texture} from '../art.js'
 import {move} from '../geo.js'
-import {phase} from './traffic.js'
+import {phase} from './semaforos.js'
 
 const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle','noLeft','straight','priority']
 const white='#fffdf1',red='#c72327',blue='#14569a'
