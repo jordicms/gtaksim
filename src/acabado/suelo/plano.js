@@ -206,7 +206,9 @@ export function* orientando(geometry,ejes,calzada=false){
    }
    for(const j of grupo){
      const x=p.getX(j),z=p.getZ(j)
-     let s=x,d=z
+     // Sin calle cerca, la loseta va a escuadra con el mapa. Lo ancho se guarda corto:
+     // se cuenta desde una junta próxima, que si no se queda en el tope y sale estirada.
+     let s=x,d=z-40*Math.floor(cz/40)+20
      if(mejor){
        const {e,k,h}=mejor,g=e.proyectar(x,z)
        // Más allá del final del eje se sigue en línea recta.
@@ -221,7 +223,8 @@ export function* orientando(geometry,ejes,calzada=false){
        s=largo*k;d=Math.abs(ancho)*(ancho*k<0?-1:1)-e.borde(dentro?g.s:h.s,k)
        calle.set([s,d,tipo,k<0?rumbo+Math.PI:rumbo],j*4)
      }else calle.set(calzada?[s,99,tipo,0]:[s,d,tipo,0],j*4)
-     if(calzada)borde.set([99,99],j*2)
+     // Lejos del eje y lejos del bordillo: ni rodadas ni rigola.
+     if(calzada)borde.set([60,99],j*2)
      else if(sobra)borde.set([-50,-50],j*2)
      else if(tipo===tipos.disco)borde.set([x-p.getX(q[0]),z-p.getZ(q[0])],j*2)
      else if(tipo===tipos.adoquin)borde.set([suelo?.franjas??0,mejor?mejor.e.borde(mejor.h.s,1):2],j*2)

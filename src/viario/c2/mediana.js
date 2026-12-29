@@ -44,7 +44,7 @@ export function dibujaMediana({viario,height,batch,props,paving,gravel}){
    const x=pasos(a,b,3)
    for(let i=1;i<x.length;i++){
      const p=medio(run,x[i-1]),q=medio(run,x[i]),l=dist(p,q),g=yaw(p,q),m=[(p[0]+q[0])/2,(p[1]+q[1])/2]
-     pieza(box,'#d8d3c4',m,g,.09,1.24,.22,l+.02)
+     pieza(box,'#d8d3c4',m,g,-.05,1.24,.5,l+.02)
      pieza(seto,i%3?'#6f8a45':'#68833f',m,g,.62+.02*(i%2),1,.94,l+.03)
    }
  }

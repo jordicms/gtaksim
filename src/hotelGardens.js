@@ -60,7 +60,7 @@ function planted(view,item){
    }
    view.lights.push([p[0],view.height(p[0],p[1])+h+.21,p[1]])
  }else if(kind==='cypress'){
-   t(wood,0,0,h*.26,.094,h*.552,.094)
+   t(wood,0,0,h*.26-.14,.094,h*.552+.28,.094)
    o('#354c31',0,0,h*.47,w,h*.48,w)
    o('#466338',.012,0,h*.718,w*.657,h*.342,w*.669)
  }else if(kind==='olive'){

@@ -43,6 +43,19 @@ test('la acera se mide desde su bordillo y no se mueve ningún vértice',()=>{
  for(let i=0;i<6;i++){assert.ok(Math.abs(b.getX(i)/paso-(p[i*3]+973))<.002);assert.equal(Math.floor(b.getW(i)/junta/16),tipos.losa)}
  assert.ok(Math.abs(Math.abs(c.getX(2)-c.getX(1))-10)<1e-4)
 })
+test('sin ninguna calle cerca, el suelo no sale estirado',()=>{
+ // En Z=-1451 lo ancho se quedaba en su tope: la acera salía a tablones y el asfalto, entero de rigola.
+ const suelo=(c,calzada)=>{
+   const g=new T.BufferGeometry(),z=-1451,x=-977,p=[x,0,z,x+3,0,z,x+3,0,z+8,x,0,z,x+3,0,z+8,x,0,z+8]
+   g.setAttribute('position',new T.Float32BufferAttribute(p,3))
+   g.setAttribute('color',new T.Float32BufferAttribute(Array(6).fill(color(c)).flat(),3))
+   orientar(g,Object.assign([],{cerca:()=>[]}),calzada);return g.attributes
+ }
+ const a=suelo('#f4e3cd').calle,b=suelo('#f4e3cd').borde
+ assert.ok(Math.abs(a.getX(1)-a.getX(0)-3)<.01);assert.ok(Math.abs((b.getX(2)-b.getX(1))/paso-8)<.01)
+ const {borde:e}=suelo('#ffffff',true)
+ for(let i=0;i<6;i++){const d=e.getY(i)/paso;assert.ok(d>50);assert.ok(d-e.getZ(i)/paso<-1.5,'rigola en medio de la calzada')}
+})
 test('el firme nuevo llega a las casas sin pisar la calzada ni subir',()=>{
  const casa=(x,z,m=0)=>x>-967-m||x<-987+m,g=rellenos(lista(calle()),santTomas,casa,()=>12),p=g.attributes.position
  assert.ok(p.count>100)

@@ -96,7 +96,7 @@ export function medianas({height,batch,plants,asphalt,paving,gravel,paint,strip}
    for(let i=0;i<n;i++){
      const m=interp(p,q,(i+.5)/n),h0=height(...interp(p,q,i/n)),h1=height(...interp(p,q,(i+1)/n))
      const t=Math.atan2(h1-h0,l/n)
-     bloque(m,a,.182,.32,.45,l/n+.02,'#ae9983',t)
+     bloque(m,a,.042,.32,.73,l/n+.02,'#ae9983',t)
      for(const y of [.53,.79])bloque(m,a,y,.11,.102,l/n+.02,acero,t)
      bloque(m,a,.591,.085,.54,.081,acero)
    }

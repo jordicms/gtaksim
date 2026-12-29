@@ -14,7 +14,7 @@ export const solidosValla=()=>tramos.map(([a,b])=>{
 export function dibujaVallas(v){
  const pon=(a,b,cortes)=>{
    const q=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],giro=-Math.atan2(b[0]-a[0],a[1]-b[1])
-   for(const t of cortes){const [x,y,z]=v.en(q(t));v.batch.add(box,'#9aa09c',x,y+.72,z,.07,1.6,.07,giro)}
+   for(const t of cortes){const [x,y,z]=v.en(q(t));v.batch.add(box,'#9aa09c',x,y+.46,z,.07,2.12,.07,giro)}
    return q
  }
  for(const [a,b] of tramos){

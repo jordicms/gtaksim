@@ -91,12 +91,12 @@ export function pieza(view,{kind,p,w,l,top:h,owner},{kit}){
  const {b,t}=kit(view,p),poste='#8c938f'
  if(kind==='malla'){
    const zocalo=owner==='fondo'?1.55:.95,lona=owner==='fondo'?1.15:0
-   b(verde,0,0,zocalo/2,w,zocalo,.09)
+   b(verde,0,0,zocalo/2-.14,w,zocalo+.28,.09)
    if(lona)b('#2c4239',0,-.03,zocalo+lona/2,w,lona,.03)
    for(let y=zocalo+lona+.36;y<h-.1;y+=.36)b('#a5aca8',0,0,y,w,.016,.016)
    b(poste,0,0,h,w,.045,.045)
    const n=Math.max(1,Math.round(w/3.1))
-   for(let j=0;j<=n;j++)t(poste,(j/n-.5)*w,.05,h/2,.032,h,.032)
+   for(let j=0;j<=n;j++)t(poste,(j/n-.5)*w,.05,h/2-.14,.032,h+.28,.032)
  }else if(kind==='sombrilla'){
    t('#c9ccca',0,0,h/2,.028,h,.028);t('#a9cfe0',0,0,h-.12,1.1,.14,1.1)
  }else if(kind==='caseta'){

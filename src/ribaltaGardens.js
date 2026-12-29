@@ -1,5 +1,5 @@
 import {campPitch,campingGround} from './campingView.js'
-import {cone} from './art.js'
+import {cone,seto as macizo} from './art.js'
 import {offset} from './ratlla.js'
 import {ribaltaSites} from './ribalta.js'
 import {kit,ivory,sand,white,ink,wood,green,light,clay} from './hotelGardens.js'
@@ -10,7 +10,7 @@ const half=Math.PI*.5
 
 export function fixture(view,item){
  const {kind,p,w,d,h}=item
- const {b,seto,t,o,sign}=kit(view,p)
+ const {b,seto,t,o,sign,instance}=kit(view,p)
  if(kind==='camper'||kind==='tent'||kind==='bungalow'){campPitch(view,p,kind,item.x,item.z);return}
  if(kind==='pine'){view.pine(p[0],p[1],h);return}
  if(kind==='palm'){view.palm(p[0],p[1],h);return}
@@ -40,7 +40,7 @@ export function fixture(view,item){
    for(let j=0;j<=n;j++)r(timber&&j%3===0?'#ab7555':col,(j/n-.5)*span,0,h*.5,timber?.104:.041,h,timber?.041:.052)
    if(kind==='gate')for(let j=1;j<10;j++)r(col,0,0,h*j*.096,span,.017,.024)
  }else if(kind==='hedge'){
-   b('#537333',0,0,h*.438,w-.057,h*.8,d-.057)
+   instance(macizo,'#64854c',0,0,h*.438-.14,w-.057,h*.8+.28,d-.057)
    const n=Math.ceil(span/1.056),q=kit(view,[p[0],p[1],p[2]+(edge?0:half)])
    for(let j=0;j<n;j++)
      q.seto(j%2?'#719744':green,span*((j+.5)/n-.5),0,h*.776,span/n*1.123,.43*h+.089,Math.min(w,d)*1.028)
@@ -96,7 +96,7 @@ export function fixture(view,item){
    for(let j=0;j<9;j++){
      const a=j*2.813,x=Math.cos(a)*.487,z=Math.sin(a)*.476,y=h*.586+.275*(j%3)
      o(j%2?leaf:green,x,z,y,.398,.717,.422)
-     t(wood,x*.731,z*.713,.68,.032,1.39,.033,0,z*.673,-x*.677)
+     t(wood,x*.731,z*.713,.55,.032,1.65,.033,0,z*.673,-x*.677)
      for(let i=-1;i<=1;i++)flower(x+i*.253,z+.213,y+(i+.86)*.224,'#e57699')
    }
  }else if(kind==='arbour'){

@@ -22,7 +22,7 @@ export function dibujaValla({viario,height,batch}){
  for(const p of filas(viario.runs))for(let i=1;i<p.length;i++){
    const a=p[i-1],b=p[i],g=yaw(a,b),l=dist(a,b),x=(a[0]+b[0])/2,z=(a[1]+b[1])/2,y=height(x,z)
    const t=Math.atan2(height(...b)-height(...a),l)
-   batch.add(box,'#c3bcae',x,y+.2,z,.22,.64,l+.02,-g,t)
+   batch.add(box,'#c3bcae',x,y+.08,z,.22,.88,l+.02,-g,t)
    for(const h of [.78,1.12,1.46])batch.add(box,'#3f6b96',x,y+h,z,.05,.07,l+.02,-g,t)
    batch.add(box,'#3a638b',a[0],height(...a)+.98,a[1],.07,1.06,.07,-g)
  }

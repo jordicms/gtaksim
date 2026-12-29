@@ -23,6 +23,10 @@ export const elies=[
  [-763.9,-58.2,4],[-763,-46.8,3.2],[-763.6,-38.4,4],[-761.6,-14.4,3.6]
 ]
 
+// Estas crecen en tierra, sin acera debajo: no llevan alcorque.
+const conAcera=new Set([-784.9,-779.8,-775.4,-738.6,-731.7,-726,-720.7,-714.5])
+const enTierra=(x,z)=>z<-600?!conAcera.has(x):x===-758.5
+
 // Vías de Barcelona cuya hilera ya no sale por regla en world.js.
 export const medidas=new Set([520371490,470381888,519123025,519123026,470381887,625615133])
 // Junto al mar no hay setos ni palmeras: un muro de piedra en la orilla.
@@ -36,7 +40,7 @@ export function hileras({scene,batch,props,plants,height}){
    const y=height(x,z),cambia=huerto&&pesoPropio(x,z)>.5,b=cambia?aparte:batch,t=copa/2.3,h=2.9+.25*copa*.8
    if(cambia)huerto.puestos.push({p:[x,y,z],kind,copa,ancho:t,alto:.6+.13*copa})
    b.add(tube,'#74685c',x,y+h/2,z,.12,h+.14,.12)
-   batch.add(box,'#7f6d54',x,y+.05,z,1,.09,1)
+   if(!enTierra(x,z))batch.add(box,'#7f6d54',x,y+.05,z,1,.09,1)
    // Las ramas nacen del tronco, por grande que sea la copa.
    const l=1.5*Math.sqrt(t),fuera=l*.257
    for(let i=0;i<5;i++){

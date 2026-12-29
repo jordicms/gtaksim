@@ -158,7 +158,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   }
   if(!access(z)){
    path(paving,-4.98,2.2,.11,'#e1cfc3')
-   b('#d5cabe',z,-3.91,.016,.18,.196,1.8)
+   b('#d5cabe',z,-3.91,-.084,.18,.396,1.8)
    if(!near&&Math.round(t/1.5)%2)b(white,z,-1.92,.025,.11,.015,1.22)
   }
   if(z>startBassot){
@@ -166,7 +166,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
     if(near)band(paving,k=>curb(k)-.089,k=>curb(k)+.089,.134,'#c69674')
     else{band(paving,k=>curb(k)-.3,k=>curb(k)+.02,.09,'#c9a78e');band(paving,k=>curb(k)+.02,k=>curb(k)+.42,.2,'#c39a80')}
   }else{
-   b('#bb866e',z,4.81,.015,.19,.207,1.8)
+   b('#bb866e',z,4.81,-.085,.19,.407,1.8)
    if(near)b('#bb866e',z,2.28,.015,.19,.207,1.8)
    else{b('#c9a78e',z,2.14,-.01,.32,.2,1.8);b('#c39a80',z,2.5,.05,.4,.3,1.8)}
   }
@@ -194,7 +194,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
     b('#c17c67',z,5.32,.132,.88,.021,3.55)
   }
   if(Math.abs(z-beachZ)<.1)b('#a15a4e',z,-.8,.028,5.98,.016,3.78)
-  for(let i=0;i<11;i++)b(white,z,-3.31+i*.756,i<8?.043:.134,.405,.016,3.2)
+  for(let i=0;i<11;i++)b(white,z,-3.31+i*.756,i>7?.134:Math.abs(z-beachZ)<.1?.043:.024,.405,.016,3.2)
   crossingSign({place,pole},z,4.95)
  }
  for(let z=2811;z<endBassot-2;z+=13.35){
@@ -243,7 +243,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
    continue
   }
   const lattice=z>3077,metal=z>=3039&&z<3077
-  b(lattice?'#ae6346':stone,z,d,.404,.31,1,1.22)
+  b(lattice?'#ae6346':stone,z,d,.304,.31,1.2,1.22)
   b('#e6d3bd',z,d,.959,.36,.113,1.2)
   if(z%3===0)b(white,z,d,1,.36,2.1,.29)
   if(lattice){

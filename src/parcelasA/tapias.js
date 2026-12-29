@@ -245,7 +245,8 @@ export function boundary(row,kit){
        }
      }
    }
-   if(head){
+   // Con un murete más bajo que la puerta no hay dintel: saldría del revés, tapando la hoja.
+   if(head&&y+high>end){
      solid(colour,finish,l,r,end,y+high,0,thickness)
      if(cap)solid(cap,null,l,r,y+high,y+high+.086,0,thickness+.033)
    }

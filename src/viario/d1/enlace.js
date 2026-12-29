@@ -147,7 +147,7 @@ export function enlace({height,strip,paint,asphalt,batch,viario,plants}){
  for(let i=0;i<4;i++)linea(cede(20.1,-.86+i*.56),cede(20.1,-.53+i*.56),.321)
  for(const {p,q,a,l,baranda} of viario.defensas){
    const [x,z]=interp(p,q,.5),h=height(...p),g=height(...q)
-   batch.add(box,'#9b9d98',p[0],h+.394,p[1],.094,.81,.083,-a)
+   batch.add(box,'#9b9d98',p[0],h+.244,p[1],.094,1.11,.083,-a)
    const pendiente=Math.atan2(g-h,l)
    batch.add(box,'#b7bcb8',x,(g+h)/2+.667,z,.152,.292,l+.055,-a,pendiente)
    if(baranda){

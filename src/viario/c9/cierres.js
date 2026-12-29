@@ -49,7 +49,7 @@ export function cierres({height,batch,paving,gravel}){
        bloque(u,t,.52,.085,1.04,.086,'#383f3d')
        for(const y of [.42,.97])bloque(p,t,y,.074,.059,len+.02,'#39413e',rx)
      }else{
-       bloque(p,t,.29,.298,.99,len+.025,'#a4927e',rx)
+       bloque(p,t,.065,.298,1.44,len+.025,'#a4927e',rx)
        bloque(p,t,.84,.334,.122,len-.009,'#d7c8b3',rx)
        for(let r=0;r<3;r++)for(const k of [-1,1]){
          const d=(j+r)%2?.14:-.09
