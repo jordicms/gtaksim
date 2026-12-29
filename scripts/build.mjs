@@ -94,6 +94,8 @@ const page=(screen,extra,head='')=>template.replace('<!--APP-->',()=>head).repla
 await writeFile('Brisa.html',page(splash.offline,dentro+'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.modelosPack='+JSON.stringify(sueltos)+';window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('Brisa-Diagnostico.html',(await read('Brisa.html')).replace('<body>','<body data-diagnostic>'))
 await writeFile('web/index.html',page(splash.online+antes,'window.zones='+JSON.stringify(manifest)+';',install))
+// Lo que necesita otro juego para abrir la ciudad con src/ciudad.js. No se publica con Brisa.
+await writeFile('web/ciudad.json',JSON.stringify({version,zones:manifest,graphicsPack:{assets,ecoBench,models}}))
 console.log(Object.keys(manifest).length-Object.keys(sueltos).length-Object.keys(piezas).length-Object.keys(montadas).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
 const viewer=(await read('src/estudio.html')).replace('/*LOADING_CSS*/',()=>splash.css)

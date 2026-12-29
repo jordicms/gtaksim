@@ -64,5 +64,7 @@ export function bridgeLevels(s,pass,height){
  return {update,high,under,different,matches,pavement,routeHeight,heightFor,linkFor,allows,
    travel(r){car=r===upper;walker=false;update()},
    exit(){walker=car},
+   // En qué piso está quien va a pie. Con `v` se cambia: así vale para varios personajes.
+   aPie(v){const era=walker;if(v!==undefined)walker=!!v;return era},
    board(v){car=high(v);walker=false;update()}}
 }

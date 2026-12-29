@@ -284,7 +284,7 @@ export function simulation(map,notify=()=>{},records={},garage={},colocar=s=>s.s
      if(pass.inside(s.foot,p,s.underpass))return pass.inBore(p,r)
      if(s.underpass&&Math.abs(pass.along(...p))<pass.half)return false
    }
-   if(bridge&&!bridge.allows(p,r,s.foot))return false
+   if(bridge&&!bridge.allows(p,r,s.foot)||s.ciudad?.choca(x,z,r))return false
    return safe(p,r,s.foot)&&(!parkedAt({p:s.car,a:s.parkAngle},x,z,r,s.vehicle.size)||bridge?.different(s,s.foot)===true)
  }
  const streetCars=rides(s,clear)
@@ -659,21 +659,34 @@ export function simulation(map,notify=()=>{},records={},garage={},colocar=s=>s.s
   else s.hold=0
   if(s.hold>(step[2]?0:.65))advanceJob()
  }
+ // Un paso de quien va a pie. Si hay algo delante, resbala por la pared.
+ function anda(q,r=.32){
+  const p=s.foot
+  if(walkable(q,r))s.foot=q
+  else if(s.underpass){
+    const slide=pass.slide(q,r)
+    if(dist(p,slide)>.0001&&walkable(slide,r))s.foot=slide
+  }
+  else if(walkable([p[0],q[1]],r))s.foot=[p[0],q[1]]
+  else if(walkable([q[0],p[1]],r))s.foot=[q[0],p[1]]
+  if(pass&&p!==s.foot)lowerStep=pass.inside(p,s.foot,p===lowerStep)?s.foot:undefined
+  return p!==s.foot
+ }
+ // Lo mismo para cualquier otro personaje: `quien` lleva su sitio y su piso en
+ // los puentes, y mientras dura `f` ocupa el puesto del jugador (src/ciudad.js).
+ function como(quien,f){
+  const yo=s.foot,abajo=lowerStep,piso=bridge.aPie()
+  s.foot=quien.p;lowerStep=quien.abajo?quien.p:undefined;bridge.aPie(quien.piso??null);bridge.update()
+  try{return f()}finally{
+    bridge.update();quien.p=s.foot;quien.abajo=s.underpass;quien.piso=bridge.aPie()
+    s.foot=yo;lowerStep=abajo;bridge.aPie(piso)
+  }
+ }
  function drive(dt,keys){
   const p=player(),onRoad=s.near.d<s.near.e.r.w*.5+(s.near.e.r.via?0:1)
   if(s.foot){
    s.speed=walking(s,keys,dt)
-   const q=move(p,s.facing??s.angle,s.speed*dt)
-   if(walkable(q))s.foot=q
-   else if(s.underpass){
-     const slide=pass.slide(q,.32)
-     if(dist(p,slide)>.0001&&walkable(slide))s.foot=slide
-     else s.speed=0
-   }
-   else if(walkable([p[0],q[1]]))s.foot=[p[0],q[1]]
-   else if(walkable([q[0],p[1]]))s.foot=[q[0],p[1]]
-   else s.speed=0
-   if(pass&&p!==s.foot)lowerStep=pass.inside(p,s.foot,p===lowerStep)?s.foot:undefined
+   if(!anda(move(p,s.facing??s.angle,s.speed*dt)))s.speed=0
    return
   }
   if(riding())return bici.step(dt,keys,onRoad)
@@ -999,7 +1012,7 @@ export function simulation(map,notify=()=>{},records={},garage={},colocar=s=>s.s
  // Used only immediately before starting the traffic comparison.
  // travel() resets the population and schedules the crossings at s.t.
  s.resetTrafficClock=(semilla=115)=>{s.t=0;rng=random(semilla)}
- Object.assign(s,{rides:streetCars.choices,recoverReason,recoverCar,own,ring:bici.ring,riding,choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{rides:streetCars.choices,recoverReason,recoverCar,own,ring:bici.ring,riding,choose,toVenue,nearStart,coastalStop,player,safe,walkable,anda,como,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[]),...lotMarks(inland?.viario)].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
