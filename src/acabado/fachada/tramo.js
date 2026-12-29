@@ -200,8 +200,9 @@ export function tramo({scene,renderer,world,sun,camera:camara},maps,small,regist
      // Lo opaco va delante de todo: así no se pinta lo que luego tapa.
      malla.renderOrder={vario:-9,piedra:-8,madera:-7,revoco:-6,ladrillo:-5,vidrio:2,mate:3,hierro:4}[nombre]
      if(nombre==='hierro')malla.customDepthMaterial=mat.sombra
-     // La capa 2 es la que enseña el retrovisor.
-     malla.principal=camara;malla.layers.enable(2)
+     // La capa 2 es la que enseña el retrovisor; la 1, la de los cristales. Sin ella,
+     // en el reflejo salían tejados sin paredes: las antiguas están aplastadas.
+     malla.principal=camara;malla.layers.enable(1);malla.layers.enable(2)
      raiz.add(malla);return malla
    },anchoDe(nombre,compacta),comun)
  }
@@ -549,12 +550,15 @@ export function tramo({scene,renderer,world,sun,camera:camara},maps,small,regist
    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false
    raiz.visible=false
    const vuelven=sinVivos(scene)
+   // Las de volumen no salen: mientras dura la vista vuelven las paredes antiguas.
+   antiguas(true)
    entorno=pmrem.fromScene(scene,.007,.2,6200,{size:64,position:q.copy(camera.position)})
    entorno.userDataPropio=true
-   vuelven();raiz.visible=true
+   antiguas(false);vuelven();raiz.visible=true
    Object.assign(renderer.shadowMap,{autoUpdate,needsUpdate})
    mat.ambiente(entorno.texture);antes?.dispose();luzEntorno=dia;origen=null
  }
+ function antiguas(si){for(const c of alrededor())if(c.nivel>=0)for(const [o,l] of c.tapados)if(o.parent)tapar(o,l,!si)}
  // Distancia de la cámara a la fachada, no a su centro.
  const ojo=new T.Vector3(),frente=new T.Vector3(),mirado=new T.Vector3(),mirador=new T.Vector3()
  // Los dos costados de lo que ve la cámara, abiertos GIRO de más: esto se mira cada
