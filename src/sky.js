@@ -6,7 +6,8 @@ const high=new T.Color('#1767ab'),twilight=new T.Color('#444c88'),midnight=new T
 const white=new T.Color('#fff5df'),amber=new T.Color('#ff9a57')
 const moonlight=new T.Color('#99b7ff')
 
-// One clock for the solar arc, atmospheric scattering, shadows and sea.
+// One clock for the solar arc, atmospheric scattering and sea. The light that
+// casts shadows holds still between the moments of src/momentos.js.
 // A summer arc in the rotated game frame, with an independent moon at night.
 export function atmosphere(noise){
  const vector=()=>({value:new T.Vector3()}),color=()=>({value:new T.Color()})
@@ -17,14 +18,18 @@ function direction(dir,a,e){
  const r=Math.cos(e)
  return dir.set(Math.sin(a)*r,Math.sin(e),-Math.cos(a)*r)
 }
-export function updateSky(sky,h,day,time){
+function arcs(h,sun,moon){
  const f=(h-6.57)/14.36,daytime=f>=0&&f<=1
  const n=((h-20.93+24)%24)/9.64
  const azimuth=daytime?.53+3.54*f:4.07+(2*Math.PI-3.54)*n
  const elevation=daytime?1.145*Math.sin(Math.PI*f):-.73*Math.sin(Math.PI*n)
  const lunar=clamp(((h+6)%24-2.5)/10.25,0,1)
- direction(sky.sunDir.value,azimuth,elevation)
- direction(sky.moonDir.value,.45+3.18*lunar,.12+.71*Math.sin(lunar*Math.PI))
+ direction(sun,azimuth,elevation)
+ direction(moon,.45+3.18*lunar,.12+.71*Math.sin(lunar*Math.PI))
+ return elevation
+}
+export function updateSky(sky,h,day,time){
+ const elevation=arcs(h,sky.sunDir.value,sky.moonDir.value)
  const gold=1-smoothstep(Math.abs(elevation),.015,.56)
  sky.day.value=day;sky.gold.value=gold;sky.time.value=time
  sky.skyTop.value.copy(midnight).lerp(twilight,smoothstep(day,0,.54)).lerp(high,smoothstep(day,.42,1))
@@ -64,11 +69,15 @@ export function anchorShadow(sun,direction,x,y,z){
  }
  sun.position.copy(anchor).addScaledVector(direction,98+Math.max(0,camera.right-36)*1.44)
 }
-export function sunlight(sky,sun,fill,x,y,z){
+// `quieto` es lo que da `solQuieto`: dónde está el sol que hace sombra y cuánta
+// luz deja pasar la nube. Sin él, la sombra sigue al sol del cielo.
+const still=new T.Vector3(),stillMoon=new T.Vector3()
+export function sunlight(sky,sun,fill,x,y,z,quieto){
  const light=sky.day.value,gold=sky.gold.value
  const daylight=smoothstep(sky.sunDir.value.y,-.025,.105)
  const moon=1-smoothstep(light,.05,.43)
- const dir=daylight>0?sky.sunDir.value:sky.moonDir.value
+ let dir=daylight>0?sky.sunDir.value:sky.moonDir.value
+ if(quieto){arcs(quieto.h,still,stillMoon);dir=still.y>-.025?still:stillMoon}
  anchorShadow(sun,dir,x,y,z)
  sun.color.copy(daylight>0?sky.sunTint.value:moonlight)
  sun.intensity=daylight*(1.04+light*1.52-gold*.18)+.29*moon
@@ -76,6 +85,11 @@ export function sunlight(sky,sun,fill,x,y,z){
  fill.color.setRGB(.28+.40*light+.11*gold*light,.4+.44*light-.08*gold,1-.10*light)
  fill.groundColor.setRGB(.19+.45*light+.07*gold*light,.18+.33*light,.29+.12*light)
  fill.intensity=.36+light*1.40
+ if(quieto&&quieto.luz<1){
+   // Bajo la nube, parte de la luz del sol llega repartida por todo el cielo.
+   sun.intensity*=quieto.luz
+   fill.intensity*=1+.5*(1-quieto.luz)*daylight
+ }
 }
 
 // Both the dome and the water evaluate this gradient in linear RGB.

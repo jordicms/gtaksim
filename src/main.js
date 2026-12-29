@@ -770,6 +770,8 @@ function savePhoto(blob){
 }
 // Mientras se monta el sitio de un viaje, el juego no avanza y un velo lo tapa.
 function traveling(){
+ // Un viaje a otra hora llega ya con su luz, y no con la de antes.
+ s.ponHora(s.time)
  const step=flat?null:view?.travel()
  $('velo').classList.toggle('puesto',!!step)
  if(step==='pinta')view.draw(0,cam,orbit,lift)
@@ -951,7 +953,7 @@ async function boot(){
  s=classic?empieza():trazado.juego(empieza)
  // La ciudad va sin tráfico por ahora. Con `?trafico` vuelven los coches en marcha.
  s.circula=benchmarking||new URLSearchParams(location.search).has('trafico')
- // Y sin que corra la hora: la luz se queda en un momento del día. Con `?reloj` corre.
+ // Y sin que corra la hora: la luz se queda en un momento del día (src/momentos.js). Con `?reloj` corre.
  s.reloj=new URLSearchParams(location.search).has('reloj')
  s.ponHora(s.time)
  try{s.bests=loadBests(JSON.parse(localStorage.getItem(climbKey)))}catch{}

@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {survey} from '../src/survey.js'
 import {simulation,rhythm} from '../src/sim.js'
-import {momentos,momentoDe} from '../src/momentos.js'
+import {DirectionalLight,HemisphereLight,Vector3} from 'three'
+import {atmosphere,updateSky,sunlight} from '../src/sky.js'
+import {momentos,momentoDe,ponMomentos,saltaHora,solQuieto} from '../src/momentos.js'
 import {checkpoint} from '../src/mobileSession.js'
 
 const map=JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url),'utf8'))
@@ -34,4 +36,34 @@ test('Al volver a abrir no se hereda la hora de cuando el reloj corría solo',()
    datos.set('brisa-paseo-1',JSON.stringify(base));checkpoint().recover(s);assert.equal(s.time,800)
    datos.set('brisa-paseo-1',JSON.stringify({...base,fija:true}));checkpoint().recover(s);assert.equal(s.time,1430)
  }finally{Object.defineProperty(globalThis,'localStorage',{value:antes,configurable:true})}
+})
+test('Con el reloj en marcha la sombra solo cambia de sitio con el sol tapado',()=>{
+ const sky=atmosphere(),sun=new DirectionalLight(),fill=new HemisphereLight(),fijo=solQuieto()
+ const rumbo=new Vector3(),antes=new Vector3(),sitios=new Set()
+ let cambios=0,luzAntes=null
+ // Un día entero al paso del paseo libre: 1,6 minutos por segundo.
+ for(let t=0,dt=1/30;t<900;t+=dt){
+   const r=rhythm(600+t*1.6),q=fijo(r.h,dt)
+   updateSky(sky,r.h,r.light,t);sunlight(sky,sun,fill,-5330,28,-293,q)
+   rumbo.subVectors(sun.position,sun.target.position).normalize()
+   if(t&&rumbo.distanceTo(antes)>1e-6){cambios++;assert.ok(sun.intensity<1e-6,'salto a la vista a las '+r.h)}
+   if(luzAntes!==null)assert.ok(Math.abs(sun.intensity-luzAntes)<.2,'la luz cambia de golpe a las '+r.h)
+   luzAntes=sun.intensity;antes.copy(rumbo);sitios.add(q.h)
+ }
+ assert.equal(cambios,momentos.length);assert.equal(sitios.size,momentos.length)
+})
+test('Con la hora parada la luz es la del momento, entera, y elegir otra la cambia a la vez',()=>{
+ const fijo=solQuieto()
+ for(const m of momentos)assert.deepEqual(fijo(m.h,1/60),{h:m.h,luz:1})
+ assert.ok(saltaHora(momentos[7].h,momentos[6].h)&&!saltaHora(23.99,.01))
+})
+test('Un juego puede poner sus propias posiciones',()=>{
+ const suyas=momentos.map(m=>({...m}))
+ try{
+   ponMomentos([{desde:20,nombre:'Noche',h:23},{desde:8,nombre:'Día',h:12}])
+   assert.equal(momentoDe(9).nombre,'Día');assert.equal(momentoDe(3).nombre,'Noche')
+   assert.throws(()=>ponMomentos([]));assert.throws(()=>ponMomentos([{desde:8,nombre:'Mal',h:25}]))
+   assert.equal(momentos.length,2,'una lista mala no toca la que había')
+ }finally{ponMomentos(suyas)}
+ assert.deepEqual(momentos,suyas)
 })
