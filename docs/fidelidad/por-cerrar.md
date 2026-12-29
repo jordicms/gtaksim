@@ -5,15 +5,15 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 ## Cerradas
 
 - **Casco:** Avinguda de Castelló, Sant Tomàs, Gran Avinguda Jaume I, Avinguda de Barcelona, Passeig de Pérez Bayer, plaza de la iglesia, Mossèn Oliver con la Font del Senyor, Bayer, Els Dolors, Colón, Albéniz, el Clot, la Pau, Sant Antoni, la Sequiota, l'Estatut, les Creus, Plaça de l'Estació, Sentinella, Quatre Camins, Metge Segarra, Trinquet, Raïm, Alameda, la Vinya, Secretari Chornet, Josep Barberà, 25 d'Abril, Guitarrista Tárrega, Il·lustració, Pere el Cerimoniós, Bodolz, Jutge Manuel Gual, Bad Salzdetfurth y Carles Salvador.
-- **Paseo:** Bernat Artola, Pilar Coloma de la Biblioteca a València y Ferrandis Salvador de la Torre a l'Eurosol.
-- **Villas:** Bisbe Serra, Baladres, la Pedrera, Sanchis Guarner, Mas de Sirera, el Puig fuera del club, Mas Vell, Maria Antònia de Oviedo, Vicent Andrés Estellés y Ràdio Castelló.
+- **Paseo:** Bernat Artola, Pilar Coloma y Ferrandis Salvador de la Torre a l'Eurosol.
+- **Villas:** Conde Bau, Bisbe Serra, Baladres, la Pedrera, Sanchis Guarner, Mas de Sirera, el Puig fuera del club, Mas Vell, Maria Antònia de Oviedo, Vicent Andrés Estellés y Ràdio Castelló.
 - **Torre y Voramar:** Doctor Jorge Comín, València, Micalet con el club de tenis Torremar y la plaza del Voramar.
 - **Tercera comparación del centro:** Leopoldo Querol, Mestre Cubells, García Sangüesa, les Oliveres, Desert, Miquel Peris, Évian-les-Bains y la Comba ante el colegio.
-- **Últimas filas del casco y las villas:** cada una con lo que le faltaba.
+- **Calles largas:** Avinguda del Ferrocarril, Avinguda de la Mediterrània, Ausiàs March, Carles Sarthou Carreres, Violant de Casalduch, Frares y Romerets.
+- **Últimas filas del casco:** cada una con lo que le faltaba.
   - Santa Rita: el bajo del primer edificio de la izquierda pasa de ladrillo rojo a beis; lo confirman la calle y la foto del Catastro de 2017.
   - La Mar: zócalos y tapias en ocre, rosado y arena, según las mismas dos fuentes.
-  - Conde Bau: poste de hormigón con cable en (−137,5, −1270); la farola que ocupaba el sitio pasa a Z −1287, donde está en la calle.
-  - Ajuntament: matas y pinos en la ladera, murete de piedra en vez de tapia enfoscada y pavimento rojo a los dos lados del paso del aparcamiento, X −1071.
+  - Ajuntament: pavimento rojo a los dos lados del paso del aparcamiento de Metge Segarra, X −1071.
   - Moscatell: la tapia vieja es de verdad un muro viejo, ahora en tono de ladrillo desconchado. Los coches quedan como estimados.
 
 ### Dado por estimado en las cerradas
@@ -31,16 +31,21 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Micalet | El sitio del segundo poste; el seto de la finca por Barcelona | El poste se ve al fondo; el seto no sale en ninguna foto útil |
 | Évian-les-Bains | Sin coches al norte entre la plaza y X −920 | La ortofoto solo los enseña más al este |
 | Moscatell | Coches solo a un lado; en la foto los hay a los dos | La calzada del plano mide 4,4 m: otra fila dejaría la calle sin acera |
-| Ajuntament | El sitio de cada mata y el alto del murete | La ladera se leyó por cuadros de 12 m en la ortofoto |
-| Conde Bau | El segundo poste, el fino, y el alto de los dos | Se ve detrás del seto, sin medida |
+| Ajuntament | La ladera de detrás, con menos matas y una tapia más alta que en la foto | Se deja fuera: arreglar la ladera del todo pide cambiar el relieve |
 | La Comba, colegio | Sin coches, contenedores, vallas ni balizas en la banda sur | El juego forma ahí la cola de la entrada |
+| Mediterrània | Sin fila este entre Z −22 y 18; valla baja al oeste en Z 300 | La fila no cabe con el eje del plano; la valla es del mapa y no se distingue en la ortofoto |
+| Ausiàs March | Las farolas del aparcamiento y los tres contenedores, algo corridos | Las farolas no se ven; los contenedores van donde hay dos plazas libres |
+| Sarthou Carreres | Sin matas en las dos puntas del jardín del este ni trazos cortos en sus carriles | La calzada del plano es de un solo carril y las puntas caerían en el paso |
+| Ferrocarril | Sin doble brazo en Z 440 ni separadores cada 2 m en Z 761; farolas de Z 1848 a 1968 | El doble brazo sale en una foto borrosa; los separadores se ven bien, pero no se puede medir su sitio; esas farolas siguen el intervalo de las medidas |
+| Violant de Casalduch | Seto en vez de lamas grises, y sin bordillo amarillo, en X −790 | La parcela exacta no se distingue |
+| Frares | Sin los cuatro postes de madera ni el cartel de X −1020 | Su sitio no se puede medir |
+| Romerets | Acera del este entera, no rota; tono de la tapia de Z 320 | Es un detalle de estado y un tono visto en una foto borrosa |
 
 ## Por cerrar, primero las más transitadas
 
 | Calle | Comparaciones | Lo que falta |
 |---|---|---|
 | Ramón Muntaner | 2 | Confirmar si las farolas son altas y de brazo doble |
-| Paseo de Pilar Coloma, de València al Voramar | 1 | La segunda; la verja nueva de Villa Elisa ya está comprobada |
 | Mossén Elíes | 2 | La fila de coches a levante, junto al pabellón |
 
 ## Sin referencia válida

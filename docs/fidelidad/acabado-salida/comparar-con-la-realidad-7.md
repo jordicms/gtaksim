@@ -38,4 +38,4 @@ Sin diferencias claras: la Pedrera, Sanchis Guarner, Baladres junto al paseo y C
 
 ## Pendiente
 
-Nada. El poste de hormigón de Conde Bau se puso después; ver [por-cerrar.md](../por-cerrar.md).
+Nada. Los postes de Conde Bau, que son de madera, se pusieron después; ver [por-cerrar.md](../por-cerrar.md).

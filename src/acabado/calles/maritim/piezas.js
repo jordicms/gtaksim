@@ -33,7 +33,7 @@ export function cabeza(o,q,x,z,h,ligera){
 }
 // Banco de listones con dos pies de fundición, mirando al mar.
 export function banco(o,q,l,ligero){
- const madera=['#77604c','#806852','#6d5845','#7b6450'],liston=(i,x,y,w,h,rz)=>o.caja(q,O.madera,madera[i%4],x,0,y,w,h,l,{rz,bisel:ligero?0:.009})
+ const madera=['#4a352c','#523b31','#432f27','#4d382e'],liston=(i,x,y,w,h,rz)=>o.caja(q,O.madera,madera[i%4],x,0,y,w,h,l,{rz,bisel:ligero?0:.009})
  for(let i=0;i<5;i++)liston(i,.235-i*.105,.452-.012*Math.sin(i/4*Math.PI),.088,.034,i?0:-.16)
  for(let i=0;i<4;i++)liston(i+1,-.262-i*.032,.555+i*.112,.032,.092,.27)
  for(const k of [-1,1]){

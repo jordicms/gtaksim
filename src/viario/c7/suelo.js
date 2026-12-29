@@ -65,6 +65,9 @@ export function dibuja(view){
  line(ra.at(st,-2.62),ra.at(st,.06),.295)
  stop(ra.at(st+2.01,-1.34),ra.angle(st)+Math.PI,.97)
  banda(ra,5.01,18.33,-2.69,.122,amarillo)
+ // Conde Bau 10: bordillo de no aparcar (vista pública de noviembre de 2024).
+ const cb=run(24030582)
+ banda(cb,cb.chain(-1267),cb.chain(-1281),-3.42,.13,amarillo)
  // Secuencia de línea continua, discontinuidades y detenciones de V24–32.
  const a=run(barcelona),r=run(salida)
  for(const [x,z] of [[-1260,-1302],[-1353,-1380]]){

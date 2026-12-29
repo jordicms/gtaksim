@@ -22,7 +22,7 @@ La avenida entera con el mismo acabado: al norte de Z 397 a 1045 y al sur de Z 2
 
 ## Pendiente
 
-- **De La Corte a Z 397 y más allá de la rotonda:** siguen con el suelo del juego.
+- **Más allá de la rotonda:** sigue con el suelo del juego. De La Corte a Z 397 ya tiene el suyo (`ferrandis-corte`), comparado con la foto en [comparar-con-la-realidad-10.md](comparar-con-la-realidad-10.md).
 - **Paradas, señales, bancos, palmeras y pinos:** son los de siempre.
 - **`vista.js`:** las listas de estos tramos se hacen al unir.
 

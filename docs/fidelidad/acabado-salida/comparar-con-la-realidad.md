@@ -30,4 +30,4 @@ El «antes» es la versión anterior con el acabado puesto (`25543620`).
 - Hotel Orange: el murete con reja de la entrada. Tiene que chocar, y toca su suelo.
 - Santa Àgueda, 24: las tapias de la derecha. Ese lado lo ocupa el talud de la N-340.
 - Plaza junto a Pérez Bayer, paseo junto a la torre, Les Barraques, Vía Verde y paseo de las torres del sur.
-- El monte de detrás del Ajuntament se cerró después; ver [por-cerrar.md](../por-cerrar.md).
+- El monte de detrás del Ajuntament. Se deja fuera; ver [por-cerrar.md](../por-cerrar.md).

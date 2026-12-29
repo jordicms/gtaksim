@@ -3,7 +3,7 @@ import {access as bocaSur,crossSection,crossings,mohinoFrontage} from '../../hel
 import {bay,startBassot,endBassot,fences as cierresBassot} from '../../bassot.js'
 import {blocks,fences as cierresRatlla,curbAt,cycleAt,inlandCurb,plazaStart} from '../../ratlla.js'
 import {betweenRocas} from '../../estates.js'
-import {turn,join,crossBike,curb,inlandCurb as bordeCorte,cycle as carrilCorte,entrance,zebra} from '../../corte.js'
+import {turn,join,crossBike,curb,inlandCurb as bordeCorte,cycle as carrilCorte,verdeHasta,entrance,zebra} from '../../corte.js'
 
 // Sección de Ferrandis Salvador fuera del tramo central: de Z 396,6 a 1045 y de
 // Z 2805,5 a la rotonda. Los anchos son los que ya se pisan en el juego. Se han
@@ -13,7 +13,7 @@ export const corte=[152,join],norte=[396.6,1045],sur=[2805.5,4279.4]
 const cerca=(l,z,r)=>l.some(v=>Math.abs(v-z)<r)
 
 // Bandas del suelo a la altura z, de dentro afuera. Cada una: tipo, bordes y cota.
-//   acera, mar (acera de la playa), botones (paso), rojo y gris (carril), paseo,
+//   acera, mar (acera de la playa), botones (paso), rojo, verde y gris (carril), paseo,
 //   bordillo, teja (el del carril); canto: cara vertical
 function seccionNorte(z){
  const paso=dropped(z),L=[['rojo',3.27,5.5,.019]]
@@ -31,11 +31,13 @@ function seccionCorte(a,b){
  const acera=(f,k,bajo)=>{
    const h=bajo?.046:.128,d=n=>en(t=>f(t)+k*n)
    L.push(['canto',d(0),-.06,h],['bordillo',d(0),d(.18),h])
-   if(bajo)L.push(['botones',d(.18),d(1.1),h],['acera',d(1.1),d(1.72),h]);else L.push(['acera',d(.18),d(1.72),h])
+   // En el vado del 27 la acera baja sin botones.
+   if(bajo&&!paso)L.push(['acera',d(.18),d(1.72),h])
+   else if(bajo)L.push(['botones',d(.18),d(1.1),h],['acera',d(1.1),d(1.72),h]);else L.push(['acera',d(.18),d(1.72),h])
  }
  if(z<336&&!entrance(z)||z>387)acera(bordeCorte,-1,paso)
  acera(curb,1,paso||Math.abs(z-370)<2)
- if(z>crossBike)L.push(['rojo',en(t=>carrilCorte(t)-1.15),en(curb),.019])
+ if(z>crossBike)L.push([z<verdeHasta?'verde':'rojo',en(t=>carrilCorte(t)-1.15),en(curb),.019])
  return L
 }
 const estiloCorte={rail:'reja-corte',green:'hedge',slats:'lamas-corte',white:'blanco-corte',stone:'piedra-corte'}

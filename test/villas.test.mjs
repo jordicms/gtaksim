@@ -114,7 +114,8 @@ test('Los enlosados, las pasarelas, la arena y las luces conservan valores finit
  villasBeach(sand,map,height)
  coast({scene,map,height,lights,palm,plants:{Seto:box,Flor:box},gravel,paving})
  for(const surface of [paving,gravel,sand])assert.ok(surface.p.length&&surface.p.every(Number.isFinite))
- assert.equal(lights.length,70)
+ // 133 farolas en dos filas, una por franja crema (agosto de 2024), y dos candelabros.
+ assert.equal(lights.length,135)
  const delMar=trees.filter(([x,z])=>z>=-1481&&z< -1460&&x>map.street.villas.road(z))
  assert.equal(trees.length-delMar.length,101)
  assert.deepEqual(delMar.map(p=>p[1]),[-1480.86,-1475.82,-1470.98,-1465.33,-1460.5])

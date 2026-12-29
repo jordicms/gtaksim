@@ -10,6 +10,15 @@ export function dibuja(view){
  const en=([x,z])=>[x,view.height(x,z)+.012,z]
  for(const p of v.cunas)for(let i=1;i<p.length-1;i++)view.asphalt.tri(en(p[0]),en(p[i]),en(p[i+1]),'#ffffff')
  dibujaGlorietas(v.glorietas,view);dibujaIsletas(v.isletas,view)
+ // Ferrocarril: bordillo claro de la franja plantada que separa la bici, al oeste.
+ for(const id of [v.ferroSur,v.ferroNorte]){
+   const r=view.viario.runs.get(id)
+   for(let s=0;s<r.length-.1;s+=3){
+     const e=Math.min(r.length,s+3)
+     if(r.openings.some(o=>o.k!==-1&&e>o.lo&&s<o.hi)||r.marks.some(m=>Math.abs(m.s-s-1.5)<3.6))continue
+     view.strip(view.paving,r.at(s,3.65),r.at(e,3.65),.3,0,.1,'#e4e0d4')
+   }
+ }
  const {ceda,alto,treinta,rumbo,barra}=trazos(view)
  alto(v.fleming,-68,-3.6,3.4);alto(v.delicias,3015,-3.2,3.4);alto(v.xertMar,178,-1.2,1.7);alto(v.pobla,-105.5,-1.6,2.4)
  // Bandas sonoras delante de Ribalta.

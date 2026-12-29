@@ -105,7 +105,6 @@ function streets({plan,paving,asphalt,paint,height,strip}){
  apron([-1378,448.48],[-1225,431.4],6.45,-5.37)
  apron([-1378,448.48],[-1225,431.4],6.3,5.36)
  apron([-1058.4,874.44],[-1020,882.5],10.62,-8.51)
- apron([-1058.4,874.44],[-1020,882.5],3.36,5)
 }
 
 function avenueTree({local,aparte,height,plants,rng},frame,{size,grass}){

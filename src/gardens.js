@@ -56,10 +56,8 @@ export function gardens(scene,props,plants,height,avenue,map,solid){
    palm(x-8.6,z+s*(w-.84),8.56+rng()*2.2)
    olive(x-11.65,z+s*(w-1.33),1.04)
    plantsAt(x-6.46,z+s*5.22)
-   if(i===3)for(let k=0;k<3;k++){
-    const v=z+s*(8.1+2.1*k)
-    put(props.Cipres,0xffffff,p[0]-14.73,v,-.17,1.42,1.91,1.42,k)
-   }
+   // El pino inclinado que asoma sobre la verja baja (agosto de 2024).
+   if(elisa&&s>0)put(props.Pino,0xffffff,-41.3,-1595.4,-.05,6.4,9.4,6.4,1.1)
    // La verja de Villa Elisa va con las de sus vecinas, en parcelasC/voramar/cercasPaseo.js.
    if(elisa)continue
    block('#d3b797',x-4.5,z+s*(w+2.58)*.5,.27,.35,.76,w-2.58)

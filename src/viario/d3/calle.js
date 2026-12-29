@@ -1,6 +1,7 @@
 import {dist} from '../../geo.js'
+import {losaFerrocarril} from '../postes.js'
 import {boniche,mar,cruce,romerets,norte,nou,tren,servicio,bateria,enlace,martos,anna,
- ensanche,sur,farja,plaza,puente,barranco,rampa,deD1,enD3} from './secciones.js'
+ ensanche,sur,farja,tapia,plaza,puente,barranco,rampa,deD1,enD3} from './secciones.js'
 
 export function configura(plan,map){
  const {runs,repainted,marks}=plan,r=id=>runs.get(id)
@@ -12,6 +13,7 @@ export function configura(plan,map){
  // Franja de tierra compacta junto a la pista ciclista.
  r(tren).tiles={color:'#cdbb96'}
  r(anna).tiles={color:'#bdb7aa'}
+ r(tapia).tiles=losaFerrocarril
  for(const id of [farja,plaza,puente,barranco,...deD1])r(id).tiles={color:'#d6b9a0'}
  // D1 baja la acera de la rampa del barranco en este mismo límite.
  {const t=r(rampa);t.cuts.push({s:Math.abs(t.p[0][0]+900)<.01?0:t.length,width:.44,joined:true})}

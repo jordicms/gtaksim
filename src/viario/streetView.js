@@ -74,6 +74,10 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      part(cone,iron,0,4.52,0,.4,.36,.4)
      part(ball,iron,0,4.74,0,.064,.11,.064)
      bulb(0,4.062,'tomas')
+   }else if(kind==='mast'&&detail==='madera'){
+     // Poste de madera del tendido, con su cruceta de aisladores.
+     post('#5e4c3e',8.9,.13)
+     for(const h of [8.1,8.45,8.75])block('#4a4844',0,h,0,.34,.07,.09)
    }else if(kind==='mast'||kind==='lamp'){
      const mast=kind==='mast',h=mast?8.21:5.86,towards=typeof detail==='number'?detail:(x<-461&&x>-766||x>-447&&x<-183?1:-1)
      if(detail==='bend20R'){
