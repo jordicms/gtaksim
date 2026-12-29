@@ -55,8 +55,12 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      // Alcorques estrechos de los ensanches. No invadir el cordón.
      const b=lot===viario?plane?1.09:.94:plane?.82:.74
      const base=lot.pavement(x,z)
-     for(const [w,c,lift] of [[b+.18,'#b0a290',.014],[b,'#67533d',.026]])
-       strip(paving,pos(0,-w/2),pos(0,w/2),w,0,base+lift,c)
+     // Junto al bordillo se recorta: entero, asomaba como una tabla sobre la rigola.
+     const hasta=(u,d,w)=>{let m=w;while(m>.2&&lot.pavement(...pos(u*m,d*m))<base-.06)m-=.03;return m}
+     for(const [w,c,lift] of [[b+.18,'#b0a290',.014],[b,'#67533d',.026]]){
+       const [i,j,k,l]=[[-1,0],[1,0],[0,-1],[0,1]].map(([u,d])=>hasta(u,d,b/2+.09)-(b+.18-w)/2)
+       strip(paving,pos((j-i)/2,-k),pos((j-i)/2,l),i+j,0,base+lift,c)
+     }
      post(plane?'#93887a':'#6f6256',h,.13*size)
      const color=plane?['#a7c185','#b9ce89','#8ca76d']:['#c2c386','#9db476','#88a46e']
      const n=plane?6:4,turn=rng()*6

@@ -1,4 +1,5 @@
 import {tube,box,Batch} from '../art.js'
+import {hoyo} from './arrimo.js'
 import {vivero,pesoPropio} from '../acabado/piloto/zona.js'
 
 // Hileras de la avinguda de Barcelona y de Mossén Elíes, leídas copa a copa en la
@@ -34,13 +35,13 @@ export const orilla=new Set([519121768,215836453])
 // El olivo que salía por sorteo al lado de una farola de Mossén Elíes.
 export const enElies=(x,z)=>x>-762&&x<-734&&z>-8&&z<98
 
-export function hileras({scene,batch,props,plants,height}){
+export function hileras({scene,batch,props,plants,height,suelo=height}){
  const {huerto}=vivero,aparte=huerto&&new Batch(huerto.grupo(scene),112)
  const plantar=(x,z,copa,kind)=>{
    const y=height(x,z),cambia=huerto&&pesoPropio(x,z)>.5,b=cambia?aparte:batch,t=copa/2.3,h=2.9+.25*copa*.8
    if(cambia)huerto.puestos.push({p:[x,y,z],kind,copa,ancho:t,alto:.6+.13*copa})
    b.add(tube,'#74685c',x,y+h/2,z,.12,h+.14,.12)
-   if(!enTierra(x,z))batch.add(box,'#7f6d54',x,y+.05,z,1,.09,1)
+   if(!enTierra(x,z)){const [a,l,giro]=hoyo(suelo,x,z,1);batch.add(box,'#7f6d54',x,y+.05,z,a,.09,l,giro)}
    // Las ramas nacen del tronco, por grande que sea la copa.
    const l=1.5*Math.sqrt(t),fuera=l*.257
    for(let i=0;i<5;i++){

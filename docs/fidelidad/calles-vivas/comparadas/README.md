@@ -191,7 +191,7 @@ La acera sobre calzada baja de 2.946 a 1.584 m², la tierra de 1.168 a 820, las 
 
 ## Escalones del relieve, segunda pasada
 
-Misma medida, contra la versión anterior sacada de git. Los escalones de más de 25 cm pasan de 21 a 8 y los de más de 20, de 62 a 38. Las casas y el eje de las calles no se han movido.
+Misma medida, contra la versión anterior sacada de git. Los escalones de más de 25 cm pasan de 21 a 8 y los de más de 20, de 62 a 37. Las casas y el eje de las calles no se han movido.
 
 | Sitio | Qué pasaba | Qué se ha hecho |
 |---|---|---|
@@ -209,3 +209,20 @@ Mirado en el juego en más de treinta puntos, casi todos antes y después. En la
 **Doctor Fleming ante Balaguer.** Quien gira va por su carril y los demás por los suyos, según las flechas de la calle. La cuña tiene ya sus 1,2 m. En Tasio y en los ramales de Balaguer los coches esperan más atrás: antes tapaban la boca y se formaban atascos de dos minutos.
 
 **Estimado:** el reparto entre quien gira y quien sigue, un tercio, y la medianera nueva entre las fincas 1984 y 1989, que antes no cabía por un escalón: su tono es el corriente.
+
+## Ocho retoques del suelo
+
+Los del repaso a ojo, mirados en el juego antes y después.
+
+| Sitio | Qué pasaba | Qué se ha hecho |
+|---|---|---|
+| Quatre Camins con Dolors | El adoquín de Dolors pintaba media calzada de Quatre Camins, con el borde en dientes | La calzada que cruza sigue siendo asfalto |
+| Carrer dels Frares | La franja roja iba en zigzag donde la acera se estrecha por el aparcamiento | Se mide desde la fachada y va seguida |
+| La Ferradura y les Sureres | El bordillo subía y bajaba respecto de la losa | Bordillo y franjas se apoyan en el mismo plano que la losa, en todas las calles |
+| Escriptor Barberà i Ceprià | La franja táctil se hundía en la acera y caía sobre la calle de al lado | Se apoya en la losa y no sale si pisa otra acera |
+| Carrer de la Comba y otros árboles pegados al bordillo | El alcorque asomaba como una tabla sobre la rigola | Se estrecha hasta el bordillo; si no cabe, queda bajo el tronco |
+| Miquel Peris i Segarra | Un triángulo de pintura suelto junto al paso | La mediana verde empieza un metro después |
+| Camino de (−1417, 1233) | Una junta oscura entre dos tiras de tierra | La explanada tapa la junta |
+| Carrer del Clot | Una raja de tierra en la acera | Ya no se ve: mirado de cerca y en planta, la acera llega al camino rosa sin hueco |
+
+Los postes de luz del Timonet no se ponen ya delante de una puerta: el generador mira las mismas puertas que la prueba.

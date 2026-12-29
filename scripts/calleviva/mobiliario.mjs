@@ -12,6 +12,7 @@ const {edge,outer,opening}=await import('../../src/viario/curbs.js')
 const {runningLane}=await import('../../src/viario/traffic.js')
 const {simulation}=await import('../../src/sim.js')
 const {buildingIndex,dist,move,yaw,roza}=await import('../../src/geo.js')
+const {puertas,tapadas,cajas}=await import('../puertas/tapadas.mjs'),{footprint}=await import('../../src/ratlla.js'),{correPieza}=await import('../../src/viario/corridos.js')
 const {paso:parreta}=await import('../../src/viario/h1/nivel.js'),{superiores}=await import('../../src/viario/ap7/nivel.js')
 // En el tablero de un puente no caben: no hay arcén y taparían el carril.
 const enPuente=p=>[parreta,...superiores.map(q=>q.paso)].some(q=>Math.abs(q.s(...p))<q.l/2+8&&Math.abs(q.d(...p))<q.semi+2)
@@ -52,6 +53,10 @@ const pasa=(r,s,k,kind,p,a)=>{
  }
  return true
 }
+// Un poste delante de una puerta o de una cochera, con la misma regla de test/puertas-libres.
+// Se mira donde queda la pieza: algunas se corren al montar la calle.
+const accesos=puertas(),vias=cajas(V)
+const estorba=(q,a,p=correPieza('poste',q))=>tapadas(accesos.filter(d=>Math.abs(d.p[0]-p[0])<12&&Math.abs(d.p[1]-p[1])<12),[{kind:'poste',c:p,p:footprint([...p,-a],.24,.24)}],vias).length>0
 const palo=w=>w>=.9||w<.58
 const salida=Object.fromEntries(LOTES.map(l=>[l,[]])),cuenta={},puestos=[]
 const pon=(l,kind,p,a,detail)=>{salida[l].push([kind,...p.map(v=>+v.toFixed(2)),+a.toFixed(3),...detail===undefined?[]:[detail]]);puestos.push([kind,p]);cuenta[kind]=(cuenta[kind]??0)+1}
@@ -191,7 +196,7 @@ for(const {l,r}of todas){
    for(let s=6;s<r.length-6;s+=1){
      if(fila.length&&s-fila.at(-1).s<34||!hueco(l,r,s,k,.4)||estrecha(r,s,k)<.95||!sola(r,s,k,.8))continue
      const p=r.at(s,k*(outer(r,s,k)-.14))
-     if(enPuente(p)||!cabe(l,p,.12)||fijo(...p,.125)||alPaso(p)<1.4||puestos.some(q=>dist(q[1],p)<2.5)||aLlegada(...p)<2||!pasa(r,s,k,'poste',p,r.angle(s)))continue
+     if(enPuente(p)||!cabe(l,p,.12)||fijo(...p,.125)||alPaso(p)<1.4||puestos.some(q=>dist(q[1],p)<2.5)||aLlegada(...p)<2||!pasa(r,s,k,'poste',p,r.angle(s))||estorba(p,r.angle(s)))continue
      fila.push({s,p})
    }
    if(fila.length>mejor.length)mejor=fila

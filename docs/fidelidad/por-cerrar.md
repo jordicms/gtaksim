@@ -48,7 +48,7 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Ramón Muntaner | Las farolas del sur y las del oeste de X −1410 | Las tapan los árboles: siguen el intervalo de treinta metros de las medidas |
 | Mossén Elíes | Batería a 90°, en la foto algo oblicua; más o menos la mitad de las plazas ocupadas | Repite la del otro lado; los coches salen por sorteo, como en las demás baterías |
 | Mohíno | Sin las balizas del carril bici ni los rectángulos grises de la acera de X −340 | Las balizas se ven en una sola foto borrosa; los rectángulos son un dibujo de losa |
-| Doctor Fleming | Sin raya entre Z 3803 y 3828; los que suben pisan el cebreado de Z 3834 a 3859 | Ese trozo lo tapa un autobús; la fila de coches del este no deja apartarlos |
+| Doctor Fleming | Sin raya entre Z 3803 y 3828 | Ese trozo lo tapa un autobús |
 | Doctor Fleming, al norte | Las esquinas rojizas de la cebra de X −96 | El tono sale de una foto borrosa |
 | Mohíno, junto al Serradal | Sin la hilera de árboles de detrás de la batería | En el plano la tapia empieza donde acaban los coches |
 | Serradal, hacia el sur; Delícies y Chapí | Sin un contenedor suelto en cada una | Se ven al fondo de la foto y su sitio no se puede medir |
@@ -69,12 +69,17 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 
 ## Diferencias que se aceptan al cerrar
 
-Se sabe que están mal y se dejan así en el cierre. Corregirlas mueve casas o calles.
+Se sabe que están mal y se dejan así en el cierre. Corregirlas mueve casas o calles, o pide rehacer cómo se dibuja el suelo.
 
 | Sitio | Qué queda distinto | Qué costaría |
 |---|---|---|
 | Avinguda del Serradal | El eje, hasta 131 m fuera de su sitio real | Mover la avenida y unas 65 villas de relleno; ninguna otra calle |
 | Detrás del Voramar | La ladera, más plana que la real | Cambiar el relieve: mueve calles y unos 127 edificios |
+| Doctor Fleming, Z 3834 a 3859 | Los coches que suben pisan el cebreado | Quitar la fila de coches aparcados del este, que en la calle está |
+| Hospital, final de la vía de servicio | Una punta de tierra corta la acera | Ordenar tres vías del plano que se pisan ahí, con sus arcenes |
+| La Ratlla | Alguna motita de tierra en la calzada | Afinar en todo el juego la malla del terreno |
+| Les Creuetes (−4567, 2341) | Franjas oscuras suaves donde el asfalto se dobla en la cuesta | Son del sombreado de los rincones: cambiarlo afecta a toda la ciudad |
+| Quatre Camins con Dolors | La punta de una losa de acera, de un palmo, con el borde deshilachado | Rehacer cómo se cortan las aceras del casco con las de fuera |
 
 ## Por cerrar, primero las más transitadas
 
