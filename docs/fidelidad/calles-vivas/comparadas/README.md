@@ -117,3 +117,28 @@ También en Ribalta, la raya de aparcar de Z 2710 a 2830.
 **Estimado:** el alto de las farolas y de las plantas, los topes entre plazas y todos los tonos.
 
 **Pendiente:** el Sigalero tiene tres contenedores en la calzada en X −820, pero la foto no deja saber en qué lado.
+
+# El resto de Heliòpolis y las bajadas a la playa
+
+29 de diciembre de 2026. Mirado desde 37 puntos con la vista pública, casi toda borrosa. Las cotas salen de la ortofoto PNOA, enderezada a lo largo de cada calle, con un error de medio metro. Los mismos 37 puntos se han vuelto a mirar en el juego después de los cambios.
+
+| Calle | Qué se ha visto | Qué se ha cambiado |
+|---|---|---|
+| Bassot, Tasio y Rafael Balaguer | Raya de aparcar a los dos lados, detención en las dos puntas y flechas; en Bassot y Balaguer, franjas blancas en las esquinas | Todo ello, y la detención de Apòstol Santiago antes de cada una |
+| Mohíno, hacia el mar | Un carril entre dos filas, sin eje; al oeste de Santiago, eje y detención | Las rayas |
+| Serradal, junto a Mohíno | Eje continuo, raya a los dos lados, siete árboles y cinco contenedores contra el muro | Todo ello |
+| Serradal, hacia el sur | Eje continuo y gastado; ante el arcén, trazos anchos cada 5,3 m | Las dos rayas, de Z 3480 a 4566 |
+| Ribalta | Fila a los dos lados, bandas sonoras, reserva y bordillo amarillos | Todo ello |
+| Pobla de Tornesa | Una raya blanca separa la senda junto a la tapia; aspa amarilla ante el vado | Las dos cosas y el 30 del suelo |
+| Florida | Reserva amarilla con zigzag al principio | La reserva y las detenciones de las cuatro calles que salen a ella |
+| Xert y Benlliure | Detención y bordes continuos en Xert; borde izquierdo continuo en Benlliure | Las rayas |
+| Moró y Niño Perdido | Árboles jóvenes en alcorque | Dieciséis en Moró y seis en Niño Perdido |
+| Doctor Fleming, al norte de Mohíno | Contenedores sueltos en la calzada; raya de ceda en el ramal | Seis contenedores y la raya |
+
+En Ribalta, Florida, Bassot, Tasio, Balaguer y Fleming el juego aparcaba coches donde en la ortofoto hay contenedores: ahora son contenedores.
+
+Curva, Senillar, Chapí, Serrano, Sigalero, Millars, Marjal, Jardí, Delícies, Polpís y Traiguera se han mirado y no tenían diferencias seguras.
+
+**Estimado:** el color de los contenedores, salvo los de Balaguer; hasta dónde llega el amarillo en Ribalta y Florida; el alto de los árboles.
+
+**Pendiente:** lo que no cabe o no se distingue está en [por-cerrar](../../por-cerrar.md).

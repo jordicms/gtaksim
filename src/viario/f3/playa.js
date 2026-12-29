@@ -10,7 +10,8 @@ const contenedores=[
  [bassot,1,4.4,[482.4,'gray'],[480.2,'gray'],[476.2,'yellow'],[473.4,'blue']],
  [tasio,-1,4.75,[500.2,'gray'],[498.3,'gray'],[496.4,'gray'],[494.5,'yellow'],[492.6,'blue']],
  [balaguer,1,4.3,[634.6,'iglú'],[632.4,'blue'],[630.5,'blue']],
- [serradal,1,7,[3382.6,'gray'],[3380.7,'gray'],[3378.7,'yellow'],[3376.7,'green'],[3374.7,'gray']]
+ // En la calle empiezan en Z 3383; aquí taparían los porches de esa casa y van contra la tapia siguiente.
+ [serradal,1,7,[3371.6,'gray'],[3369.7,'gray'],[3367.8,'yellow'],[3365.9,'green'],[3364,'gray']]
 ]
 export function muebles({run,row,place}){
  for(const [id,k,d,...l]of contenedores)for(const [n,c]of l)if(run(id))place(run(id),n,k*d,c==='iglú'?'recycle':'container',c==='iglú'?undefined:c)
