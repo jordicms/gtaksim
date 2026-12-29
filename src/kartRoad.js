@@ -1,5 +1,6 @@
 import {LatheGeometry,Vector2} from 'three'
 import {random} from './geo.js'
+import {sueloVisto} from './calleviva/peldanos.js'
 import {circuit,pitLinks,kartPoint,kartWidth} from './kartTrack.js'
 
 const white='#fbfaf2',red='#da3e31',black='#1e2025',yellow='#f5cb26',blue='#244d9e'
@@ -56,11 +57,13 @@ export function raceway({height,asphalt,paint,strip}){
 const tyre=new LatheGeometry([[.151,-.099],[.278,-.098],[.309,-.078],[.313,.061],
  [.291,.092],[.21,.102],[.152,.089],[.151,-.099]].map(v=>new Vector2(...v)),10)
 export function barriers(view,runs){
+ const suelo=sueloVisto(view.height)
  const rng=random(8862)
  for(const {pts,j} of runs)for(const [i,[x,z]] of pts.entries()){
    const c=(Math.floor(i/5)+j)%2?blue:yellow
    const high=j%4===0||j===11
-   const h=view.height(x,z)
+   // En tierra se apoyan en el suelo dibujado; solo estas filas pisan la explanada de boxes.
+   const h=(j===12||j===13&&i<6||j===24&&i<4?view.height:suelo)(x,z)
    const standing=!high&&(j===5||j===8||j===9||j===14||j===15||j===23)
    if(standing){
      const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)]

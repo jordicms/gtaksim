@@ -38,7 +38,7 @@ export function cierres({height,batch}){
    for(let j=0;j<n;j++){
      const s=a+j*l,p=punto(s+l/2,d)
      const ang=Math.atan2(height(...punto(s+l,d))-height(...punto(s,d)),l)
-     if(!final)pieza(p,rumbo,.182,.32,.45,l+.02,'#ae9983',ang)
+     if(!final)pieza(p,rumbo,.042,.32,.73,l+.02,'#ae9983',ang)
      for(const y of final?[.19,.67,1.19]:[.53,.79])pieza(p,rumbo,y,final?.035:.11,final?.036:.102,l+.02,acero,ang)
      pieza(p,rumbo,.591,final?.059:.085,final?1.26:.54,.081,acero)
    }

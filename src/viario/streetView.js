@@ -24,7 +24,8 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      lote.add(g,c,x,y+v,z,w,h,l,ry-a,rx,rz)
    }
    const block=(...args)=>part(box,...args)
-   const post=(c,h,r,u=0,d=0)=>part(tube,c,u,h/2-.06,d,r,h+.12,r)
+   // El suelo dibujado queda 23 cm bajo la cota donde no hay acera: el pie baja hasta él.
+   const post=(c,h,r,u=0,d=0)=>part(tube,c,u,h/2-.2,d,r,h+.4,r)
    const ring=(u,v,r,h,c=iron)=>part(tube,c,u,v,0,r,h,r)
    const bulb=(u,h,style)=>{const [x,z]=pos(u,0);lights.push([x,y+h,z,style])}
    if(medida[kind])mueble(kind,{part,post,batch:lote,height,p,y,a,detail})
@@ -105,7 +106,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        const side=detail==='azul'?-1:-detail
        for(const d of [-.64,.64]){
          block(iron,0,.208,d,.46,.085,.081)
-         block(iron,0,.215,d,.087,.445,.113)
+         block(iron,0,.075,d,.087,.725,.113)
          block(iron,-side*.22,.59,d,.072,.59,.069,0,0,side*.14)
        }
        const slats=detail==='azul'?['#40799e','#347caa','#4681a7','#458bb9']:x< -1040?[iron,slate,iron,slate]:wood
@@ -137,7 +138,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      for(const k of [-1,1]){
        block(iron,k*.584,1.306,0,.022,.102,.724)
        block(light,k*.572,.823,0,.021,.34,.452)
-       for(const j of [-1,1])block(iron,k*.397,.1,j*.48,.156,.18,.115)
+       for(const j of [-1,1])block(iron,k*.397,-.05,j*.48,.156,.48,.115)
      }
    }else if(kind==='rail'||kind==='rack'){
      const h=kind==='rail'?.95:.72,c=detail==='madera'?'#7d6147':detail==='bionda'?'#a7adae':kind==='rail'?iron:ash

@@ -24,7 +24,7 @@ export function bionda(v,eje,{desde=0,hasta=eje.length,d=0,mira=-1,terminal='aba
    const h=.8*alza(s)
    if(h<.2)continue
    const [x,y,z]=v.en(eje.at(s,g(s)))
-   v.batch.add(box,poste,x,y+h/2-.05,z,.11,h+.1,.07,-eje.angle(s))
+   v.batch.add(box,poste,x,y+h/2-.2,z,.11,h+.4,.07,-eje.angle(s))
  }
 }
 
