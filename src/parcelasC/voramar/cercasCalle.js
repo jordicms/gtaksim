@@ -46,10 +46,10 @@ const conde=[
  ...cerca(1648,0,'F1648',{...muro(2.05),huecos:[porton(8.4,3.4,2,'#e5e2da','persiana'),hoja(14,1.15,1.95,'#e5e2da','lisa')]}),
  ...cerca(1651,0,'E',{...muro(1.85),pilar:dos(),huecos:[porton(18,3.4,1.9,nogal,'liston')]}),
  ...cerca(1652,0,'E',{...verde(1.9),pilar:dos(),huecos:[porton(10,3.8,1.8,'#e8e6df','barras')]}),
- ...cerca(1653,0,'E',{...verde(1.9),pilar:dos(),huecos:[porton(12,3.8,1.8,'#e8e6df','barras'),hoja(27,1.2,1.75,'#e8e6df')]}),
- ...cerca(1656,0,'E',{...muro(1.7,crema),pilar:dos(crema),huecos:[hoja(5,1.15,1.8),porton(11,3.4,1.85,'#7d848a','chapaVertical')]}),
- ...cerca(1633,1,'F1633',{wall:[.85,.26,'#efe6d2','viejo',canto],...barrotes(.9),seto:[1.7,.7,.4,.7],pilar:[5,.4,1.9,'#efe6d2',canto],huecos:[hoja(1.9,1.25,1.8),porton(37.6,3.2,1.85,hierro,'barras')]}),
- ...cerca(1634,1,'F1634',{...verde(1.85),pilar:dos(),huecos:[hoja(8.8,1.25,1.75)]}),
+ ...cerca(1653,0,'V2024',{wall:[.95,.32,'#cbbda3','laja'],noRim:true,seto:[1.95,.85,.05,.87],pilar:dos(),huecos:[porton(12,3.8,1.8,'#e8e6df','barras'),hoja(27,1.2,1.75,'#e8e6df')]}),
+ ...cerca(1656,0,'V2024',{wall:[1.35,.24,blanco,'viejo',canto],...barrotes(.7,'#f4f3ee'),pilar:dos(),huecos:[hoja(1.7,1.15,1.8,'#f4f3ee'),porton(8.5,5.4,1.8,'#f4f3ee','barras')]}),
+ ...cerca(1633,1,'V2024',{wall:[.35,.24,'#cfc8b8'],top:[1.35,'simple','#3f7a4d',2],noRim:true,pilar:dos(),huecos:[porton(2,2.9,1.9,'#2f7443','barras'),porton(37.6,3.2,1.85,hierro,'barras')]}),
+ ...cerca(1634,1,'V2024',{wall:[.75,.24,blanco,'viejo',canto],top:[1.05,'simple','#c9ccc6',2],noRim:true,seto:[1.7,.6,.35,.6],pilar:dos(),huecos:[hoja(8.8,1.25,1.75,'#f4f3ee'),porton(15.7,2.9,1.75,'#f4f3ee','barras')]}),
  ...cerca(1628,0,'F1628',{...verde(2.3,.35),retiro:.1,pilar:dos(piedra),huecos:[porton(16,3.4,1.9,'#8b8478','chapaVertical')]})
 ]
 // Gurugú alto y la Pedrera. La calle es estrecha y no tiene acera.

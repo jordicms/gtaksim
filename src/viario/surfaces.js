@@ -113,7 +113,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
        }
        if(!shared){
          paving.quad(q(a,k*x,.002),q(b,k*z,.002),q(b,k*z,j),q(a,k*x,h),'#8f918c')
-         walk(0,1,tile)
+         walk(0,1,k<0&&r.tiles?.izquierda||tile)
          const lip=Math.min(.59,.157/(outside-d))
          walk(0,lip,'#f3f0de',.008)
          if(r.tiles?.band&&outside-d>(r.tiles.desde??1.1)&&(!r.tiles.lado||r.tiles.lado===k))for(const [x,y]of r.tiles.franjas??[[.45,.61]])walk(x,y,r.tiles.band,.009)
@@ -132,9 +132,11 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
    }
    if(r.tiles?.step){
      // `tramo`, lo que mide a lo largo cada paño de otro color.
+   // `izquierda`, el color del lado izquierdo si es otro; `lado`, si solo un lado los lleva.
    // `entre`, si solo los lleva un trozo de la calle, en X.
    const {step,ink,tramo=.22,entre}=r.tiles
      for(let s=step/2;s<length-.28;s+=step)for(const k of [-1,1]){
+       if(r.tiles.lado&&r.tiles.lado!==k)continue
        const d=edge(r,s,k),back=outer(r,s,k)
        if(entre&&(at(s,0)[0]<entre[0]||at(s,0)[0]>entre[1]))continue
        if(!back||s+tramo>length||opening(r,s,k)||opening(r,s+tramo,k)||rise(r,s,k)<.11||rise(r,s+tramo,k)<.11||Math.abs(edge(r,s+tramo,k)-d)>.02)continue

@@ -58,7 +58,7 @@ const tapia25=[
 // CP 6004 · number 27. Pale golden rubble, white slats and oleander. The
 // plot crosses Z = 360 and is closed whole.
 const p27=[p25[2],[-180.4,350.8],[-184.8,360.5],[-188.1,370.6]]
-const gilt={wall:[.813,.263,gold,'mamposteria'],...slats(),pierFinish:'mamposteria'}
+const gilt={wall:[.813,.263,'#cdc3b0','laja'],...slats(),pierFinish:'laja'}
 const adelfa=(l,r,h=2.413)=>screen([[l,r]],h,.987,.387,.313,'#7a9654')
 const tapia27=[
  {id:'ferrandis-27',plot:6004,source:'58ai',a:p27[0],b:p27[1],...gilt,entries:[leaf(7.713,1.187,1.613,white,'lamasBlancas',{back:'#d4d2ca'})],piers:[post(.313,.487,1.713,gold,'#b7a07a'),post(6.813,.487,1.713,gold,'#b7a07a'),post(8.613,.487,1.713,gold,'#b7a07a')],

@@ -51,6 +51,7 @@ export function paseo({z0,z1,cada=0,cubos=[],papeleras=[],propio}){
        for(const k of [-1,0,1])cabeza(o,p,k*.761,4.62+(k?0:.4),small)
        quita(p,2.3,.8,-.1,6)
      }else if(kind==='seat'){banco(o,p,l,small);quita(p,.8,l+.1,.1,1.3)}
+     else if(kind==='bin'){papelera(o,p,0,0);quita(p,.5,.5,.1,1.1)}
      else if(kind==='tap'){fuente(o,p);quita(p,.7,.6,.1,1.6)}
      else continue
      yield

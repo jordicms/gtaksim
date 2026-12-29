@@ -1,7 +1,7 @@
 import {Batch,box,tube,ball,contactPatch} from './art.js'
 import {random,lineX,buildingIndex} from './geo.js'
 import {beachStrip,offset} from './ratlla.js'
-import {crossBike,split,curb,inlandCurb,cycle,entrance,zebra} from './corte.js'
+import {crossBike,split,curb,inlandCurb,cycle,verdeHasta,entrance,zebra} from './corte.js'
 import {streetFrame,curvedLight} from './coastProps.js'
 import {ribbon} from './ribbon.js'
 import {lotPlan} from './parcelasA/parcelas.js'
@@ -34,9 +34,10 @@ function avenue({plan,height,asphalt,paving,paint,strip,local}){
    const near=zebra(z),mouth=entrance(z)
    const left=inlandCurb,right=curb
    const pavement=(d,k,h)=>{
-     const tile=Math.floor((z-161.5)/1.51)%5===0?'#eadfd2':'#c68474'
+     // Paños granates de cinco metros entre franjas crema (vista pública de noviembre de 2024).
+     const tile=Math.floor((z-161.5)/1.51)%4===0?'#eadfd2':'#a8625c'
      band(paving,d,border(d,k*1.72),h,'#ede3d5')
-     band(paving,border(d,k*.22),border(d,k*1.48),h+.006,near?'#c8805e':tile)
+     band(paving,border(d,k*.22),border(d,k*1.48),h+.006,near&&z<300?'#c8805e':tile)
      paving.quad(pt(a,d,-.08),pt(b,d,-.08),pt(b,d,h),pt(a,d,h),'#b2a898')
    }
    if(z<crossBike){
@@ -52,7 +53,8 @@ function avenue({plan,height,asphalt,paving,paint,strip,local}){
    }else{
      const edge=border(cycle,-1.15)
      band(asphalt,1.42,edge,.003,'#fdfcf9')
-     band(paint,edge,right,.014,'#ae6053')
+     // El carril bici sale verde del cruce y sigue en rojo hacia el sur.
+     band(paint,edge,right,.014,z<verdeHasta?'#83997a':'#a65d54')
      for(const d of [.03,.28])band(paint,border(edge,d),border(edge,d+.105),.024,ivory)
      if(z>split){
        band(asphalt,left,-2.31,.003,'#f6f5f1')
@@ -102,7 +104,7 @@ function avenue({plan,height,asphalt,paving,paint,strip,local}){
      const j=(i+1)%verde.length,b=verde[j]
      paving.quad(point(a,-.05),point(b,-.05),point(b,.13),point(a,.13),'#cfc6b2');paving.quad(point(b,-.05),point(a,-.05),point(a,.13),point(b,.13),'#cfc6b2')
      paving.quad(point(a,.13),point(b,.13),point(dentro[j],.13),point(dentro[i],.13),'#ddd5c2');paving.quad(point(dentro[i],.13),point(dentro[j],.13),point(b,.13),point(a,.13),'#ddd5c2')
-     paint.tri(point(dentro[i],.12),point(dentro[j],.12),point(c,.15),'#79975a');paint.tri(point(dentro[j],.12),point(dentro[i],.12),point(c,.15),'#79975a')
+     paint.tri(point(dentro[i],.12),point(dentro[j],.12),point(c,.15),'#7c9872');paint.tri(point(dentro[j],.12),point(dentro[i],.12),point(c,.15),'#7c9872')
    })
    }
  }

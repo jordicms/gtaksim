@@ -15,6 +15,8 @@ export function marcasB1(view){
  // La Comba, ante el colegio: rayas a trazos de las dos filas y, en la entrada, el
  // cebreado blanco con su raya continua. Foto de noviembre de 2024 y ortofoto.
  // Las vallas y las balizas de ese cebreado no se ponen: ahí se forma la cola del colegio.
+ // Mediterrània no lleva eje entre la Comba y Z 152. Desde ahí empieza el de la carretera.
+ if(viario.runs.has(24883037))trazos(view).marca(24883037,0,{a:152,b:188,trazo:2.3,paso:6.2,w:.112})
  const comba=viario.runs.get(23970425)
  if(comba){
    const {linea,marca,zigzag}=trazos(view)
