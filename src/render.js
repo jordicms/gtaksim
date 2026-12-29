@@ -26,6 +26,7 @@ import {walkingAim} from './trips.js'
 import {crowd} from './litoral.js'
 import * as T from 'three'
 import {mundoPorPartes} from './world.js'
+import {aprietaPosturas} from './posturas.js'
 import {deUna} from './porPartes.js'
 import {guardado} from './guardado.js'
 import {soltado} from './copias.js'
@@ -53,6 +54,7 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
  const survey=map.street||map.inland,pass=survey?.pass
+ aprietaPosturas(mobile)
  const groundLevel=survey?.height||elevation(map),world=yield* mundoPorPartes(scene,map,groundLevel,models.props,{...options,small:mobile,furniture:s.furniture,canvas,desde:mobile?s.player():null})
  yield 'mundo'
  const upper=pass?.roadHeight||groundLevel,paving=map.street?.pavement||footHeight(map,groundLevel)
