@@ -3,7 +3,8 @@ import {carrilLibre} from '../g1/calle.js'
 
 // Calles sin acera: se anda por la calzada. Los coches pasan casi por el centro y,
 // junto a uno aparcado, por el hueco que deja.
-export const callesSinAcera=paso=>function({runs},map){
+export const callesSinAcera=(paso,firmes)=>function({runs},map){
+ for(const [id,a,b]of firmes)if(runs.has(id))(runs.get(id).firme??=[]).push([a,b])
  for(const t of runs.values()){
    t.lit=true
    t.walkSide=0

@@ -24,11 +24,17 @@ export function calzada(v,eje,{desde,hasta,izq,der,berma=.6,tierra='#b9ab90',y=.
  franja(v,v.gravel,eje,{desde,hasta,de:s=>d(s)-.05,a:s=>d(s)+berma,y:y-.06,color:tierra,tope:s=>d(s)+berma-.2})
 }
 // Relleno de un contorno convexo o casi: la cuña de asfalto de una bifurcación.
-export function cuna(v,capa,p,{y=.005,color='#ffffff'}={}){
+// `fino` la parte en trozos de ese tamaño, donde el suelo hace pendiente.
+export function cuna(v,capa,p,{y=.005,color='#ffffff',fino=0}={}){
  const c=[0,1].map(k=>p.reduce((s,q)=>s+q[k],0)/p.length)
  for(let i=0;i<p.length;i++){
-   const a=p[i],b=p[(i+1)%p.length],m=2
+   const a=p[i],b=p[(i+1)%p.length],m=fino?Math.ceil(Math.max(...p.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1])))/fino):2
    const q=(e,f)=>v.en(e.map((x,k)=>c[k]+(x-c[k])*f),y)
-   capa.tri(v.en(c,y),q(a,1/m),q(b,1/m),color);capa.quad(q(a,1/m),q(b,1/m),q(b,1),q(a,1),color)
+   if(!fino){capa.tri(v.en(c,y),q(a,1/m),q(b,1/m),color);capa.quad(q(a,1/m),q(b,1/m),q(b,1),q(a,1),color);continue}
+   const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/fino),r=(j,k)=>v.en([0,1].map(e=>c[e]+(a[e]+(b[e]-a[e])*j/n-c[e])*k/m),y)
+   for(let j=0;j<n;j++){
+     capa.tri(v.en(c,y),r(j,1),r(j+1,1),color)
+     for(let k=1;k<m;k++)capa.quad(r(j,k),r(j+1,k),r(j+1,k+1),r(j,k+1),color)
+   }
  }
 }

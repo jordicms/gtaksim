@@ -4,6 +4,7 @@
 import {writeFileSync} from 'node:fs'
 const destino=new URL('../../src/calleviva/mobiliarioDatos.js',import.meta.url)
 import {mobiliario} from '../../src/calleviva/mobiliarioDatos.js'
+import {medida} from '../../src/calleviva/muebles.js'
 // Se parte de la calle vacía: si no, chocaría con lo que él mismo puso.
 for(const l in mobiliario)mobiliario[l]=[]
 const {map,data,aLlegada,aCoche,aPuerta}=await import('../laderas/ciudad.mjs')
@@ -18,7 +19,7 @@ const enPuente=p=>[parreta,...superiores.map(q=>q.paso)].some(q=>Math.abs(q.s(..
 // Sin acera, el fondo es el propio borde de la calzada.
 const fondo=(r,s,k)=>Math.max(edge(r,s,k),outer(r,s,k))
 const V=map.street.viario,LOTES=['f1','f2','f3','g1','g2','h1','h2','h3','h4','h5']
-const net=simulation(map).net,fijo=buildingIndex(map.street.obstacles.filter(o=>!o.vivo))
+const juego=simulation(map),{net}=juego,fijo=buildingIndex(map.street.obstacles.filter(o=>!o.vivo))
 const carriles=new Map()
 for(const e of net.edges)if(e.r.via)for(const a of e.r.one?[e.from]:[e.from,e.to]){
  const b=a===e.from?e.to:e.from;if(!carriles.has(e.r.id))carriles.set(e.r.id,[])
@@ -27,14 +28,30 @@ for(const e of net.edges)if(e.r.via)for(const a of e.r.one?[e.from]:[e.from,e.to
 // Lo que falta de un punto a la línea por la que pasan los coches, de cualquier
 // calle: los carriles se guardan cada medio metro en una rejilla de cuatro.
 const rejilla=new Map(),celda=v=>Math.floor(v/4)
-for(const lista of carriles.values())for(const [a,g,l,o]of lista)for(let s=0;s<=l;s+=.5){
- const q=move(a,g,s,o),c=celda(q[0])+','+celda(q[1]);if(!rejilla.has(c))rejilla.set(c,[]);rejilla.get(c).push(q)
+// El final de cada tramo cuenta: en un quiebro es donde más se acerca el coche al borde.
+for(const lista of carriles.values())for(const [a,g,l,o]of lista)for(let s=0,n=Math.ceil(l*2)||1;s<=n;s++){
+ const q=move(a,g,l*s/n,o),c=celda(q[0])+','+celda(q[1]);if(!rejilla.has(c))rejilla.set(c,[]);rejilla.get(c).push(q)
 }
 const alPaso=p=>{let d=4;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const q of rejilla.get((celda(p[0])+i)+','+(celda(p[1])+j))??[])d=Math.min(d,dist(p,q));return d}
 // Un palo cabe si deja 64 cm para andar, o si la acera ya es demasiado estrecha para eso.
 const estrecha=(r,s,k)=>Math.min(...[-.5,-.25,0,.25,.5].map(e=>outer(r,s+e,k)-edge(r,s+e,k)))
 // Nada más en ese trozo de acera: dos piezas enfrentadas cerrarían el paso.
 const sola=(r,s,k,m)=>{for(let e=-m;e<=m;e+=.3){const a=edge(r,s+e,k),b=outer(r,s+e,k);if(fijo(...r.at(s+e,k*(a+b)/2),Math.max(.1,(b-a)/2-.04)))return false}return true}
+// Con la pieza puesta aún pasa una persona: lo mismo que comprueba test/viario-continuidad.
+const semi=kind=>(medida[kind]??[.105,.105]).map(v=>v/2)
+const pasa=(r,s,k,kind,p,a)=>{
+ const [u,v]=semi(kind),c=Math.cos(a),n=Math.sin(a)
+ for(let e=-v-.5;e<=v+.5;e+=.125){
+   const d=edge(r,s+e,k),w=outer(r,s+e,k)-d;if(w<.65||opening(r,s+e,k))continue
+   const m=Math.ceil((w-.64)/.08);let libre=false
+   for(let i=0;i<=m&&!libre;i++){
+     const q=r.at(s+e,k*(d+.32+i*(w-.64)/m)),x=q[0]-p[0],z=q[1]-p[1]
+     libre=Math.hypot(Math.max(0,Math.abs(x*c+z*n)-u),Math.max(0,Math.abs(z*c-x*n)-v))>.33&&juego.walkable(q)
+   }
+   if(!libre)return false
+ }
+ return true
+}
 const palo=w=>w>=.9||w<.58
 const salida=Object.fromEntries(LOTES.map(l=>[l,[]])),cuenta={},puestos=[]
 const pon=(l,kind,p,a,detail)=>{salida[l].push([kind,...p.map(v=>+v.toFixed(2)),+a.toFixed(3),...detail===undefined?[]:[detail]]);puestos.push([kind,p]);cuenta[kind]=(cuenta[kind]??0)+1}
@@ -98,7 +115,7 @@ for(const {l,r,fin,otra}of bocas){
    const a=edge(r,s,k),b=outer(r,s,k);if(b-a<.42)break
    const w=estrecha(r,s,k),p=r.at(s,k*(a+Math.min(.12,(b-a)/2)))
    if(!cabe(l,p,.06)||fijo(...p,.14)||senales.some(q=>dist(p,q)<14)||!lejos('sign',p,9))break
-   if(palo(w)&&(w<.58||sola(r,s,k,.6))&&alPaso(p)>1.15)pon(l,'sign',p,r.angle(s)+(fin?0:Math.PI),avenida(otra)?'stop':'triangle')
+   if(palo(w)&&(w<.58||sola(r,s,k,.6))&&alPaso(p)>1.15&&pasa(r,s,k,'sign',p,r.angle(s)))pon(l,'sign',p,r.angle(s)+(fin?0:Math.PI),avenida(otra)?'stop':'triangle')
    break
  }
 }
@@ -112,7 +129,7 @@ for(const {l,r,fin,p,otra,lo}of bocas){
  for(const e of [0,1,-1,2,-2,3,-3]){
    const s=t.s+e;if(!hueco(lo,otra,s,lado,.3))continue
    const a=edge(otra,s,lado),b=outer(otra,s,lado),q=otra.at(s,lado*Math.max(a+.16,b-.14))
-   if(b-a<.42||!palo(estrecha(otra,s,lado))||b-a>=.65&&!sola(otra,s,lado,.6)||alPaso(q)<1.15||!cabe(lo,q,.07)||fijo(...q,.13)||!lejos('espejo',q,110)||puestos.some(w=>dist(w[1],q)<1.4))continue
+   if(b-a<.42||!palo(estrecha(otra,s,lado))||b-a>=.65&&!sola(otra,s,lado,.6)||alPaso(q)<1.15||!cabe(lo,q,.07)||fijo(...q,.13)||!pasa(otra,s,lado,'espejo',q,otra.angle(s))||!lejos('espejo',q,110)||puestos.some(w=>dist(w[1],q)<1.4))continue
    pon(lo,'espejo',q,yaw(q,r.at(s0)));break
  }
 }
@@ -142,7 +159,7 @@ for(const {l,r}of todas){
    pon1:for(const k of [-1,1])for(const e of [6,-6,8,-8,10,-10,13,-13]){
      const s=t.s+e;if(!hueco(l,r,s,k,.8))continue
      const w=outer(r,s,k)-edge(r,s,k),p=r.at(s,k*(fondo(r,s,k)+(w<1.35?.3:-.24)))
-     if(!cabe(l,p,.54)||fijo(...p,.55)||alPaso(p)<1.75||!lejos('buzon',p,120)||puestos.some(z=>dist(z[1],p)<1.6))continue
+     if(!cabe(l,p,.54)||fijo(...p,.55)||alPaso(p)<1.75||!lejos('buzon',p,120)||!pasa(r,s,k,'buzon',p,r.angle(s))||puestos.some(z=>dist(z[1],p)<1.6))continue
      pon(l,'buzon',p,r.angle(s),k);break pon1
    }
  }
@@ -174,7 +191,7 @@ for(const {l,r}of todas){
    for(let s=6;s<r.length-6;s+=1){
      if(fila.length&&s-fila.at(-1).s<34||!hueco(l,r,s,k,.4)||estrecha(r,s,k)<.95||!sola(r,s,k,.8))continue
      const p=r.at(s,k*(outer(r,s,k)-.14))
-     if(enPuente(p)||!cabe(l,p,.12)||fijo(...p,.125)||alPaso(p)<1.4||puestos.some(q=>dist(q[1],p)<2.5)||aLlegada(...p)<2)continue
+     if(enPuente(p)||!cabe(l,p,.12)||fijo(...p,.125)||alPaso(p)<1.4||puestos.some(q=>dist(q[1],p)<2.5)||aLlegada(...p)<2||!pasa(r,s,k,'poste',p,r.angle(s)))continue
      fila.push({s,p})
    }
    if(fila.length>mejor.length)mejor=fila
