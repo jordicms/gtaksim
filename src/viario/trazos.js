@@ -1,5 +1,6 @@
 import {move} from '../geo.js'
 import {edge,outer} from './curbs.js'
+import {enLadera,dobla} from './doblez.js'
 import {roadArrow,roadStop} from './markings.js'
 
 export const blanco='#f4f1e4',amarillo='#dcae45'
@@ -113,7 +114,7 @@ export function firmeSinAcera({viario:v,asphalt,gravel,height},ids=[...v.runs.ke
    const cortes=[0,r.length]
    for(const {lo,hi} of [...r.wides||[],...r.bays])cortes.push(lo-.78,lo,hi,hi+.78)
    for(let s=2.4;s<r.length;s+=2.4)cortes.push(s)
-   const l=[...new Set(cortes.filter(s=>s>=0&&s<=r.length))].sort((a,b)=>a-b)
+   const c=[...new Set(cortes.filter(s=>s>=0&&s<=r.length))].sort((a,b)=>a-b),l=enLadera(r,height)?dobla(c,r,height,r.w/2):c
    for(let i=1;i<l.length;i++)for(const k of [-1,1]){
      const [a,b]=[l[i-1],l[i]],m=(a+b)/2
      if(b-a<.001||outer(r,m,k)||edge(r,m,k)<=r.w/2+.001)continue

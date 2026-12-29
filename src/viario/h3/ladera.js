@@ -1,5 +1,6 @@
 import {rampas as refugi} from './rampas.js'
 import {rampas as bartola,explanadas} from '../h4/rampas.js'
+import {codo} from '../codo.js'
 
 // Las calles de El Refugi y de La Bartola van a media ladera. El relieve sale de
 // una malla de 50 m que no conoce el corte de cada calle: sin él, la calzada
@@ -83,9 +84,11 @@ export function ladera(roads,base){
      const c=q.r.cabo
      if(c&&Math.hypot(x-c.x,z-c.z)<20&&(x-c.x)*c.dx+(z-c.z)*c.dz>0)continue
      const o=vistos.find(o=>o.r===q.r)
-     if(!o)vistos.push({r:q.r,d,y:q.a.y+(q.b.y-q.a.y)*t})
-     else if(d<o.d){o.d=d;o.y=q.a.y+(q.b.y-q.a.y)*t}
+     const y=q.a.y+(q.b.y-q.a.y)*t
+     if(o)o.l.push(d,y)
+     else vistos.push({r:q.r,l:[d,y]})
    }
+   for(const o of vistos)[o.d,o.y]=codo(o.l)
    return vistos
  }
  const cota=(x,z)=>{

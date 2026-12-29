@@ -94,8 +94,10 @@ export function dibuja(base){
  }
  // Piso de los caminos de abajo y de sus rampas: allí no se dibuja el terreno. Va un
  // palmo por debajo de la calzada de cada uno.
- for(const p of pasos)for(const [e,w] of [[p.bajo,p.ancho/2],...p.otras.map(r=>[r.eje,r.semi])])
-   franja(abajo,abajo.gravel,e,{de:-w-.05,a:w+.05,y:-.09,color:'#b3a68f',paso:2.5,tope:w-.25})
+ for(const p of pasos)for(const [e,w] of [[p.bajo,p.semi],...p.otras.map(r=>[r.eje,r.semi])]){
+   const m=typeof w==='function'?w:()=>w
+   franja(abajo,abajo.gravel,e,{de:s=>-m(s)-.05,a:s=>m(s)+.05,y:-.09,color:'#b3a68f',paso:2.5,tope:s=>m(s)-.25})
+ }
  const plataforma=p=>(x,z)=>p.y(p.eje.project(x,z).s)
  for(const p of superiores){
    const r=base.viario.runs.get(p.id)

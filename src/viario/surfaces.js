@@ -4,6 +4,7 @@ import {stationSquare} from './station.js'
 import {cornerSurfaces} from './junctions.js'
 import {pintada,pintaMediana} from './mediana.js'
 import {recorte} from './recorte.js'
+import {enLadera,dobla,trozos} from './doblez.js'
 
 // Keep junctions, changes in section and both edges of each ramp as
 // explicit vertices. Do not interpolate a vertical kerb across a driveway.
@@ -32,7 +33,7 @@ export function publicSurfaces({viario,red,map,asphalt,paving,paint,gravel,heigh
    // Un viaducto entre muros lleva la sección normal a su propia cota.
    if(r.deck&&!r.viaducto)continue
    const alto=r.viaducto?r.deck:height
-   const {w,at,kind,length}=r,half=w/2,steps=breaks(r)
+   const {w,at,kind,length}=r,half=w/2,ladera=!r.deck&&kind!=='alameda'&&enLadera(r,alto),steps=ladera?dobla(breaks(r),r,alto,half):breaks(r)
    const high=kind==='high',gran=kind==='gran',old=kind==='tomas',shared=tiled(r)
    const rosy=kind==='b1-adoquin',concrete=kind==='concrete'||kind==='b1-hormigon'
    const lane=shared?paving:concrete?gravel:asphalt
@@ -41,6 +42,14 @@ export function publicSurfaces({viario,red,map,asphalt,paving,paint,gravel,heigh
      high?'#eecfae':kind==='low'?'#d8dce2':'#dfdcd6')
    const q=(s,d,y)=>{const [x,z]=at(s,d);return [x,alto(x,z)+y,z]}
    const band=(layer,a,b,d,e,h,c)=>layer.quad(q(a,d,h),q(b,d,h),q(b,e,h),q(a,e,h),c)
+   // La calzada de lado a lado, partida donde el suelo se dobla.
+   const calzada=(layer,a,b,h,c)=>{
+     const n=ladera?trozos(r,alto,a,half):1,m=ladera?trozos(r,alto,b,half):1
+     if(n===1&&m===1)return band(layer,a,b,-half,half,h,c)
+     const A=i=>q(a,-half+w*i/n,h),B=j=>q(b,-half+w*j/m,h)
+     for(let i=0,j=0;i<n||j<m;)if(j===m||i<n&&(i+1)*m<=(j+1)*n)layer.tri(A(i),B(j),A(++i),c)
+     else layer.tri(A(i),B(j),B(++j),c)
+   }
    const ajena=red&&!r.deck&&kind!=='alameda'?recorte(red,map.roads,r):null
    const pisa=(s,d)=>!!ajena&&ajena.dentro(...at(s,d))
    // Lo mismo que un paño, sin lo que cae en otra calzada. Cada punto es [s, d, alto].
@@ -81,8 +90,9 @@ export function publicSurfaces({viario,red,map,asphalt,paving,paint,gravel,heigh
    for(let i=1;i<steps.length;i++){
      const a=steps[i-1],b=steps[i],m=(a+b)/2
      if(b-a<.0005)continue
-     const floor=shared?.018:concrete?.016:.006
-     if(lane===asphalt||!recortado(lane,[[a,-half,floor],[b,-half,floor],[b,half,floor],[a,half,floor]],color))band(lane,a,b,-half,half,floor,color)
+     // Bajo un firme de otro color el asfalto se hunde seis centímetros: así no asoma a parches.
+     const floor=shared?.018:concrete?.016:r.firme?.some(([u,w])=>a>u-.01&&b<w+.01)?-.055:.006
+     if(lane===asphalt||!recortado(lane,[[a,-half,floor],[b,-half,floor],[b,half,floor],[a,half,floor]],color))calzada(lane,a,b,floor,color)
      for(const k of [-1,1]){
        const outside=outer(r,m,k)
        if(!outside)continue
