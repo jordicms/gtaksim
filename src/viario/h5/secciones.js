@@ -36,7 +36,7 @@ export const calles=new Map([
  [mimosas,ancha],[melodia,ancha],[melodiaS,ancha],[duero,calle],[mino,via(3.6,.8,.8,[[0,2.9],[130,2.9],[148.5,1.8]],[[0,2.9],[130,2.9],[148.5,2.2]])],[minoO,via(4.2,.6,.6,2.6,2.6)],
  [parretaC,via(4,.5,.5,2.3,2)],[parretaD,calle],
  [bosc,calle],[boscN,via(5,.6,.6,2.7,2.7)],[boscE,via(5,.6,.6,2.7,2.7)],[albers,via(4.6,.75,.75,3,3)],[geranis,via(4.6,.5,.75,2.6,2.9)],
- [garroferes,calle],[adelfas,calle],[eucaliptus,calle],[pins,calle],[pinsS,via(3.6,.6,.6,2.4,2.4)],[carrasca,via(4.8,.6,[[0,.75],[452,.75],[466,.6]],[[0,2.7],[452,2.7],[466,2.4]],[[0,2.9],[452,2.9],[466,2.6]])],
+ [garroferes,calle],[adelfas,calle],[eucaliptus,calle],[pins,calle],[pinsS,via(3.6,.6,.6,2.4,2.4)],[carrasca,via(4.8,[[0,0],[118,0],[124,.6]],[[0,.5],[196,.5],[202,.75],[334,.75],[338,0],[450,0],[456,.7],[466,.6]],[[0,2.7],[452,2.7],[466,2.4]],[[0,2.9],[452,2.9],[466,2.6]])],
  [margallons,calle],[margallonsC,via(3.6,.6,.6,2.4,2.4)],[margarides,via(3.8,.6,.6,2.5,2.5)],
  [esparregueraO,calle],[esparreguera,via(4.8,.7,.7,[[0,2.9],[150,2.9],[166,2.5]],[[0,2.9],[150,2.9],[166,2.4]])],[esparregueraC,calle],[coscoll,via(4.8,.7,.7,2.5,2.4)],[sureres,calle],[sureresC,via(3.8,.7,.7,2.8,2.8)],[sureresN,via(4,.7,.7,2.8,2.8)],
  [cami,[2.9,0,0,'b1-hormigon',[1.45,1.45]]],[entrada,[3.2,0,0,'b1-hormigon',[1.6,1.6]]],[margallonsN,[3.4,0,0,'b1-hormigon',[1.7,1.7]]],
