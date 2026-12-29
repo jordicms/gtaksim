@@ -38,6 +38,7 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 
 | Calle | Comparaciones | Lo que falta |
 |---|---|---|
+| Ferrandis, del Eurosol al Serradal | 1 | Segunda comparación y las fachadas de Z 3850 a 3950: toldos y barandillas azules en los balcones |
 | Ramón Muntaner | 2 | Confirmar si las farolas son altas y de brazo doble |
 | Ajuntament | 2 | El monte arbolado de detrás y el pavimento rojo de botones del paso de Metge Segarra |
 | Mossén Elíes | 2 | La fila de coches a levante, junto al pabellón |
