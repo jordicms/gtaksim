@@ -391,11 +391,46 @@ Mirado en Sant Tomàs, el paseo y Heliòpolis, de 44 a 4 m de una fachada, metro
 
 A 7 m queda el tono de la copa del árbol, que no es un reflejo.
 
-Pendiente, visto de paso y sin tocar:
+## Lo que cambiaba de golpe al acercarse
 
-- El borde de la sombra de un edificio aparece y desaparece al andar por Sant Tomàs, en ordenador (a 23 y 30 m de la cervecería). Pasaba igual antes.
-- En el reflejo de ordenador, las casas con fachada en volumen salen sin paredes, con el tejado en el aire.
-- En Heliòpolis, las molduras de una casa cambian de golpe al pasar a la versión de cerca.
+- **Sombra que se encogía (ordenador).** Al quedar la cámara detrás de una fachada, esa fachada se quitaba también del mapa de sombras: su cornisa dejaba de dar sombra y el borde saltaba. Ahora sigue en él mientras su sombra pueda verse a menos de 70 m (`daSombra`, en `tramo.js`). Las sombras siguen siendo las nueve de siempre. En móvil el sol no da sombra, así que no pasaba.
+- **Molduras.** La versión ligera recortaba el vuelo al 80 %, y al llegar la de cerca crecían. Ahora usa los cuatro puntos del perfil que menos lo deforman (`resume`, en `piezas.js`): mismo vuelo, mismas caras. Pasaba en todas las fachadas con cornisa, no solo en Heliòpolis.
+- **Colores en el móvil.** Es lo que más se veía: al pasar de la fachada sencilla a la de volumen, las puertas iban de casi negras a claras, los cristales de azul a crema, las mallorquinas blancas a marrones, el ladrillo de rojo a rosado, y salían recercos del color de las fajas que nadie había apuntado. Todo se acerca ahora a la sencilla.
+- **Casas sin paredes en los cristales.** En ordenador la vista de los cristales dibuja también las fachadas en volumen. En móvil vuelven las antiguas mientras se hace la vista. No hay texturas ni memoria nuevas: en móvil se vuelven a subir, una vez, 0,6 MB de búferes que ya estaban.
+
+Lo que cambia de un cuadro al siguiente, andando metro a metro hacia una fachada, en parte de la pantalla:
+
+| Sitio | Metros | Antes | Ahora |
+|---|---|---|---|
+| Sant Tomàs, ordenador (sombra) | 31 | 2,27 % | menos de 0,15 % |
+| | 30 | 4,16 % | 0,58 % |
+| | 29 | 1,60 % | 0,67 % |
+| | 23 | 1,91 % | menos de 0,15 % |
+| Casco, Carrer dels Dolors, ordenador (cornisa) | 11 | 3,27 % | menos de 0,15 % |
+| | 10 | 5,12 % | 0,24 % |
+| Paseo, ordenador | todos | 0,48 % | 0,56 % |
+| Paseo, móvil (colores de la casa) | 33 | 6,64 % | menos de 0,15 % |
+| | 31 | menos de 0,15 % | 1,34 % |
+
+El metro exacto en que una casa cambia de versión varía de una pasada a otra. Por eso se ha comparado también cada fachada consigo misma, con la cámara quieta:
+
+| Diferencia media | Antes | Ahora |
+|---|---|---|
+| Ligera y de cerca, ordenador, 26 fachadas (puntos que cambian) | 4,2 % | 3,5 % |
+| De ellas, en Heliòpolis (7) | 4,6 % | 3,2 % |
+| Sencilla y de volumen, móvil, 131 fachadas (puntos que cambian) | 23,5 % | 20,5 % |
+| Tono de puertas y ventanas en el móvil, sobre 255 | 20,7 | 16,5 |
+
+Las dos versiones del móvil siguen siendo dos dibujos distintos: baja el salto de color, no desaparece. En Heliòpolis, en ordenador, queda un cambio del 6,7 % a 78 m del final del paseo, con una casa al lado: es el interior que aparece tras los ventanales.
+
+Estimado: los tonos de puertas, cristales y ladrillo en el móvil están ajustados a ojo sobre 131 fachadas de siete calles, no sobre fotos de cada casa.
+
+Pendiente:
+
+- La lámina antigua (`src/parcelasA/azulejos.js`) pinta las puertas y las persianas de madera casi negras. Aclararla ahí dejaría los dos dibujos iguales. No se ha tocado.
+- El zócalo de piedra cambia de dibujo, y la madera de lamas sigue algo más clara en volumen.
+- La copa de algún árbol y el interior de los locales lejanos cambian un poco al acercarse.
+- En móvil, el reflejo es el de donde se empezó o de la última hora de luz, no el de la calle por la que se va.
 
 ## Estimado
 
