@@ -67,6 +67,8 @@ test('un recorte del casco sale entero y con la forma acordada',async()=>{
  for(const k of ['tops','carpentry','gallery'])assert.ok(capas[k+'.uv'].length,k)
  assert.ok(capas['gallery.uv'].every(v=>v>-.01&&v<1.01))
  assert.equal(capas.detalle.length%info.detalle.paso,0)
+ const comun=(await c.comunes()).capas
+ for(const k of ['banco','balcon'])assert.ok(comun[k+'.position'].length&&comun[k+'.position'].length===comun[k+'.color'].length,k)
 })
 test('fuera del casco también: por su nombre, por baldosas y sin repetir nada',async()=>{
  const r=await recorta({sitio:'Heliopolis',radio:200,laminas:false}),c=await abre(r)

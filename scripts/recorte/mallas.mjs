@@ -96,9 +96,13 @@ export function singular(n,giro){
  for(let i=0;i<indices.length;i++)largo?bytes.writeUInt16LE(indices[i],desde+i*2):bytes.writeUInt32LE(indices[i],desde+i*4)
  return {bytes:gzipSync(bytes,{level:9}),puntos,indices:indices.length,bits:largo?16:32}
 }
-export async function banco(){
- const glb=new Uint8Array(await readFile(new URL('../../assets/Litoral.glb',import.meta.url))).buffer
- const {props}=await litoral(glb),g=props.Banco.index?props.Banco.toNonIndexed():props.Banco,capas={}
- for(const k of ['position','normal','color'])if(g.attributes[k])capas['banco.'+k]=g.attributes[k].array
+// Los dos modelos que se repiten: el banco, y el balcón al que llama la forma 1 del detalle.
+export async function comunes(){
+ const glb=async n=>new Uint8Array(await readFile(new URL('../../assets/'+n+'.glb',import.meta.url))).buffer
+ const {props}=await litoral(await glb('Litoral'),await glb('Paseo')),capas={}
+ for(const [nombre,g] of [['banco',props.Banco],['balcon',props.Balcon]]){
+   const {attributes}=g.index?g.toNonIndexed():g
+   for(const k of ['position','normal','color'])capas[nombre+'.'+k]=attributes[k].array
+ }
  return capas
 }

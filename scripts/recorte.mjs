@@ -21,7 +21,7 @@ import {delMapa} from '../src/creditos.js'
 import {courses,skins} from '../src/housing.js'
 import {ciudad} from './recorte/ciudad.mjs'
 import {baldosa,comercios,formas} from './recorte/datos.mjs'
-import {banco,empaqueta,mallas,singular,Escaparates,PASO_DETALLE} from './recorte/mallas.mjs'
+import {comunes,empaqueta,mallas,singular,Escaparates,PASO_DETALLE} from './recorte/mallas.mjs'
 import {LADO,ancha,busca,limites,toca} from './recorte/zona.mjs'
 
 export const FORMATO=1
@@ -76,8 +76,8 @@ export async function recorta({zona,sitio,radio=150,nivel='datos',margen=30,llan
    ejes:'metros: x hacia el mar, y hacia arriba, z hacia el sur',zona,margen,llano,lado:LADO,baldosas,comercios:tiendas.lista,formas,laminas:{}
  }
  if(conMallas){
-   archivos.set('comunes.bin.gz',empaqueta(await banco()));info.comunes='comunes.bin.gz'
-   Object.assign(info,{detalle:{paso:PASO_DETALLE,campos:['forma','color','x','y','z','ancho','alto','fondo','giro','rx','rz']},pisos:{porLamina:courses,filas:skins.length}})
+   archivos.set('comunes.bin.gz',empaqueta(await comunes()));info.comunes='comunes.bin.gz'
+   Object.assign(info,{detalle:{paso:PASO_DETALLE,formas:['caja','balcon'],campos:['forma','color','x','y','z','ancho','alto','fondo','giro','rx','rz']},pisos:{porLamina:courses,filas:skins.length}})
  }
  if(laminas){
    const {pintor}=await import('./recorte/laminas.mjs'),p=await pintor()

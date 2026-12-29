@@ -2,7 +2,9 @@
 
 29 de diciembre de 2026. Cómo pueden otros juegos (vista desde arriba, con niebla, estilo dibujo animado) usar Benicàssim sin las misiones de Brisa, y qué falta para separarla del todo. Las cuentas salen de los `import` del juego compilado sobre `a0af086b`.
 
-**Hechos los pasos 1 y 2:** la prueba `test/frontera.test.mjs` y la entrada `src/ciudad.js`. Los pasos 3 a 7 esperan a que lo decida el usuario.
+**Hechos los pasos 1 y 2:** la prueba `test/frontera.test.mjs` y la entrada `src/ciudad.js`. Los pasos 4 a 7 esperan a que lo decida el usuario.
+
+**Hay dos maneras de usar la ciudad:** un recorte, que es una carpeta de archivos (apartado 0), o `src/ciudad.js`, que es la ciudad de Brisa funcionando (apartado 2).
 
 ## En resumen
 
@@ -10,6 +12,100 @@
 - **Lo difícil son dos archivos:** `src/sim.js`, que junta los choques con las misiones, y `src/render.js`, que junta el dibujo de la ciudad con el coche, las cámaras y las marcas de misión.
 - **Separar no hará la ciudad más ligera.** De 13 MB de programa, lo que es solo juego son unos 0,2 MB. Lo que se gana es orden y una entrada que no cambia. La memoria del iPhone es otro trabajo.
 - **Orden recomendado:** primero la entrada, sobre el código de hoy. Después se corta por detrás, sin que los otros juegos lo noten.
+
+## 0. Un recorte para otro juego
+
+```bash
+node scripts/recorte.mjs --sitio="Sant Tomàs" --radio=150 --salida=/ruta/del/juego/ciudad
+```
+
+```bash
+node scripts/recorte.mjs --zona=-1600,-420,-760,60 --nivel=mallas --salida=/ruta/del/juego/ciudad
+```
+
+El sitio puede ser un barrio, un comercio o una calle. Sirve en todo el término, y `--zona=todo` saca la ciudad entera. Hace falta Chrome para pintar las láminas; con `--sin-laminas`, no. Las demás opciones están al principio de `scripts/recorte.mjs`.
+
+### Cuál conviene
+
+| | Recorte de datos | Recorte de mallas | `src/ciudad.js` |
+|---|---|---|---|
+| Quién dibuja | El juego, a su estilo | El juego, con las paredes ya hechas | Brisa |
+| Se ve como | Lo que haga el juego | Brisa a media distancia | Brisa, con materiales, luz y vegetación |
+| Va bien para | Vista desde arriba, dibujo propio, mapas, webs | Una acción en unas pocas calles, con luz propia | Pasear por toda la ciudad como en Brisa |
+| Necesita three.js | No | No, aunque es lo cómodo | Sí, la versión de Brisa |
+| Choques | Con los contornos, los hace el juego | Igual | Hechos |
+| Para subir de versión | Se repite la orden | Se repite la orden | Se cambia la versión fijada y se compila |
+
+En la duda, el recorte: pesa poco, no ata al código de Brisa y no gasta más memoria que lo que el juego cargue.
+
+### Qué sale
+
+- `recorte.json`: número de formato, versión de la ciudad, créditos, zona, comercios, láminas y la lista de baldosas.
+- `baldosas/i_j.json`: lo de cada cuadrado de 180 m. Son los mismos sectores de Brisa, así que dos recortes que se tocan casan.
+- `baldosas/i_j.bin.gz`: sus mallas, solo en ese nivel.
+- `singular-N.bin.gz`: la iglesia, la torre, el Voramar y las villas que haya en la zona.
+- Las láminas en WebP y `leer.js`, que lo lee todo y no necesita nada más.
+
+```js
+import {abreRecorte} from './ciudad/leer.js'
+const ciudad=await abreRecorte('./ciudad/')
+for(const b of ciudad.cerca(x,z,200)){       // solo las baldosas próximas
+  const datos=await ciudad.datos(b),mallas=await ciudad.mallas(b)
+}
+ciudad.altura(x,z)                            // el terreno, donde ya hay datos
+```
+
+Los créditos de `recorte.json` hay que enseñarlos en el juego, el primero siempre a la vista. El mapa es de OpenStreetMap (ODbL).
+
+**En cada baldosa de datos** (las listas vacías no salen; metros y radianes):
+
+| Lista | Qué lleva |
+|---|---|
+| `edificios` | Contorno `p`, alto `h`, cota `base`, plantas, huecos, caras de calle `frentes`, color si se conoce y `locales`: qué comercio hay en cada tramo de cara. `vuela`: empieza en alto. `singular`: lo tapa su malla aparte. `aparte`: en Brisa tiene dibujo propio |
+| `calles`, `vias`, `muros`, `costa` | Líneas cortadas justo en el borde de la baldosa. Las calles, con nombre, tipo y ancho |
+| `suelos`, `piscinas`, `pasos` | Parques, campos y pistas; piscinas; pasos de peatones |
+| `arboles`, `muebles`, `aparcados`, `toldos` | Sitio, tipo y giro. Los coches, sin modelo |
+| `piezas`, `caras`, `rotulos`, `pinturas` | Lo hecho a mano en el Ajuntament, el teatro, el Moll y Pérez Bayer |
+| `singulares` | Dónde va cada edificio singular y su archivo |
+| `suelo` | Altura del terreno en centímetros, cada 6 m |
+
+**En las mallas**, cada capa (`tops`, `town`, `skin`, `shops`, `gallery`, `carpentry`) se dibuja con la lámina de su nombre; `tops` va solo con color. En las láminas, lo medio transparente es cristal. Dos avisos:
+
+- `skin` repite plantas dentro de una lámina con varias filas. Hay que elegir la fila en el sombreador, con los números de `pisos`: `fila=floor(v/porLamina)`, y la V buena es `1-(fila+.984-.968*fract(v))/filas`.
+- `detalle` son piezas sueltas de once números: forma (0 una caja de un metro; 1 el balcón), color, sitio, tamaño y giros en orden YXZ. El balcón y el banco van en `comunes.bin.gz`.
+
+### Cuánto ocupa
+
+En MB. Los datos, comprimidos como los envía un servidor web. Con 30 m de ciudad alrededor, salvo Walking Fibers, que pide 48.
+
+| Zona | Casas | Baldosas | Datos | Láminas | Total datos | Mallas | Láminas | Total mallas |
+|---|---|---|---|---|---|---|---|---|
+| Benidoom, 113 × 137 m | 450 | 6 | 0,06 | 0,44 | **0,6** | 0,85 | 2,25 | **3,2** |
+| Walking Fibers, 840 × 480 m | 2.183 | 28 | 0,25 | 1,35 | **1,7** | 3,86 | 3,73 | **7,8** |
+| Heliòpolis, 250 m alrededor | 729 | 14 | 0,06 | 0,08 | **0,1** | 3,38 | 1,56 | **5,0** |
+| Montornés, 250 m alrededor | 754 | 20 | 0,13 | 0,01 | **0,1** | 3,66 | 1,46 | **5,3** |
+| Ciudad entera | 22.784 | 1.249 | 4,79 | 2,93 | **8,7** | 88,92 | 4,48 | **98,2** |
+
+- El nivel de mallas incluye también los datos. En los totales entran además los edificios singulares (0,1 MB la iglesia, 0,9 MB todos).
+- Con la ciudad entera un juego no baja los 98 MB: solo `recorte.json`, las láminas y las baldosas próximas. La mayor pesa 1,33 MB de mallas y la mitad pesan menos de 0,1.
+- La ciudad entera tarda minuto y medio en salir. Las demás, unos segundos.
+
+### Los dos juegos que ya la usan
+
+Benidoom y Walking Fibers tienen su propio programa de recorte, que importa archivos internos nuestros. `test/juegos.test.mjs` vigila esos nombres. Comparado con lo que tienen publicado:
+
+- **Walking Fibers:** salen todas sus casas menos una, que ha cambiado de contorno desde su versión.
+- **Benidoom:** las mismas capas, con un 1 % de diferencia como mucho en el número de puntos.
+
+Pasarse al recorte es cambiar su programa por la orden y leer estos nombres. No se ha hecho: es cosa de cada juego.
+
+### Qué no lleva
+
+- **Suelo dibujado.** Van las calles con su ancho y la altura del terreno. El juego pinta calzadas, aceras y playa.
+- **El detalle de cerca de Brisa** en las fachadas, ni sus materiales.
+- **Obras a mano de fuera del centro** (el parque Aquarama, las gradas, las pérgolas): sale su volumen, si el Catastro lo tiene. La estación sale en los datos con su contorno, y en las mallas falta. También faltan ahí las casas marcadas `aparte`.
+- **Árboles plantados por regla** en el monte y los campos. Van los medidos en la ortofoto y los de las calles.
+- **Gente, tráfico y modelos de coche.**
 
 ## 1. Inventario
 
