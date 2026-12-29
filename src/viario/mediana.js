@@ -7,7 +7,7 @@ const tramos=[
  [223025596,223025594,133,227]
 ]
 // Pasos de peatones: ahí la franja se interrumpe.
-const pasos=[[-9.5,-2.5],[153,161],[206,214]]
+const pasos=[[-9.5,-2.5],[153,161],[205,215]]
 // Entre la calzada este y el pasillo de la batería tampoco hay bordillo ni acera.
 const calzada=223025593,pasillo=246433481,sinAcera=[-57.74,0]
 export function pintada(r,s,k){

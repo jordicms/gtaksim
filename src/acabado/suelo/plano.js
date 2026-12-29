@@ -176,8 +176,9 @@ export function* orientando(geometry,ejes,calzada=false){
    let mejor,menor=1e9
    for(const e of ejes.cerca(cx,cz)){
      const h=e.proyectar(cx,cz),k=h.offset<0?-1:1,m=rodado?h.d-e.w/2:h.d-e.borde(h.s,k)
-     // En la acera manda el bordillo más próximo que queda delante.
-     const peso=(rodado||m>-.4?Math.max(m,0):6-m)+(Math.abs(h.offset)<h.d-.05?3:0)-(e.dueno?.suelo.manda??0)
+     // En la acera manda el bordillo más próximo que queda delante. El asfalto que cruza una
+     // calle de adoquín sigue siendo asfalto.
+     const peso=(rodado||m>-.4?Math.max(m,0):6-m)+(Math.abs(h.offset)<h.d-.05?3:0)-(e.dueno?.suelo.manda??0)+(calzada&&e.dueno?.suelo.adoquin?.001:0)
      if(peso<menor){menor=peso;mejor={e,k,h}}
    }
    const suelo=mejor?.e.dueno?.suelo;let tipo=calzada?suelo?.adoquin?tipos.adoquin:tipos.calzada:tipoDe(c)

@@ -30,18 +30,7 @@ El suelo de tierra se dibuja 23 cm por debajo de la cota que usan las piezas. Lo
 
 ## Qué queda
 
-De la calzada y las aceras:
-
-| Qué se ve | Dónde (X, Z) |
-|---|---|
-| Cuña de adoquín con el borde en dientes sobre el asfalto | Cruce de Quatre Camins con Dolors (−1070, −36) |
-| Esquina de acera quebrada, con la franja roja en zigzag | Carrer dels Frares (−441, 1016) |
-| Bordillo en olas | Carrer de la Ferradura (−3377, 3044); Carrer de les Sureres (−2853, 2476) |
-| Franja táctil medio tapada | Escriptor Barberà i Ceprià (−856, −68) |
-| Raja de tierra entre dos paños de acera | Carrer del Clot (−806, −276) |
-| Alcorque que asoma como una tabla sobre la rigola, en árboles pegados al bordillo | Carrer de la Comba (−1255, −239) y unos veinte más, casi todos hacia (−850, −300) y (−1550, 50) |
-| Triángulo de pintura suelto | Miquel Peris i Segarra (−801, 211) |
-| Junta oscura entre dos tiras del camino | (−1417, 1233) |
+Los ocho fallos de calzada y aceras se repasaron después: están en la [ficha de las calles](../calles-vivas/comparadas/README.md).
 
 De fachadas y fincas:
 
