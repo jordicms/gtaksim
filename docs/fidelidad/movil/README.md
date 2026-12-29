@@ -236,10 +236,7 @@ Lo que sube es recorrer la ciudad. Cuatro minutos por Sant Tomàs, Castelló, He
 | Publicada (`7061bba6`) | 1.285 MB | 1.898 MB | 1.869 MB, subiendo |
 | `b13fcdd9` | 1.022 MB | 1.451 MB | 1.303 MB |
 
-Probado y retirado, porque no baja el máximo:
-
-- Soltar la copia del suelo ya subido a la gráfica: 1.378, 1.442 y 1.445 MB en tres recorridos. Son 15 o 20 MB.
-- Dejar el registro de caras medidas en tablas de números: 1.442 y 1.445 MB, ya incluidos arriba. No descarta la idea: los objetos vivos eran los mismos con y sin el cambio, así que es probable que las fichas sueltas no llegaran a irse.
+Probado y retirado, porque no baja el máximo: soltar la copia del suelo ya subido a la gráfica. 1.378, 1.442 y 1.445 MB en tres recorridos; son 15 o 20 MB.
 
 Lo que queda está muy repartido: unos seis millones de piezas vivas, sobre todo puntos `[x, z]` sueltos de más de veinte dueños distintos.
 
@@ -257,6 +254,26 @@ El mismo recorrido de cuatro minutos en Safari, con la misma compilación:
 Son unos 25 MB de media. El pico no baja con claridad: las pasadas se pisan.
 
 Si se pierde la gráfica, los sectores se vuelven a levantar detrás del velo. Probado en Chrome móvil: perderla, recuperarla, pedalear, tocar la pantalla y viajar a cuatro sitios. Quedan los mismos sectores y triángulos que sin soltar copias, y la foto cambia lo mismo (13,7 y 13,6 % de los puntos: la cámara, las nubes, las hojas y la gente). En un iPhone no se ha probado.
+
+### Fichas de fachada y tabla de caras
+
+- **Fichas de fachada, solo en el teléfono** (`fichasPorSector`, en `piloto/sectores.js`). Cada fachada de un sector cargado dejaba una ficha para toda la partida. Ahora se sueltan al retirarse el sector y se apuntan otra vez al volver. Se queda la ficha de una casa que aún esconde trozos de una malla puesta.
+- **Caras medidas, en tablas de números** (`src/parcelasA/registro.js`), en teléfono y en ordenador. Cada edificio saca las suyas cuando las pide. Un intento anterior se retiró porque no bajaba el máximo; aquel no llevaba lo de las fichas.
+
+Safari del simulador. «Antes» es `integracion/tercera`; «ahora» lleva también lo de las mallas. No está medido cada cambio por su lado.
+
+| | Media | Pico |
+|---|---|---|
+| Cuatro minutos, antes, dos pasadas | 1.240 y 1.190 MB | 1.419 y 1.440 MB |
+| Cuatro minutos, ahora, dos pasadas | 1.178 y 1.151 MB | 1.359 y 1.296 MB |
+| Diez minutos por veinte paradas, antes | 1.321 MB | 1.626 MB |
+| Diez minutos por veinte paradas, ahora | 1.202 MB | 1.466 MB |
+
+De diez minutos hay una sola pasada de cada, y la de antes lleva una unión más de `tercera`. Las fichas llegaban a 57.036 y ahora no pasan de 8.810 en ninguna parada. En los dos últimos minutos la media baja de 1.431 a 1.234 MB.
+
+La carga en Chrome móvil no cambia: 11,4 y 10,4 s antes, 10,7 y 10,8 ahora, alternando.
+
+Ida y vuelta dos veces por Sant Tomàs, Castelló y Heliòpolis: al volver están las mismas casas, se ven las mismas y esconden en total los mismos trozos que en `tercera` al volver. En Sant Tomàs ocho casas se reparten de otra forma 255 trozos, con el mismo total. En las fotos no se ve diferencia. `faltas.mjs movil`, veinte sitios de Sant Tomàs y Castelló: ninguna falta. No se ha medido cuánto tarda en montarse una fachada al sacar las caras de la tabla.
 
 ### Diez minutos seguidos
 
@@ -279,7 +296,7 @@ El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. 
 
 - Contra `cf5a4a10`, el procesador del móvil gasta de 0,6 a 1,25 ms más por cuadro a freno 4.
 - En los primeros 15 segundos se pierden de 3 a 7 cuadros más que en `cf5a4a10`, aunque el tirón más largo baja de unos 425 a entre 239 y 301 ms.
-- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. Las mallas del suelo y las calles (de 53 a 69 MB) siguen en la página por si el teléfono pierde la gráfica: no hay quien las rehaga.
+- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. El pico va por 1.300–1.470. Las mallas del suelo y las calles (de 53 a 69 MB) siguen en la página por si el teléfono pierde la gráfica: no hay quien las rehaga.
 - La primera vez que salen los rótulos `kinesis` hay un parón de 46–82 ms a freno 4.
 - La lámina de escaparates lejanos pierde algo de detalle. A 30 y 60 m no se aprecia; en una calle con muchas tiendas juntas no se ha mirado.
 
