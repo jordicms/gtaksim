@@ -14,6 +14,7 @@ import {falta} from '../piloto/zona.js'
 import {ritmo,turnos} from '../piloto/obra.js'
 import {guardarTapado} from '../piloto/sectores.js'
 import {RANURAS} from './ranuras.js'
+import {graficaNueva} from '../../graficaNueva.js'
 import {leida,LOCALES} from '../../copias.js'
 export {RANURAS}
 
@@ -348,11 +349,14 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  }
  // El reflejo de la calle lo prepara la sesión de fachadas; si no está, uno propio.
  let casas
+ const otra=graficaNueva(renderer)
  function reflejo(){
    casas??=scene.children.find(o=>o.name==='Fachadas en volumen')
    const e=casas?.children.map(o=>o.material?.envMap).find(Boolean)
    if(e)return mat.ambiente(e)
    const cubo=world?.environment?.cube?.value
+   // Con otra gráfica, el de antes está vacío.
+   if(otra())pmrem=propio=null
    if(cubo&&cubo!==propio?.origen){
      pmrem??=new T.PMREMGenerator(renderer)
      propio={origen:cubo,mapa:pmrem.fromCubemap(cubo,propio?.mapa)}
