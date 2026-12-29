@@ -9,9 +9,14 @@ export function avisaFallo(e){if(avisados++<5)globalThis.reportError?.(e)}
 // Los locales y las fachadas se registran una sola vez por lista original.
 export function registroSectores(){
  const locales=new WeakSet(),fachadas=new WeakSet(),enCurso=new WeakSet()
- const bloques=[],esperan=new Map(),altas=[]
+ // `idas`: los sectores que ya no están en la escena, para que las fachadas suelten sus
+ // fichas. `olvida` hace que se vuelvan a apuntar cuando el sector regrese.
+ const bloques=[],esperan=new Map(),altas=[],idas=new Set(),olvida=origen=>fachadas.delete(origen)
  function levantar(grupo,origen=grupo){
-   if(!grupo.length||enCurso.has(origen)||fachadas.has(origen)&&locales.has(origen))return
+   if(!grupo.length||enCurso.has(origen))return
+   idas.delete(origen)
+   const sale=()=>{enCurso.delete(origen);idas.add(origen)}
+   if(fachadas.has(origen)&&locales.has(origen)){enCurso.add(origen);return sale}
    if(!locales.has(origen)){bloques.push(grupo);locales.add(origen)}
    enCurso.add(origen)
    const q={x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity,grupo,origen,i:0}
@@ -28,7 +33,7 @@ export function registroSectores(){
        const n=altas.indexOf(q)
        if(n>=0)altas.splice(n,1)
      }
-     enCurso.delete(origen)
+     sale()
    }
  }
  function llama(grupo){
@@ -40,7 +45,7 @@ export function registroSectores(){
    let cambio=false
    while(altas.length&&performance.now()<hasta){
      const q=altas[0]
-     try{apuntar([q.grupo[q.i]]);q.otra=false;q.i++}
+     try{apuntar([q.grupo[q.i]],q.origen);q.otra=false;q.i++}
      // Se repite una vez en el cuadro siguiente, y si no sale se pasa a otra casa.
      catch(e){avisaFallo(e);if(q.otra)q.i++;q.otra=!q.otra;if(q.i<q.grupo.length)return cambio}
      cambio=true
@@ -50,11 +55,48 @@ export function registroSectores(){
    }
    return cambio
  }
- return {bloques,esperan,altas,levantar,llama,avanzar}
+ return {bloques,esperan,altas,idas,olvida,levantar,llama,avanzar}
 }
 
-// Las caras ya registradas duran toda la visita. Los trozos de las mallas
-// originales que esconden solo duran mientras la malla está en la escena.
+// Qué casas son de cada sector, para soltarlas cuando se retira. `celdas` da las casillas
+// de una casa en `rejilla`.
+export function fichasPorSector(registro,{casas,puestas,rejilla,celdas,enUso}){
+ const suyas=new Map()
+ return {
+   apunta(origen,c){const l=suyas.get(origen);if(l)l.push(c);else suyas.set(origen,[c])},
+   // Un sector por llamada. Se queda la casa que aún esconde trozos de una malla puesta (la
+   // de un sector vecino): esa malla no se vuelve a mirar, y sin su lista no se podrían
+   // devolver ni volver a esconder.
+   poda(){
+     if(!registro.idas.size)return 0
+     const [origen]=registro.idas,l=suyas.get(origen)
+     registro.idas.delete(origen)
+     if(!l)return 0
+     const quedan=l.filter(c=>c.tapados.size||enUso(c))
+     if(quedan.length)registro.idas.add(origen)
+     if(quedan.length===l.length)return 0
+     const siguen=new Set(quedan),fuera=new Set(l.filter(c=>!siguen.has(c)))
+     for(const c of fuera){
+       puestas.delete(c.clave)
+       for(const k of celdas(c)){
+         const en=rejilla.get(k),n=en?en.indexOf(c):-1
+         if(n<0)continue
+         if(en.length===1)rejilla.delete(k);else en.splice(n,1)
+       }
+     }
+     let n=0
+     for(const c of casas)if(!fuera.has(c))casas[n++]=c
+     casas.length=n
+     if(quedan.length)suyas.set(origen,quedan);else suyas.delete(origen)
+     registro.olvida(origen)
+     return fuera.size
+   }
+ }
+}
+
+// En el ordenador, las caras ya registradas duran toda la visita; en el teléfono, hasta que
+// se retira su sector (`fichasPorSector`). Los trozos de las mallas originales
+// que esconden solo duran mientras la malla está en la escena.
 const dueños=new WeakMap()
 function soltar({target:o}){
  o.removeEventListener('removed',soltar)

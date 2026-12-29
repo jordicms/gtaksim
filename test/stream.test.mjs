@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {Scene,BoxGeometry,Mesh,MeshBasicMaterial,InstancedMesh} from 'three'
 import {blockStream,indexBlocks} from '../src/stream.js'
-import {guardarTapado,registroSectores} from '../src/acabado/piloto/sectores.js'
+import {fichasPorSector,guardarTapado,registroSectores} from '../src/acabado/piloto/sectores.js'
 
 const map=JSON.parse(read('data/benicassim.json'))
 test('Se indexan todos los edificios una sola vez',()=>{
@@ -92,7 +92,42 @@ test('si se sale antes de leer, en espera o durante el alta, se puede volver a e
  assert.equal(r.bloques.length,0)
  r.llama(h);r.avanzar(Infinity,anota);ultimo()
  assert.deepEqual([...visibles],[2,4])
- assert.equal(r.levantar(structuredClone(lista),lista),undefined)
+ // Ya está leído entero: al volver no hay nada que apuntar.
+ r.levantar(structuredClone(lista),lista)
+ assert.deepEqual([r.bloques.length,r.esperan.size],[0,0])
+})
+test('Al retirarse un sector se sueltan sus fichas, menos la que tapa una malla puesta, y al volver se apuntan otra vez',()=>{
+ const r=registroSectores(),lista=[{p:[[0,0]]},{p:[[1,0]]},{p:[[9,0]]}],otro=[{p:[[1,5]]}]
+ const casas=[],puestas=new Set(),rejilla=new Map(),celdas=c=>[c.x,c.x+1,c.x+1],usadas=new Set()
+ const fichas=fichasPorSector(r,{casas,puestas,rejilla,celdas,enUso:c=>usadas.has(c)})
+ const apunta=([b],origen)=>{
+   const clave=b.p[0].join()
+   if(puestas.has(clave))return
+   const c={clave,x:b.p[0][0],tapados:new Map()}
+   casas.push(c);puestas.add(clave);fichas.apunta(origen,c)
+   for(const k of new Set(celdas(c)))rejilla.set(k,[...rejilla.get(k)??[],c])
+ }
+ const entra=l=>{const g=structuredClone(l),sale=r.levantar(g,l);r.llama(g);r.avanzar(Infinity,apunta);return sale}
+ const claves=()=>casas.map(c=>c.clave).sort()
+ const sale=entra(lista);entra(otro)
+ const todas=claves(),[primera,,tercera]=casas
+ // Con el sector puesto no se suelta nada.
+ assert.equal(fichas.poda(),0);assert.deepEqual(claves(),todas)
+ // La primera esconde trozos de una malla del vecino, y la tercera se está usando.
+ const malla=new Mesh();guardarTapado(primera.tapados,malla,{});usadas.add(tercera)
+ sale()
+ assert.equal(fichas.poda(),1)
+ assert.deepEqual(claves(),['0,0','1,5','9,0']);assert.deepEqual([...puestas].sort(),claves())
+ assert.ok([...rejilla.values()].flat().every(c=>casas.includes(c)))
+ // Al volver, solo se apunta la que falta, y la otra conserva su lista.
+ const vuelve=entra(lista)
+ assert.deepEqual(claves(),todas);assert.ok(casas.includes(primera)&&primera.tapados.size)
+ // Sin la malla y sin uso, se van todas, y el vecino sigue.
+ vuelve();malla.dispatchEvent({type:'removed'});usadas.clear()
+ while(fichas.poda());
+ assert.deepEqual(claves(),['1,5']);assert.equal(r.idas.size,0)
+ assert.ok([...rejilla.values()].every(l=>l.length===1&&l[0].clave==='1,5'))
+ entra(lista);assert.deepEqual(claves(),todas)
 })
 
 test('Un sector lejano se levanta a ratos, lo de cerca sale entero y lo empezado no se pierde',()=>{

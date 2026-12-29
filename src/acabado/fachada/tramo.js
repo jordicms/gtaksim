@@ -7,7 +7,7 @@ import {estimado} from './estimado.js'
 import {MallaViva,Hojas,Lamina,compactar,trocear,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo,turnos} from '../piloto/obra.js'
-import {registroSectores,guardarTapado,avisaFallo} from '../piloto/sectores.js'
+import {registroSectores,fichasPorSector,guardarTapado,avisaFallo} from '../piloto/sectores.js'
 import {lejania as aCaja} from '../piloto/zona.js'
 import {preparar} from '../../programs.js'
 import {montadas} from './montadas.js'
@@ -211,7 +211,17 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
    for(const [grupo,q] of esperan){const d=aCaja(centro.x,centro.z,q);if(d<pideHasta())van.push([d,grupo])}
    for(const [,grupo] of van.sort((a,b)=>a[0]-b[0]))llama(grupo)
  }
- function apuntar(grupo){
+ // Casillas en las que se busca cada casa.
+ function* celdas({o,u,v,marco:{mitad,fajas}}){
+   const ancho=Math.max(mitad,...fajas.map(q=>Math.abs(q[0])+q[1])),pasos=Math.ceil(ancho)+1
+   for(const z of [-2,1.5])for(let j=-pasos;j<=pasos;j++){
+     const s=j/pasos*(ancho+1);yield casilla(o.x+u.x*s+v.x*z,o.z+u.z*s+v.z*z)
+   }
+ }
+ // En el teléfono, las casas de un sector que se retira se sueltan: si no, cada barrio
+ // visitado se quedaba en la memoria toda la partida.
+ const fichas=small?fichasPorSector(registro,{casas,puestas,rejilla,celdas,enUso:c=>c.nivel>=0||c.hecho.some(Boolean)||c.lista.some(Boolean)||!!proximas?.includes(c)}):null
+ function apuntar(grupo,origen){
    for(const f of fachadasDe(grupo)){
      // Un sector puede volver a cargarse: sus casas ya están apuntadas.
      const clave=claveDe(f.block,f.i)
@@ -231,9 +241,9 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
      c.marco.fajas=(spec.patches||[]).filter(q=>q[1]>2*mitad+.1).map(([t,w,y,h])=>[(t-.5)*2*mitad,w/2+.03,y-.02,y+h+.02])
      c.marco.cantos=cantosDe(m)
      casas.push(c);puestas.add(clave)
-     const ancho=Math.max(mitad,...c.marco.fajas.map(q=>Math.abs(q[0])+q[1])),pasos=Math.ceil(ancho)+1
-     for(const z of [-2,1.5])for(let j=-pasos;j<=pasos;j++){
-       const s=j/pasos*(ancho+1),k=casilla(o.x+u.x*s+v.x*z,o.z+u.z*s+v.z*z),l=rejilla.get(k)
+     fichas?.apunta(origen,c)
+     for(const k of celdas(c)){
+       const l=rejilla.get(k)
        if(!l)rejilla.set(k,[c]);else if(!l.includes(c))l.push(c)
      }
    }
@@ -603,6 +613,8 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
      if(!casas.length&&!altas.length&&!esperan.size)return
      activa=activa&&!this.apagada
      ojo.copy(camera.position);camera.getWorldDirection(frente);abrir(camera)
+     // Una búsqueda a medias ya tiene elegidas sus casas: se espera a que acabe.
+     if(!busca)fichas?.poda()
      // Un giro brusco o un cambio de vista se miran ya, sin esperar a su cuadro.
      const gira=frente.dot(mirado)<.99||ojo.distanceToSquared(mirador)>4
      // Lejos de las calles no hay nada que hacer.
