@@ -10,7 +10,7 @@ export function tablas({batch,height}){
    const [a,b]=[vallaEscuela[i-1],vallaEscuela[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/l,(b[1]-a[1])/l],g=Math.atan2(u[0],u[1])
    const pon=(c,s,y,w,h,L,d=0)=>{const x=a[0]+u[0]*s+u[1]*d,z=a[1]+u[1]*s-u[0]*d;batch.add(box,c,x,height(x,z)+y,z,w,h,L,g)}
    const k=Math.ceil(l/2.4)
-   for(let j=0;j<=k;j++)pon(blanco,j*l/k,.52,.07,1.04,.07)
+   for(let j=0;j<=k;j++)pon(blanco,j*l/k,.39,.07,1.3,.07)
    for(let j=0;j<k;j++)for(const y of [.34,.78])pon(blanco,(j+.5)*l/k,y,.045,.05,l/k)
    const t=Math.floor(l/.3)
    for(let j=0;j<t;j++,n++)pon(colores[n%4],(j+.5)*l/t,.56,.022,.84,.17,-.04)
