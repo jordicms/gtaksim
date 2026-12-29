@@ -52,7 +52,9 @@ export function elementos({run,place,sign,row,light,add}){
  light(run(salida),lineaBaladres,1,'baladres',[],3.56)
  // Conde Bau y las dos partes de Baladres.
  const c=run(bau),b=run(baladres),o=run(24030904)
- row(c,1,.23,'lamp',[-1270.2,-1308.74,-1345.48,-1380.76])
+ row(c,1,.23,'lamp',[-1287,-1308.74,-1345.48,-1380.76])
+ // Poste de hormigón junto al seto, sin farola. El cable va a otro más fino, detrás del seto.
+ add('poste',[-137.5,-1270],0,[-136.6,-1258.4,'hormigon']);add('poste',[-136.6,-1258.4],0,'hormigon')
  for(const z of [-1310.2,-1311.9,-1313.6,-1315.3])place(c,z,2.752,'container')
  place(c,-1309.03,2.79,'peg','amarillo')
  for(const [k,z] of [[-1,-1311.7],[1,-1317.15],[1,-1321.26]])place(c,z,2.87*k,'planter')
