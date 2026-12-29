@@ -22,7 +22,7 @@ export const sueltos=[
  [24279579,1,222,262,3.2,{muro:[.35,.25,'#b9b2a4','mamposteria'],seto:[1.6,.9,verde]}],
  [32815604,-1,92,262,3.9,{muro:[.06,.1,'#a59a86'],reja:[1.5,'alambre','#a5aca8',1.55]}],
  // Montornés: el murete granate del pinar de Terrerola. Les Palmes: piedra en seco de Geranis.
- [24270829,-1,75,142,4.95,{muro:[.5,.22,'#a87d70']}],
+ [24270829,-1,43,52.6,4.95,{muro:[.5,.22,'#8c5b51']}],[24270829,-1,55.6,153,4.95,{muro:[.5,.22,'#8c5b51']}],
  [24272998,1,122,168,4.35,seco(.5)],
  // Montemolino: el muro viejo del solar de Alfons XIII.
  [24882903,1,22,38.6,3.1,seco(.95,'#a9a296')],
