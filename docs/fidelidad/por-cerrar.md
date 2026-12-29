@@ -5,7 +5,7 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 ## Cerradas
 
 - **Casco:** Avinguda de Castelló, Sant Tomàs, Gran Avinguda Jaume I, Avinguda de Barcelona, Passeig de Pérez Bayer, plaza de la iglesia, Mossèn Oliver con la Font del Senyor, Bayer, Els Dolors, Colón, Albéniz, el Clot, la Pau, Sant Antoni, la Sequiota, l'Estatut, les Creus, Plaça de l'Estació, Sentinella, Quatre Camins, Metge Segarra, Trinquet, Raïm, Alameda, la Vinya, Secretari Chornet, Josep Barberà, 25 d'Abril, Guitarrista Tárrega, Il·lustració, Pere el Cerimoniós, Bodolz, Jutge Manuel Gual, Bad Salzdetfurth y Carles Salvador.
-- **Paseo:** Bernat Artola, Pilar Coloma y Ferrandis Salvador de la Torre a l'Eurosol.
+- **Paseo:** Bernat Artola, Pilar Coloma y Ferrandis Salvador, de la Torre al Serradal.
 - **Villas:** Conde Bau, Bisbe Serra, Baladres, la Pedrera, Sanchis Guarner, Mas de Sirera, el Puig fuera del club, Mas Vell, Maria Antònia de Oviedo, Vicent Andrés Estellés y Ràdio Castelló.
 - **Torre y Voramar:** Doctor Jorge Comín, València, Micalet con el club de tenis Torremar y la plaza del Voramar.
 - **Tercera comparación del centro:** Leopoldo Querol, Mestre Cubells, García Sangüesa, les Oliveres, Desert, Miquel Peris, Évian-les-Bains y la Comba ante el colegio.
@@ -45,7 +45,6 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 
 | Calle | Comparaciones | Lo que falta |
 |---|---|---|
-| Ferrandis, del Eurosol al Serradal | 1 | Segunda comparación y las fachadas de Z 3850 a 3950: toldos y barandillas azules en los balcones |
 | Ramón Muntaner | 2 | Confirmar si las farolas son altas y de brazo doble |
 | Mossén Elíes | 2 | La fila de coches a levante, junto al pabellón |
 
