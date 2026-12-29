@@ -9,6 +9,7 @@ import {linkAirport} from './airfield.js'
 import {adelantar,pieza} from './acabado/pieza.js'
 import {ritmo,turnos} from './acabado/piloto/obra.js'
 import {alivio} from './alivio.js'
+import {ajena} from './niebla.js'
 import {abre} from './trazado/abre.js'
 import {ponCaras} from './parcelasA/alzados.js'
 import {survey} from './survey.js'
@@ -105,6 +106,7 @@ export async function abreCiudad({
    texto('workerCode').then(r=>r.text()),
    surfaceMap(gl,async()=>new Uint8Array(await (await baja('detalle.ktx2')).arrayBuffer()))
  ])
+ ajena.usada=true
  alAvanzar('Calles y edificios')
  await respiro()
  const vista=await porPartes(vistaPorPartes(lienzo,map,s,movil,coche,modelos,{source,grain,surfaces,suave:gl.getContextAttributes()?.antialias,manifest:zones,base}),pausa)
@@ -120,7 +122,7 @@ export async function abreCiudad({
  // Con color no se ve el cielo: se tapa con él. Sin nada, vuelve la bruma de Brisa.
  function ponNiebla(n){
    const color=n?.color!=null?new Color(n.color):null
-   fuera.niebla=n?{densidad:n.densidad??0,color}:null
+   fuera.niebla=n?{densidad:n.densidad??0,color}:null;ajena.fuerza.value=n?1:0
    vista.dome.visible=!color;escena.background=color
  }
  function mide(w=lienzo.clientWidth,h=lienzo.clientHeight){

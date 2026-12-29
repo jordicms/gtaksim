@@ -431,7 +431,8 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  const api={guardaLejos,pisa,dome:world.dome,menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,guarda,aprieta,
    restored(){
      post.resize(false);aprieta?.restaura()
-     sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
+     // La cercana y la de lejos: las dos vuelven vacías.
+     for(const {shadow} of scene.children.filter(o=>o.isDirectionalLight)){shadow.map?.dispose();shadow.map=null;shadow.needsUpdate=true}
      reflectionsAt.release()
      mirrors.reset()
      preview?.dispose();preview=null

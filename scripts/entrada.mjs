@@ -56,6 +56,12 @@ try{
    })
    await page.waitForTimeout(1500);await lista();await foto('3')
    assert.ok(await tonos()>ve*.6,'No se recupera la gráfica')
+   const refleja=await page.evaluate(async()=>{
+     const {escena}=muestra.ciudad,r=await new Promise(si=>{escena.onBeforeRender=si});escena.onBeforeRender=()=>{}
+     const e=escena.getObjectByName('Fachadas en volumen').children.map(o=>o.material?.envMap).find(Boolean)
+     return !!e&&!!r.properties.get(e).__webglTexture
+   })
+   assert.ok(refleja,'Los cristales se quedan sin reflejo')
    assert.deepEqual(errores.filter(e=>!/context/i.test(e)),[])
    console.log(`${modo} bien · abre en ${abre.toFixed(0)} s · anda ${anda.toFixed(1)} m · ${JSON.stringify(await page.evaluate(()=>muestra.ciudad.sectores))}`)
    await page.close()

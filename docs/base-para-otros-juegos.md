@@ -84,15 +84,13 @@ const ciudad=await abreCiudad({lienzo,datos:'./ciudad/',sitio:[x,z],hora:11.5,al
 
 `npm run build` deja en `web/` lo que hay que copiar a la carpeta `datos`: `ciudad.json`, `zones/`, `detalle.ktx2` y las imágenes `relieve`, `cubiertas` y `huerta`, con sus versiones `-movil`. `ciudad.json` no se publica con Brisa. El otro juego se compila con esbuild y el añadido `sinListas` de `scripts/listas.mjs`.
 
-**Muestra:** `ejemplos/ciudad.js`, con vista desde arriba, niebla, un personaje y un cono con choque. Se compila con `node ejemplos/compila.mjs`. `node scripts/entrada.mjs` la abre en un navegador y comprueba que anda, choca, pinta y se recupera si se pierde la gráfica.
+**Muestra:** `ejemplos/ciudad.js`, con vista desde arriba, niebla, un personaje y un cono con choque. Se compila con `node ejemplos/compila.mjs`. `node scripts/entrada.mjs` la abre en un navegador y comprueba que anda, choca, pinta y se recupera, con sus reflejos, si se pierde la gráfica.
 
 **En Brisa no cambia nada.** Comparado con fotos iguales en seis sitios: lo único que varía son los reflejos, que ya variaban de una vez a otra sin tocar nada. Quien abre la ciudad así deja un objeto en `s.ciudad`, y `render.js`, `graphics/game.js` y el acabado solo miran ahí si existe.
 
 Pendiente:
 
 - **Cerrar.** No se puede soltar la ciudad sin cerrar la página.
-- **Si se pierde la gráfica,** la ciudad vuelve sola, pero algunos cristales quedan oscuros hasta que se anda un trecho: el reflejo no se rehace en el acto.
-- **Niebla.** Al fondo de la calle asoma una franja fina sin velar. Falta ver qué pieza es.
 - **Gente que anda y tráfico.** Los mueve la partida de Brisa, que aquí está parada. Sí sale la gente de las terrazas, la playa y las plazas.
 - **Móvil.** No bajan solos los puntos ni el alcance cuando va lento, como hace Brisa.
 - **Escaparates.** En una calle llena no caben todos: los que sobran se quedan con la fachada sencilla y vuelven a probar cada 10 s. Con la cámara a más de 125 m no sale ninguno.

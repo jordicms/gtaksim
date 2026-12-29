@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {random} from './geo.js'
+import {velo} from './niebla.js'
 import {vivero} from './acabado/piloto/zona.js'
 
 // Periodic noise sampled in map metres. Both meshes evaluate identical fields
@@ -34,6 +35,7 @@ export function soilMap(){
  return map
 }
 export function landscape(shader,soil,backdrop=false){
+ const encima=velo(shader)
  shader.uniforms.soilDetail={value:soil}
  shader.uniforms.flightPhoto=soil.userData.flightPhoto||{value:0}
  shader.uniforms.flightExtent=soil.userData.flightExtent||{value:new T.Vector2()}
@@ -120,7 +122,7 @@ export function landscape(shader,soil,backdrop=false){
    .replace('#include <fog_fragment>',`
     float mist=1.-exp(-.00053*max(vFogDepth-42.,0.));
     vec3 scatter=fogColor*vec3(.78,.89,.98);
-    gl_FragColor.rgb=mix(gl_FragColor.rgb,scatter,mist*.93);
+    gl_FragColor.rgb=mix(gl_FragColor.rgb,scatter,mist*.93);${encima}
    `)
  if(!backdrop)vivero.tierra?.(shader)
 }
