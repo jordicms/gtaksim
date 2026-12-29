@@ -1,9 +1,11 @@
 // Cierres de la Parreta este: qué muro, qué reja y qué puertas tiene cada finca y a qué
 // calle abre. La línea y el sitio de cada puerta salen de scripts/parcelas-h-este/lindes.mjs.
 // F: visto en la foto del Catastro. E: estimado por la ortofoto y las casas vecinas.
+// V: visto desde la calle; está en ../vistaCalle.js y manda sobre lo de aquí.
 // Mismas piezas que parcelasF/norte/vallas.js y parcelasG/montemolino/vallas.js. Los
 // campos de cultivo, sin muro en la ortofoto, no están en la lista.
 import {tipos} from '../../parcelasF/norte/vallas.js'
+import {vistaCalle} from '../vistaCalle.js'
 const cal='#f8f6f0',crema='#ece0c8',negro='#34383a',pardo='#4a3a30',gris='#8d9193',verde='#a9c492',tapa='#e9e6dd',bloque='#b9b8b2',ladrillo='#b9775f'
 // La lámina de mampostería ya es parda: su tinte va casi blanco.
 const careada='#f7f3ea',rojiza='#efd9cb',dorada='#f7ecd0'
@@ -194,3 +196,5 @@ const murete={muro:[.913,.213,'#e6dcc0'],hoja:[cal,'lisa',1.813]},recorte={muro:
 vallas.get(2720).frentes={1:murete,2:murete,3:murete,4:murete,5:murete,6:murete,7:recorte,8:recorte,9:recorte}
 const conBrezo={muro:[1.313,.313,careada,'mamposteria'],reja:[1.213,'brezo','#3b3e3c',2.613]}
 vallas.get(2723).frentes={3:conBrezo,4:conBrezo,5:conBrezo,6:conBrezo,7:conBrezo}
+// Lo que se ha visto desde la calle, sobre lo estimado.
+vistaCalle(vallas,'este')

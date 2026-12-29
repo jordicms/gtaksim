@@ -11,11 +11,13 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 - **Tercera comparación del centro:** Leopoldo Querol, Mestre Cubells, García Sangüesa, les Oliveres, Desert, Miquel Peris, Évian-les-Bains y la Comba ante el colegio.
 - **Calles largas:** Avinguda del Ferrocarril, Avinguda de la Mediterrània, Ausiàs March, Carles Sarthou Carreres, Violant de Casalduch, Frares, Romerets, Ramón Muntaner y Mossén Elíes.
 - **Heliòpolis, las más transitadas:** Mohíno, Doctor Fleming de Z 3343 a 4340, Apòstol Santiago, el Palmeral, Gran Avinguda Jaume I al sur de Z 2335 y la Ratlla.
+- **Heliòpolis, bajadas a la playa y calles de dentro:** Bassot, Tasio, Rafael Balaguer, Mohíno hasta el mar, el Serradal, Ribalta, Pobla de Tornesa, Florida, Xert, Benlliure, Moró, Niño Perdido y Doctor Fleming al norte de Mohíno. Sin diferencias seguras: Curva, Senillar, Chapí, Serrano, Sigalero, Millars, Marjal, Jardí, Delícies, Polpís y Traiguera.
 - **Últimas filas del casco:** cada una con lo que le faltaba.
   - Santa Rita: el bajo del primer edificio de la izquierda pasa de ladrillo rojo a beis; lo confirman la calle y la foto del Catastro de 2017.
   - La Mar: zócalos y tapias en ocre, rosado y arena, según las mismas dos fuentes.
   - Ajuntament: pavimento rojo a los dos lados del paso del aparcamiento de Metge Segarra, X −1071.
   - Moscatell: la tapia vieja es de verdad un muro viejo, ahora en tono de ladrillo desconchado. Los coches quedan como estimados.
+- **La Parreta y Montornés, las de entrada:** avinguda de la Parreta, les Palmes, la Pobla, Ample, Terrerola y Riu Ebre ([ficha 13](acabado-salida/comparar-con-la-realidad-13.md)). El Barranquet, Ferradura, Riu Tajo y la Melodia ya coincidían.
 
 ### Dado por estimado en las cerradas
 
@@ -45,16 +47,37 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Mossén Elíes | Batería a 90°, en la foto algo oblicua; más o menos la mitad de las plazas ocupadas | Repite la del otro lado; los coches salen por sorteo, como en las demás baterías |
 | Mohíno | Sin las balizas del carril bici ni los rectángulos grises de la acera de X −340 | Las balizas se ven en una sola foto borrosa; los rectángulos son un dibujo de losa |
 | Doctor Fleming | Los coches del juego pisan el carril de giro de Z 3756 a 3797; sin raya entre Z 3803 y 3828 | La red del juego tiene un carril por sentido; ese trozo lo tapa un autobús |
+| Doctor Fleming, cuña de Z 3732 a 3756 | Mide 0,7 m de ancho; en la calle, 1,2 | Más ancha, los coches del juego la pisarían |
+| Doctor Fleming, al norte | Las esquinas rojizas de la cebra de X −96 | El tono sale de una foto borrosa |
+| Mohíno, junto al Serradal | Sin la hilera de árboles de detrás de la batería | En el plano la tapia empieza donde acaban los coches |
+| Serradal, hacia el sur; Delícies y Chapí | Sin un contenedor suelto en cada una | Se ven al fondo de la foto y su sitio no se puede medir |
+| Serradal, junto a Mohíno | Los cinco contenedores, unos diez metros al norte de su sitio | En su sitio taparían los porches y la puerta de la casa del juego |
+| Moró | La acera sin los recuadros de losa oscura | Se ven en la ortofoto, pero no su material |
+| Rafael Balaguer | Sin el carril que se une desde la isleta | No se distinguen sus rayas |
 | Apòstol Santiago | La raya del lado del mar donde no hay foto | Se ve igual en los tres trozos medidos, a lo largo de toda la calle |
 | Gran Avinguda Jaume I, sur | Sin arbolitos ni isletas rojas en las esquinas de Z 2430 | Se ven en la ortofoto, pero no su forma |
 | La Ratlla | La mediana, de 0,9 m; en la ortofoto mide alrededor de un metro | Es lo que cabe entre las dos calzadas del plano |
+| La Parreta, Palmes y la Pobla | Sin dos rayas sueltas de la Parreta ni las palmeras con isleta del final de la Pobla; tres fincas con cierre estimado | Las rayas no se sabe qué son; la isleta cae en el eje por el que circula el juego; las fincas no tienen foto útil |
 
 ## Por cerrar, primero las más transitadas
 
-Ninguna: el 29 de diciembre de 2026 se cerraron las últimas de esta lista.
+Casco, villas y paseo: ninguna; el 29 de diciembre de 2026 se cerraron las últimas.
+
+La Parreta y Montornés, segunda tanda. Se han mirado una vez y son calles interiores:
+
+| Calle | Qué se ve distinto |
+|---|---|
+| Sureres | Le faltan la raya blanca del borde derecho y su seto |
+| Carrasca | No tiene acera a la izquierda y a la derecha solo una franja estrecha |
+| Llimeres | Franja estrecha y clara en vez de acera; maleza a la izquierda |
+| Mimosas | A la derecha, seto alto sobre murete blanco |
+| Andròmeda | Muro de piedra seca a la izquierda |
+| Timonet | A la izquierda, arcén con adelfas y sin acera |
+| Tarongers | Cierres y aceras, por comparar una segunda vez |
 
 ## Sin referencia válida
 
 La foto pública es muy antigua o mira a otro lado. No se inventa nada: se quedan como están.
 
 - Santa Àgueda, Mestre Segarra, la Constitució y Espadilla.
+- Les Cerves, en Montornés: ninguna vista útil.

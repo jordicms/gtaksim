@@ -1,6 +1,7 @@
 import {edge,outer} from '../curbs.js'
 import * as v from './secciones.js'
 import {centro} from './mediana.js'
+import {muebles} from './playa.js'
 
 const cada=(a,b,paso)=>{if(a===b)return [a];const n=Math.max(1,Math.round(Math.abs(b-a)/paso));return Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)}
 export function elementos({run,row,sign,place,light}){
@@ -8,6 +9,7 @@ export function elementos({run,row,sign,place,light}){
  // Fleming, Bassot, Tasio y Balaguer: báculos junto al bordillo.
  farolas(v.flemingC,-1,3726,3350,31,.5);farolas(v.flemingS,-1,3946,3846,33,.5)
  farolas(v.bassot,1,478,345,33,.5);farolas(v.tasio,-1,552,462,30,.5);farolas(v.balaguer,1,664,548,29,.5)
+ muebles({run,row,place})
  farolas(v.hierro,1,300,185,38,.5);farolas(v.serradal,1,3438,3345,31,.5);farolas(v.mohinoB,1,240,196,22,.5)
  farolas(v.apostol,-1,3300,3480,30);farolas(v.apostol,-1,3520,3640,30);farolas(v.apostol,-1,3664,3782,30);farolas(v.apostol,-1,3812,3954,28)
  farolas(v.flemingS,1,4310,3975,48,.5);farolas(v.apostol,-1,3975,4040,28);farolas(v.curva,-1,815,705,28);farolas(v.senillar,1,855,712,29,.5)
