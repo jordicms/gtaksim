@@ -239,9 +239,30 @@ Lo que sube es recorrer la ciudad. Cuatro minutos por Sant Tomàs, Castelló, He
 Probado y retirado, porque no baja el máximo:
 
 - Soltar la copia del suelo ya subido a la gráfica: 1.378, 1.442 y 1.445 MB en tres recorridos. Son 15 o 20 MB.
-- Dejar el registro de caras medidas en tablas de números: 1.442 y 1.445 MB, ya incluidos arriba.
+- Dejar el registro de caras medidas en tablas de números: 1.442 y 1.445 MB, ya incluidos arriba. No descarta la idea: los objetos vivos eran los mismos con y sin el cambio, así que es probable que las fichas sueltas no llegaran a irse.
 
 Lo que queda está muy repartido: unos seis millones de piezas vivas, sobre todo puntos `[x, z]` sueltos de más de veinte dueños distintos.
+
+### Las mallas de los edificios sueltan su copia
+
+Solo en el teléfono (`src/copias.js`). Los colores y las normales, nada más subir a la gráfica; los puntos, cuando las fachadas y los locales ya los han mirado. La lista en la que se esconden trozos se queda. `?copias=si` no suelta nada, para comparar.
+
+El mismo recorrido de cuatro minutos en Safari, con la misma compilación:
+
+| | Media | Pico |
+|---|---|---|
+| Sin soltar, dos pasadas | 1.228 y 1.215 MB | 1.372 y 1.350 MB |
+| Soltando, tres pasadas | 1.203, 1.191 y 1.200 MB | 1.341, 1.358 y 1.307 MB |
+
+Son unos 25 MB de media. El pico no baja con claridad: las pasadas se pisan.
+
+Si se pierde la gráfica, los sectores se vuelven a levantar detrás del velo. Probado en Chrome móvil: perderla, recuperarla, pedalear, tocar la pantalla y viajar a cuatro sitios. Quedan los mismos sectores y triángulos que sin soltar copias, y la foto cambia lo mismo (13,7 y 13,6 % de los puntos: la cámara, las nubes, las hojas y la gente). En un iPhone no se ha probado.
+
+### Diez minutos seguidos
+
+Una pasada de `429faae8`: el pico acumulado fue de 1.382, 1.403, 1.421 y 1.468 MB al acabar cada vuelta. Los objetos vivos casi no crecen desde el minuto cuatro (429 y 435 MB). Lo demás sube y baja en dientes de sierra, también parado. Lo más probable es que sea basura sin recoger; WebKit no dice qué hay dentro.
+
+Por su código, WebKit deja crecer la memoria en proporción a lo que sigue vivo. De ahí que convenga más tener menos cosas vivas que fabricar menos basura.
 
 ### Un fallo de Safari al montar fachadas
 
@@ -258,7 +279,7 @@ El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. 
 
 - Contra `cf5a4a10`, el procesador del móvil gasta de 0,6 a 1,25 ms más por cuadro a freno 4.
 - En los primeros 15 segundos se pierden de 3 a 7 cuadros más que en `cf5a4a10`, aunque el tirón más largo baja de unos 425 a entre 239 y 301 ms.
-- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. Las mallas cercanas siguen en la página por si el teléfono pierde la gráfica.
+- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. Las mallas del suelo y las calles (de 53 a 69 MB) siguen en la página por si el teléfono pierde la gráfica: no hay quien las rehaga.
 - La primera vez que salen los rótulos `kinesis` hay un parón de 46–82 ms a freno 4.
 - La lámina de escaparates lejanos pierde algo de detalle. A 30 y 60 m no se aprecia; en una calle con muchas tiendas juntas no se ha mirado.
 
