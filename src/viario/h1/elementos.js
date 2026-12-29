@@ -10,7 +10,7 @@ export function elementos({run,row,sign}){
  farolas(v.palmes,-1,18,226,29);farolas(v.palmes,-1,252,386,27,1.2)
  farolas(v.barranquet,1,22,232,32,1.9);farolas(v.barranquet,1,270,398,32);farolas(v.barranquet,-1,40,215,35,1.9)
  farolas(v.llimeres,1,24,93,23);farolas(v.llimeres,1,130,285,31);farolas(v.tarongers,1,20,335,32)
- for(const [id,k,a,b]of [[v.hayas,1,12,130],[v.olivos,-1,46,185],[v.olivosO,1,10,40],[v.tomillar,1,12,85],[v.xops,1,20,190],[v.salzes,1,14,64],
+ for(const [id,k,a,b]of [[v.hayas,1,12,130],[v.olivos,-1,40,185],[v.olivosO,1,10,40],[v.tomillar,1,12,85],[v.xops,1,20,190],[v.salzes,1,14,64],
   [v.mirador,1,14,198],[v.acacies,1,14,186],[v.pobla,-1,8,150],[v.cerves,1,40,372],[v.cervesE,1,6,34],[v.piteres,1,40,205],[v.matissa,1,14,104],
   [v.mino,1,10,78],[v.parretaB,1,12,56],[v.coscoll,1,12,90],[v.carrasca,1,10,66],[v.arbocers,1,12,46]])farolas(id,k,a,b)
  // Alcorques de l'avinguda del Barranquet, uno a uno.
