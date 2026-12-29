@@ -53,6 +53,7 @@ export function elementos({run,place,sign,row,light,add}){
  // Conde Bau y las dos partes de Baladres.
  const c=run(bau),b=run(baladres),o=run(24030904)
  row(c,1,.23,'lamp',[-1270.2,-1308.74,-1345.48,-1380.76])
+ place(c,-1272.7,4.15,'mast','madera');place(c,-1280.2,-2.95,'planter')
  for(const z of [-1310.2,-1311.9,-1313.6,-1315.3])place(c,z,2.752,'container')
  place(c,-1309.03,2.79,'peg','amarillo')
  for(const [k,z] of [[-1,-1311.7],[1,-1317.15],[1,-1321.26]])place(c,z,2.87*k,'planter')
