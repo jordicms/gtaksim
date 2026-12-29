@@ -35,8 +35,9 @@ const via=(id,izq,ai,der,ad,tipo='b1')=>[id,[+(2*Math.min(menor(izq),menor(der))
 // Hacia una calle que nadie ha medido, el ancho del mapa en los últimos metros.
 const sale=(v,l,mapa,m=8)=>[[0,v],[l-m,v],[l,mapa]]
 export const calles=new Map([
- // Avenidas de entrada.
- via(parreta,2.5,1,3.4,0),via(cruce,2.6,1,3.6,0),via(parretaO,[[0,2.5],[6,2],[113,2],[121.3,3.3]],1.3,3.3,0),
+ // Avenidas de entrada. En la Parreta la acera va a la derecha subiendo; enfrente hay
+ // solo tierra hasta el paso de peatones de arriba.
+ via(parreta,2.5,[[0,0],[162,0],[166,1]],3.4,1),via(cruce,2.6,0,3.6,1),via(parretaO,[[0,2.5],[6,2],[113,2],[121.3,3.3]],1.3,3.3,0),
  via(palmes,2.6,[[0,1.3],[230,1.3],[240,1.9]],3.3,[[0,1.3],[56,1.3],[62,.5]]),
  via(palmesEntra,2.6,0,4,1.5),via(palmesSale,2.6,0,[[0,3.3],[6,4.4],[18,4]],0),
  via(rampa,3.3,0,3.4,0),via(carrerassa,[[0,3.3],[2,4],[8,4],[16,2.6]],0,3.6,.5),via(puente,3.3,0,3.3,0),
@@ -74,7 +75,7 @@ export const estrechas=[tarongers,hayas,matissa,arbocers,mino,coscoll,parretaB,p
 
 // Isleta con palmitos de la plaça del Romeral y triángulo pintado de Les Palmes.
 export const islas=[{p:[[-2413.4,2750.8],[-2411.8,2750.8],[-2404.6,2761.8],[-2404.8,2764.2],[-2407,2764.8],[-2419.6,2761],[-2421,2759]],
- relleno:'#a08463',capa:'gravel',plantas:[['palmera',-2413.2,2754.6,3.4],['mata',-2409.4,2758.4,1],['mata',-2416,2757.4,.7],['mata',-2411,2761.6,.8]]}]
+ relleno:'#93947a',capa:'gravel',plantas:[['palmera',-2413.2,2754.6,3.4],['mata',-2409.4,2758.4,1],['mata',-2416,2757.4,.7],['mata',-2411,2761.6,.8]]}]
 export const isletas=[{p:[[-2402.8,3211.2],[-2405.2,3216.4],[-2395,3219]],alto:0,relleno:'#8fa894'}]
 // Asfalto fuera de las cintas: los dos triángulos, la entrada de los caminos en la
 // Carrerassa y la plaza donde se juntan La Pobla, Carrasca y Coscoll.

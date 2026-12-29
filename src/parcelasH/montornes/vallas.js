@@ -1,7 +1,9 @@
 // Cierres de Montornés: qué muro, qué reja y qué puertas tiene cada finca y a qué
 // calle abre. La línea y el sitio de cada puerta salen de lindes.mjs.
 // F: visto en la foto del Catastro. E: estimado por la ortofoto y las casas vecinas.
+// V: visto desde la calle; está en ../vistaCalle.js y manda sobre lo de aquí.
 import {tipos} from '../../parcelasF/norte/vallas.js'
+import {vistaCalle} from '../vistaCalle.js'
 const cal='#f8f6f0',crema='#ece0c8',ocre='#dcc08c',negro='#34383a',pardo='#4a3a30',gris='#8d9193',verde='#a9c492',tapa='#e9e6dd',bloque='#b9b8b2',barro='#c98a68',hierba='#54735f'
 // La lámina de mampostería ya es parda: su tinte va casi blanco.
 const careada='#f7f3ea',rojiza='#efd9cb',amarilla='#f7ecd0'
@@ -254,3 +256,5 @@ export const fincas=[...vallas.keys()]
 // A Teuladins, tapia color teja con la enredadera por encima; a Timonet, la blanca.
 const teja=con(tapia('#a87a6b',1.413),1.713)
 vallas.get(1889).frentes={1:teja,2:teja,3:teja,4:teja,5:teja,6:teja}
+// Lo que se ha visto desde la calle, sobre lo estimado.
+vistaCalle(vallas,'montornes')

@@ -6,7 +6,7 @@ H1 va de X −2700 a −1620 y de Z 2340 a 3600. Son 49 vías. La Carrerassa al 
 
 | Zona | Qué hay ahora |
 |---|---|
-| Avinguda de la Parreta y de les Palmes | 5,9 m de calzada, línea de borde y central, acera a un lado y cuatro pasos de peatones con los de la Pobla. El cruce de las dos tiene su isleta pintada. |
+| Avinguda de la Parreta y de les Palmes | 5,9 m de calzada, líneas de borde y central, acera a un lado (en la Parreta, a la derecha subiendo hasta el paso de arriba) y cuatro pasos de peatones con los de la Pobla. El cruce de las dos tiene su isleta pintada. |
 | Avinguda del Barranquet | Dos filas de alcorques, uno a uno, y coches aparcados. |
 | Plaça del Romeral | Isla con palmera y la calzada abierta alrededor. |
 | Calles de la Pobla y les Cerves | Entre 4,8 y 6 m, con sus aceras, sus coches y sus dos baterías de aparcamiento. |

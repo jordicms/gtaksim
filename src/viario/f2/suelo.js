@@ -3,6 +3,7 @@ import {trazos,firmeSinAcera,reparte} from '../trazos.js'
 import {dibujaGlorietas,dibujaIsletas} from '../glorieta.js'
 import * as v from './secciones.js'
 import {pintaMohino,firmeRamales} from './mohino.js'
+import {pintaPlaya} from './playa.js'
 
 export function dibuja(view){
  if(!view.viario.runs.size)return
@@ -22,7 +23,7 @@ export function dibuja(view){
    }
  }
  const {ceda,alto,treinta,rumbo,barra,banda,orilla,aspa}=trazos(view)
- pintaMohino(view)
+ pintaMohino(view);pintaPlaya(view)
  for(const [id,a,b]of reparte(view.viario,[v.jaumeA,v.jaumeB,v.jaumeC],2733,2859))for(const k of [-1,1])banda(id,k,a,b)
  // Apòstol Santiago: raya continua del lado del mar. El Palmeral y Ribalta: la de los coches.
  orilla(v.apostol,-1);banda(v.palmeral,1,2790,2870);banda(v.ribaltaSur,-1,2710,2830)

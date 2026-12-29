@@ -27,7 +27,7 @@ Casillas X −20 a −17, Z 16 a 19: 216 fincas y 1.037 cuerpos en catorce casil
 ## Estimado
 
 - La fachada de las fincas 1951, 2034, 2073, 2180, 2183 y 2308, sin foto útil, y la de la 1823, cuya foto solo enseña el muro.
-- Las caras que no salen en la foto, el sitio exacto de cada puerta y los cierres con `E` en `vallas.js`.
+- Las caras que no salen en la foto, el sitio exacto de cada puerta y los cierres con `E` en `vallas.js`. Los de `V` se han visto desde la calle: están en `src/parcelasH/vistaCalle.js`.
 - La altura de apoyo de cada cuerpo, con el terreno del juego, que no trae los bancales.
 - La altura del transformador de la finca 2294.
 

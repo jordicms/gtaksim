@@ -6,7 +6,7 @@ export function elementos({run,row,sign}){
  // Sombras de báculo en la ortofoto: cada 25 o 30 m en las avenidas y en Llimeres.
  // En las demás calles se sigue esa separación.
  const farolas=(id,k,a,b,paso=30,d='tapia')=>{if(run(id))row(run(id),k,d,'lamp',cada(a,b,paso))}
- farolas(v.parreta,-1,12,162,27,.45);farolas(v.parretaO,-1,14,110,30)
+ farolas(v.parreta,1,12,162,27);farolas(v.parretaO,-1,14,110,30)
  farolas(v.palmes,-1,18,226,29);farolas(v.palmes,-1,252,386,27,1.2)
  farolas(v.barranquet,1,22,232,32,1.9);farolas(v.barranquet,1,270,398,32);farolas(v.barranquet,-1,40,215,35,1.9)
  farolas(v.llimeres,1,24,93,23);farolas(v.llimeres,1,130,285,31);farolas(v.tarongers,1,20,335,32)
