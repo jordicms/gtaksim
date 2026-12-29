@@ -19,6 +19,7 @@ import {playerCars} from './roadCars.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
 import {updateSky,sunlight,flightLight} from './sky.js'
+import {solQuieto,saltaHora} from './momentos.js'
 import {footHeight} from './paseo.js'
 import {privatePools} from './privatePools.js'
 import {walkingAim} from './trips.js'
@@ -27,6 +28,7 @@ import * as T from 'three'
 import {mundoPorPartes} from './world.js'
 import {deUna} from './porPartes.js'
 import {guardado} from './guardado.js'
+import {soltado} from './copias.js'
 import {prensa} from './prensa.js'
 import {laminas} from './art.js'
 import {aprietaMallas} from './packSurface.js'
@@ -157,6 +159,7 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
    if(!cortos.has(r))cortos.set(r,{...r})
    const q=cortos.get(r);q.draw=r.draw*alivio.dibujo;q.detail=r.detail*alivio.detalle;return q
  }
+ const solFijo=solQuieto()
  let sombraVieja=0,vistoX=1e9,vistoZ=1e9,tanda=0
  let lines
  function drawColliders(lab){
@@ -209,12 +212,13 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
    const ground=height(...p)+(s.foot&&height!==upper&&s.bridge.pavement(p)||pavement?.(p)||0)
    const {dome,clubs}=world
    if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)
-   updateSky(atmosphere,s.rhythm.sol??h,light,s.t)
+   const hora=s.rhythm.sol??h
+   updateSky(atmosphere,hora,light,s.t)
    const arrival=api.arrival
    const spread=flightLight(sun,flying||arrival?.plane,ground)
    const shift=spread*131,shadowHeading=flying?.a||0
    sunlight(atmosphere,sun,fill,p[0]+Math.sin(shadowHeading)*shift,
-     flying?T.MathUtils.lerp(flying.h,ground+19,spread):ground,p[1]-Math.cos(shadowHeading)*shift)
+     flying?T.MathUtils.lerp(flying.h,ground+19,spread):ground,p[1]-Math.cos(shadowHeading)*shift,solFijo(hora,dt))
    aircraft?.update(s,dt,mode)
    // En pasos que no se ven (menos de medio tono): si no, la niebla cambia una
    // pizca en cada cuadro y hay que mandarla otra vez a cada sombreador.
@@ -375,11 +379,13 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
  //   'monta'   todavía no se dibuja: en pantalla sigue la imagen de antes
  //   'pinta'   hay que dibujar con el juego parado
  const SALTO=120,VELO=130,LEJOS=mobile?420:560,TOPE=2500,PASO=mobile?12:16,PRISA=mobile?20:30
- let estaba=null,viaje=null
+ // Elegir otra hora también va tras el velo: cambian a la vez sombras, cielo y reflejos.
+ let estaba=null,eran=null,viaje=null
  function travel(){
    if(s.room)return null
-   const p=s.player(),salta=!!estaba&&dist(p,estaba)>SALTO
-   estaba=[p[0],p[1]]
+   const p=s.player(),hora=s.rhythm.sol??s.rhythm.h
+   const salta=!!estaba&&(dist(p,estaba)>SALTO||saltaHora(eran,hora))
+   estaba=[p[0],p[1]];eran=hora
    if(s.flight||s.photos.lens){viaje=null;ritmo.prisa=0;return null}
    const now=performance.now()
    if(salta)viaje={desde:now,pinta:0,libres:0}
@@ -418,6 +424,8 @@ export function* vistaPorPartes(canvas,map,s,mobile,gt,models,options){
      mirrors.reset()
      preview?.dispose();preview=null
      world.localShops.restore()
+     // Los edificios se levantan de nuevo detrás del velo, como al llegar de un viaje.
+     if(soltado()){world.stream.rehace();viaje={desde:performance.now(),pinta:0,libres:0}}
    },
    preview(...args){if(renderer.getContext().isContextLost())return;preview??=showroom(renderer,fleet.cars);preview(...args)}
  }

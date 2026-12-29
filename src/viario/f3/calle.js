@@ -1,5 +1,7 @@
 import {dist} from '../../geo.js'
 import * as v from './secciones.js'
+import {vias,ejeFleming} from './fleming.js'
+import {losaMohino} from '../f2/mohino.js'
 
 // Carril por el que se circula, desde el eje y a la derecha de la marcha.
 const carriles=[[v.apostol,-.8],[v.flemingN,0],[v.mohinoMar,.3],[v.hierro,0],[v.curva,.05],[v.senillar,-.35],[v.chapi,1.1],[v.asensio,1],[v.rodrigo,1],[v.serrano,1.1],[v.iturbi,1.3],[v.fortea,1.2],[v.espla,1.3],[v.marjal,1],[v.jardi,-.8],[v.millars,-.8],[v.jardiA,0],[v.jardiB,0],[v.jardiC,0],[v.porcar,-1],[v.porcarMar,1.1],[v.sorolla,1.1],[v.jardiMar,.6],[v.arrossars,-.4],[v.toll,.5],[v.moro,0],[v.machado,.3],[v.delibes,-1],[v.nino,-.6],[v.villahermosa,.7],[v.castellfort,0],[v.castellnovo,0],[v.bellido,1],[v.enlace,-.8],[v.ribera,1],[v.riberaMar,1],[v.vega,.6],[v.vegaMar,1.1],[v.calderon,1],[v.calderonMar,1.2],[v.blaumar,1],...v.ramales.map(id=>[id,0]),
@@ -13,7 +15,7 @@ export const estrechas=[v.hierro,v.chapi,v.asensio,v.rodrigo,v.serrano,v.iturbi,
  v.turina,v.sarasate,v.falla,v.granados,v.maza,v.torroba,v.tenerife,v.servicio,v.penella,v.murillo,v.soler,v.zuloaga,v.cati,v.calig,v.orpesa,v.montanejos,v.costur,v.sorita,
  v.tamarits,v.tamaritsS,v.peman,v.pemanO,v.blasco,v.neruda,v.azorin,v.azorinE,v.miro,v.miroE,v.benavente,v.benaventeE,v.balaguerO,v.balaguerT,v.villamalur,v.zucaina,v.alcudia,v.torralba,v.arrossarsN]
 export const dobles=[v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS,v.mohinoB,v.bassot,v.tasio,v.balaguer,v.serradalN,v.serradal,v.serradalP,v.mohinoC,v.mohinoD,v.moroB,v.moroC,v.moroD,v.serradalS,v.palmeral,v.camiRE,v.camiR]
-const fleming=new Set([v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS])
+const fleming=new Set(vias)
 export function configura(plan,map){
  const {runs,repainted,marks}=plan
  for(const t of runs.values()){
@@ -21,7 +23,10 @@ export function configura(plan,map){
    t.tiles={color:'#cfc9bc'}
    if(t.kind==='b1-hormigon')t.ground=[v.murillo,v.balaguerT,v.zucaina].includes(t.id)?'#aba08c':t.id===v.penella?'#c2c0b9':t.id===v.jardi?'#b5b7b8':'#c4b190'
    // Fleming: losa clara con paños rojizos, vistos en la calle; su compás es estimado.
-   if(fleming.has(t.id))t.tiles={color:'#d9cfbc',ink:'#b4735f',step:4.6,tramo:1.5}
+   // A poniente la acera es lisa. Desde Z 3922 lo rojo es una franja junto al bordillo, con bandas claras.
+   if(fleming.has(t.id)){t.tiles={color:'#d9cfbc',ink:'#b4735f',step:4.6,tramo:1.5,lado:1};t.rayado=ejeFleming(t)}
+   if(t.id===v.flemingS)t.tiles={color:'#d9cfbc',band:'#b4735f',desde:.5,franjas:[[.08,.5]],ink:'#ebe3d2',step:6.6,tramo:1.6,lado:1,entre:[590,685]}
+   if(t.id===v.mohinoC||t.id===v.mohinoD)t.tiles=losaMohino
    if(!t.left||!t.right)t.walkSide=t.left?-1:t.right?1:0
    // Donde el eje sale del ámbito el bordillo baja hasta la calle general.
    for(const s of [0,t.length]){

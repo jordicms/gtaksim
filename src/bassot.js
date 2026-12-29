@@ -1,4 +1,4 @@
-import {box,tube,ball,label} from './art.js'
+import {box,seto,tube,ball,label} from './art.js'
 import {clamp} from './geo.js'
 
 // Z is the local coordinate on the avenue. This section follows the turn
@@ -12,7 +12,7 @@ export function fences(){
  for(let a=startBassot;a<endBassot;a+=2.4){
    const b=Math.min(endBassot,a+2.4),z=(a+b)/2
    if(z>3422&&z<3457||junction(z)||gates.some(g=>Math.abs(z-g)<2.05))continue
-   const style=z<3446?'slats':z<3486?'hedge':z<3568?'balusters':'rails'
+   const style=z<3446?'recorte':z<3486?'hedge':z<3553?'balusters':z<3606?'paneles':'malla'
    runs.push({a,b,z,style})
  }
  return runs
@@ -70,8 +70,20 @@ export function bassot({scene,at,height,place,pole,spot,palm,pine,plants,props,l
    const len=(end-a)*1.183
    b('#e9decb',t,-6.08,.462,.235,.97,len)
    b(white,t,-6.08,.974,.285,.092,len)
-   if(style==='slats'){
-     for(let j=0;j<6;j++)b('#684e3b',t,-6.06,1.1+.138*j,.12,.112,len)
+   if(style==='recorte'){
+     // Seto recortado detrás del murete ocre.
+     place(seto,'#64854c',t,-6.4,1.4,.7,1.4,len)
+     continue
+   }else if(style==='paneles'){
+     // Muro gris rosado con pilares y paños oscuros.
+     b('#cdbfb4',t,-6.08,.72,.25,.6,len)
+     b('#5d5f57',t,-6.08,1.32,.05,.62,len)
+     b('#cdbfb4',a,-6.08,.95,.34,1.6,.34)
+     continue
+   }else if(style==='malla'){
+     // Paños de malla verde entre pilares crema.
+     b('#3f5a49',t,-6.08,1.28,.05,.56,len)
+     b(white,a,-6.08,1.05,.26,1.2,.2)
    }else if(style==='balusters'){
      for(let j=0;j<10;j++){
        const q=a+(j+.5)*(end-a)/10
@@ -81,9 +93,9 @@ export function bassot({scene,at,height,place,pole,spot,palm,pine,plants,props,l
      b(white,t,-6.08,1.36,.282,.076,len)
    }else{
      b(white,a,-6.08,1.29,.103,.75,.115)
-     for(const y of [1.12,1.34,1.56])b(style==='rails'?white:ink,t,-6.08,y,.047,.044,len)
+     for(const y of [1.12,1.34,1.56])b(ink,t,-6.08,y,.047,.044,len)
    }
-   place(plants.Seto,style==='rails'?'#86a461':'#a2ad68',t,-6.91,1.18,1.34,1.21,len*.78)
+   place(plants.Seto,style==='malla'?'#86a461':'#a2ad68',t,-6.91,1.18,1.34,1.21,len*.78)
  }
  for(const t of [3401,3407,3414,3421,3434,3440]){
    b('#88644e',t,-4.75,.119,1,.022,1)

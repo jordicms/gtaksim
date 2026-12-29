@@ -53,6 +53,8 @@ export const aparcamiento=[
  [25924247,1,-1260,-1404,2.9],[25924247,1,-1425,-1497,2.9],
  [25924248,-1,-106,-152,2.3],
  [25924252,-1,-1260,-1383,2.2],[25924252,-1,-1403,-1500,2.2],
+ // Al norte, ante el colegio: dos coches y, hasta la cebra, la banda sin aparcar con su zigzag.
+ [25924252,1,-1404,-1406.5,2.2,'existing'],[25924252,1,-1406.5,-1419,2.2,'visto'],[25924252,1,-1419,-1498,2.2,'existing'],
  // Cuarter: ensanche oeste sin uso confirmado y carril bici a nivel de
  // calzada por el este (vía 32789852). Ninguno recibe coches.
  [26047381,-1,-84,-121,1.8,'existing'],[26047381,1,-82,-135,2.4,'existing'],

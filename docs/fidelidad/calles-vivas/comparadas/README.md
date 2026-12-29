@@ -96,3 +96,24 @@ Diciembre de 2026. Las calles del centro que solo tenían una comparación, mira
 **Estimado:** el alto de las palmeras, del seto y de la valla azul, las farolas de Ausiàs March y todos los tonos. La valla azul se ve en Z −150, 20 y 140; entre esos puntos se ha seguido la acera.
 
 En el juego las calzadas y los pasillos no siempre caen donde en la ortofoto: el mobiliario se arrima a la acera o a la mediana del juego, hasta dos metros de su sitio medido.
+
+# Muntaner, Elíes y seis calles de Heliòpolis
+
+29 de diciembre de 2026. Heliòpolis se ha mirado desde 26 puntos con la vista pública y se han elegido las seis calles con más diferencias. Casi todas las fotos de calle se ven borrosas: las cotas salen de la ortofoto PNOA, enderezada a lo largo de cada calle, con un error de 0,3 a 0,5 m. Tras corregirlas se han vuelto a mirar 28 puntos del juego contra lo anotado de cada foto.
+
+| Calle | Qué se ha visto | Qué se ha cambiado |
+|---|---|---|
+| Ramón Muntaner | Farolas altas, grises, de un solo brazo, a los dos lados y cada treinta metros. No son de brazo doble. Al oeste, árboles a los dos lados; al norte, dos coches y un zigzag amarillo | Todo ello. Fuera los faroles oscuros puestos por regla |
+| Mossén Elíes | Batería también a levante, contra el muro azul, con árboles entre las plazas y farolas altas | Las tres cosas, de Z −21 a 82. La acera llega al muro |
+| Mohíno | Al oeste, carril bici verde a ras de la calzada con raya blanca ancha, eje continuo y filas rematadas con cebreado; mediana plantada y cebreado entre los dos ramales; al este, acera a paños y carriles de giro en X −118 | Todo ello. La acera ancha del sur llega a X −212, con sus árboles |
+| Doctor Fleming | Eje continuo salvo en los cruces, raya de aparcar a los dos lados, alcorques largos con palmera o bola de seto, cebreado y carril de giro ante Balaguer, cebra roja en Z 3898; a poniente la acera es lisa | Todo ello, con cinco árboles junto a la cebra |
+| Apòstol Santiago | Raya blanca continua del lado del mar | La raya |
+| El Palmeral | Paños granates en las dos aceras desde Z 2925; raya de aparcar al oeste | Las dos cosas y la retícula amarilla de Z 2701 |
+| Gran Avinguda Jaume I, sur | Raya de aparcar a los dos lados | La raya, de Z 2335 a 2545 y de 2733 a 2859 |
+| La Ratlla | Mediana verde y baja con bordillo y farolas de doble brazo | La mediana y tres farolas. Las filas de coches de dentro se apartan |
+
+También en Ribalta, la raya de aparcar de Z 2710 a 2830.
+
+**Estimado:** el alto de las farolas y de las plantas, los topes entre plazas y todos los tonos.
+
+**Pendiente:** el Sigalero tiene tres contenedores en la calzada en X −820, pero la foto no deja saber en qué lado.

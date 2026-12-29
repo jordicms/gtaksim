@@ -1,4 +1,4 @@
-import {bloque,villa,vanos,entre,lados,hilera,corto,mar,torre,por,rumbo,F} from './taller.js'
+import {bloque,villa,vanos,entre,lados,ciego,hilera,corto,mar,torre,por,rumbo,F} from './taller.js'
 // Grupo 2 · franja del mar, de Rafael Balaguer a la Ratlla.
 const BLANCO='#f5f3ec',CREMA='#ecdfc0',HUESO='#efe8d6',PARDO='#6b4430',GRIS='#8d9193',TEJA='#cfae96'
 
@@ -9,10 +9,11 @@ bloque(3680,F,{tone:'#e6dcc2',trim:'#e6dcc2',azotea:'#b98a6a',hierro:'#4a4038',d
 // Apartamentos Riviera: balcones de obra en escalera hacia la esquina.
 bloque(3682,F,{tone:'#d6c6a8',trim:'#d6c6a8',azotea:'#a99a80',baranda:'chapa',hierro:'#d6c6a8',dentro:'#bba988',tapia:'#e3c4ae',
  cara:torre('T2.8','V1.2',{desde:4.6,b:'~N2.4'})})
-// Dos torres de forjados anchos y galerías corridas, sobre la planta baja común.
-bloque(3802,F,{tone:'#d9cbaa',trim:'#e6dcc2',franja:'#e6dcc2',azotea:'#bdbab1',hierro:'#3b3a38',dentro:'#4a4038',tapia:HUESO,
- cara:torre('K3','V1.2 V.7x.9',{desde:4.6}),terraza:{letra:'K',mirador:'#3b3a38',slab:'#e6dcc2'},
- vol:{10494:{tone:HUESO,lados:lados(r=>({b:r.length>6?'~N2.6':'',a:''}))}}})
+// Castellmar: torres de obra ocre con terrazas de antepecho macizo y fondo oscuro,
+// sobre una planta baja común que a la calle es un muro ciego (vista pública de 2024).
+bloque(3802,F,{tone:'#dcc496',trim:'#e6d3aa',franja:'#e6d3aa',azotea:'#bdbab1',hierro:'#3b3a38',dentro:'#6a5a48',tapia:'#d9c49c',v:'#4a4038',peto:1.02,
+ cara:torre('T3.4','V1.2 V.7x.9',{desde:4.6}),terraza:{letra:'T',slab:'#e6d3aa',tone:'#e6d3aa'},
+ vol:{10494:{tone:'#dcc79f',franja:undefined,lados:ciego}}})
 // Ladrillo gris claro con un paño salmón, forjados ocres y, en los frentes curvos,
 // terrazas de lado a lado con baranda gris (vista pública de 2024).
 bloque(4032,F,{tone:'#c9bba4',trim:'#e0bd8c',franja:'#e0bd8c',azotea:'#b0705a',baranda:'vidrio',hierro:'#59636c',v:'#59636c',dentro:CREMA,tapia:CREMA,
@@ -27,10 +28,10 @@ bloque(3442,F,{tone:'#dedbd3',trim:BLANCO,azotea:'#cfcdc6',hierro:'blanco',dentr
 bloque(3443,F,{tone:'#ddd0b4',trim:'#ddd0b4',azotea:'#b0705a',baranda:'chapa',hierro:'#ddd0b4',dentro:'#bba988',
  cara:torre('T3','V1.2 V.7x.9',{desde:7.5})})
 // Cinco cuerpos escalonados de losas finas y barandilla clara.
-bloque(3444,F,{tone:'#cfcabb',trim:BLANCO,azotea:'#bdbab1',hierro:'blanco',dentro:'#b9ad92',
+bloque(3444,F,{tone:'#b6baac',trim:BLANCO,azotea:'#bdbab1',hierro:'blanco',dentro:'#b9ad92',
  cara:r=>r.length>10?{b:'~N2.6',a:vanos('T',r,4,.15),hondo:1.8}:r.length>3.4?{b:'R1.1',a:mar(r)?'T2.8':'V1.2'}:corto(r)})
 // Marina: ladrillo a los lados y terrazas blancas de vidrio.
-bloque(3445,F,{tone:'#d6a48c',obra:'ladrillo',trim:BLANCO,franja:undefined,azotea:'#c9c8c2',baranda:'vidrio',hierro:GRIS,v:'#59636c',hoja:'vidrio',dentro:'#efece4',
+bloque(3445,F,{tone:'#bf7752',obra:'ladrillo',trim:BLANCO,franja:undefined,azotea:'#c9c8c2',baranda:'vidrio',hierro:GRIS,v:'#59636c',hoja:'vidrio',dentro:'#efece4',
  cara:r=>r.length>7.5?mar(r)?{b:'~N3',a:vanos('T',r,4.6,.15),hondo:1.8}:{b:'~R1.2',a:'~V1.6x1 V.8x1'}:r.length>3.4?{b:'R1.1',a:'V1.2'}:corto(r),
  terraza:{tone:'#efece4',obra:undefined,slab:BLANCO}})
 

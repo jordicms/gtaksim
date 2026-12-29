@@ -1,4 +1,5 @@
 import {desalojo} from './desalojo.js'
+import {suelta as copia} from './copias.js'
 import {losas} from './losas.js'
 import {BatchedMesh,BufferGeometry,ShaderChunk,Vector3} from 'three'
 
@@ -95,7 +96,7 @@ export function listasQuietas(){
 
 export function llamadas(renderer,scene,{movil=false}={}){
  if(quitado())return
- const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas(),sale=movil&&desalojo(),enVista=losas(scene)
+ const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas(),sale=movil&&desalojo({suelta:copia}),enVista=losas(scene)
  // Las losas a la vista van en una sola orden, como las piezas de un lote: con una
  // por losa, el ordenador repetía cientos de veces la preparación de cada malla.
  const gl=renderer.getContext?.(),multi=gl?.getExtension?.('WEBGL_multi_draw'),suelta=gl?.drawArrays
@@ -111,7 +112,6 @@ export function llamadas(renderer,scene,{movil=false}={}){
    // Un lote sin nada a la vista no dibuja, pero se preparaba igual.
    if(activo&&(o.isInstancedMesh?o.count===0:o.isBatchedMesh&&o._multiDrawCount===0))return
    if(o.isInstancedMesh)g=activo?suya(o,g):g.madre??g
-   if(sale)sale.visto(o,g)
    const trozos=activo&&!grupo?enVista(o,camera):null
    if(trozos){
      const r=g.drawRange
@@ -121,6 +121,8 @@ export function llamadas(renderer,scene,{movil=false}={}){
      }else for(const [desde,n] of trozos){r.start=desde;r.count=n;directo.call(renderer,camera,de,g,m,o,grupo)}
      r.start=0;r.count=Infinity
    }else directo.call(renderer,camera,de,g,m,o,grupo)
+   // Después de dibujar: aquí ya está subida.
+   if(sale)sale.visto(o,g)
    const p=renderer.properties.get(m)
    m.turno=p.currentProgram?.id
    if(mirar&&p.uniforms?.pointLights&&m.lights!==false){

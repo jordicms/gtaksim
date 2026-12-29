@@ -215,11 +215,10 @@ El 28 de diciembre los informes de iOS dieron tres cierres por `per-process-limi
 
 Safari casi no recoge la basura mientras el juego está ocupado, y al cargar el hilo no paraba. Lo que se ha hecho, casi todo solo en el teléfono:
 
-- **Pausas en la carga** (`src/recoge.js`). Entre etapa y etapa se fuerza una recogida: muchos bloques de 8 MB que se sueltan en el acto. Un solo bloque grande no vale: Safari lo rellena y el pico subía a 2.982 MB.
+- **Pausas en la carga** (`src/porPartes.js`). Entre etapa y etapa se da un respiro al navegador. Forzar la recogida pidiendo memoria no mejora nada que se pueda medir: comparado dos veces con la pausa simple y con nada.
 - **El suelo lejano, comprimido desde que se monta** (`src/guardado.js`). Antes se guardaba ya jugando.
 - **Tablas seguidas en vez de fichas sueltas**: el suelo mientras se monta (`src/sueloJunto.js`), las piezas repetidas (`src/art.js`), el índice de edificios (`src/geo.js`) y los objetos que se tumban (`src/interaction.js`).
 - **Lo que solo sirve para montar se tira al acabar** (`src/sueltaPlano.js`): los obstáculos del plano y las caras medidas. Son 46 MB. Después de cargar, esas listas están vacías: quien las necesite jugando tiene que hacer su índice antes.
-- **El trabajador recoge lo suyo** cada 40 encargos y al quedarse parado.
 
 Página de Safari en el simulador, quieta en la salida. Una pasada de cada; entre dos iguales hay hasta 70 MB de diferencia.
 
@@ -228,7 +227,63 @@ Página de Safari en el simulador, quieta en la salida. Una pasada de cada; entr
 | Antes (`e798d199`) | 1.326 MB | 1.377 MB |
 | Después (`c9a067ca`) | 987 MB | 1.072 MB |
 
-En otra pasada, con el ordenador muy cargado, iba por 1.136 MB al minuto y llegó a 1.314 MB hacia los tres minutos, sin moverse del sitio. Está sin explicar.
+Quieta no sigue subiendo: 1.158 MB al minuto, 1.183 a los tres y 1.184 a los cinco (`b13fcdd9`). Una subida anterior a 1.314 MB no se ha repetido.
+
+Lo que sube es recorrer la ciudad. Cuatro minutos por Sant Tomàs, Castelló, Heliòpolis y Montornès, una pasada de cada:
+
+| | Hasta poder jugar | Máximo del recorrido | Al acabar |
+|---|---|---|---|
+| Publicada (`7061bba6`) | 1.285 MB | 1.898 MB | 1.869 MB, subiendo |
+| `b13fcdd9` | 1.022 MB | 1.451 MB | 1.303 MB |
+
+Probado y retirado, porque no baja el máximo: soltar la copia del suelo ya subido a la gráfica. 1.378, 1.442 y 1.445 MB en tres recorridos; son 15 o 20 MB.
+
+Lo que queda está muy repartido: unos seis millones de piezas vivas, sobre todo puntos `[x, z]` sueltos de más de veinte dueños distintos.
+
+### Las mallas de los edificios sueltan su copia
+
+Solo en el teléfono (`src/copias.js`). Los colores y las normales, nada más subir a la gráfica; los puntos, cuando las fachadas y los locales ya los han mirado. La lista en la que se esconden trozos se queda. `?copias=si` no suelta nada, para comparar.
+
+El mismo recorrido de cuatro minutos en Safari, con la misma compilación:
+
+| | Media | Pico |
+|---|---|---|
+| Sin soltar, dos pasadas | 1.228 y 1.215 MB | 1.372 y 1.350 MB |
+| Soltando, tres pasadas | 1.203, 1.191 y 1.200 MB | 1.341, 1.358 y 1.307 MB |
+
+Son unos 25 MB de media. El pico no baja con claridad: las pasadas se pisan.
+
+Si se pierde la gráfica, los sectores se vuelven a levantar detrás del velo. Probado en Chrome móvil: perderla, recuperarla, pedalear, tocar la pantalla y viajar a cuatro sitios. Quedan los mismos sectores y triángulos que sin soltar copias, y la foto cambia lo mismo (13,7 y 13,6 % de los puntos: la cámara, las nubes, las hojas y la gente). En un iPhone no se ha probado.
+
+### Fichas de fachada y tabla de caras
+
+- **Fichas de fachada, solo en el teléfono** (`fichasPorSector`, en `piloto/sectores.js`). Cada fachada de un sector cargado dejaba una ficha para toda la partida. Ahora se sueltan al retirarse el sector y se apuntan otra vez al volver. Se queda la ficha de una casa que aún esconde trozos de una malla puesta.
+- **Caras medidas, en tablas de números** (`src/parcelasA/registro.js`), en teléfono y en ordenador. Cada edificio saca las suyas cuando las pide. Un intento anterior se retiró porque no bajaba el máximo; aquel no llevaba lo de las fichas.
+
+Safari del simulador. «Antes» es `integracion/tercera`; «ahora» lleva también lo de las mallas. No está medido cada cambio por su lado.
+
+| | Media | Pico |
+|---|---|---|
+| Cuatro minutos, antes, dos pasadas | 1.240 y 1.190 MB | 1.419 y 1.440 MB |
+| Cuatro minutos, ahora, dos pasadas | 1.178 y 1.151 MB | 1.359 y 1.296 MB |
+| Diez minutos por veinte paradas, antes | 1.321 MB | 1.626 MB |
+| Diez minutos por veinte paradas, ahora | 1.202 MB | 1.466 MB |
+
+De diez minutos hay una sola pasada de cada, y la de antes lleva una unión más de `tercera`. Las fichas llegaban a 57.036 y ahora no pasan de 8.810 en ninguna parada. En los dos últimos minutos la media baja de 1.431 a 1.234 MB.
+
+La carga en Chrome móvil no cambia: 11,4 y 10,4 s antes, 10,7 y 10,8 ahora, alternando.
+
+Ida y vuelta dos veces por Sant Tomàs, Castelló y Heliòpolis: al volver están las mismas casas, se ven las mismas y esconden en total los mismos trozos que en `tercera` al volver. En Sant Tomàs ocho casas se reparten de otra forma 255 trozos, con el mismo total. En las fotos no se ve diferencia. `faltas.mjs movil`, veinte sitios de Sant Tomàs y Castelló: ninguna falta. No se ha medido cuánto tarda en montarse una fachada al sacar las caras de la tabla.
+
+### Diez minutos seguidos
+
+Una pasada de `429faae8`: el pico acumulado fue de 1.382, 1.403, 1.421 y 1.468 MB al acabar cada vuelta. Los objetos vivos casi no crecen desde el minuto cuatro (429 y 435 MB). Lo demás sube y baja en dientes de sierra, también parado. Lo más probable es que sea basura sin recoger; WebKit no dice qué hay dentro.
+
+Por su código, WebKit deja crecer la memoria en proporción a lo que sigue vivo. De ahí que convenga más tener menos cosas vivas que fabricar menos basura.
+
+### Un fallo de Safari al montar fachadas
+
+Al recorrer la ciudad, Safari da a veces `undefined is not a function` al leer una lista correcta en `alzado.js` o `relieve.js`, y desde ahí esa función falla siempre. Pasa con `for(const [a,b=1] of lista)`. Al compilar, `scripts/programa.mjs` escribe esos bucles por posiciones. Con el arreglo no ha salido en los dos recorridos hechos; antes salió en tres de cuatro. Un cuadro que falla tampoco para ya el juego.
 
 El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. Falta verlo en el teléfono.
 
@@ -241,7 +296,7 @@ El simulador se queda corto: donde marcaba 1.500 MB, el iPhone pasaba de 2.048. 
 
 - Contra `cf5a4a10`, el procesador del móvil gasta de 0,6 a 1,25 ms más por cuadro a freno 4.
 - En los primeros 15 segundos se pierden de 3 a 7 cuadros más que en `cf5a4a10`, aunque el tirón más largo baja de unos 425 a entre 239 y 301 ms.
-- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. Las mallas cercanas siguen en la página por si el teléfono pierde la gráfica.
+- Memoria: el objetivo es quedar por debajo de 1.000 MB en el simulador también después de cargar. El pico va por 1.300–1.470. Las mallas del suelo y las calles (de 53 a 69 MB) siguen en la página por si el teléfono pierde la gráfica: no hay quien las rehaga.
 - La primera vez que salen los rótulos `kinesis` hay un parón de 46–82 ms a freno 4.
 - La lámina de escaparates lejanos pierde algo de detalle. A 30 y 60 m no se aprecia; en una calle con muchas tiendas juntas no se ha mirado.
 

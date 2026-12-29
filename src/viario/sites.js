@@ -44,7 +44,8 @@ export function fixtures(plan,parked,obstacles,reserved,lote){
  function place(r,n,d,kind,detail,reverse=false,s=r?.chain(n)){
    if(!r)return
    const a=r.angle(s)+(reverse?Math.PI:0)
-   if(lote&&kind==='lamp')detail=reverse?Math.sign(d):-Math.sign(d)
+   // 'alta': báculo gris de unos nueve metros, con el mismo brazo.
+   if(lote&&kind==='lamp')detail=(reverse?1:-1)*Math.sign(d)*(detail==='alta'?2:1)
    if(kind==='bench')detail=Math.sign(d)
    return add(kind,r.at(s,d),a,detail)
  }
@@ -152,7 +153,7 @@ export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
    [-842.32,-49.61],[-830.74,-45.04],[-835.65,-46.66]]){
    add('tree',p,p[0]*.1,'plane')
  }
- row(run(23957917),1,.61,'lamp',[-80.74,-57.64,-30.12,-6.5])
+ row(run(23957917),1,.61,'lamp',[-80.74,-57.64,-30.12,-6.5],-2)
  row(run(23957917),1,.85,'tree',[-84.4,-64.23,-48.92,-37.72,-21.81,-12.1])
  // 4. Sports centre. Keep trunks outside the cycle track.
  const upper=run(297971729),lower=run(224867485),ocean=run(24003243),tram=run(24003378)

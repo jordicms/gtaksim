@@ -1,8 +1,9 @@
 import {edge,outer} from '../curbs.js'
 import * as v from './secciones.js'
+import {centro} from './mediana.js'
 
 const cada=(a,b,paso)=>{if(a===b)return [a];const n=Math.max(1,Math.round(Math.abs(b-a)/paso));return Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)}
-export function elementos({run,row,sign,light}){
+export function elementos({run,row,sign,place,light}){
  const farolas=(id,k,a,b,paso=26,d='tapia')=>{if(run(id))row(run(id),k,d,'lamp',cada(a,b,paso))}
  // Fleming, Bassot, Tasio y Balaguer: báculos junto al bordillo.
  farolas(v.flemingC,-1,3726,3350,31,.5);farolas(v.flemingS,-1,3946,3846,33,.5)
@@ -24,6 +25,9 @@ export function elementos({run,row,sign,light}){
  light(run(v.mohinoO),167,1,'avenue',[2.7],4.62);light(run(v.serradalN),3308,1,'torre',[3.9],5.7)
  // La Ratlla: los árboles del paseo del norte y báculos en los dos lados.
  if(run(v.ratllaN))row(run(v.ratllaN),1,4.4,'tree',[777,787,797,810,818,826,835.5,841.5,852.5,861,867.5])
+ // Los plátanos de Fleming en la acera de levante y las farolas de dos brazos de la mediana de la Ratlla.
+ if(run(v.flemingS))row(run(v.flemingS),1,.6,'tree',[3871,3880,3887,3894,3906])
+ if(run(v.ratllaS))for(const x of [792,819,847])place(run(v.ratllaS),x,-centro,'mast')
  farolas(v.ratllaN,1,855,775,27,.5);farolas(v.ratllaS,1,776,866,30,.5);farolas(v.camiRE,1,703,728,25,.5);farolas(v.camiR,1,690,240,36,.5)
  const poste=(r,n)=>{const q=r.chain(n),b=edge(r,q,1),f=outer(r,q,1);return f-b<1.3?f+Math.max(-.05,.85-f+b):b+.24}
  // En las bocas del paseo la señal va del lado de tierra.

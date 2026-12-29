@@ -5,11 +5,12 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 ## Cerradas
 
 - **Casco:** Avinguda de Castelló, Sant Tomàs, Gran Avinguda Jaume I, Avinguda de Barcelona, Passeig de Pérez Bayer, plaza de la iglesia, Mossèn Oliver con la Font del Senyor, Bayer, Els Dolors, Colón, Albéniz, el Clot, la Pau, Sant Antoni, la Sequiota, l'Estatut, les Creus, Plaça de l'Estació, Sentinella, Quatre Camins, Metge Segarra, Trinquet, Raïm, Alameda, la Vinya, Secretari Chornet, Josep Barberà, 25 d'Abril, Guitarrista Tárrega, Il·lustració, Pere el Cerimoniós, Bodolz, Jutge Manuel Gual, Bad Salzdetfurth y Carles Salvador.
-- **Paseo:** Bernat Artola, Pilar Coloma y Ferrandis Salvador de la Torre a l'Eurosol.
+- **Paseo:** Bernat Artola, Pilar Coloma y Ferrandis Salvador, de la Torre al Serradal.
 - **Villas:** Conde Bau, Bisbe Serra, Baladres, la Pedrera, Sanchis Guarner, Mas de Sirera, el Puig fuera del club, Mas Vell, Maria Antònia de Oviedo, Vicent Andrés Estellés y Ràdio Castelló.
 - **Torre y Voramar:** Doctor Jorge Comín, València, Micalet con el club de tenis Torremar y la plaza del Voramar.
 - **Tercera comparación del centro:** Leopoldo Querol, Mestre Cubells, García Sangüesa, les Oliveres, Desert, Miquel Peris, Évian-les-Bains y la Comba ante el colegio.
-- **Calles largas:** Avinguda del Ferrocarril, Avinguda de la Mediterrània, Ausiàs March, Carles Sarthou Carreres, Violant de Casalduch, Frares y Romerets.
+- **Calles largas:** Avinguda del Ferrocarril, Avinguda de la Mediterrània, Ausiàs March, Carles Sarthou Carreres, Violant de Casalduch, Frares, Romerets, Ramón Muntaner y Mossén Elíes.
+- **Heliòpolis, las más transitadas:** Mohíno, Doctor Fleming de Z 3343 a 4340, Apòstol Santiago, el Palmeral, Gran Avinguda Jaume I al sur de Z 2335 y la Ratlla.
 - **Últimas filas del casco:** cada una con lo que le faltaba.
   - Santa Rita: el bajo del primer edificio de la izquierda pasa de ladrillo rojo a beis; lo confirman la calle y la foto del Catastro de 2017.
   - La Mar: zócalos y tapias en ocre, rosado y arena, según las mismas dos fuentes.
@@ -40,14 +41,17 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Violant de Casalduch | Seto en vez de lamas grises, y sin bordillo amarillo, en X −790 | La parcela exacta no se distingue |
 | Frares | Sin los cuatro postes de madera ni el cartel de X −1020 | Su sitio no se puede medir |
 | Romerets | Acera del este entera, no rota; tono de la tapia de Z 320 | Es un detalle de estado y un tono visto en una foto borrosa |
+| Ramón Muntaner | Las farolas del sur y las del oeste de X −1410 | Las tapan los árboles: siguen el intervalo de treinta metros de las medidas |
+| Mossén Elíes | Batería a 90°, en la foto algo oblicua; más o menos la mitad de las plazas ocupadas | Repite la del otro lado; los coches salen por sorteo, como en las demás baterías |
+| Mohíno | Sin las balizas del carril bici ni los rectángulos grises de la acera de X −340 | Las balizas se ven en una sola foto borrosa; los rectángulos son un dibujo de losa |
+| Doctor Fleming | Los coches del juego pisan el carril de giro de Z 3756 a 3797; sin raya entre Z 3803 y 3828 | La red del juego tiene un carril por sentido; ese trozo lo tapa un autobús |
+| Apòstol Santiago | La raya del lado del mar donde no hay foto | Se ve igual en los tres trozos medidos, a lo largo de toda la calle |
+| Gran Avinguda Jaume I, sur | Sin arbolitos ni isletas rojas en las esquinas de Z 2430 | Se ven en la ortofoto, pero no su forma |
+| La Ratlla | La mediana, de 0,9 m; en la ortofoto mide alrededor de un metro | Es lo que cabe entre las dos calzadas del plano |
 
 ## Por cerrar, primero las más transitadas
 
-| Calle | Comparaciones | Lo que falta |
-|---|---|---|
-| Ferrandis, del Eurosol al Serradal | 1 | Segunda comparación y las fachadas de Z 3850 a 3950: toldos y barandillas azules en los balcones |
-| Ramón Muntaner | 2 | Confirmar si las farolas son altas y de brazo doble |
-| Mossén Elíes | 2 | La fila de coches a levante, junto al pabellón |
+Ninguna: el 29 de diciembre de 2026 se cerraron las últimas de esta lista.
 
 ## Sin referencia válida
 
