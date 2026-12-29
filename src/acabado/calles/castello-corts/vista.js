@@ -69,7 +69,7 @@ export default {lado:8,alto:5.5,nombres:'1aynbe0 1ix9ran 61ylhk q9h4fs srxygl r1
  '-126,35':'1n4wy36.1qrx1h',
  '-125,35':'1wxzxrh.1o49vr3',
  '-128,36':'1yon81v.avdy4q',
- '-127,36':'oxnvv0.1n50dqj',
+ '-127,36':'oxnvv0.1801iwb',
  '-126,36':'18byl9y.86dljj',
  '-125,36':'gaaibi.l3haxa',
  '-128,37':'1h13obo.1v24pai',
