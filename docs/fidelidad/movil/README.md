@@ -395,6 +395,7 @@ A 7 m queda el tono de la copa del árbol, que no es un reflejo.
 
 - **Sombra que se encogía (ordenador).** Al quedar la cámara detrás de una fachada, esa fachada se quitaba también del mapa de sombras: su cornisa dejaba de dar sombra y el borde saltaba. Ahora sigue en él mientras su sombra pueda verse a menos de 70 m (`daSombra`, en `tramo.js`). Las sombras siguen siendo las nueve de siempre. En móvil el sol no da sombra, así que no pasaba.
 - **Molduras.** La versión ligera recortaba el vuelo al 80 %, y al llegar la de cerca crecían. Ahora usa los cuatro puntos del perfil que menos lo deforman (`resume`, en `piezas.js`): mismo vuelo, mismas caras. Pasaba en todas las fachadas con cornisa, no solo en Heliòpolis.
+- **Ventanas encendidas (ordenador).** En la versión ligera no tienen cuarto detrás: de día les daba el sol y salían de color crema, y de cerca oscuras. Ahora se oscurecen de día (`lejana`, en `piezas.js`); de noche alumbran igual. Son una de cada tres.
 - **Colores en el móvil.** Es lo que más se veía: al pasar de la fachada sencilla a la de volumen, las puertas iban de casi negras a claras, los cristales de azul a crema, las mallorquinas blancas a marrones, el ladrillo de rojo a rosado, y salían recercos del color de las fajas que nadie había apuntado. Todo se acerca ahora a la sencilla.
 - **Casas sin paredes en los cristales.** En ordenador la vista de los cristales dibuja también las fachadas en volumen. En móvil vuelven las antiguas mientras se hace la vista. No hay texturas ni memoria nuevas: en móvil se vuelven a subir, una vez, 0,6 MB de búferes que ya estaban.
 
@@ -408,7 +409,10 @@ Lo que cambia de un cuadro al siguiente, andando metro a metro hacia una fachada
 | | 23 | 1,91 % | menos de 0,15 % |
 | Casco, Carrer dels Dolors, ordenador (cornisa) | 11 | 3,27 % | menos de 0,15 % |
 | | 10 | 5,12 % | 0,24 % |
-| Paseo, ordenador | todos | 0,48 % | 0,56 % |
+| Heliòpolis, ordenador (cornisa y ventanales) | 78 | 7,46 % | 0,34 % |
+| | 36 | 2,92 % | 1,57 % |
+| | 8 | 5,43 % | 0,49 % |
+| Paseo, ordenador | el peor | 0,48 % | 0,56 % |
 | Paseo, móvil (colores de la casa) | 33 | 6,64 % | menos de 0,15 % |
 | | 31 | menos de 0,15 % | 1,34 % |
 
@@ -416,12 +420,12 @@ El metro exacto en que una casa cambia de versión varía de una pasada a otra. 
 
 | Diferencia media | Antes | Ahora |
 |---|---|---|
-| Ligera y de cerca, ordenador, 26 fachadas (puntos que cambian) | 4,2 % | 3,5 % |
-| De ellas, en Heliòpolis (7) | 4,6 % | 3,2 % |
+| Ligera y de cerca, ordenador, 26 fachadas (puntos que cambian) | 4,4 % | 3,4 % |
+| De ellas, en Heliòpolis (7) | 4,6 % | 2,7 % |
 | Sencilla y de volumen, móvil, 131 fachadas (puntos que cambian) | 23,5 % | 20,5 % |
 | Tono de puertas y ventanas en el móvil, sobre 255 | 20,7 | 16,5 |
 
-Las dos versiones del móvil siguen siendo dos dibujos distintos: baja el salto de color, no desaparece. En Heliòpolis, en ordenador, queda un cambio del 6,7 % a 78 m del final del paseo, con una casa al lado: es el interior que aparece tras los ventanales.
+Las dos versiones del móvil siguen siendo dos dibujos distintos: baja el salto de color, no desaparece.
 
 Estimado: los tonos de puertas, cristales y ladrillo en el móvil están ajustados a ojo sobre 131 fachadas de siete calles, no sobre fotos de cada casa.
 

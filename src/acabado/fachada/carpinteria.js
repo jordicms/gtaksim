@@ -32,8 +32,7 @@ export function ventana(k,{x,w,b,h,v,name,paint,puerta,r,encendida,cortina=r()<.
      const u0=x-w/2+g+ancho*j+l,u1=u0+ancho-2*l,y0=b+g+l+panel,y1=Math.min(t-g-l,fin+.05)
      if(u1-u0<.05||y1-y0<.05)continue
      const q=z=>[[u0,y0,z],[u1,y0,z],[u1,y1,z],[u0,y1,z]]
-     // De día la encendida no se nota: solo se le quita luz ambiente, y de noche alumbra igual.
-     k.cara(VARIO,q(v-.012),{c:visto,de:encendida?'encendido':'yeso',a:encendida?.12:.45})
+     k.cara(VARIO,q(v-.012),{c:visto,de:encendida?k.funde?'encendido':'lejana':'yeso',a:.45})
      k.cara(e.vidrio??VIDRIO,q(v),{a:1,...e.vidrio&&{c:'#a9c0ba'}})
    }
    if(baja>.02)enrollable(k,x,w-.03,t-.01,v+.03,(h-.02)*baja,lama,r)

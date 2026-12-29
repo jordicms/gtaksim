@@ -8,7 +8,7 @@ import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
 import {fachadasDe,claveDe,cantosDe,deEspaldas,daSombra,alLado,duena,RESERVA,funde,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
-import {resume} from '../src/acabado/fachada/piezas.js'
+import {resume,acabados} from '../src/acabado/fachada/piezas.js'
 import {tonoDePuerta} from '../src/acabado/fachada/carpinteria.js'
 import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
@@ -170,6 +170,8 @@ test('De lejos la moldura vuela lo mismo y la puerta tiene su color: al acercars
  assert.equal(tonoDePuerta('#6b4a36'),'#6b4a36')
  assert.equal(tonoDePuerta(),'#80563d')
  assert.equal(tonoDePuerta('#f8f6ee')<'#80563d',true)
+ // Cada material guarda como mucho dieciséis parejas de rugosidad y metal.
+ assert.ok(new Set(Object.values(acabados).map(String)).size<=16)
  // En el móvil solo cambian los tonos: ni un vértice más que en la ligera del ordenador.
  const cuantos=g=>Object.values(g).reduce((t,g)=>t+g.attributes.position.count,0)
  for(const f of casas.slice(0,20)){

@@ -6,7 +6,8 @@ export const acabados={
  //          rugosidad, metal
  piedra:[.86,0],hierro:[.46,.62],zinc:[.42,.68],plastico:[.55,0],lacado:[.38,0],barro:[.84,0],tela:[.95,0],yeso:[.92,0],goma:[.7,0],laton:[.3,.85],hoja:[.7,0],
  // Metal negativo: interior que se enciende al caer la noche.
- encendido:[.95,-1]
+ // `lejana` es la misma ventana en la versión ligera, sin cuarto detrás.
+ encendido:[.95,-1],lejana:[.88,-1]
 }
 // Caras que el sombreador dibuja con relieve: persianas de lamas, libretes de
 // mallorquina y pliegues de cortina. Se marcan en la primera coordenada.
