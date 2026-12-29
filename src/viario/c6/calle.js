@@ -62,6 +62,11 @@ export function elementos({run,add,row,place,sign}){
  for(const x of [-751.34,-750.05])add('peg',[x,-1210.59],.7,'amarillo')
  sign(run(24031178),-1254.4,-1.92,'priority',true)
  sign(o,-731.6,4.52,'closed',true)
+ // Conde Bau 10, vista pública de noviembre de 2024: un poste de madera del tendido,
+ // dos contenedores y dos macetones donde no se aparca. Sigue en ../c7/elementos.js.
+ place(mar,-1255,3.95,'mast','madera')
+ for(const z of [-1254.5,-1256.3])place(mar,z,2.752,'container','gray')
+ for(const z of [-1252.1,-1257.1])place(mar,z,-2.95,'planter')
  row(run(vuelta),1,.47,'lamp',[-1235.3])
  row(run(vuelta),1,.178,'lamp',[-1256.5])
  // Dos filas de arbolado joven. Los claros corresponden a pasos y vados.
