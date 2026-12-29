@@ -166,3 +166,27 @@ Molinàs, Barranc de l'Aigua, les Cantereres, Safanoriero, el camino del este de
 **Estimado:** el alto de muros, muretes y mallas, el color de los contenedores y todos los tonos. Los tramos se cortan donde el juego tiene una puerta, una boca u otra tapia.
 
 **Pendiente:** lo que no cabe o no se distingue está en [por-cerrar](../../por-cerrar.md).
+
+# Suelos que se pisan o se cortan, en toda la ciudad
+
+29 de diciembre de 2026. Un guion levanta todos los suelos del juego y los mide cada medio metro sobre las calzadas. Se han mirado en el juego los 25 peores sitios que daba y, tras los cambios, 14 de ellos y 16 más. Aquí no hay comparación con fotos de la calle: son fallos de dibujo.
+
+| Causa | Dónde se veía | Qué se ha hecho |
+|---|---|---|
+| El hormigón, el adoquín o la tierra llegaban hasta el eje de la calle que cruza | Final de les Palmes, Sant Tomàs con la Sequiota y un centenar de cruces | Paran en el borde del asfalto de la otra calle |
+| En los cruces torcidos la acera seguía en cuña sobre la otra calzada | Barcelona con Sarthou, Carrer Ample con Costa de les Perdius y unos doscientos cruces | Acera, bordillo y baldosas se cortan en el borde de la calzada |
+| La losa de la acera pasaba por debajo del asfalto y, donde el terreno ondula, asomaba | Juvellús, la Ratlla, los pasos de la autopista y las carreteras del norte | La losa va solo a los lados, y losa, asfalto y rayas siguen el terreno en piezas más cortas |
+| El terreno dibujado, de seis metros de lado, tapaba calzadas metidas en la ladera | Carreteras del norte (X 240 a 400, Z −2500 a −2600) y alguna más | Baja solo el dibujo, en 238 esquinas. La cota que se pisa no cambia |
+| Las cuñas de una rotonda tapaban la isleta pintada | Mohíno | Se parten en triángulos pequeños |
+| Dos coches asomaban ante una puerta peatonal | Camí Vell y les Cantereres | Corridos 11 y 3 m |
+
+La acera sobre calzada baja de 2.946 a 1.584 m², la tierra de 1.168 a 820, las rayas tapadas de 740 a 440 y las piezas en el aire de 775 a 602. La mayor parte de lo que queda está puesta a propósito: pasos adoquinados, grava de la Sardana, franja de José Vallet, carriles bici de color, puentes.
+
+**Se deja:**
+
+- Los «huecos» son vías del mapa que el juego dibuja corridas, dentro de un recinto o de tierra. No falta calzada.
+- Junto a la autopista asoma alguna astilla de terreno en la vía 32815607 (−615, −2420) y en la Ratlla (−2391, 4551). Esa malla es propia de la obra de la AP-7.
+- Las bermas de grava del hospital, con una rendija de asfalto entre las dos, en (−1084, −574).
+- Los escalones entre piezas en cuestas y rotondas, casi todos de menos de 15 cm. Apenas han cambiado: 492 m² antes y 469 ahora.
+
+**Estimado:** dónde acaba la tierra o el hormigón en cada cruce. Se ha tomado el borde de la calzada del juego.

@@ -3,6 +3,7 @@ import {obraDe,mallaFina,enJardin,cercaObra} from './nivel.js'
 import {obraAP,enMedia} from '../ap7/nivel.js'
 import {obraVia,enMediaVia} from './via.js'
 import {obraTren,enMediaTren} from '../../campo/via/nivel.js'
+import {bajoCalzada} from '../../calleviva/lecho.js'
 
 // Malla del terreno del enlace. region.js la pide celda a celda.
 const mallas=new WeakMap()
@@ -11,7 +12,7 @@ export function sueloN340(capa,x,z,color,height){
  const obra=obraDe(z,x)
  if(!mallas.has(height))mallas.set(height,new Map())
  const m=mallas.get(height)
- if(!m.has(obra))m.set(obra,tapiz(obra,height.natural,{finas:(a,b)=>mallaFina(a,b,height.natural),medias:obra===obraAP?enMedia:obra===obraVia?enMediaVia:obra===obraTren?enMediaTren:undefined}))
+ if(!m.has(obra))m.set(obra,tapiz(obra,height.natural,{hunde:bajoCalzada,finas:(a,b)=>mallaFina(a,b,height.natural),medias:obra===obraAP?enMedia:obra===obraVia?enMediaVia:obra===obraTren?enMediaTren:undefined}))
  // El césped del enlace, del mismo color que el resto de la hierba del juego. Se
  // corta por cada cara, no por celdas de seis metros.
  const tono=z>0?(u,v)=>enJardin(u,v)?'#91ad63':color:color
