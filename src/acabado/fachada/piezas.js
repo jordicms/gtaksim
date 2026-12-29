@@ -21,9 +21,28 @@ export function mezcla(hex,f,cal=0){
  const n=parseInt(hex.slice(1),16),p=[n>>16,n>>8&255,n&255].map((v,i)=>Math.max(0,Math.min(255,Math.round(v*f*(1+cal*(1-i))))))
  return '#'+p.map(v=>v.toString(16).padStart(2,'0')).join('')
 }
+export function entre(a,b,f){
+ const [n,m]=[a,b].map(h=>parseInt(h.slice(1),16))
+ return '#'+[16,8,0].map(s=>Math.round((n>>s&255)*(1-f)+(m>>s&255)*f).toString(16).padStart(2,'0')).join('')
+}
 export function multiplica(a,b){
  const [n,m]=[a,b].map(h=>parseInt(h.slice(1),16))
  return '#'+[16,8,0].map(s=>Math.round((n>>s&255)*(m>>s&255)/255).toString(16).padStart(2,'0')).join('')
+}
+// Cuatro puntos de un perfil: las puntas y los dos que menos lo deforman. Vuela lo
+// mismo que el entero, y al acercarse la cornisa no crece de golpe.
+const resumidos=new Map()
+export function resume(perfil){
+ const clave=perfil.map(p=>[p[0].toFixed(3),(p[1]-perfil[0][1]).toFixed(3)]).join(';'),fin=perfil.length-1
+ let par=resumidos.get(clave)
+ if(!par){
+   const lejos=([x,y],[a,b],[c,d])=>{const u=c-a,v=d-b,l=u*u+v*v,k=l?Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/l)):0;return Math.hypot(x-a-u*k,y-b-v*k)}
+   const peor=(i,j)=>{let m=0;for(let k=i+1;k<j;k++)m=Math.max(m,lejos(perfil[k],perfil[i],perfil[j]));return m}
+   let mejor=1e9
+   for(let i=1;i<fin-1;i++)for(let j=i+1;j<fin;j++){const e=Math.max(peor(0,i),peor(i,j),peor(j,fin));if(e<mejor-1e-9){mejor=e;par=[i,j]}}
+   resumidos.set(clave,par)
+ }
+ return [perfil[0],perfil[par[0]],perfil[par[1]],perfil[fin]]
 }
 export class Taller{
  constructor(punto,ambiente,fino=true,funde){
@@ -90,10 +109,7 @@ export class Taller{
  // según lo que vuela, para que dos fachadas se encuentren a inglete.
  moldura(m,l,r,perfil,o={},esq=[0,0]){
    const [kl,kr]=esq
-   if(!this.fino&&perfil.length>4){
-     const v=Math.max(...perfil.map(p=>p[0])),y=perfil[0][1],t=perfil[perfil.length-1][1]
-     perfil=[[v*.35,y],[v*.8,(y+t)/2],[v*.8,t],[0,t+.004]]
-   }
+   if(!this.fino&&perfil.length>4)perfil=resume(perfil)
    for(let i=1;i<perfil.length;i++){
      const [a,b]=perfil[i-1],[c,d]=perfil[i]
      this.cara(m,[[l-kl*a,b,a],[r+kr*a,b,a],[r+kr*c,d,c],[l-kl*c,d,c]],o)
