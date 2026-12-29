@@ -38,10 +38,9 @@ export function pintaFleming(view){
    // Franjas a los dos lados donde se acaba el aparcamiento.
    franjas(3726,3738.5,3.5,4.9,{paso:1.8});raya(3726,3.4,3738.5,3.4);raya(3738.5,3.5,3750,4.9)
    franjas(3735,3800,-3.6,-4.7,{paso:2.6});raya(3735,-3.45,3800,-3.45)
-   // La cuña que abre el carril de giro, y su raya hasta el cruce de Balaguer. En la calle la cuña
-   // llega a 1,2 m; aquí se queda en 0,72 porque los coches del juego van rectos y la pisarían.
-   for(const i of [0,1])raya(3732,.05,3744,.18+i*.36,.34)
-   franjas(3744,3755,.05,.62);raya(3744,.68,3756,.72);raya(3756,.72,3765,2.45);raya(3765,2.45,3797,2.45);raya(3732,0,3756,0)
+   // La cuña que abre el carril de giro, de 1,2 m como en la calle, y su raya hasta el cruce de Balaguer.
+   for(const i of [0,1])raya(3732,.05,3744,.25+i*.6,.34)
+   franjas(3744,3755,.05,1.08);raya(3744,1.02,3756,1.2);raya(3756,1.2,3765,2.45);raya(3765,2.45,3797,2.45);raya(3732,0,3756,0)
    for(const [id,u,w]of reparte(viario,vias,3756,3796))marca(id,-.6,{a:u,b:w,trazo:.9,paso:1.8})
    for(const [id]of reparte(viario,vias,3790,3791.2)){rumbo(id,3790.6,3.7);rumbo(id,3790.6,.9,0,true);rumbo(id,3790.6,-2.1,0,true)}
    for(const [id]of reparte(viario,vias,3796.7,3797.9))barra(id,3797.3,-.5,2.3,.4)

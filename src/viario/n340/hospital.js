@@ -16,6 +16,8 @@ export const cotaCalle=perfil([[0,29.55],[10,29.05],[22,28.25],[34,27.7],[43,27.
 // Boca de la gasolinera del mar: baja desde la nacional hasta su terreno.
 const gasolinera=trazado([[-1093.9,-610.8],[-1086.1,-620.3],[-1084.8,-633.4],[-1081.7,-640],[-1076.8,-645.3],[-1070.3,-648.3]])
 const cotaGasolinera=perfil([[0,38.72],[9.5,38.74],[13,38.6],[18,38.2],[24,37.72],[32,37.24],[40,36.31]])
+// La vía de servicio sale de esa boca pegada a la nacional: su mitad de levante caía por el talud.
+const servicio=trazado([[-1086.1,-620.3],[-1080.2,-546]])
 const suave=(a,b)=>t=>{const f=Math.max(0,Math.min(1,(t-a)/(b-a)));return f*f*(3-2*f)}
 
 // Vano perpendicular a la calle: 9,4 m entre estribos, en esviaje con la nacional.
@@ -36,6 +38,8 @@ export const obra=explanacion([
    vale:(x,z)=>!enVano(x,z),
    muro:(x,z)=>Math.max(0,Math.min(5.5,(vano+11-Math.abs(portal(x,z)))*.55))},
  {nombre:'gasolinera',eje:gasolinera,semi:[2.7,2.7],talud:.5,cota:cotaGasolinera,fuerza:suave(41,30)},
+ // Va a la cota de la nacional y se funde con el terreno donde acaba.
+ {nombre:'servicio',eje:servicio,semi:[2.3,2.3],talud:1.1,cota:s=>cotaNacional(servicio.at(s)[1]),fuerza:suave(servicio.length,servicio.length-16)},
  {nombre:'Santa Àgueda',eje:calle,semi:[4.35,4.35],talud:.62,cota:cotaCalle,fuerza:s=>sale(s)*llega(s)}
 ])
 export const cercaHospital=(x,z,r=0)=>x> -1185-r&&x< -1055+r&&z> -915-r&&z< -520+r

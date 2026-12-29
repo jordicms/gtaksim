@@ -48,8 +48,7 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Ramón Muntaner | Las farolas del sur y las del oeste de X −1410 | Las tapan los árboles: siguen el intervalo de treinta metros de las medidas |
 | Mossén Elíes | Batería a 90°, en la foto algo oblicua; más o menos la mitad de las plazas ocupadas | Repite la del otro lado; los coches salen por sorteo, como en las demás baterías |
 | Mohíno | Sin las balizas del carril bici ni los rectángulos grises de la acera de X −340 | Las balizas se ven en una sola foto borrosa; los rectángulos son un dibujo de losa |
-| Doctor Fleming | Los coches del juego pisan el carril de giro de Z 3756 a 3797; sin raya entre Z 3803 y 3828 | La red del juego tiene un carril por sentido; ese trozo lo tapa un autobús |
-| Doctor Fleming, cuña de Z 3732 a 3756 | Mide 0,7 m de ancho; en la calle, 1,2 | Más ancha, los coches del juego la pisarían |
+| Doctor Fleming | Sin raya entre Z 3803 y 3828; los que suben pisan el cebreado de Z 3834 a 3859 | Ese trozo lo tapa un autobús; la fila de coches del este no deja apartarlos |
 | Doctor Fleming, al norte | Las esquinas rojizas de la cebra de X −96 | El tono sale de una foto borrosa |
 | Mohíno, junto al Serradal | Sin la hilera de árboles de detrás de la batería | En el plano la tapia empieza donde acaban los coches |
 | Serradal, hacia el sur; Delícies y Chapí | Sin un contenedor suelto en cada una | Se ven al fondo de la foto y su sitio no se puede medir |
@@ -67,6 +66,15 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | El Refugi | Las baterías de contenedores de Mas del Roig, Mas de Ferrer y Cirerer de Pastor; los postes, sin cable | No se ve ningún contenedor en las fotos miradas, pero tampoco se ve la calle entera; el tendido no se puede seguir |
 | Cirerer de Pastor y Mas del Roig | El talud de tierra se dibuja con piedras bajas pardas | El relieve no se toca y no recoge un corte de un metro |
 | Senda del Retor | El invernadero de malla es solo su base con la malla de la calle | Su planta no está en el Catastro |
+
+## Diferencias que se aceptan al cerrar
+
+Se sabe que están mal y se dejan así en el cierre. Corregirlas mueve casas o calles.
+
+| Sitio | Qué queda distinto | Qué costaría |
+|---|---|---|
+| Avinguda del Serradal | El eje, hasta 131 m fuera de su sitio real | Mover la avenida y unas 65 villas de relleno; ninguna otra calle |
+| Detrás del Voramar | La ladera, más plana que la real | Cambiar el relieve: mueve calles y unos 127 edificios |
 
 ## Por cerrar, primero las más transitadas
 

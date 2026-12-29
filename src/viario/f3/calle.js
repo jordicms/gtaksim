@@ -44,5 +44,23 @@ export function configura(plan,map){
  }
  for(const c of carriles)carril(...c)
  for(const id of dobles)carril(id,1.7)
+ // Tasio espera a Fleming detrás de su cebra, y los dos ramales de Balaguer unos metros antes de lo corriente:
+ // más cerca tapaban la boca al que entra.
+ for(const [id,m]of [[v.tasio,12.2],[v.balaguer,10.5],[v.giraBalaguer,10.5]])if(runs.has(id))runs.get(id).hold=m
+ // Fleming ante Balaguer, según sus flechas: hacia el norte se va por fuera del carril de
+ // giro; hacia el sur se sigue por poniente o se entra en él para torcer a Balaguer.
+ const [cuna,giro,llega]=[v.flemingB1,v.flemingB2,v.flemingC].map(id=>runs.get(id))
+ if(cuna&&giro){
+   // Al entrar en el carril el coche va cruzado: entre él y el que baja de frente hacen falta 2,8 m.
+   const gira=-.6,recto=2.1,sube=3.4,tuerce=(p,i)=>p.slice(i,i+9).some(q=>dist(q,[532.5,3802.4])<.1)
+   for(const [r,norte]of [[cuna,sube],[giro,3.6]]){
+     r.lane=(al,semilla)=>al?norte:semilla<.31?gira:recto
+     r.guide=(al,p,i)=>al?norte:tuerce(p,i)?gira:recto
+   }
+   giro.turn={node:[513.6,3804.1],accept:(id,semilla)=>id===v.balaguer===(semilla<.31)}
+   // En el nudo donde empieza la cuña la guía todavía va por fuera.
+   const antes=llega?.guide
+   if(antes)llega.guide=(al,p,i,s)=>dist(p[i],[482.4,3756.2])<.1?al?sube:recto:antes(al,p,i,s)
+ }
  plan.singleLane=estrechas.filter(id=>runs.has(id)).map(id=>[id])
 }

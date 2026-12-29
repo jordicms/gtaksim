@@ -10,7 +10,8 @@ const clave=t=>t.slice(0,3).join(),viejas=Map.groupBy(datos.rows,clave)
 const comun=(a,b)=>Math.min(a[4],b[4])-Math.max(a[3],b[3])
 const rows=hechos.map(t=>{
  const g=viejas.get(clave(t))
- if(!g)throw Error('Tramo sin acabado conocido: '+t)
+ // Un lindero que antes no cabía, por un escalón del terreno, no tiene acabado visto: va el corriente.
+ if(!g){console.log('Tramo nuevo, con acabado supuesto:',t.join());return t}
  const v=g.toSorted((a,b)=>comun(b,t)-comun(a,t))[0]
  return [...t.slice(0,5),v[5],...t.slice(6)]
 })
