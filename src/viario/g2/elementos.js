@@ -1,7 +1,7 @@
 import * as v from './secciones.js'
 
-// Contenedores sueltos, vistos en la calle: el del cruce de la Senda y los dos de debajo
-// del viaducto.
+// Los dos contenedores de debajo del viaducto, vistos en la calle. El del cruce de la Senda
+// cae en la zona de la N-340: ../basuras.js.
 export function elementos({run,place}){
- for(const [id,s,d]of [[v.senda,748,2.75],[v.norte,46.8,2.7],[v.norte,48.6,2.7]])place(run(id),s,d,'container','gray')
+ for(const [id,s,d]of [[v.norte,46.8,2.7],[v.norte,48.6,2.7]])place(run(id),s,d,'container','gray')
 }

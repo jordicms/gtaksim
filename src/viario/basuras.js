@@ -47,6 +47,10 @@ export const basuras={
  c3:[
   // Sant Tomàs, al pie de un árbol.
   ['litter',-947.85,-426.89,-2.527],
+ ],
+ n340:[
+  // Senda del Retor, al otro lado del cruce, en la foto del camino.
+  ['container',-937.72,-1890.31,-.547,'gray']
  ]
 }
 export function reparteBasuras(add,lote){
