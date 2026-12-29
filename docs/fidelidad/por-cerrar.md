@@ -17,6 +17,7 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
   - La Mar: zócalos y tapias en ocre, rosado y arena, según las mismas dos fuentes.
   - Ajuntament: pavimento rojo a los dos lados del paso del aparcamiento de Metge Segarra, X −1071.
   - Moscatell: la tapia vieja es de verdad un muro viejo, ahora en tono de ladrillo desconchado. Los coches quedan como estimados.
+- **La Parreta y Montornés, las de entrada:** avinguda de la Parreta, les Palmes, la Pobla, Ample, Terrerola y Riu Ebre ([ficha 13](acabado-salida/comparar-con-la-realidad-13.md)). El Barranquet, Ferradura, Riu Tajo y la Melodia ya coincidían.
 
 ### Dado por estimado en las cerradas
 
@@ -56,13 +57,27 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Apòstol Santiago | La raya del lado del mar donde no hay foto | Se ve igual en los tres trozos medidos, a lo largo de toda la calle |
 | Gran Avinguda Jaume I, sur | Sin arbolitos ni isletas rojas en las esquinas de Z 2430 | Se ven en la ortofoto, pero no su forma |
 | La Ratlla | La mediana, de 0,9 m; en la ortofoto mide alrededor de un metro | Es lo que cabe entre las dos calzadas del plano |
+| La Parreta, Palmes y la Pobla | Sin dos rayas sueltas de la Parreta ni las palmeras con isleta del final de la Pobla; tres fincas con cierre estimado | Las rayas no se sabe qué son; la isleta cae en el eje por el que circula el juego; las fincas no tienen foto útil |
 
 ## Por cerrar, primero las más transitadas
 
-Ninguna: el 29 de diciembre de 2026 se cerraron las últimas de esta lista.
+Casco, villas y paseo: ninguna; el 29 de diciembre de 2026 se cerraron las últimas.
+
+La Parreta y Montornés, segunda tanda. Se han mirado una vez y son calles interiores:
+
+| Calle | Qué se ve distinto |
+|---|---|
+| Sureres | Le faltan la raya blanca del borde derecho y su seto |
+| Carrasca | No tiene acera a la izquierda y a la derecha solo una franja estrecha |
+| Llimeres | Franja estrecha y clara en vez de acera; maleza a la izquierda |
+| Mimosas | A la derecha, seto alto sobre murete blanco |
+| Andròmeda | Muro de piedra seca a la izquierda |
+| Timonet | A la izquierda, arcén con adelfas y sin acera |
+| Tarongers | Cierres y aceras, por comparar una segunda vez |
 
 ## Sin referencia válida
 
 La foto pública es muy antigua o mira a otro lado. No se inventa nada: se quedan como están.
 
 - Santa Àgueda, Mestre Segarra, la Constitució y Espadilla.
+- Les Cerves, en Montornés: ninguna vista útil.

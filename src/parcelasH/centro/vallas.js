@@ -1,7 +1,9 @@
 // Cierres del centro de Montornés: qué muro, qué reja y qué puertas tiene cada finca y a qué
 // calle abre. La línea y el sitio de cada puerta salen de lindes.mjs.
 // F: visto en la foto del Catastro. E: estimado por la ortofoto y las casas vecinas.
+// V: visto desde la calle; está en ../vistaCalle.js y manda sobre lo de aquí.
 import {tipos} from '../../parcelasF/norte/vallas.js'
+import {vistaCalle} from '../vistaCalle.js'
 const cal='#f8f6f0',crema='#ece0c8',ocre='#dcc08c',negro='#34383a',pardo='#4a3a30',gris='#8d9193',verde='#a9c492',tapa='#e9e6dd',bloque='#b9b8b2',barro='#c98a68',hierba='#54735f'
 // La lámina de mampostería ya es parda: su tinte va casi blanco.
 const careada='#f7f3ea',rojiza='#efd9cb',amarilla='#f7ecd0'
@@ -230,3 +232,5 @@ pon(2254,'F','Guadiana',{muro:[.713,.213,'#dd9f66'],reja:[1.213,'brezo','#6b5a4c
 pon(2256,'F','Guadiana',{muro:[.913,.213,crema],reja:[.713,'chapa',cal,1.613],pilar:[.413,1.713,'#b9774e',tapa,'ladrillo',4.8],hoja:[cal,'lisa',1.713]})
 pon(2259,'F','Guadiana',roca('barras',negro,rojiza))
 export const fincas=[...vallas.keys()]
+// Lo que se ha visto desde la calle, sobre lo estimado.
+vistaCalle(vallas,'centro')

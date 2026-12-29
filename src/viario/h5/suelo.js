@@ -1,6 +1,6 @@
 import {marcasLote} from '../marcas.js'
 import {trazos,firmeSinAcera} from '../trazos.js'
-import {redondas,parretaO} from './secciones.js'
+import {redondas,parretaO,palmes,pobla} from './secciones.js'
 
 export function dibuja(view){
  if(!view.viario.runs.size)return
@@ -12,7 +12,13 @@ export function dibuja(view){
    const [r,q]=[radio*i/4,radio*(i+1)/4],[a,b]=[j,j+1].map(n=>n*Math.PI/10)
    asphalt.quad(en(x,z,r,b),en(x,z,q,b),en(x,z,q,a),en(x,z,r,a),'#f4f3f0')
  }
- // Solo la Parreta lleva pintado el eje.
- const {marca}=trazos(view)
- marca(parretaO,.1,{w:.11,trazo:3,paso:8})
+ // La Parreta lleva eje y bordes pintados, bandas y el 40 de bajada; Les Palmes, solo
+ // el 30. Las cotas de la ortofoto, menos lo que mide cada vía antes de este lote.
+ const {marca,orilla,barra,treinta,alto}=trazos(view)
+ marca(parretaO,.1,{w:.11})
+ for(const k of [-1,1])orilla(parretaO,k,0,203.9,{sep:.25,w:.11})
+ for(const s of [68.3,69.9,96.2,97.7])barra(parretaO,s,-1.8,-.1,.4)
+ treinta(parretaO,102.4,-1,true,4)
+ for(const [s,d]of [[38.8,-.3],[367.8,1.8],[437.8,.3],[611.8,1.1]])treinta(palmes,s,d)
+ alto(pobla,5,-3,-.2,true)
 }
