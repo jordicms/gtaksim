@@ -80,6 +80,7 @@ export function warmPrograms(renderer,scene,camera){
    const e=desde.matrixWorld.elements
    return Math.hypot(bola.center.x-e[12],bola.center.y-e[13],bola.center.z-e[14])-bola.radius>LEJOS||bola.radius>GRANDE
  }
+ // Devuelve `false` si la pieza se queda esperando: no se ha dibujado ni se ha subido.
  renderer.renderBufferDirect=function(desde,de,g,m,o,grupo){
    if(activo&&de===scene&&estrenadas.get(o)!==m){
      if(o.geometry){
@@ -88,7 +89,7 @@ export function warmPrograms(renderer,scene,camera){
          if(!f.pedida||!f.desde&&!f.programa){f.pedida=true;f.o=o;f.desde=cuadros;piden.unshift(f)}
          f.desde??=cuadros
          // Pase lo que pase, a los TOPE cuadros se dibuja.
-         if(!f.programa?.isReady()&&cuadros-f.desde<TOPE){cuenta.esperas++;return}
+         if(!f.programa?.isReady()&&cuadros-f.desde<TOPE){cuenta.esperas++;return false}
        }
        f.lista=f.pedida=true;f.o=null
      }

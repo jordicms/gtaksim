@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {correCoche} from '../src/viario/corridos.js'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Scene} from 'three'
@@ -60,7 +61,8 @@ test('Ambas aceras, los carriles de circulación y el carril bici quedan libres'
  // Dos tapaban un portón: uno se quitó y el otro se corrió dentro de su hueco.
  const hay=p=>s.parked.some(v=>dist(v.p,p)<.05),movidos=[]
  for(const {z,d} of occupied){
-   const p=point(z,d)
+   // El que se corrió ante una puerta está en su sitio nuevo. Esta calle cuenta los metros al revés.
+   const de=point(z,d),p=point(z-correCoche(...de.slice(0,2),1),d)
    if(hay(p))continue
    movidos.push(p)
    const nuevo=corridas.find(([de])=>dist(de,p)<.05)?.[1]

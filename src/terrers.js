@@ -3,6 +3,7 @@ import {footprint,localPoint,offset} from './ratlla.js'
 import {medidoDSur} from './parcelasD/sur/ferrandis.js'
 import {avenidaECentro} from './parcelasE/centro/avenida.js'
 import {vallaVista} from './singulares/ferrandis.js'
+import {correCoche} from './viario/corridos.js'
 
 export const start=1045,end=2805.5
 export const eurosolTower=[1919,66]
@@ -110,8 +111,9 @@ export function terrersPlan(map,obstacles=[],parked=[]){
    const occupied=i%4===0||i%5===1,seed=((i*43+11)%113)/113
    bays.push({z,d,occupied})
    if(!occupied)continue
-   parked.push({p:p.slice(0,2),a:-p[2]+(z<2036?Math.PI:0),v:0,parked:true,seed})
-   add(footprint(p,1.88,4.52),'parking')
+   const q=at(z-correCoche(...p.slice(0,2),1),d) // la calle cuenta los metros al revés
+   parked.push({p:q.slice(0,2),a:-q[2]+(z<2036?Math.PI:0),v:0,parked:true,seed})
+   add(footprint(q,1.88,4.52),'parking')
  }
  for(let a=2138;a<end;a+=1.67){
    const b=Math.min(a+1.67,end),z=(a+b)*.5
