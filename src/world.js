@@ -254,7 +254,7 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
       }
       if(walkway(road)||schoolPath(road.id,a,b)||cortePath(road.id,a,b)||isVillasLink(road.id))continue
       if(road.id===95948733&&(inPromenade((a[0]+b[0])/2,(a[1]+b[1])/2)||inTerrers((a[0]+b[0])/2,(a[1]+b[1])/2)))continue
-      if(road.id===198731661&&Math.max(a[1],b[1])<=4315.9)continue
+      if(road.id===198731661&&(map.airfield||Math.max(a[1],b[1])<=4315.9))continue
       const rural=corridor&&Math.min(a[0],b[0])<-2380&&
         (corridor.distance(...a)<22||corridor.distance(...b)<22||
          corridor.distance((a[0]+b[0])*.5,(a[1]+b[1])*.5)<22)
