@@ -27,17 +27,13 @@ export function mueble(kind,{part,post,batch,height,p,y,a,detail}){
      part(box,'#2f3633',-k*.165,.92+j*.255,(i-1.5)*.245,.008,.022,.15)
    }
  }else if(kind==='poste'){
-   const hormigon=detail==='hormigon'||detail?.[2]==='hormigon',hilos=hormigon?[0]:[-.45,.45]
-   if(hormigon)post('#a9a59b',Array.isArray(detail)?7.6:7.3,Array.isArray(detail)?.12:.085)
-   else{
-     post(madera,7.6,.115)
-     part(box,'#5d4a38',0,7.15,0,1.1,.1,.1)
-     for(const u of [-.45,0,.45])part(tube,'#d9d6c9',u,7.27,0,.035,.14,.035)
-   }
+   post(madera,7.6,.115)
+   part(box,'#5d4a38',0,7.15,0,1.1,.1,.1)
+   for(const u of [-.45,0,.45])part(tube,'#d9d6c9',u,7.27,0,.035,.14,.035)
    if(!Array.isArray(detail))return
    // El cable cuelga hasta el poste siguiente, en cuatro tramos por hilo.
    const [X,Z]=detail,Y=height(X,Z),dx=X-p[0],dz=Z-p[1],l=Math.hypot(dx,dz),g=Math.atan2(-dz,dx),flecha=l*.016,s=[-dz/l,dx/l]
-   for(const u of hilos){
+   for(const u of [-.45,.45]){
      const en=t=>[p[0]+dx*t+s[0]*u,y+(Y-y)*t+7.32-4*flecha*t*(1-t),p[1]+dz*t+s[1]*u]
      for(let i=0;i<4;i++){
        const m=en(i/4),n=en((i+1)/4),h=l/4
