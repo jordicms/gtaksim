@@ -51,3 +51,22 @@ export function aLaAcera(viario,x,z){
  }
  return [x,z]
 }
+
+// El alcorque de un árbol pegado al bordillo se estrecha hasta el borde: entero asomaba
+// como una tabla sobre la rigola. La acera que se pisa llega hasta 20 cm más allá de la dibujada, y el canto son otros 15. Devuelve lo que mide a cada lado y su giro; el centro
+// sigue en el tronco.
+export function hoyo(height,x,z,lado){
+ // Con el tronco en el mismo canto, la acera es lo que tiene al lado.
+ const y=Math.max(height(x,z),...[-.2,.2].flatMap(d=>[height(x+d,z),height(x,z+d)])),cae=(u,v)=>y-height(x+u,z+v)>.07,m=lado/2,canto=.35,n=m+canto
+ if(![-n,n].some(u=>[-n,n].some(v=>cae(u,v))))return [lado,lado,0]
+ const giros=[...Array(48).keys()].map(i=>[Math.cos(i*Math.PI/24),Math.sin(i*Math.PI/24)])
+ // Lo primero que cae, y hacia dónde: el medio de todas las direcciones que llegan ahí.
+ let ancho=.04;while(ancho<n*1.42&&!giros.some(([c,s])=>cae(c*ancho,s*ancho)))ancho+=.02
+ const caen=giros.filter(([c,s])=>cae(c*(ancho+.01),s*(ancho+.01)))
+ const giro=Math.atan2(caen.reduce((t,q)=>t+q[1],0),caen.reduce((t,q)=>t+q[0],0))
+ const c=Math.cos(giro),s=Math.sin(giro);ancho=Math.min(m,ancho-canto)
+ // Sin sitio para un alcorque, queda escondido bajo el tronco.
+ if(ancho<.12)return [.1,.1,0]
+ let largo=m;while(largo>.16&&[-1,1].some(k=>[-1,1].some(e=>cae(c*ancho*e-s*(largo+canto)*k,s*ancho*e+c*(largo+canto)*k))))largo-=.04
+ return [2*ancho,2*largo,-giro]
+}

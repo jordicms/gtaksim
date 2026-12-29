@@ -416,9 +416,11 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
   courtyards(map,catalog,paving,strip)
   const lights=[],clubs=[]
   if(pass)buildPass(scene,pass,height,{asphalt,paint},props,plants,buildings,materials.passage)
-  if(town)centre({scene,plan:town,outcrop,breezes,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint,asphalt})
+  // Lo que se pisa: el terreno con su acera.
+  const acera=map.street?.pavement,suelo=acera?(x,z)=>height(x,z)+acera([x,z]):height
+  if(town)centre({scene,suelo,plan:town,outcrop,breezes,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint,asphalt})
   // Azar que gastaban los árboles quitados: el resto de la ciudad no cambia.
-  const shoreView={pasa,scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
+  const shoreView={suelo,pasa,scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   let localSignals
   yield 'centro'
   if(viario){
