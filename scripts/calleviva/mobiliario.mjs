@@ -59,6 +59,8 @@ const acera=(r,s,k,ancho)=>{const a=edge(r,s,k),b=outer(r,s,k),libre=b-a;return 
 // calles donde aún se pasa. Una cada 230 m, como pide el servicio de recogida.
 // Los leídos en una calle y puestos a mano: a menos de cien metros no se inventa otra batería.
 const leidos=LOTES.flatMap(l=>V[l].sites.filter(s=>s.kind==='container').map(s=>s.p))
+// Donde la vista pública enseña la calle sin contenedores: el final de Montemolino.
+const vacias=[[-1863.8,300.9]]
 const baterias=[]
 for(const {l,r}of todas){
  if(r.length<34||!nombre.get(r.id))continue
@@ -74,7 +76,7 @@ for(const {l,r}of todas){
 }
 for(const b of baterias.sort((p,q)=>p.coste-q.coste))if(lejos('container',b.c,230)){
  // La batería que sobra guarda su sitio, para que las demás calles no cambien.
- if(leidos.some(p=>dist(p,b.c)<100))puestos.push(['container',b.c])
+ if(leidos.some(p=>dist(p,b.c)<100)||vacias.some(p=>dist(p,b.c)<25))puestos.push(['container',b.c])
  else b.ps.forEach((p,i)=>pon(b.l,'container',p,b.a,['gray','gray','yellow','blue'][i]))
 }
 
