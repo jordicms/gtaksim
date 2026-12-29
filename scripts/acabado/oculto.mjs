@@ -63,11 +63,13 @@ const extra="import * as T3 from 'three'\nimport * as F3 from './acabado/vista/f
 // Dónde estaba cada cosa de un reparto al ponerlo en la escena: después las calles
 // con ficha quitan las suyas y las fachadas nuevas, las de la casa. Y los triángulos de
 // las piezas grandes, que en el móvil además se guardan y dejan de poder leerse.
- +"const poner=T3.Object3D.prototype.add;window.sitios=new WeakMap();window.tablas=new WeakMap()\nT3.Object3D.prototype.add=function(...a){for(const g of a)g?.traverse?.(o=>{const q=o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&o.geometry.attributes.position;if(q?.array?.length&&q.itemSize===3&&!tablas.has(o.geometry))tablas.set(o.geometry,H3.tabla(q.array,o.geometry.index?.array));if(!o.isInstancedMesh||sitios.has(o))return;const m=o.instanceMatrix.array,l=[];for(let i=0;i<o.count;i++){const k=i*16;if(m[k]||m[k+1]||m[k+2])l.push(m[k+12],m[k+13],m[k+14])}if(l.length)sitios.set(o,l)});return poner.apply(this,a)}\n"
+ +"const poner=T3.Object3D.prototype.add;window.sitios=new WeakMap();window.matrices=new WeakMap();window.tablas=new WeakMap()\nT3.Object3D.prototype.add=function(...a){for(const g of a)g?.traverse?.(o=>{const q=o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&o.geometry.attributes.position;if(q?.array?.length&&q.itemSize===3&&!tablas.has(o.geometry))tablas.set(o.geometry,H3.tabla(q.array,o.geometry.index?.array));if(!o.isInstancedMesh||sitios.has(o))return;const m=o.instanceMatrix.array,l=[];for(let i=0;i<o.count;i++){const k=i*16;if(m[k]||m[k+1]||m[k+2])l.push(m[k+12],m[k+13],m[k+14])}if(l.length){sitios.set(o,l);matrices.set(o,m.slice(0,o.count*16))}});return poner.apply(this,a)}\n"
 const preparar=p=>p.evaluate(()=>{
  const T=T3,{renderer,scene}=__ctx,gl=renderer.getContext(),L=512
  acabadoPiloto.recorte.poner(false);ensayo.view.antelar.poner(false);ensayo.s.time=708
  const rt=new T.WebGLRenderTarget(L,L,{samples:4}),cam=new T.PerspectiveCamera(90.5,1,.1,11500)
+ // A menos de esto la ficha de la calle ya está puesta, y lo suyo, retirado.
+ const RETIRA=230
  const caras=[[0,0,-1],[0,0,1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]]
  // Con su propio material, para que cuente lo que mueve o recorta su sombreado.
  const pon={colorWrite:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-40}
@@ -101,6 +103,28 @@ const preparar=p=>p.evaluate(()=>{
    let h=0x811c9dc5;for(const n of [...l].sort())for(let i=0;i<=n.length;i++){h^=n.charCodeAt(i)|0;h=Math.imul(h,0x01000193)}
    return {hay,huella:(h>>>0).toString(36)}
  }
+ // Una calle con ficha retira setos, farolas y vallas del juego al acercarse y no los
+ // devuelve al irse. Quien llega por el otro lado aún los tiene: de lejos se pregunta
+ // también por ellos. Van en una copia que no tapa nada, a nombre de su pieza.
+ const retirados=(lista,x,z)=>{
+   const copias=new Map()
+   for(const o of lista){
+     const antes=o.isInstancedMesh&&matrices.get(o);if(!antes)continue
+     const a=o.instanceMatrix.array,v=new T.Vector3(),m=[]
+     for(let k=0;k<antes.length;k+=16){
+       if(a[k]||a[k+1]||a[k+2]||!(antes[k]||antes[k+1]||antes[k+2]))continue
+       v.set(antes[k+12],antes[k+13],antes[k+14]).applyMatrix4(o.matrixWorld)
+       if(Math.hypot(v.x-x,v.z-z)>RETIRA)m.push(k)
+     }
+     if(!m.length)continue
+     const c=new T.InstancedMesh(o.geometry,o.material,m.length)
+     m.forEach((k,i)=>c.instanceMatrix.array.set(antes.subarray(k,k+16),i*16))
+     if(o.instanceColor){const n=o.instanceColor.itemSize;c.instanceColor=new T.InstancedBufferAttribute(new Float32Array(m.length*n),n);m.forEach((k,i)=>{for(let j=0;j<n;j++)c.instanceColor.array[i*n+j]=o.instanceColor.array[k/16*n+j]})}
+     c.matrixAutoUpdate=false;c.matrix.copy(o.matrixWorld);c.computeBoundingSphere();c.visible=false
+     copias.set(c,o);scene.add(c);c.updateMatrixWorld(true)
+   }
+   return copias
+ }
  window.__mira=(puntos,LADO,lejos=0,solo=null)=>{
    const visto=new Set(),lista=new Set(),pedir=renderer.renderBufferDirect,{autoClear,shadowMap}=renderer,auto=shadowMap.autoUpdate,antes=renderer.getRenderTarget(),fr=new T.Frustum(),mm=new T.Matrix4()
    scene.updateMatrixWorld();scene.traverseVisible(o=>{if(F3.vale(o)&&o.layers.isEnabled(0))lista.add(o)})
@@ -109,6 +133,7 @@ const preparar=p=>p.evaluate(()=>{
    if(solo)for(const o of lista)if(!solo.has(o))lista.delete(o)
    // Solo lo que se pregunta: si no, lo cercano saldría como presente y sin ver.
    const nombres=new Map([...lista].map(o=>[o,F3.firma(o)]))
+   const copias=retirados(lista,puntos[0][0],puntos[0][2])
    shadowMap.autoUpdate=false;mirando=true
    // Lo que pasa por delante un momento no tapa nada.
    const paso=[];scene.traverse(o=>{if(/^(Coches|Gente|Lunas de coche)$/.test(o.name)&&o.visible){o.visible=false;paso.push(o)}})
@@ -116,12 +141,15 @@ const preparar=p=>p.evaluate(()=>{
      cam.position.set(x,y,z);cam.up.set(0,b?0:1,b?1:0);cam.lookAt(x+a,y+b,z+c);cam.updateMatrixWorld()
      renderer.setRenderTarget(rt);renderer.autoClear=true;renderer.render(scene,cam)
      const Q=[];renderer.autoClear=false
-     renderer.renderBufferDirect=function(c,e,g,m,o,gr){
+     for(const c of copias.keys())c.visible=true
+     renderer.renderBufferDirect=function(c,e,g,m,p,gr){
+       const o=copias.get(p)??p
        if(!lista.has(o)||visto.has(o))return
-       const q=gl.createQuery();gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE,q);con(m,()=>pedir.call(renderer,c,e,g,m,o,gr));gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE);Q.push([q,o])}
+       const q=gl.createQuery();gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE,q);con(m,()=>pedir.call(renderer,c,e,g,m,p,gr));gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE);Q.push([q,o])}
      const fondo=scene.background;renderer.render(scene,cam);renderer.renderBufferDirect=pedir;scene.background=fondo
+     for(const c of copias.keys())c.visible=false
      gl.finish();window.__Q=(window.__Q||[]).concat([[Q,visto]])
-   }}finally{mirando=false;renderer.renderBufferDirect=pedir;renderer.autoClear=autoClear;shadowMap.autoUpdate=auto;for(const o of paso)o.visible=true;renderer.setRenderTarget(antes)}
+   }}finally{mirando=false;renderer.renderBufferDirect=pedir;renderer.autoClear=autoClear;shadowMap.autoUpdate=auto;for(const o of paso)o.visible=true;for(const c of copias.keys()){scene.remove(c);c.dispose()}renderer.setRenderTarget(antes)}
    return {visto,nombres}
  }
 })
