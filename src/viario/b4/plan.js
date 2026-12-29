@@ -92,7 +92,7 @@ export const loteB4={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
    const querol=plan.runs.get(24011190),ferro=plan.runs.get(563917383)
    if(ferro)ferro.tiles=losaFerrocarril
    if(querol)querol.tiles={color:'#ddd3bd',ink:'#b26a5b',step:4.8,tramo:.9}
- },fittings:f=>{mobiliarioPlaza(f);alumbra(f,'b4')},mapped:true}
+ },fittings:f=>{mobiliarioPlaza(f);alumbra(f,'b4');f.row(f.run(23957917),1,'tapia','lamp',[8.5,37,65.8],'alta')},mapped:true}
 
 export const planB4=(map,setbacks,obstacles,parked)=>{
  despeja(despejadas,obstacles,parked)

@@ -7,7 +7,7 @@ const marfil='#fffdf2'
 // Gran Avinguda Jaume I: el eje es una doble línea continua que se corta en los cruces.
 const doble=new Set([467794289,467794293,597036558,545878493,597036557,467794307,467794300,343272066,866472329,169409385,169409386,1017310423,467794277,467794271,467797009,1017310418,1584703516,467797004,467797002,1584703515,1017310416,1017310417,1017018944,37524039])
 // Avinguda del Ferrocarril: eje y bordes continuos, sin cortar más que en cebras y bocas.
-const seguido=new Set([563917383,24037285,1150499671])
+const seguido=new Set([563917383,24037285,1150499671,586081109])
 // La subida de Ausiàs March lleva los bordes a trazos hasta Z 120, donde se aparca en la tierra.
 const bordeCortado=(r,s)=>r.id===23970656&&r.at(s)[1]<120
 export function marcasLote(view){
@@ -16,8 +16,17 @@ export function marcasLote(view){
  const linea=(a,b,w=.115,c=marfil,y=.036)=>strip(paint,a,b,w,0,y,c)
  for(const r of viario.runs.values()){
    const {kind,length:l,at,w}=r
+   // `rayado`: el eje leído por tramos, [desde, hasta, continuo]. Donde no hay tramo no hay eje.
+   if(r.rayado)for(const [desde,hasta,continuo]of r.rayado){
+     const [lo,hi]=[r.chain(desde),r.chain(hasta)].sort((a,b)=>a-b)
+     for(let s=lo;s<hi-.3;s+=continuo?2.4:6.2){
+       const t=Math.min(hi,s+(continuo?2.4:2.3))
+       if(r.marks.some(q=>Math.abs(q.s-(s+t)/2)<3.05)||continuo&&opening(r,(s+t)/2,1)&&opening(r,(s+t)/2,-1))continue
+       linea(at(s),at(t),.112)
+     }
+   }
    // Eje discontinuo en las vías de dos sentidos con anchura para dos carriles.
-   if(!r.divider&&kind==='b1-eje'&&doble.has(r.id))for(let s=.6;s<l-.6;s+=2.4){
+   else if(!r.divider&&kind==='b1-eje'&&doble.has(r.id))for(let s=.6;s<l-.6;s+=2.4){
      const t=Math.min(l-.6,s+2.4),m=(s+t)/2
      if(r.marks.some(q=>Math.abs(q.s-m)<3.2)||opening(r,m,1)&&opening(r,m,-1))continue
      for(const d of [-.13,.13])linea(at(s,d),at(t,d),.1)

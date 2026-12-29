@@ -1,5 +1,6 @@
 import {dist} from '../../geo.js'
 import * as v from './secciones.js'
+import {losasMohino} from './mohino.js'
 
 // Carril por el que se circula, desde el eje y a la derecha de la marcha.
 const carriles=[
@@ -40,6 +41,9 @@ export function configura(plan,map){
  for(const c of carriles)carril(...c)
  for(const id of [v.mohinoA,v.mohinoB,v.mohinoC,v.mohinoD,v.mohinoE,v.mohinoF,v.cami,v.mohinoG,v.mohinoOeste,v.ferroSur,v.ferroNorte,
   v.jaumeA,v.jaumeB,v.jaumeC,v.jaumeD,v.jaumeE,v.jaumeF,v.jaumeG])carril(id,1.75)
- for(const id of [v.mohinoA,v.mohinoB,v.mohinoC,v.mohinoD,v.mohinoE,v.mohinoF,v.mohinoG])if(runs.get(id))runs.get(id).tiles={color:'#d9c3b1'}
+ losasMohino(runs)
+ // El Palmeral: paños granates con cenefa clara en las dos aceras, de Z 2925 hacia el monte.
+ const palmeral=runs.get(v.palmeral)
+ if(palmeral)palmeral.tiles={color:'#d3cdc0',ink:'#96544c',step:3,tramo:2.1,entre:[palmeral.at(palmeral.length)[0]-1,palmeral.at(palmeral.chain(2925))[0]]}
  plan.singleLane=estrechas.filter(id=>runs.has(id)).map(id=>[id])
 }

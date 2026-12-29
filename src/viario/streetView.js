@@ -79,7 +79,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      post('#5e4c3e',8.9,.13)
      for(const h of [8.1,8.45,8.75])block('#4a4844',0,h,0,.34,.07,.09)
    }else if(kind==='mast'||kind==='lamp'){
-     const mast=kind==='mast',h=mast?8.21:5.86,towards=typeof detail==='number'?detail:(x<-461&&x>-766||x>-447&&x<-183?1:-1)
+     const mast=kind==='mast',alta=Math.abs(detail)===2,h=mast?8.21:alta?8.6:5.86,towards=typeof detail==='number'?Math.sign(detail):(x<-461&&x>-766||x>-447&&x<-183?1:-1)
      if(detail==='bend20R'){
        face(p,a,y+2.35,.74,.74,'slow')
        face(p,a,y+3.16,.94,.94,'rightBend')
@@ -88,8 +88,8 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        const t=j*2.39,r=1.18*Math.sqrt(j+1)
        part(plants.Seto,j%3?'#aab97b':'#9cb16c',r*Math.sin(t),.27,r*Math.cos(t),2.3,.99,2.4,t)
      }
-     const color=mast?steel:urbanizacion(x,z)?ash:slate
-     post(color,h,mast?.126:.073)
+     const color=mast?steel:alta||urbanizacion(x,z)?ash:slate
+     post(color,h,mast?.126:alta?.095:.073)
      post(color,.86,mast?.169:.108)
      ring(0,.085,mast?.22:.134,.15,color)
      for(const k of mast?[-1,1]:[towards]){
