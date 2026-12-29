@@ -365,7 +365,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     else if(k==='hedge'){if(urbanizacion(x,z))bar('#5b6547',.9,2.12,.64,0,seto);else bar('#61803b',.68,1.68,.64,0,seto)}
     else if(k==='guard_rail'){bar('#abb0ae',.71,.26,.12);b.block('#7d8282',x,y+.32,z,.11,.73,.11)}
     else{
-     const fence=k==='fence',h=fence?.46:1.28
+     // El murete de piedra de la ladera del Ajuntament. Alto y tono estimados.
+     const fence=k==='fence',piedra=k==='city_wall'&&x>-1085&&x<-1038&&z>-314&&z<-296,h=fence?.46:1.28
+     // Se asienta en el suelo dibujado: en esa cuesta queda bastante por debajo de la cota.
+     if(piedra){const pie=Math.max(0,hueco+.17);bar('#a89a82',.2-pie,.8,.42);bar('#b3a68e',.6-pie,.07,.4);continue}
      bar('#d5bda0',h*.5-.11-hunde/2,h+.22+hunde,.235);bar('#f0e2cd',h,.096,.31)
      if(fence){
       for(const v of [.67,1.41])bar('#465359',v,.063,.071)
