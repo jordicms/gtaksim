@@ -168,8 +168,12 @@ test('De lejos la moldura vuela lo mismo y la puerta tiene su color: al acercars
  assert.equal(Math.max(...corto.map(q=>q[0])),.166)
  assert.deepEqual([corto[0],corto[3]],[perfil[0],perfil[7]])
  assert.equal(tonoDePuerta('#6b4a36'),'#6b4a36')
- assert.equal(tonoDePuerta(),'#80563d')
- assert.equal(tonoDePuerta('#f8f6ee')<'#80563d',true)
+ // Sin color, la madera de la lámina; uno claro la tiñe y queda algo más oscura.
+ for(const madera of ['#e6ccb2','#80563d']){
+   assert.equal(tonoDePuerta(undefined,madera),madera)
+   assert.equal(tonoDePuerta('#f8f6ee',madera)<madera,true)
+ }
+ assert.equal(tonoDePuerta(),'#e6ccb2')
  // Cada material guarda como mucho dieciséis parejas de rugosidad y metal.
  assert.ok(new Set(Object.values(acabados).map(String)).size<=16)
  // En el móvil solo cambian los tonos: ni un vértice más que en la ligera del ordenador.

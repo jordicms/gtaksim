@@ -427,11 +427,26 @@ El metro exacto en que una casa cambia de versión varía de una pasada a otra. 
 
 Las dos versiones del móvil siguen siendo dos dibujos distintos: baja el salto de color, no desaparece.
 
+### Las puertas de la lámina
+
+La casilla `portal` de `src/parcelasA/azulejos.js` era de madera oscura y encima se teñía con el color apuntado: las puertas marrones (14.631) salían negras y las claras (2.426), marrones. Ahora la madera es muy clara y cada una sale con el suyo. La de arco no se toca, que ya se veía bien: lo que sobraba era el oscurecido que llevaba la de volumen en el móvil, y se ha quitado.
+
+Salto de claridad de una versión a la otra, sobre 255, en las puertas rectas que se ven enteras o en parte:
+
+| Puertas | Móvil, antes | Móvil, ahora | Ordenador, antes | Ordenador, ahora |
+|---|---|---|---|---|
+| Oscuras (23 y 32) | 28,6 | 20,4 | 21,0 | 15,7 |
+| Claras (7 y 4) | 8,1 | 7,3 | 4,7 | 13,7 |
+| Sin color (3 y 6) | 6,4 | 15,2 | 7,3 | 19,7 |
+
+En las claras y las sin color el salto sube en ordenador: antes las dos versiones eran igual de oscuras. Mirado en Montornés, Heliòpolis sur y Montemolino de día, y en las dos primeras de noche, en móvil y en ordenador: de día las puertas se leen, algo granates; de noche no cambia nada. En El Refugi las vistas cayeron sobre el terreno y no enseñan ninguna puerta.
+
 Estimado: los tonos de puertas, cristales y ladrillo en el móvil están ajustados a ojo sobre 131 fachadas de siete calles, no sobre fotos de cada casa.
 
 Pendiente:
 
-- La lámina antigua (`src/parcelasA/azulejos.js`) pinta las puertas y las persianas de madera casi negras. Aclararla ahí dejaría los dos dibujos iguales. No se ha tocado.
+- Las persianas de madera de la lámina antigua siguen más oscuras que las de volumen.
+- Las 82 puertas rectas sin color apuntado (casi todas en el casco) salían de madera oscura y ahora salen de madera clara, en las dos versiones. Falta darles color; el que se usa por defecto está en `src/parcelasA/relieve.js`.
 - El zócalo de piedra cambia de dibujo, y la madera de lamas sigue algo más clara en volumen.
 - La copa de algún árbol y el interior de los locales lejanos cambian un poco al acercarse.
 - En móvil, el reflejo es el de donde se empezó o de la última hora de luz, no el de la calle por la que se va.

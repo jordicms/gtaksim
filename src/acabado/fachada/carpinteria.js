@@ -105,17 +105,15 @@ export function alicantina(k,h,balcon,r){
  }
  k.caja(MADERA,{u:x,y:h.t+.015,w:w+.04,h:.055,v0:.02,v1:.075,b:.006,o:{c:'#8f6842'}})
 }
-// La puerta lleva el color apuntado. Los claros son los de la lámina sin teñir, que
-// era de madera: la oscurecen, igual que en la fachada sencilla.
-export function tonoDePuerta(paint,madera='#80563d'){
+// La puerta lleva el color apuntado. Los claros tiñen la madera de la lámina, que no es
+// la misma en la puerta recta que en la de arco.
+export function tonoDePuerta(paint,madera='#e6ccb2'){
  if(!paint||paint==='#ffffff')return madera
  const n=parseInt(paint.slice(1),16),luz=((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255
  return luz>.5?multiplica(madera,paint):paint
 }
 // Puerta de casa de dos hojas: cuarterones abajo y cristal con reja arriba.
-export function portal(k,{x,w,b,h,v,paint},c=tonoDePuerta(paint)){
- // En el móvil, algo más oscura: así no salta tanto desde la sencilla, casi negra.
- if(k.funde)c=mezcla(c,.72)
+export function portal(k,{x,w,b,h,v,name,paint},c=tonoDePuerta(paint,name==='arco'?'#80563d':undefined)){
  // De lejos no hay cuarto detrás: un paño oscuro en vez de un cristal que deja ver el muro.
  const luna=(ps)=>k.fino?k.cara(VIDRIO,ps,{a:1}):k.cara(VARIO,ps,{c:'#36474f',de:'lacado',a:.6})
  const n=w<1.15?1:2,t=b+h,alto=Math.min(h,2.25),g=.07
