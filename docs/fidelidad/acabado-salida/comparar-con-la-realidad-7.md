@@ -38,4 +38,4 @@ Sin diferencias claras: la Pedrera, Sanchis Guarner, Baladres junto al paseo y C
 
 ## Pendiente
 
-- Conde Bau (−141, −1270): poste de hormigón con cable.
+Nada. El poste de hormigón de Conde Bau se puso después; ver [por-cerrar.md](../por-cerrar.md).
