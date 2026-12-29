@@ -39,7 +39,9 @@ pon(4798,'E','Astoria|Eivissa',{muro:[.913,.213,cal],seto:seto(1.813,.713,cipres
 pon(4800,'F','Astoria',{muro:[.413,.213,cal],reja:[.613,'barras',cal,1.813],jamba:[.387,1.413,cal],hoja:[cal,'barras',1.313]},'C@.35 p')
 pon(4801,'F','Astoria',{muro:[.913,.213,'#8c8983','sillar'],reja:[.987,'rejilla',cal,2.513],jamba:[.313,1.913,cal],hoja:[cal,'rejilla',1.813]},'G@.62 p',{lados:{Ferrandis:{muro:[.913,.213,'#8c8983','sillar'],reja:[.987,'rejilla',cal,2.513],hoja:[cal,'rejilla',1.813]}}})
 pon(4802,'F','Ferrandis',{muro:[.713,.313,arena,'sillar'],reja:[1.213,'barras','#e6e5df',2.013],jamba:[.413,1.913,arena,tapa],hoja:['#6b564b','lamas',1.813]},'p C')
-pon(4803,'F','Ferrandis',{muro:[.713,.313,'#ecbda4','mamposteria'],reja:[1.013,'brezo','#3f6b52',2.413],pilar:[.513,1.813,rojiza,undefined,undefined,5.4],jamba:[.613,1.913,rojiza],hoja:['#3f6b52','barras',1.713]},'p@.12',{lados:{Barraques:{muro:[.713,.313,'#ecbda4','mamposteria'],reja:[1.013,'brezo','#3f6b52',2.413],pilar:[.513,1.813,rojiza,undefined,undefined,5.4],hoja:['#3f6b52','barras',1.713]}}})
+// Zócalo de piedra, lamas verdes y la puerta en el extremo norte, entre dos machones: vista de noviembre de 2024.
+const verdeLama={muro:[.713,.313,'#dcc8a2','laja'],reja:[1.013,'lamas','#42604f',1.813],hoja:['#42604f','lamas',1.713]}
+pon(4803,'F','Ferrandis',{...verdeLama,jamba:[.513,1.813,piedra,tapa]},'p@.85',{lados:{Barraques:verdeLama}})
 pon(4804,'F','Barraques',{muro:[.613,.213,cal],reja:[.913,'lamasBlancas',cal,2.413],jamba:[.413,1.713,cal],hoja:[negro,'barras',1.613]},'G@.78 p@.3')
 // La finca 4805 deja abierto el paso de vehículos junto a las casas.
 pon(4805,'F','Barraques',{muro:[.913,.213,cal],seto:seto(2.213,.913,cipres),jamba:jamba(cal,1.713),hoja:[cal,'barras',1.613]},'p',{abierto:[[0,0,1],[1,.88,1]]})

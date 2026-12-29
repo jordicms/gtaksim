@@ -64,6 +64,9 @@ export function sueltos({batch,props,plants,height,strip,paving,paint}){
  // Ferrandis: eje continuo junto al paso del 120, leído en la vista de 2024.
  const eje=[[-188.06,1563],[-190.8,1588.5],[-192.18,1602]]
  for(let i=1;i<eje.length;i++)strip(paint,eje[i-1],eje[i],.145,0,.023,'#f9f3dd')
+ // Y el zigzag amarillo de no aparcar, entre ese paso y la fila de coches.
+ const zig=(s,d)=>[-189.353-.1072*(s-1575)+.9943*d,s+.1066*d]
+ for(let s=1566.8,i=0;s<1584.2;s+=1.85,i++)strip(paint,zig(s,i%2?-3.45:-5.02),zig(s+1.85,i%2?-5.02:-3.45),.11,0,.023,'#d9ab3a')
  for(const [x,z,h] of abanicos)props.palmeral?.planta({x,y:height(x,z),z,h,especie:'datilera',talla:.66,giro:x*3,vence:.03})
  // Baldosa crema con cintas rojas entre el jardín de la esquina y la avenida.
  const esquina=(t,d)=>[-711.2+.583*t-.812*d,-764.3-.812*t-.583*d]

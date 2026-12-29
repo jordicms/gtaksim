@@ -71,3 +71,12 @@ finca(2422,F,{tone:'#938b80',trim:'#a59c90',azotea:'#d3d0c8',cubierta:true,liso:
 finca(751,F,{tone:BLANCO,azotea:'#e4e2da',cubierta:true,liso:true,lados:{...ciego,e:{b:'V1'}}})
 // 819: casa amarilla con esquinas de ladrillo blanco y su galería acristalada delante.
 finca(819,F,{tone:'#e3cf8c',trim:'#efeae0',azotea:'#c9a184',liso:true,v:'blanco',hoja:'vidrio',tejas:[3701],teja:'ridge',barro:TEJA,lados:{n:{b:'V1',a:''},s:{b:'V1',a:''},o:{b:'V1',a:'V1'},e:{b:'',a:'V1 V1'}},vol:{3699:{tone:'#efeae0',lados:lados(r=>({b:r.length>5?'H2 P1.1 H2':'H1.6'}))}}})
+// ── Las últimas casetas del campo
+finca(618,F,{tone:BLANCO,trim:'#e4e2da',azotea:'#c4c2bb',cubierta:true,liso:true,lados:{...ciego,e:{b:'S1#8d8a84@.85'}}})
+finca(433,F,{tone:'#e6e1d6',trim:'#cdbb8a',tejas:[3568],teja:'ridge',caida:.12,alero:.3,barro:'#b89478',liso:true,reja:NEGRO,puerta:'s',lados:lados(r=>({b:r.length>6?'R1.3 P1':'R1.5'}))})
+finca(509,'Ortofoto PNOA. Fachada estimada',{tone:'#ddd3bf',trim:'#c9bfae',azotea:'#b4604a',cubierta:true,liso:true,lados:{...ciego,s:{b:'V1 P1'}}})
+finca(724,F,{tone:'#e6dfce',trim:'#b9b1a0',azotea:'#c4c2bb',cubierta:true,liso:true,lados:{...ciego,e:{b:'v.5#4b4844@.2'}}})
+// 2322: dos cuerpos en ruina, uno enlucido y otro negro.
+finca(2322,F,{tone:'#cbb593',trim:'#b8a484',azotea:'#a89a84',cubierta:true,liso:true,lados:ciego,vol:{5730:{tone:'#4a4a4c',trim:'#4a4a4c'}}})
+// 719: casa de cemento sin pintar, con la terraza delante y el porche alto a la derecha.
+finca(719,F,{tone:'#a69c8d',trim:'#968c7e',azotea:'#b3aa9b',cubierta:true,liso:true,reja:NEGRO,hierro:NEGRO,lados:{...ciego,s:{b:'v.6 P1 R1 v.6',a:'V1.2'}},vol:{3665:{remate:['barras',.9]},3667:{lados:{...ciego,s:{b:'',a:'T2'},e:{b:'',a:'T3'}}}}})

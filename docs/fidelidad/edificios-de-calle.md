@@ -51,4 +51,4 @@ Los 26 últimos: 15 hechos, uno quitado y 10 que no se ven desde ninguna calle.
 
 ## Quedan
 
-Ningún edificio de calle. Siguen los cuerpos de patio y de dentro de parcela, en [cuerpos-interiores.md](cuerpos-interiores.md).
+Ningún edificio de calle. Los cuerpos de patio y de dentro de parcela están en [cuerpos-interiores.md](cuerpos-interiores.md).

@@ -13,15 +13,18 @@ export const castelloEst=[
  // The former branch is one tall storey under a moulded parapet.
  ...f(5343,'#8b9380',{18972:{0:{...banco,patches:[[.5,16.2,4.72,.16,'#b9beb0']]},1:{...banco,patches:[[.5,9.6,4.72,.16,'#b9beb0']],crown:[3,.95,'#b9beb0']}},
    18973:{5:{tone:'#efe9dc',ground:[puerta(.5,.95)],upper:[persiana(.5,1.2)]}}},{paso:5.15,alto:{18973:1}}),
- // The cadastre counts one storey here. The photograph shows a gallery
- // on top of the shop, behind a long railing.
+ // The restaurant is one storey, as the cadastre says: a walled patio under
+ // white sails, closed towards Sequiota by a plain wall with reeds above. The
+ // gallery behind the long railing belongs to the building at the back.
+ // Public street view, November 2024.
  ...f(5344,'#f0efea',{
-   18975:{4:{trim:'#e4e1d8',loggias:[{...terraza(.7,11.4,1.5,{tone:'#cf7f52'}),slots:[.12,.31,.5,.69,.88].map(t=>[t,1.5,.13,2.2,'media','#efece4'])}],upper:[persiana(.09,1.2),persiana(.26,1.2)],cap:antepecho('#f0efea',.55)},
-    2:{trim:'#e4e1d8',loggias:[{...terraza(.48,13.2,1.5,{tone:'#cf7f52'}),slots:[.1,.3,.5,.7,.9].map(t=>[t,1.6,.13,2.2,'media','#efece4'])}],cap:antepecho('#f0efea',.55)},
-    5:{ground:[garaje(.2,3.4,'#a8abaa'),puerta(.42,1),garaje(.7,3.6,'#a8abaa')],upper:[hueco(.12,1.3),hueco(.3,1.3),persiana(.5,1.3),hueco(.7,1.3),persiana(.88,1.3)],cap:antepecho('#f0efea',.55)},
-    14:{ground:[garaje(.5,3.4,'#a8abaa')],upper:[hueco(.3,1.3),hueco(.7,1.3)]},12:{ground:[]},10:{ground:[puerta(.2),reja(.6)],upper:[hueco(.3),hueco(.7)]}},
-   18974:{1:{ground:[puerta(.5,1.3,negro,'luna')],upper:[pane(.5,1.1,'media',.9,2.2,negro)],dado:['#8c8984',.9]}},
- },{paso:3.3,alto:{18975:2,18974:3}}),
+   18975:{4:{trim:'#e4e1d8',cap:antepecho('#f0efea',.2)},
+    2:{trim:'#e4e1d8',cap:antepecho('#f0efea',.55)},
+    5:{trim:'#e4e1d8',tone:'#f4f2ec',ground:[],patches:[[.5,22,1.66,1.5,'#a08a62','liston']]},
+    14:{ground:[garaje(.5,3.4,'#a8abaa')]},12:{ground:[]},10:{ground:[puerta(.2),reja(.6)]}},
+   18974:{1:{ground:[puerta(.5,1.3,negro,'luna')],upper:[pane(.5,1.1,'media',.9,2.2,negro)],dado:['#8c8984',.9]},
+    4:{trim:'#e4e1d8',ground:[],loggias:[{...terraza(.48,13.2,1.5,{tone:'#cf7f52'}),slots:[.1,.3,.5,.7,.9].map(t=>[t,1.6,.13,2.2,'media','#efece4'])}],cap:antepecho('#f0efea',.55)}},
+ },{paso:3.3,alto:{18974:3}}),
  ...f(5347,pardo,{18995:{0:{finish:'ladrillo',trim:'#c9b092',ground:[puerta(.07,1,humo,'luna'),luna(.27,2.6,negro),luna(.55,2.6,negro),luna(.83,2.4,negro)],dado:['#5b5049',.5],
    loggias:[.125,.375,.625,.875].map((t,k)=>({...terraza(t,2.15,.55,{tone:'#8a664a',rail:'#c9b092',kind:k%3?'barras':'ladrillo'}),slots:[[.5,1.95,.13,2.3,k%2?'galeria':'cerrada','#a58a6d']]})),
    cap:antepecho(pardo,.5)}}},{paso:3.05}),

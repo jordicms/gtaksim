@@ -112,8 +112,9 @@ test('La variante con terrazas conserva la estación, la cruz, los aparcamientos
  assert.equal(common.filter(v=>v.patio==='delibes').length,4)
  assert.equal(common.filter(v=>v.patio==='sarasate').length,6)
  // Els Terrers cuenta los suyos; la fila de Eivissa que asoma allí es de E1.
- // Uno de los 70 se quitó de delante de un portón junto a la cebra de Astoria.
- assert.equal(common.filter(v=>!v.lote&&inTerrers(...v.p)).length,69)
+ // De los 70, uno se quitó de delante de un portón junto a la cebra de Astoria
+ // y otro caía sobre el zigzag amarillo del 120.
+ assert.equal(common.filter(v=>!v.lote&&inTerrers(...v.p)).length,68)
  assert.equal(common.filter(v=>inCorte(...v.p)).length,41)
  assert.deepEqual(s.parked.map(v=>v.p),common.map(v=>v.p))
  assert.ok(inland.obstacles.filter(o=>o.p[0][0]<-2400).length>100)
