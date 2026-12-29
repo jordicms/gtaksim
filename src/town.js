@@ -1,4 +1,5 @@
 import {responde} from './trazado/cinta.js'
+import {correCoche,correPieza,dejoPieza} from './viario/corridos.js'
 import {costera} from './viario/n340/costeraIds.js'
 import {arbolado} from './arboladoCasco.js'
 import {chocanCasco} from './cascoPiezas.js'
@@ -64,6 +65,8 @@ function rotated(x,z,yaw,w,d){
  return rect(0,0,w,d).map(([u,v])=>[x+c*u+s*v,z-s*u+c*v])
 }
 export const localPoint=({a,b,l})=>(t,d)=>[a[0]+((b[0]-a[0])*t-(b[1]-a[1])*d)/l,a[1]+((b[1]-a[1])*t+(b[0]-a[0])*d)/l]
+// Lo que separa a cada mueble del siguiente.
+const HOLGURA={tree:.9,lamp:.37,post:.16,bench:1.03},deja=(type,p,gap)=>dejoPieza(type,p,q=>Math.max(.94,gap+(HOLGURA[q]??.3)))
 // Shared by the renderer and the choice of a clear camera position.
 export function* lampSites(r,a,b,l){
  if(r.walk||r.w<6||l<8||a[0]<-2180||costera.has(r.id)||/trunk|motorway/.test(r.kind))return
@@ -273,6 +276,8 @@ export function townPlan(map,obstacles,parked,height){
    for(const t of medidos.keys())if(vias.includes(t.r.id)){const h=segment(x,z,t.a,t.b);if(h.d<menor&&h.t>0&&h.t<1){menor=h.d;mejor={t,s:h.t*t.l,k:Math.sign((z-h.z)*(t.b[0]-t.a[0])-(x-h.x)*(t.b[1]-t.a[1]))||1}}}
    if(mejor)medidos.get(mejor.t).push({s:mejor.s,k:mejor.k,copa})
  }
+ // Dónde caía el coche que se corre ante una puerta: los demás se reparten como si siguiera ahí.
+ const eran=new Map()
  for(const tramo of streets){
    const {r,a,b,l,kind}=tramo,suyos=medidos.get(tramo),pelado=arbolado.find(q=>q.z&&q.vias.includes(r.id))?.z
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
@@ -292,13 +297,14 @@ export function townPlan(map,obstacles,parked,height){
        const n=Math.floor(t/6.3)
        if(kind==='bodolz'?l>=20&&(n+(k>0?1:0))%4===1:n%6!==3&&n%11!==1)sites.push(t)
      }
-     for(const t of row?row.cars:sites){
-       const d=k*(edge-bay*.5),p=pos(t,d)
+     for(const de of row?row.cars:sites){
+       const d=k*(edge-bay*.5),era=pos(de,d),t=de+correCoche(...era,1),p=pos(t,d)
        const across=row?.across
        const ends=across?[pos(t,d-2),p,pos(t,d+2)]:[pos(t-2,d),p,pos(t+2,d)]
-       if(!ends.every(q=>clear(q,1.08))||parked.some(v=>dist(v.p,p)<(across?2.54:5.4)))continue
+       if(!ends.every(q=>clear(q,1.08))||parked.some(v=>dist(eran.get(v)??v.p,era)<(across?2.54:5.4)))continue
        const a=yaw+(across?k*Math.PI*.5:Math.PI),u=across?.94:2.14,v=across?2.14:.94
        parked.push({p,a,v:0,parked:true,seed:((parked.length*41+31)%97)/97})
+       if(t!==de)eran.set(parked.at(-1),era)
        obstacles.push({parked:true,p:[pos(t-u,d-v),pos(t+u,d-v),pos(t+u,d+v),pos(t-u,d+v)]})
      }
      // Ante el colegio de la Comba la banda sur es del viario: farolas y árboles, tras ella.
@@ -308,7 +314,7 @@ export function townPlan(map,obstacles,parked,height){
        // Una farola entre árboles medidos busca el hueco: la copa le tapaba la luz.
        if(type==='lamp'&&suyos){
          const en=t=>pos(t,k*(edge+margin+bahia(t))),sitio=en(t)
-         if(!clear(sitio,gap)||fixtures.some(o=>o.copa===undefined&&dist(o.p,sitio)<Math.max(.94,gap+o.gap)))return
+         if(!clear(sitio,gap)||deja(type,sitio,gap)||fixtures.some(o=>o.copa===undefined&&dist(o.p,sitio)<Math.max(.94,gap+o.gap)))return
          const libre=d=>Math.min(.1,...fixtures.filter(o=>o.copa!==undefined).map(o=>dist(o.p,en(t+d))-(o.copa||2.3)))
          for(const d of [0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,8,-8].filter(d=>sinFarola.every(p=>dist(p,en(t+d))>1.8)).map(d=>[d,libre(d)]).sort((a,b)=>b[1]-a[1]))if(poner(type,t+d[0],margin,gap))return
          return
@@ -326,7 +332,8 @@ export function townPlan(map,obstacles,parked,height){
        if(bayNorth&&type==='lamp'&&Math.abs(pos(t,0)[1]+344.97)<.65)t+=2.09
        // El hito de la esquina del Trinquet ya ocupa ese sitio.
        if(r.id===97410879&&type==='lamp'&&dist(pos(t,k*(edge+margin)),[-961.8,-317.2])<.6)t+=.75
-       const p=pos(t,k*(edge+margin+bayNorth))
+       const de=pos(t,k*(edge+margin+bayNorth)),p=correPieza(type,de)
+       if(deja(type,de,gap))return
        // The next two corners already have the trees of Castelló.
        // At the southern end of Bodolz the illustrated row finishes
        // before the bend by the distillery.
@@ -411,7 +418,8 @@ export function townPlan(map,obstacles,parked,height){
      if(kind==='bayer')for(let t=2.8;t<l-.9;t+=3.68)add('post',t,.22,.11)
    }
  }
- for(const {sueltos,p} of arbolado)if(sueltos)for(const [x,z,copa] of p){
+ for(const {sueltos,p} of arbolado)if(sueltos)for(const [de,a,copa] of p){
+   const [x,z]=correPieza('tree',[de,a])
    fixtures.push({type:'tree',p:[x,z],kind:'albeniz',k:1,yaw:0,gap:.9,copa})
    obstacles.push({p:rect(x,z,.24,.24)})
  }
