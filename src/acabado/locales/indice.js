@@ -169,7 +169,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  function aplazar(l){
    // Desde el mismo sitio que `residencia`: con la ciudad abierta desde otro juego, la
    // cámara puede estar lejos del centro, y volvían a probar sin parar.
-   const [x,z]=s.ciudad?s.foot:[camera.position.x,camera.position.z]
+   const [x,z]=s?.ciudad?s.foot:[camera.position.x,camera.position.z]
    despedir(l);l.espera=cuadro+600;l.desde=Math.hypot(l.O.x-x,l.O.z-z)
  }
  // Con 8 m de margen, para que dos locales no se turnen sin parar. El que está
