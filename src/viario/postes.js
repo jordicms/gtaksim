@@ -2,6 +2,9 @@
 // Ferrocarril. El pie sale de la sombra de cada una en la ortofoto (PNOA), con
 // medio metro de margen, y se arrima a la acera del juego. El modelo es el de las
 // demás calles; la altura no está medida. Por lote: la calle a la que miran.
+// Ferrocarril entre la Farja y Boniche: losa rojiza con cenefas grises al este y
+// arcén de hormigón al oeste, en la foto de noviembre de 2024.
+export const losaFerrocarril={color:'#b07c69',ink:'#bcb8ae',step:4.6,tramo:.5,lado:1,izquierda:'#c6c2b7'}
 const postes={
  a:[[223025593,[[-804.7,-84.7],[-804.2,-71.5],[-794.1,-52.1],[-791.7,-20.1]]]],
  b4:[
@@ -11,6 +14,8 @@ const postes={
    [24011190,[[-889.2,288.4]]]
  ],
  d3:[[563917383,[[-767.2,374.4],[-768.3,394.3]]]],
+ // Mediterrània, al este. Las del sur de Z 188 salen de town.js.
+ b1:[[1553629398,[[-1558.6,192.8],[-1559.9,212.7]]]],
  b3:[
    [71810138,[[-814.1,-340.9],[-809.7,-317.1],[-804,-276.4],[-805.4,-258.1],[-803.7,-228.8]]],
    // La de X = −651 se ve peor: puede ser otra pieza.

@@ -170,13 +170,15 @@ test('Se puede tomar cualquiera de los trece coches de Évian y Carles Salvador 
  }
 })
 
-test('El Farcha y el cauce de Isaac Peral quedan secos en verano. Los otros cursos conservan su color',()=>{
+test('El Farcha y el cauce de Isaac Peral, hasta la playa, quedan secos en verano. Los otros cursos conservan su color',()=>{
  const water=map.surfaces.filter(([k])=>k==='water')
  const dry=water.filter(([k,p])=>landColour(k,p)!==green.water)
- assert.equal(dry.length,2)
+ assert.equal(dry.length,3)
  const byBank=(x,z)=>dry.find(([,p])=>p.some(([u,v])=>x===u&&z===v))
  assert.equal(landColour(...byBank(-804.6,322.7)),'#d5c9b0')
  assert.equal(landColour(...byBank(-1213.3,436.2)),'#c7ac8e')
+ // De Romerets a la playa: seco en la ortofoto.
+ assert.equal(landColour(...byBank(-741.6,142.1)),'#c7ac8e')
 })
 
 test('Farolas, bancos y portabicicletas se comparten sin añadir texturas al tramo',()=>{

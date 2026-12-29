@@ -1,4 +1,4 @@
-import {alumbra} from '../postes.js'
+import {alumbra,losaFerrocarril} from '../postes.js'
 import {planLote,despeja} from '../lote.js'
 import {marcasLote} from '../marcas.js'
 import {dibujaGlorietas} from '../glorieta.js'
@@ -89,7 +89,8 @@ export const loteB4={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
  },islands:[cierre,...juegosPlaza,...barandas],configure(plan,map){
    pisaPuente(plan,map)
    // Leopoldo Querol: loseta crema con paños rojos de lado a lado de la acera.
-   const querol=plan.runs.get(24011190)
+   const querol=plan.runs.get(24011190),ferro=plan.runs.get(563917383)
+   if(ferro)ferro.tiles=losaFerrocarril
    if(querol)querol.tiles={color:'#ddd3bd',ink:'#b26a5b',step:4.8,tramo:.9}
  },fittings:f=>{mobiliarioPlaza(f);alumbra(f,'b4')},mapped:true}
 

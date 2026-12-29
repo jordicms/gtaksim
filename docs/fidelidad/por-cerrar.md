@@ -9,6 +9,7 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 - **Villas:** Bisbe Serra, Baladres, la Pedrera, Sanchis Guarner, Mas de Sirera, el Puig fuera del club, Mas Vell, Maria Antònia de Oviedo, Vicent Andrés Estellés y Ràdio Castelló.
 - **Torre y Voramar:** Doctor Jorge Comín, València, Micalet con el club de tenis Torremar y la plaza del Voramar.
 - **Tercera comparación del centro:** Leopoldo Querol, Mestre Cubells, García Sangüesa, les Oliveres, Desert, Miquel Peris, Évian-les-Bains y la Comba ante el colegio.
+- **Calles largas:** Avinguda del Ferrocarril, Avinguda de la Mediterrània, Ausiàs March, Carles Sarthou Carreres, Violant de Casalduch, Frares y Romerets.
 
 ### Dado por estimado en las cerradas
 
@@ -25,6 +26,13 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Micalet | El sitio del segundo poste; el seto de la finca por Barcelona | El poste se ve al fondo; el seto no sale en ninguna foto útil |
 | Évian-les-Bains | Sin coches al norte entre la plaza y X −920 | La ortofoto solo los enseña más al este |
 | La Comba, colegio | Sin coches, contenedores, vallas ni balizas en la banda sur | El juego forma ahí la cola de la entrada |
+| Mediterrània | Sin fila este entre Z −22 y 18; valla baja al oeste en Z 300 | La fila no cabe con el eje del plano; la valla es del mapa y no se distingue en la ortofoto |
+| Ausiàs March | Las farolas del aparcamiento y los tres contenedores, algo corridos | Las farolas no se ven; los contenedores van donde hay dos plazas libres |
+| Sarthou Carreres | Sin matas en las dos puntas del jardín del este ni trazos cortos en sus carriles | La calzada del plano es de un solo carril y las puntas caerían en el paso |
+| Ferrocarril | Sin doble brazo en Z 440 ni separadores cada 2 m en Z 761; farolas de Z 1848 a 1968 | El doble brazo sale en una foto borrosa; los separadores se ven bien, pero no se puede medir su sitio; esas farolas siguen el intervalo de las medidas |
+| Violant de Casalduch | Seto en vez de lamas grises, y sin bordillo amarillo, en X −790 | La parcela exacta no se distingue |
+| Frares | Sin los cuatro postes de madera ni el cartel de X −1020 | Su sitio no se puede medir |
+| Romerets | Acera del este entera, no rota; tono de la tapia de Z 320 | Es un detalle de estado y un tono visto en una foto borrosa |
 
 ## Por cerrar, primero las más transitadas
 

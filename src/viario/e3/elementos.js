@@ -23,8 +23,9 @@ export function elementos({run,row,place,sign}){
  row(run(punta),-1,'tapia','lamp',[-535,-565,-595,-625,-655]);row(run(puntaOeste),1,'tapia','lamp',[-778,-756])
  row(run(santRoc),1,'tapia','lamp',[-310,-340,-368])
  place(run(losa),1648.5,-2.9,'lamp');place(run(losaSur),1697,-2.8,'lamp')
- // Ferrocarril: farolas en la mediana que separa la senda.
- for(const z of [1786,1766,1746,1727])place(run(ferro),z,-3.75,'lamp')
+ // Ferrocarril: farolas del lado de las casas, por su sombra en la ortofoto. Van
+ // junto a la calzada para no tocar las tapias, que aquí no dejan acera.
+ for(const z of [1788.3,1769,1749.3,1729.7])place(run(ferro),z,2.98,'lamp')
  for(const k of [-1,1]){
    sign(run(jaumeNorte),1663.6-k*3.4,-k*5.75,'cross',k>0)
  }

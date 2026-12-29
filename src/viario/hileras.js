@@ -59,6 +59,8 @@ const altos=[1712,1724,1737,1749,1762,1775,1788,1801,1814].map((z,i)=>[i%3===1?'
 // Palmeras de abanico, con la copa pequeña de la datilera, y banderolas de obra leídas en la vista de la calle de noviembre
 // de 2024: cruce de Barcelona con Jorge Comín y jardín de Jaume I 66. [x, z, altura del tronco]
 const abanicos=[[-714.5,-771,7.8],[-718.8,-777,6.6],[-706.9,-785.9,7.6],[-701.6,-787.2,6.2],[-462.9,-326.1,6.7]]
+// Violant de Casalduch: palmeras canarias en los jardines del norte, leídas en la ortofoto. El alto es estimado.
+const canarias=[[-376.3,-425.8,5.2],[-367.9,-424.8,5.8],[-349.4,-427.4,4.9],[-345.7,-422.3,5.5]]
 const banderolas=[[-708.4,-793],[-700.5,-801.3],[-698.4,-803.8],[-696.7,-805.2]]
 export function sueltos({batch,props,plants,height,strip,paving,paint}){
  // Ferrandis: eje continuo junto al paso del 120, leído en la vista de 2024.
@@ -68,6 +70,7 @@ export function sueltos({batch,props,plants,height,strip,paving,paint}){
  const zig=(s,d)=>[-189.353-.1072*(s-1575)+.9943*d,s+.1066*d]
  for(let s=1566.8,i=0;s<1584.2;s+=1.85,i++)strip(paint,zig(s,i%2?-3.45:-5.02),zig(s+1.85,i%2?-5.02:-3.45),.11,0,.023,'#d9ab3a')
  for(const [x,z,h] of abanicos)props.palmeral?.planta({x,y:height(x,z),z,h,especie:'datilera',talla:.66,giro:x*3,vence:.03})
+ for(const [x,z,h] of canarias)props.palmeral?.planta({x,y:height(x,z),z,h,especie:'canaria',talla:.9,giro:x*3})
  // Baldosa crema con cintas rojas entre el jardín de la esquina y la avenida.
  const esquina=(t,d)=>[-711.2+.583*t-.812*d,-764.3-.812*t-.583*d]
  for(const d of [6.2,8.6,11])strip(paving,esquina(-4.5,d),esquina(8,d),2.42,0,.022,'#d9d2c2')

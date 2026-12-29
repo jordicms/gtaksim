@@ -6,6 +6,10 @@ import {marcasCasco} from './casco.js'
 const marfil='#fffdf2'
 // Gran Avinguda Jaume I: el eje es una doble línea continua que se corta en los cruces.
 const doble=new Set([467794289,467794293,597036558,545878493,597036557,467794307,467794300,343272066,866472329,169409385,169409386,1017310423,467794277,467794271,467797009,1017310418,1584703516,467797004,467797002,1584703515,1017310416,1017310417,1017018944,37524039])
+// Avinguda del Ferrocarril: eje y bordes continuos, sin cortar más que en cebras y bocas.
+const seguido=new Set([563917383,24037285,1150499671])
+// La subida de Ausiàs March lleva los bordes a trazos hasta Z 120, donde se aparca en la tierra.
+const bordeCortado=(r,s)=>r.id===23970656&&r.at(s)[1]<120
 export function marcasLote(view){
  const {viario,strip,paint}=view
  marcasCasco(view)
@@ -17,6 +21,11 @@ export function marcasLote(view){
      const t=Math.min(l-.6,s+2.4),m=(s+t)/2
      if(r.marks.some(q=>Math.abs(q.s-m)<3.2)||opening(r,m,1)&&opening(r,m,-1))continue
      for(const d of [-.13,.13])linea(at(s,d),at(t,d),.1)
+   }else if(kind==='b1-eje'&&seguido.has(r.id))for(let s=0;s<l;s+=2.4){
+     const t=Math.min(l,s+2.4),m=(s+t)/2
+     if(r.marks.some(q=>Math.abs(q.s-m)<3.2))continue
+     if(!opening(r,m,1)||!opening(r,m,-1))linea(at(s),at(t),.112)
+     for(const k of [-1,1])if(!opening(r,m,k))linea(at(s,k*(w/2-.35)),at(t,k*(w/2-.35)),.12)
    }else if(!r.divider&&(kind==='b1-eje'||kind==='b1-arcen'))for(let s=1.4;s<l-2.8;s+=6.2){
      if(r.marks.some(m=>Math.abs(m.s-s-1.15)<3.05))continue
      linea(at(s),at(s+2.3),.112)
@@ -24,7 +33,7 @@ export function marcasLote(view){
    // Líneas de borde donde no hay bordillo ni acera.
    if(kind==='b1-arcen')for(const k of [-1,1])for(let s=0;s<l;s+=6){
      const d=k*((r.arcen??w/2)-.18)
-     linea(at(s,d),at(Math.min(l,s+6),d),.12)
+     linea(at(s,d),at(Math.min(l,s+(bordeCortado(r,s)?2.6:6)),d),.12)
    }
    for(const b of r.bays){
      // Una fila metida en la calzada lleva su raya con ella.
