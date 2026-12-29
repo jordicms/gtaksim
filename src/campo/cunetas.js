@@ -9,13 +9,15 @@ const azar=(a,b,c=0)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;retur
 const eje={};for(const k in p)eje[k]=trazado(p[k])
 
 // [vía, lado (1 derecha), desde, hasta, del eje al pie, alto, piedra]
-const rodeno=['#a67b6a','#94685a','#b08a7a','#875b4e'],caliza=['#e6dfd2','#cfc8bb','#f1ebdf','#bdb6a8']
+const rodeno=['#a67b6a','#94685a','#b08a7a','#875b4e'],caliza=['#e6dfd2','#cfc8bb','#f1ebdf','#bdb6a8'],tierra=['#7f776f','#736a62','#8b8279','#685f58']
 export const cortes=[
  ['desert',-1,206,256,4.5,1.5,rodeno],['desert',-1,326,406,4.5,3,rodeno],['desert',-1,476,604,4.5,2.5,rodeno],
  ['desert',-1,762,800,4.5,1.1,rodeno],['desert',-1,980,1008,4.5,1.5,rodeno],
  ['monasterio',1,84,106,3.7,2,caliza],
  ['montemolino',-1,300,348,3.9,1.7,caliza],['cerves',-1,134,194,5.5,1.5,caliza],
- ['andromeda',-1,184,203,4.8,1.1,['#a89a86','#97897a','#b5a894','#8b7f6f']]
+ ['andromeda',-1,184,203,4.8,1.1,['#a89a86','#97897a','#b5a894','#8b7f6f']],
+ // El Refugi: la calle entra en la ladera y deja a la vista la tierra parda.
+ ['roig',-1,112,150,3.3,1.2,tierra],['cirererAlto',1,6,72,3.25,.9,tierra],['cirererSur',1,14,52,3.25,1.1,tierra],['cirererSur',1,121,155,3.25,1.1,tierra]
 ]
 // [vía, lado, desde, hasta, del eje al centro, alto, ancho, ¿lleva alambrada?, color]
 export const bordillos=[
@@ -26,6 +28,13 @@ export const bordillos=[
 // [desde, hasta] del quitamiedos, siempre del lado del barranco. Se corta donde sale otro camino.
 export const defensas=[[206,430],[470,610],[621,958]]
 const FUERA=4.05
+// El de la entrada de Montemolino, del lado del valle: [metro, del eje a la bionda]. Sigue
+// al bordillo, que ahí no va paralelo al eje del mapa.
+export const entradaMolino=[[56,3.08],[65,3.12],[70,3.38],[76,3.42],[80,3.78],[85,3.42],[88,3.32]]
+export const molino=()=>{
+ const l=entradaMolino,d=s=>{const i=Math.max(1,l.findIndex(q=>q[0]>=s)),[a,b]=[l[i-1],l[i]];return a[1]+(b[1]-a[1])*Math.min(1,Math.max(0,(s-a[0])/(b[0]-a[0])))}
+ return [eje.montemolino,l[0][0],l.at(-1)[0],d]
+}
 
 export const ejeDesert=eje.desert
 export const biondas=()=>defensas.map(([desde,hasta])=>[eje.desert,desde,hasta,FUERA,-1])
@@ -33,7 +42,7 @@ export function solidos(){
  return [
    ...cortes.flatMap(([v,k,desde,hasta,d,alto])=>solidoLineal(eje[v],{desde:desde-.8,hasta:hasta+.8,d:k*(d+.45*alto),ancho:1.5+.6*alto,paso:3})),
    ...bordillos.filter(q=>q[7]).flatMap(([v,k,desde,hasta,d,,ancho])=>solidoLineal(eje[v],{desde,hasta,d:k*d,ancho})),
-   ...biondas().flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))
+   ...[...biondas(),molino()].flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))
  ].map(p=>({p,cuneta:true}))
 }
 

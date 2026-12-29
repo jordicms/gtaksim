@@ -142,3 +142,27 @@ Curva, Senillar, Chapí, Serrano, Sigalero, Millars, Marjal, Jardí, Delícies, 
 **Estimado:** el color de los contenedores, salvo los de Balaguer; su sitio, corrido hasta tres metros donde el juego tiene una puerta; hasta dónde llega el amarillo en Ribalta y Florida; el alto de los árboles.
 
 **Pendiente:** lo que no cabe o no se distingue está en [por-cerrar](../../por-cerrar.md).
+
+# Montemolino, Termalisme y El Refugi
+
+29 de diciembre de 2026. Mirado desde 35 puntos con la vista pública, más otros 48 acercamientos a las entradas y a los tramos dudosos. En Montemolino y El Refugi la ortofoto PNOA ha servido para medir la entrada y los muretes; el resto sale de la foto de la calle, con dos o tres metros de error a lo largo. Tras los cambios se han mirado en el juego los mismos 35 puntos y catorce más. Los metros van desde el comienzo de cada calle.
+
+| Calle | Qué se ha visto | Qué se ha cambiado |
+|---|---|---|
+| Avinguda de Montemolino | En la entrada, asfalto nuevo, eje y bordes blancos hasta Alfons XIII, mojones y quitamiedos a la derecha, y muro de piedra con barandilla verde a la izquierda; más arriba, sin pintura | Todo ello, el murete del barranco (293–331), la malla del pinar (675–702), dos contenedores sueltos y tres postes. Fuera los cuatro contenedores del final, donde la foto no enseña ninguno |
+| Alfons XIII | Un contenedor suelto en cada ramal | Los dos |
+| Camí Vell | Murete de rodeno del lado del valle, muros al otro lado y parches de hormigón claro en la mitad derecha | Todo ello y tres postes |
+| Mas del Roig | Murete de piedra del lado del valle casi seguido; talud de tierra; arriba, muro con malla | Todo ello, dos parches y dos postes |
+| Mas de Ferrer | El murete llega casi hasta la primera casa | Quince metros más |
+| Cirerer de Pastor | Talud de tierra a la derecha, piedra en seco en la parte alta y malla del pinar enfrente | Las tres cosas |
+| Mas del Puro | El murete de poniente sigue y acaba en un bordillo de piedra | Los dos tramos, abiertos en el portón |
+| Senda del Retor | Bloque bajo con alambrada, malla verde, murete del huerto, base de un invernadero de malla y piedra en seco al llegar al cruce | Todo ello y el contenedor del cruce |
+| La vuelta y el camino del norte de Termalisme | Bordillos blancos con postes o con seto; dos contenedores bajo el viaducto | Las dos cosas |
+
+Tres coches de Montemolino tapaban una puerta y se han corrido; el del final pasa a la derecha, como en la foto.
+
+Molinàs, Barranc de l'Aigua, les Cantereres, Safanoriero, el camino del este de Termalisme y Vila-roig coinciden con la foto y no se han tocado.
+
+**Estimado:** el alto de muros, muretes y mallas, el color de los contenedores y todos los tonos. Los tramos se cortan donde el juego tiene una puerta, una boca u otra tapia.
+
+**Pendiente:** lo que no cabe o no se distingue está en [por-cerrar](../../por-cerrar.md).

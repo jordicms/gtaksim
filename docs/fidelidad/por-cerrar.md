@@ -12,6 +12,7 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 - **Calles largas:** Avinguda del Ferrocarril, Avinguda de la Mediterrània, Ausiàs March, Carles Sarthou Carreres, Violant de Casalduch, Frares, Romerets, Ramón Muntaner y Mossén Elíes.
 - **Heliòpolis, las más transitadas:** Mohíno, Doctor Fleming de Z 3343 a 4340, Apòstol Santiago, el Palmeral, Gran Avinguda Jaume I al sur de Z 2335 y la Ratlla.
 - **Heliòpolis, bajadas a la playa y calles de dentro:** Bassot, Tasio, Rafael Balaguer, Mohíno hasta el mar, el Serradal, Ribalta, Pobla de Tornesa, Florida, Xert, Benlliure, Moró, Niño Perdido y Doctor Fleming al norte de Mohíno. Sin diferencias seguras: Curva, Senillar, Chapí, Serrano, Sigalero, Millars, Marjal, Jardí, Delícies, Polpís y Traiguera.
+- **Montemolino, Termalisme y El Refugi:** Avinguda de Montemolino, Alfons XIII, Camí Vell, Mas del Roig, Mas de Ferrer, Cirerer de Pastor, Mas del Puro, Senda del Retor y la vuelta de Termalisme. Sin diferencias seguras: Molinàs, Barranc de l'Aigua, les Cantereres, Safanoriero, el camino del este de Termalisme y Vila-roig.
 - **Últimas filas del casco:** cada una con lo que le faltaba.
   - Santa Rita: el bajo del primer edificio de la izquierda pasa de ladrillo rojo a beis; lo confirman la calle y la foto del Catastro de 2017.
   - La Mar: zócalos y tapias en ocre, rosado y arena, según las mismas dos fuentes.
@@ -58,6 +59,11 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Gran Avinguda Jaume I, sur | Sin arbolitos ni isletas rojas en las esquinas de Z 2430 | Se ven en la ortofoto, pero no su forma |
 | La Ratlla | La mediana, de 0,9 m; en la ortofoto mide alrededor de un metro | Es lo que cabe entre las dos calzadas del plano |
 | La Parreta, Palmes y la Pobla | Sin dos rayas sueltas de la Parreta ni las palmeras con isleta del final de la Pobla; tres fincas con cierre estimado | Las rayas no se sabe qué son; la isleta cae en el eje por el que circula el juego; las fincas no tienen foto útil |
+| Avinguda de Montemolino | Sin la torre vieja de piedra junto a la entrada, sin muro a la derecha entre los metros 411 y 428 ni el poste del metro 315 | La torre no está en el Catastro; en el plano hay una casa donde va el muro y el poste cae en el corte de roca |
+| Mas de Xiva | Sin el muro gris con paneles oscuros de los metros 45 a 87 | Se ve de refilón y no se distingue dónde empieza y acaba |
+| El Refugi | Las baterías de contenedores de Mas del Roig, Mas de Ferrer y Cirerer de Pastor; los postes, sin cable | No se ve ningún contenedor en las fotos miradas, pero tampoco se ve la calle entera; el tendido no se puede seguir |
+| Cirerer de Pastor y Mas del Roig | El talud de tierra se dibuja con piedras bajas pardas | El relieve no se toca y no recoge un corte de un metro |
+| Senda del Retor | El invernadero de malla es solo su base con la malla de la calle | Su planta no está en el Catastro |
 
 ## Por cerrar, primero las más transitadas
 
