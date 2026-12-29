@@ -24,7 +24,7 @@ Casillas X −16, Z 13 a 19, y X −20 a −17, Z 13 a 15: 200 fincas y 942 cuer
 ## Estimado
 
 - La fachada de las fincas 2379, 2389, 2494 y 2515, sin foto útil, y las casetas de la 1773 y la 2432.
-- Las caras que no salen en la foto, el sitio exacto de cada puerta y los cierres con `E` en `vallas.js`.
+- Las caras que no salen en la foto, el sitio exacto de cada puerta y los cierres con `E` en `vallas.js`. Los de `V` en `src/parcelasH/vistaCalle.js` se han visto después desde la calle.
 - La altura de apoyo de cada cuerpo, con el terreno del juego, que no trae los bancales.
 
 ## Pendiente

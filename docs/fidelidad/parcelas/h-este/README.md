@@ -17,7 +17,6 @@ Casillas −15,16 a −15,18, −14,17 a −14,19 y −13,17 a −13,19.
 
 **Estimado**
 
-- Los cierres de las fincas 2384, 2385, 2465 y 2476, que no salen en la foto.
 - Las caras que no se ven en la foto y el sitio exacto de cada puerta.
 
 **Pendiente**
@@ -37,7 +36,7 @@ Casillas −15,15, −14,15, −14,16, −13,15 y −13,16.
 
 **Estimado**
 
-- 29 cierres que no salen en la foto.
+- Los cierres que no salían en la foto del Catastro, salvo los de `src/parcelasH/vistaCalle.js`, vistos después desde la calle.
 - Las caras traseras y el sitio exacto de cada puerta.
 
 **Pendiente**
@@ -57,7 +56,7 @@ Casillas −15,13, −15,14, −14,13, −14,14, −13,13 y −13,14.
 
 **Estimado**
 
-- 12 cierres que no se ven en la foto.
+- Los cierres que no se veían en la foto del Catastro, salvo los de `src/parcelasH/vistaCalle.js`.
 - La casa del monte (254) se ve solo de lejos: de cerca, lo medido es la cubierta.
 
 **Pendiente**
