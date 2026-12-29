@@ -7,7 +7,7 @@ import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,claveDe,cantosDe,deEspaldas,alLado,duena,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
+import {fachadasDe,claveDe,cantosDe,deEspaldas,daSombra,alLado,duena,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
 import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -150,4 +150,13 @@ test('lo que ya se pidió para un reflejo no se vuelve a pedir, y se espera a qu
  listo=true;assert.equal(uno(),true)
  assert.equal(pide()(),true);assert.equal(pedidos,2)
  pone();const otro=pide();assert.equal(otro(),false);assert.equal(otro(),true);assert.equal(pedidos,3)
+})
+test('De espaldas a una fachada, su sombra sigue puesta mientras se tiene cerca',()=>{
+ const sol=new Vector3(1,1,0).normalize(),alto=8
+ // Con el sol a 45 grados, la sombra de 8 m de alto llega a 8 m de la casa.
+ assert.equal(daSombra(new Vector3(-20,0,0),sol,alto,5),true)
+ assert.equal(daSombra(new Vector3(-300,0,0),sol,alto,5),false)
+ // Con el sol bajo se alarga y se ve desde más lejos.
+ assert.equal(daSombra(new Vector3(-140,0,0),sol,alto,5),false)
+ assert.equal(daSombra(new Vector3(-140,0,0),new Vector3(1,.08,0).normalize(),alto,5),true)
 })

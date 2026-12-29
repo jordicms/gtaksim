@@ -70,6 +70,15 @@ const enMarco=(x,z,m=0)=>suyas.some(({fachadas:{marco:q}})=>x>=q.x0-m&&x<=q.x1+m
 // las levanta todas, como antes.
 const ESPALDA=[14,20]
 export const deEspaldas=(v,estaba)=>v<-ESPALDA[estaba?0:1]
+// Si la sombra de una fachada cae a menos de SOMBRA metros de la cámara. Aunque la cara
+// no se vea, su cornisa y sus balcones siguen dando sombra: al quitarla, el borde de la
+// sombra del edificio se encogía de golpe. `sol` va hacia el sol; `ojo`, desde la fachada.
+const SOMBRA=70
+export function daSombra(ojo,sol,alto,mitad){
+ const l=Math.hypot(sol.x,sol.z)||1e-6,largo=Math.min(150,alto*l/Math.max(.05,sol.y)),x=-sol.x/l,z=-sol.z/l
+ const s=Math.max(0,Math.min(largo,ojo.x*x+ojo.z*z))
+ return Math.hypot(ojo.x-x*s,ojo.z-z*s)-mitad<SOMBRA
+}
 // Lo que el marco antiguo de una ventana pegada a la esquina asoma por fuera del
 // muro. Era una placa 13,5 cm más ancha por cada lado: sin contarla se quedaba
 // puesta delante de la ventana nueva.
@@ -163,7 +172,7 @@ export function fachadasDe(grupo){
  return out
 }
 
-export function tramo({scene,renderer,world,camera:camara},maps,small,registro=registroSectores()){
+export function tramo({scene,renderer,world,sun,camera:camara},maps,small,registro=registroSectores()){
  const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no',lados=pide.get('lados')!=='no',enteras=!corta||pide.get('altas')==='no'
  const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta,small?null:world.environment),{cube,vuelta}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
@@ -550,7 +559,8 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
  const ojo=new T.Vector3(),frente=new T.Vector3(),mirado=new T.Vector3(),mirador=new T.Vector3()
  // Los dos costados de lo que ve la cámara, abiertos GIRO de más: esto se mira cada
  // cuatro cuadros, y al girar no puede faltar una casa. Solo cuenta en planta.
- const costados=[[0,0],[0,0]]
+ const costados=[[0,0],[0,0]],sol=new T.Vector3()
+ let sombrea=false
  function abrir(camera){
    // Mirando hacia arriba o hacia abajo se abren las esquinas; si es mucho, no se quita nada.
    const l=Math.hypot(frente.x,frente.z),t=Math.tan(camera.fov*Math.PI/360),d=l-Math.abs(frente.y)*t
@@ -575,15 +585,18 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
    c.q=c.espalda?1e9:relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
    const detras=c.d>40&&p.dot(frente)>c.marco.mitad+6
    // De espaldas no se ve la cara; detrás de la cámara, solo en el espejo y hasta donde llega.
-   c.fuera=v<-1.5||detras&&c.d>ESPEJO
+   const detrasDe=v<-1.5
+   c.sombra=(detrasDe||detras)&&sombrea&&daSombra(p,sol,c.marco.height,c.marco.mitad)
+   c.fuera=(detrasDe||detras&&c.d>ESPEJO)&&!c.sombra
+   c.reves=detrasDe
    // Las que caen a un lado de la pantalla siguen puestas: dan sombra y salen en el espejo.
-   c.lado=detras?2:aUnLado(c)?1:0
+   c.lado=c.sombra?1:detras?2:aUnLado(c)?1:0
  }
  const base=c=>c.hecho[1]?1:0
  function completas(lista){
    const si=new Set(),cola=[]
    let suma=0
-   for(const c of lista)if(!c.fuera&&(c.hecho[0]||c.hecho[1])&&c.d<lejos){
+   for(const c of lista)if(!c.fuera&&!c.reves&&(c.hecho[0]||c.hecho[1])&&c.d<lejos){
      suma+=c.triangulos[base(c)]
      // La que ya está completa aguanta algo más, para no ir y venir.
      if(c.hecho[2]){const d=c.d-(c.nivel===2?6:0);if(d<cerca)cola.push([d,c])}
@@ -633,6 +646,8 @@ export function tramo({scene,renderer,world,camera:camara},maps,small,registro=r
      let faltan=!!llega&&!small
      if(cuadro%4===1||gira||activa!==activas){
        activas=activa;mirado.copy(frente);mirador.copy(ojo)
+       sombrea=renderer.shadowMap.enabled&&!!sun?.castShadow
+       if(sombrea)sol.subVectors(sun.position,sun.target.position).normalize()
        for(const c of lista)lejania(c)
        const finas=cerca&&activa?completas(lista):null
        for(const c of lista){
