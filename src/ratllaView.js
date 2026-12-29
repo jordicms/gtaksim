@@ -32,14 +32,16 @@ function ground({at,height,crosses,asphalt,paving,elevated,paint,batch,place}){
      curb(inlandCurb,h+.009)
      if(!near&&!stopBay(z)&&Math.floor(z/2)%2)band(paint,-2.14,-2.025,.023,white)
    }
-   curb(curbAt,.119)
+   curb(near?curbAt:t=>curbAt(t)-.3,near?.119:.09)
+   if(!near)curb(t=>curbAt(t)+.02,.2)
    band(paving,curbAt,cycleLeft,.105,near?'#c57b61':'#d7c8ae')
    band(paving,cycleLeft,cycleRight,.105,'#b76750')
    band(elevated,cycleRight,12.32,.125,'#ffffff')
    band(paving,t=>cycleRight(t)-.07,t=>cycleRight(t)+.05,.132,'#f0cfab')
-   band(paving,t=>curbAt(t)-.09,t=>curbAt(t)+.09,.12,'#e1ceb8')
+   if(near)band(paving,t=>curbAt(t)-.09,t=>curbAt(t)+.09,.12,'#e1ceb8')
+   else{band(paving,t=>curbAt(t)-.3,t=>curbAt(t)+.02,.09,'#c9a78e');band(paving,t=>curbAt(t)+.02,t=>curbAt(t)+.42,.2,'#c39a80')}
    if(!near){
-     if(!stopBay(z))for(const d of [1.73,2.01])band(paint,d,d+.086,.024,white)
+     if(!stopBay(z))band(paint,1.68,1.8,.024,white)
      if(Math.floor(z/2)%2===0)band(paint,t=>cycleAt(t)-.04,t=>cycleAt(t)+.04,.126,white)
    }else band(paving,cycleRight,t=>cycleRight(t)+.83,.142,'#c37960')
    // Connect the ends of the wall along a chord, including the inside
@@ -79,10 +81,20 @@ function ground({at,height,crosses,asphalt,paving,elevated,paint,batch,place}){
  }
 }
 function furnishings(view){
- const {at,height,place,spot,pine,palm,pole,plants,props,lights,shadow,crosses,sign}=view
+ const {at,height,place,spot,pine,palm,pole,plants,props,lights,shadow,crosses,sign,pasa=()=>{}}=view
  const rng=random(292),b=(...args)=>place(box,...args)
  for(const {a,b:end,z,style} of fences()){
    const len=dist(at(a,-6.29),at(end,-6.29))+.035,d=-6.29
+   if(style==='malla'||style==='muro'){
+     const alto=style==='muro'?1.2:.82
+     b('#eeeae0',z,d,alto/2-.05,.24,alto+.1,len);b(white,z,d,alto+.02,.3,.08,len)
+     if(style==='malla'){
+       b('#3f5a49',z,d,1.13,.05,.54,len);b(white,z,d,1.44,.12,.08,len);b(white,a,d,1,.26,1.02,.2)
+     }
+     place(plants.Seto,'#99b368',z,d-.97,1+rng()*.52,1.5,1.4+rng()*.65,len*.89)
+     if(rng()<.13){pasa(2);rng()}
+     continue
+   }
    const brick=style==='brick',rail=style==='rail'
    b(brick?'#a85e42':'#e8d9c1',z,d,.332,.26,.88,len)
    b(white,z,d,.79,.34,.1,len)
@@ -112,10 +124,8 @@ function furnishings(view){
  for(let z=3686,i=0;z<4273;z+=11.18,i++){
    if(crosses.some(t=>Math.abs(t-z)<4.25)||Math.abs(z-parada)<13)continue
    const d=10.62
-   place(shadow,0xffffff,z,d,.157,4,1,4)
-   b('#9a8159',z,d,.138,1.57,.048,1.57)
-   if(z>4036&&z<4125||i%11===7)spot(pine,z,d,6.8+1.6*rng())
-   else spot(palm,z,d,6.79+rng()*2.14)
+   // Los árboles están en src/heliopolis.js, en su sitio. El sorteo se gasta igual.
+   pasa(z>4036&&z<4125||i%11===7?2:28);rng()
    if(i%2===0){
      place(props.Banco,acero,z+2.01,d,.136,1,1,1,Math.PI/2)
      place(props.Papelera,chapa,z+3.46,d+.14,.129,1,1,1)

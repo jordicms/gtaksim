@@ -1,5 +1,6 @@
 import marjalData from '../data/marjaleria.json' with {type:'json'}
 import data from '../data/pinar.json' with {type:'json'}
+import {borde,filaMar,pisoSur,solidosSur,atSur,carrilA,carrilB,finSur} from './ratllaSur.js'
 import {inside,move,yaw,dist,segment,random} from './geo.js'
 
 // Local metres, projected like Benicàssim. Only the coast joins the region.
@@ -22,30 +23,31 @@ export function coastalCoordinates([x,z]){
  return [dx*sn-dz*cs,dx*cs+dz*sn]
 }
 export const gateWalk=[gate,beachPoint(coastLength+8,8),wing]
-// Two marked spaces at the entrance and small clusters of parked cars
-// along the seaward service lane. Keep beach crossings and lamp bases free.
+// Two marked spaces at the entrance and the seaward row of parked cars.
+// Keep beach crossings free.
 export const footbridges=Array.from({length:10},(_,i)=>46+i*173)
 export const zebras=footbridges.map(t=>25.5+13*Math.round((t-25.5)/13))
 export const shelters=[133,489,977,1441]
 export const parkedCoast=[
  [-3.65,-8.56,-Math.PI/2,.25],[1.75,-8.56,Math.PI/2,.67],
- ...[84,281,289,479,629,636,808,1024,1031,1204,1332,1399,1543,1651].map((t,i)=>[t-coastLength,-7.03,Math.PI,((59*i+43)%113)/113])
+ ...filaMar(coastLength-60,zebras).map(([t,seed])=>[t-coastLength,-5.06,Math.PI,seed])
 ].map(([t,d,rot,seed])=>({p:beachPoint(coastLength+t,d),a:coastAngle+rot,parked:true,v:0,seed}))
 export const gateBooth=move(gateWalk[1],yaw(gateWalk[1],wing),10.85,5.48)
 
 export const bermRise=(t,r)=>.11+Math.sin(r*Math.PI)*(.6+.29*Math.sin(t*.16)+.28*Math.cos(t*.32))
 function pavement(p){
  const [t,d]=coastalCoordinates(p)
- if(t<4)return 0
+ if(t<4)return pisoSur(p)
  if(t>coastLength-21){
    if(segment(...p,...gateWalk.slice(1)).d<2.29)return .055
    return dist(p,gate)<15.4?.026:0
  }
- if(d>3.64&&d<7.36||d< -8.94&&d> -14.1)return .102
- if(d< -3.64&&d> -5.23)return .11
- if(d< -14){
-   if(footbridges.some(u=>Math.abs(t-u)<.93))return .12+Math.max(0,Math.min(.57,(-d-14)*.095,(31+d)*.086))
-   if(d> -25)return bermRise(t,(-d-14)/11)-.08
+ const fin=borde(t)
+ if(d>3.64&&d<7.36||d< -8.2&&d>= -fin)return .102
+ if(d< -6.2&&d>= -8.2)return zebras.some(u=>Math.abs(t-u)<1.9)?.04:.11
+ if(d< -fin){
+   if(footbridges.some(u=>Math.abs(t-u)<.93))return .12+Math.max(0,Math.min(.57,(-d-fin)*.095,(fin+17+d)*.086))
+   if(d> -fin-11)return bermRise(t,(-d-fin)/11)-.08
    return -.089
  }
  return 0
@@ -80,8 +82,8 @@ export function linkAirport(map){
  const cycle=map.roads.find(r=>r.id===198731661)
  if(!road||!cycle)return
  road.p=road.p.slice(-2)
- // Retain the mapped cycle path up to the start of the straight.
- cycle.p=[[917.5,4393.4],...cycle.p.filter(q=>q[1]<4393.4)]
+ // El carril rojo de 2025, hasta el arranque de la recta.
+ cycle.p=[beachPoint(4,-10.1),...[finSur,4376,4363,4350,4340,4330].map(z=>atSur(z,(carrilA(z)+carrilB(z))/2).slice(0,2)),...cycle.p.filter(q=>q[1]<4320)]
  const coast={name:roadName,kind:'tertiary',id:'serradal',one:false,walk:false,p:[ratlla,gate],w:7.2,surface:'asphalt',coastal:true}
  map.roads.push(coast)
  map.shore.push(...data.shore,[2360,6770],[2460,6950],[2600,7250],[2810,7650],[3030,8020])
@@ -96,8 +98,11 @@ export function linkAirport(map){
  // Low villa walls, palm reservation, lamp columns and pedestrian gate.
  const front=coastLength-35
  block(beachPoint((front+17)/2,7.36),coastAngle,(front-17)/2,.18)
- for(let t=19;t<coastLength-25;t+=13)post(beachPoint(t,-4.43),.27)
- for(let t=31;t<coastLength-24;t+=34)post(beachPoint(t,-8.56),.115)
+ const coches=[...parkedCoast]
+ solidosSur(obstacles,coches)
+ for(const {p} of parkedCoast.slice(2))obstacles.push({parked:true,p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>move(p,coastAngle,i*2.26,j*.94))})
+ for(let t=19;t<coastLength-25;t+=13)post(beachPoint(t,-6.8),.27)
+ for(let t=31;t<coastLength-24;t+=34)post(beachPoint(t,-7.95),.115)
  for(let t=17;t<coastLength-43;t+=52)post(beachPoint(t,5.84),.14)
  for(const t of shelters)block(beachPoint(t,6.42),coastAngle,2.1,.37)
  for(const t of zebras)post(beachPoint(t-3.42,6.15),.087)
@@ -135,5 +140,5 @@ export function linkAirport(map){
    if(segment(...p,...gateWalk.slice(1)).d<7||dist(p,planeStand)<15)return true
    return t<coastLength+8&&d<7.36
  }
- return map.airfield={index,road:coast,obstacles,bollards,open,pavement,parked:parkedCoast,...countryside(map,obstacles)}
+ return map.airfield={index,road:coast,obstacles,bollards,open,pavement,parked:coches,...countryside(map,obstacles)}
 }

@@ -21,7 +21,8 @@ finca(6076,F,{tone:'#f4f1e8',trim:'blanco',b:'P1#negro v.9',a:'B2.1#pardo _2',te
 finca(6077,F,{tone:'#efe6c8',trim:'#f4efdf',b:'G1.7#verde P.85#negro',a:'B1.9 _2',teja:'alero'})
 finca(6078,F,{tone:'#e8d38c',trim:'#f3e7be',b:'P1.1#pardo R1.2 P1.2#pardo',a:'V1.3#pardo B2.1#pardo',zocalo:['#b9ab92',.9,'laja'],baranda:'forja',remate:['ático',.75]})
 finca(6079,F,{vuela:'~V1.7x1',tone:'#e2c48f',trim:'blanco',b:'G2.4#aluminio D1#blanco',bb:'~R1',a:'M4',aa:'~V1',mirador:'blanco',bajo:['#7d5c49',3,'alicatado'],
- caras:{'21780/2':{b:'~R.9',aire:3.2,extra:{patches:[]}}}})
+ // El alicatado es solo del frente: a la Mar da un bajo ocre con zócalo más oscuro.
+ caras:{'21780/2':{b:'~R.9',aire:3.2,tone:'#cfa56c',extra:{patches:[],dado:['#b98c56',1]}},'21781/2':{extra:{patches:[[.5,17.9,-.5,3.1,'#cfa56c']],dado:['#b98c56',1]}},'21783/3':{extra:{patches:[[.5,4.6,-.5,3.1,'#cfa56c']],dado:['#b98c56',1]}}}})
 finca(6268,F,{tone:'#edeae0',trim:'#8c4638',b:'V2.3x1.7#gris P1.4#humo',a:'V2.3x1.5#gris H1.4#aluminio',zocalo:['#75665c',.5],teja:'alero',vueloAlero:.6})
 finca(6269,F,{tone:'#c08d62',trim:'blanco',b:'R1#pardo D1.05',a:['_2 B1.7#nogal','_2 v.6#nogal'],marco:'blanco',franja:'blanco',teja:'alero'})
 finca(6270,F,{tone:'#cd9657',trim:'#d9a76b',b:'V1.4x.95#pardo P1.1#pardo _2',a:'Q1#pardo B1.7#pardo _2',marco:'blanco',remate:['ático',.55]})
@@ -35,5 +36,5 @@ finca(6069,F,{tone:'#9a7c64',trim:'#a98e78',obra:'ladrillo',a:'~V1.2',aa:'~V1.2'
 finca(6068,F,{tone:'#d8d8d4',trim:'#c9c9c4',b:'R1.1#blanco P1.1#blanco',a:['V.9x.9 B1.9','V1.9x.6'],zocalo:['#33353a',2.9,'sillar'],teja:'alero'})
 finca(6067,F,{tone:'#efeadb',trim:'#d7c7a2',b:'_2 G1.7#gris _2',a:['v.9 v.9','H1.7#humo'],aa:'~V1.2',bajo:['#d6c39a',2.9,'travertino'],baranda:'mate',teja:'alero'})
 finca(6066,F,{tone:'#ecdfbd',trim:'#e9dcc0',a:'M4.6',bb:'V1.2',mirador:'#e6d3b4',teja:'alero'})
-finca(6267,F,{tone:'#b3a596',trim:'#cbbca9',obra:'ladrillo',b:'~G2.6#gris',bb:'~P1#pardo V1.2',a:'~H1.1#pardo',aa:'~V1.2#pardo',bajo:['#bf7551'],teja:'alero',hierro:'pardo'})
+finca(6267,F,{tone:'#b3a596',trim:'#cbbca9',obra:'ladrillo',b:'~G2.6#gris',bb:'~P1#pardo V1.2',a:'~H1.1#pardo',aa:'~V1.2#pardo',bajo:['#c78f70'],teja:'alero',hierro:'pardo'})
 finca(6175,F,{tone:'#a9a9a4',trim:'#b8b7b0',b:'R1.5',a:'T2.6 _2',hondo:1.6,pared:'#8b4a3b',remate:['barras',.8,3,'claro']})

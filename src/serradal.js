@@ -1,11 +1,13 @@
 import {Batch,box,tube,ball,label} from './art.js'
 import {random,lineX} from './geo.js'
+import {borde} from './ratllaSur.js'
+import {ratllaSur,plazaMar,ROJO,CREMA,TIERRA,GRAVA,CESPED} from './ratllaSurView.js'
 import {beachPoint as pos,coastLength as length,coastAngle as heading,footbridges,zebras,shelters,parkedCoast,coastalCoordinates,bermRise} from './airfield.js'
 
 // In the game the avenue is straight. The beach, in contrast, widens and
-// narrows with the mapped waterline. The strip of palms separates the through
-// road from the slow lane, green cycle path and two-tone pedestrian paving.
-export function serradal({map,scene,lights,palm,pine,plants,height,asphalt,paving,paint,gravel,strip}){
+// narrows with the mapped waterline. La sección es la de la reforma de 2025: coches en
+// línea, palmeras y grava, carril bici rojo, paseo claro y césped antes de la arena.
+export function serradal({map,scene,lights,palm,pine,plants,height,asphalt,paving,paint,gravel,strip,props}){
  const rng=random(26119),pick=a=>a[Math.floor(rng()*a.length)]
  const b=new Batch(scene,215),small=new Batch(scene,89)
  const off='#fbf6e5',metal='#788688',cream='#e7d4b8',iron='#3d514e'
@@ -17,38 +19,43 @@ export function serradal({map,scene,lights,palm,pine,plants,height,asphalt,pavin
  function block(...args){item(b,box,...args)}
  function trim(...args){item(small,box,...args)}
  function tree(t,r,h){palm(...pos(t,r),h)}
+ function planta([x,z],h,especie){
+   if(props?.palmeral)props.palmeral.planta({x,y:height(x,z),z,h,especie,giro:z*2.3,vence:.05*Math.sin(z*1.7)})
+   else palm(x,z,h)
+ }
  function post(c,t,r,h,y=0,radius=.076){item(b,tube,c,t,r,y+h/2,radius,h,radius)}
  const pave=(surface,w,d,y,c,from=0,to=length)=>strip(surface,pos(from),pos(to),w,d,y,c)
  pave(asphalt,7.24,0,.002,0xffffff,-.6)
- for(const side of [-1,1])pave(paint,.116,3.43*side,.019,off,1,sea)
+ pave(paint,.116,3.43,.019,off,1,sea)
  for(let t=10;t<sea;t+=9)pave(paint,.13,0,.024,off,t,t+4.4)
- pave(paving,3.67,5.46,.089,'#ebdfce',5,inland)
- pave(gravel,1.64,-4.43,.101,'#b3af79',12,sea)
- pave(asphalt,3.6,-7.03,.026,'#e1e2df',8,sea)
- pave(paving,2.52,-10.07,.091,'#71a580',5,sea)
- pave(paving,2.69,-12.67,.091,'#d6917b',4,sea)
- pave(paving,.82,-12.67,.102,off,4,sea)
+ pave(paving,3.67,5.46,.089,'#ebdfce',9,inland)
+ pave(asphalt,2.7,-4.85,.004,'#ffffff',4,sea)
+ pave(gravel,2,-7.2,.101,TIERRA,4,sea)
+ pave(paving,3.75,-10.15,.102,ROJO,4,sea)
+ pave(paving,4.2,-14.1,.1,CREMA,4,sea)
  for(let t=6;t<sea;t+=4.4){
-   pave(paint,.089,-6.54,.038,off,t,t+2.48)
-   pave(paving,2.59,-12.67,.104,'#ffe9c9',t,t+.87)
+   pave(paint,.1,-3.56,.024,off,t,t+2.2)
+   pave(paint,.1,-10.15,.115,off,t,t+2)
  }
- for(const [d,end] of [[-3.68,sea],[-5.19,sea],[-8.9,sea],[3.68,inland],[-14.04,sea]]){
-   for(let t=7;t<end;t+=13){
+ for(let t=7;t<sea-12;t+=13)if(!(t>90&&t<104||t>172&&t<184))pave(gravel,.95,-7.66,.113,GRAVA,t+1,t+11)
+ for(const [d,end] of [[3.68,inland],[-6.2,sea],[-8.24,sea],[-16.2,sea]]){
+   for(let t=d>0?9:4;t<end;t+=13){
      const n=Math.min(13,end-t)
-     block('#c8c0ab',t+n*.5,d,-.01,.17,.27,n+.008)
+     // Los autocares cruzan la grava y el paseo por los extremos de la plaza.
+     if(d<-4&&t+n>94&&t<194&&(d<-16||t<104||t>172))continue
+     block('#d6cfbd',t+n*.5,d,d<-16?-.03:-.01,.17,.27,n+.008)
    }
  }
- for(const d of [-11.21,-8.99])pave(paint,.085,d,.12,off,6,sea)
- for(let t=19;t<sea-3;t+=13)tree(t,-4.43,7.1+rng()*3.24)
+ for(let t=19;t<sea-3;t+=13)planta(pos(t,-6.8),7.4+rng()*2.6,'abanico')
  function light(t,r,dir){
    const tall=dir?7.77:3.64
-   post(metal,t,r,tall)
+   post(dir?metal:iron,t,r,tall)
    post('#a5a89d',t,r,.69,.08,.113)
    block(iron,t,r+dir*.43,tall,dir?1.07:.47,.149,.38)
    const [x,z]=pos(t,r+dir*.55)
    lights.push([x,height(x,z)+tall-.084,z])
  }
- for(let t=31;t<length-24;t+=34)light(t,-8.56,1)
+ for(let t=31;t<length-24;t+=34)light(t,-7.95,1)
  for(let t=17;t<length-43;t+=52)light(t,5.84,-1)
  // Determine the distance to the beach along a line perpendicular to the
  // road, rather than assuming a constant distance to the edge of the map.
@@ -66,14 +73,14 @@ export function serradal({map,scene,lights,palm,pine,plants,height,asphalt,pavin
  const fade=t=>Math.max(0,Math.min(1,(t-sea)/880))
  // Beyond the last playable metre the dunes curve back to the mapped
  // shoreline. Let the sand join the existing wet strip under the aircraft.
- const rear=t=>14+fade(t)**1.39*(shore(t)-28)
+ const rear=t=>borde(t)+fade(t)**1.39*(shore(t)-borde(t)-14)
  for(let t=4;t<length+870;t+=4){
    const end=t+4
-   const point=(v,k)=>beach(v,rear(v)+Math.min(11,shore(v)-17)*k,berm(v,k)*(1-fade(v))-.095-fade(v)**9*.21)
+   const point=(v,k)=>beach(v,rear(v)+Math.min(11,shore(v)-borde(v)-3)*k,berm(v,k)*(1-fade(v))-.095-fade(v)**9*.21)
    const far=(t)=>beach(t,shore(t)-4,-.115-fade(t)**12*.2)
    for(let j=0;j<4;j++){
      const k=j/4,l=k+.25
-     gravel.quad(point(t,k),point(t,l),point(end,l),point(end,k),j<2?'#9ca562':'#c3b475',2,2)
+     gravel.quad(point(t,k),point(t,l),point(end,l),point(end,k),j<2?CESPED:'#c3b475',2,2)
    }
    gravel.quad(point(t,1),far(t),far(end),point(end,1),'#eed3a5',4,4)
    if(t>sea){
@@ -87,28 +94,28 @@ export function serradal({map,scene,lights,palm,pine,plants,height,asphalt,pavin
    const access=Math.abs((t+40)%173-86)<7
    if(!access){
      const h=.37+rng()*.49
-     item(b,plants.Seto,0xffffff,t,-15.58,h*.77,1.22,h,2.48)
+     item(b,plants.Seto,0xffffff,t,-borde(t)-4.4,h*.77,1.22,h,2.48)
      for(let i=0;i<3;i++){
        const d=rng()
-       item(b,ball,pick(['#909c48','#819146','#b2b953','#897f40']),t+rng()*4,-15.3-d*6,berm(t,d)-.085,.64+rng()*.44,rng()*.51+.22,1.06,2*rng())
+       item(b,ball,pick(['#909c48','#819146','#b2b953','#897f40']),t+rng()*4,-borde(t)-3.9-d*4,berm(t,.4+d*.3)-.085,.64+rng()*.44,rng()*.51+.22,1.06,2*rng())
      }
-     if(rng()<.21)tree(t,-17.35,3.13+rng()*3.1)
+     if(rng()<.24)planta(pos(t,-borde(t)-2),3.4+rng()*2.6,rng()<.5?'canaria':'abanico')
    }
-   if(t%32===0)light(t,-14.21,0)
+   if(t%32===0)light(t,t>94&&t<196?-15.9:-15.75,0)
  }
  for(const t of footbridges){
    const m=shore(t)
-   for(let d=14.32;d<m-9;d+=.67){
-     const y=.12+Math.max(0,Math.min(.57,(d-14)*.095,(31-d)*.086))
+   for(let d=16.4;d<m-9;d+=.67){
+     const y=.12+Math.max(0,Math.min(.57,(d-16.2)*.095,(33.2-d)*.086))
      trim('#c49e6f',t,-d,y-.06,.64,.14,1.67)
    }
-   for(const k of [-1,1])for(let d=14.66;d<m-9;d+=3.8)post('#947450',t+k*1.35,-d,1.09,.12,.068)
+   for(const k of [-1,1])for(let d=16.7;d<m-9;d+=3.8)post('#947450',t+k*1.35,-d,1.09,.12,.068)
    const x=t+5
-   post(iron,x,-14,1.42,.09,.062)
-   block('#2b8ea0',x,-14,1.66,.08,.78,.62)
-   post('#607a60',t-3.2,-14,.93,.12,.31)
-   block('#c8c8b3',t-7,-14.17,.49,.59,.16,2.17)
-   for(const k of [-1,1])block('#aaa799',t-7+k*.72,-14.17,.22,.51,.51,.16)
+   post(iron,x,-15.5,1.42,.09,.062)
+   block('#2b8ea0',x,-15.5,1.66,.08,.78,.62)
+   post('#607a60',t-3.2,-15.4,.93,.12,.31)
+   block('#c8c8b3',t-7,-14.6,.49,.59,.16,2.17)
+   for(const k of [-1,1])block('#aaa799',t-7+k*.72,-14.6,.22,.51,.51,.16)
  }
  // Tactile paving, zebras and shelters face the green cycle lane.
  for(const t of zebras){
@@ -116,8 +123,9 @@ export function serradal({map,scene,lights,palm,pine,plants,height,asphalt,pavin
      const x=-3.11+j*.89
      pave(paint,.46,x,.042,off,t-1.71,t+1.71)
    }
-   for(let j=0;j<4;j++)pave(paint,.41,-5.69-j*.866,.065,off,t-1.63,t+1.63)
-   for(const r of [3.98,-4.41,-11.55]){
+   pave(paving,4.5,-5.9,.115,CREMA,t-2,t+2)
+   for(let j=0;j<4;j++)pave(paint,.46,-8.75-j*.93,.122,off,t-1.63,t+1.63)
+   for(const r of [3.98,-3.98,-12.4]){
      pave(paving,.61,r,.143,'#dbaf65',t-1.63,t+1.63)
      for(let i=0;i<14;i++)trim('#af7a4c',t+i*.222-1.5,r,.15,.41,.021,.024)
    }
@@ -142,10 +150,10 @@ export function serradal({map,scene,lights,palm,pine,plants,height,asphalt,pavin
    const [x,z]=pos(t,5.059)
    label(scene,'EL GRAU  ·  BENICÀSSIM',x,height(x,z)+2.446,z,-heading-Math.PI/2,3.55,.379,'#31585e')
  }
- // An inset bay provides a second scale cue on the long coastal straight.
+ // Raya entre plaza y plaza.
  for(const v of parkedCoast.slice(2)){
    const [t]=coastalCoordinates(v.p)
-   for(const side of [-1,1])pave(paint,2.28,-7.03,.057,off,t+side*2.952,t+side*2.952+.085)
+   pave(paint,2.2,-4.75,.03,off,t+2.76,t+2.84)
  }
  // Walls and villas. A red tiled roof, a recessed porch or a white
  // terrace alternate behind low screens, iron gates and oleanders.
@@ -203,5 +211,9 @@ export function serradal({map,scene,lights,palm,pine,plants,height,asphalt,pavin
    block(iron,t,5.19,2.51,3.06,.91,.103)
    label(scene,name,x+Math.sin(heading)*-.061,2.52,z+Math.cos(heading)*.061,-heading,2.95,.779,'#256c72')
  }
+ const punto=(t,d,h)=>{const [x,z]=pos(t,-d);return [x,height(x,z)+h,z]}
+ plazaMar({item:(...a)=>item(b,...a),pave,post,box,asphalt,paving,gravel,paint,punto,rng,palmera:(t,r,h,e)=>planta(pos(t,r),h,e)})
+ ratllaSur({height,batch:b,small,asphalt,paving,gravel,paint,props,plants,palmera:planta,
+   light(p,dir){const [t,d]=coastalCoordinates(p);light(t,d,dir)}})
  b.flush();small.flush()
 }
