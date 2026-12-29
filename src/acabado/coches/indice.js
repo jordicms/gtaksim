@@ -94,7 +94,7 @@ export function montar({scene,camera,renderer,map,world,s,small}){
      return {id:n.toLowerCase(),raiz,cuerpo,cabina:cuerpo.children.find(o=>o.name==='Cabina'),fuera:cuerpo.children.filter(o=>o.isMesh),chapa:cuerpo.children.find(o=>o.material?.name==='Paint').material,bujes,alto:bujes.map(o=>o.position.y),volantes:bujes.map(o=>o.children[0]),ruedas:bujes.map(o=>o.children[0].children[0])}
    }).filter(Boolean)
    for(const c of propios){
-     const suyo=on&&s.vehicle.id===c.id&&c.raiz.visible
+     const suyo=on&&!s.ciudad&&s.vehicle.id===c.id&&c.raiz.visible
      for(const b of c.bujes)b.visible=!suyo
      if(!suyo)continue
      // El juego repone su color en cada cuadro, así que aquí siempre llega limpio.

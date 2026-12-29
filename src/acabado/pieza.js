@@ -29,7 +29,7 @@ async function traer(nombre){
  try{
    for(let n=0;;n++)try{
      const previa=n===0&&(ya?.respuesta??ya)
-     const r=await(previa||fetch(new URL('zones/'+hash+'.gz',document.baseURI),{signal:control?.signal}))
+     const r=await(previa||fetch(new URL('zones/'+hash+'.gz',globalThis.zonesBase??document.baseURI),{signal:control?.signal}))
      if(!r.ok)throw Object.assign(Error('HTTP '+r.status),{status:r.status})
      return await r.arrayBuffer()
    }catch(e){

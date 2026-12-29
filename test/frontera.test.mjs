@@ -14,7 +14,7 @@ const juego=lista(`trips tripSearch venues venues3d venueArt culture photos phot
  bici bikeView bikeControls bikeUI traffic navigation radar tourUI tourMeter coastTour galleryTour nightTour coastRoute touch
  mobileSession deviceTest pursuit meter motion actors shopRoutes aircraft viario/traffic llegada/bajada`)
 // Llevan de los dos y todavía no se han partido. Pueden importar del juego, y la ciudad no puede importarlos.
-const mezcla=lista('main sim render litoral graphics/game')
+const mezcla=lista('main sim render litoral graphics/game ciudad')
 // Lo que queda por cortar. Esta lista solo puede encoger: al quitar una importación, se quita de aquí.
 const pendientes=`
  acabado/coches/indice.js → vehicles.js
@@ -39,7 +39,7 @@ const src=fileURLToPath(new URL('../src/',import.meta.url))
 const pide=/(?:^|[;\n])\s*(?:import|export)\b[^'"`;]*?from\s*['"](\.[^'"]+)['"]|(?:^|[;\n])\s*import\s*['"](\.[^'"]+)['"]|\bimport\(\s*['"](\.[^'"]+)['"]/g
 const importados=f=>[...readFileSync(join(src,f),'utf8').matchAll(pide)].map(m=>normalize(join(dirname(f),m[1]??m[2]??m[3]))).filter(t=>t.endsWith('.js')&&!t.startsWith('..'))
 // Solo lo que va en el programa: las herramientas y el laboratorio gráfico no cuentan.
-const grafo=new Map(),cola=['main.js','worker.js']
+const grafo=new Map(),cola=['main.js','worker.js','ciudad.js']
 for(const f of cola)if(!grafo.has(f)){const t=[...new Set(importados(f))];grafo.set(f,t);cola.push(...t)}
 
 test('la ciudad no pide nada nuevo al juego',()=>{

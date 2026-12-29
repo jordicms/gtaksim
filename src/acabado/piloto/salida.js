@@ -93,7 +93,7 @@ export function piloto(map,maps){
      })
      partes=[locales,suelo,gente,vida,coches,propio].map(f=>f({...ctx,map,maps,mat,s,small,bloques,obra}))
      reloj=horas(ctx,partes[0].locales)
-     pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on,comparar())
+     pantalla=s.ciudad?{activar(){},cuadro(){},aviso(){}}:pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on,comparar())
      aplicar()
      window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},tapar(v){tapa=v},repartir(v){oculto.repartir(v);fijas?.repartir(v)},get estado(){return {tapadas:oculto.tapadas,lista:oculto.lista,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes+oculto.pendiente},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
    },
@@ -132,6 +132,8 @@ export function piloto(map,maps){
      fill.color.lerp(fuera.cielo??=new T.Color('#a9c4e4'),.3*dia)
      fill.groundColor.lerp(fuera.suelo??=new T.Color('#8d8375'),.4*dia)
      renderer.toneMappingExposure=(1.065+.78*dia)*reloj.actualizar(rhythm)
+     // La niebla que pide otro juego no se dora al atardecer (src/ciudad.js).
+     if(s.ciudad?.niebla?.color)ctx.scene.fog.color.copy(s.ciudad.niebla.color)
      mat.uniforms.acabado.value=1
      pantalla.dentro=peso(...p)>.5
    },

@@ -43,7 +43,8 @@ export function* vistaPorPartes(canvas,map,s,mobile,car,models,options){
  const air=wind(),trim={value:new Vector4()},post=filmControls(),direction=new Vector3()
  const light={bounce:true,haze:true}
  const useOriginalInEco=new Set(['tree.pine','tree.cypress','plant.hedge','plant.shrub','plant.grass'])
- const toggle=document.getElementById('graphicsMode'),message=document.getElementById('graphicsNotice')
+ const pieza=(id,tipo)=>s.ciudad?document.createElement(tipo):document.getElementById(id)
+ const toggle=pieza('graphicsMode','button'),message=pieza('graphicsNotice','output')
  const initial=new URLSearchParams(location.search).get('graficos')
  let enabled=initial!=='actual'&&initial!=='original'
  let context,display,quality,showing=false,timer
@@ -104,7 +105,7 @@ export function* vistaPorPartes(canvas,map,s,mobile,car,models,options){
      const config=settings(stage,mobile)
      const rebuild=!display||quality.high!==config.high
      if(rebuild){display?.dispose();showing=false}
-     quality=profile(config.id,{width:innerWidth,height:innerHeight,mobile})
+     quality=profile(config.id,{width:s.ciudad?.ancho??innerWidth,height:s.ciudad?.alto??innerHeight,mobile})
      graphics.ground=config.ground??quality.ground
      graphics.air=quality.air
      graphics.reflections=config.post
@@ -120,10 +121,16 @@ export function* vistaPorPartes(canvas,map,s,mobile,car,models,options){
    }
    resize(high,clarity,stage,maxPixels)
  }
+ // Hasta dónde se carga y qué falta por acabar cerca, para quien abre la ciudad desde otro juego.
+ view.tramos=ground=>{graphics.ground=ground}
+ view.pendiente=graphics.pending
  view.draw=(...args)=>{
    if(s.flight||s.room)suspend()
    try{return draw(...args)}finally{display?.after()}
  }
+ view.graphicsStats=()=>({enabled,profile:quality?.id,...display?.stats()})
+ // Lo que sigue son el botón y la tecla de Brisa.
+ if(s.ciudad)return view
  if(mobile)toggle.nextElementSibling.textContent='Toca para cambiar'
  toggle.onclick=()=>{
    enabled=!enabled
@@ -136,6 +143,5 @@ export function* vistaPorPartes(canvas,map,s,mobile,car,models,options){
      e.target?.matches?.('input,textarea,select,[contenteditable]')||canvas.hidden)return
    toggle.click()
  })
- view.graphicsStats=()=>({enabled,profile:quality?.id,...display?.stats()})
  return view
 }
