@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {warmPrograms} from '../src/programs.js'
+import {llamadas} from '../src/llamadas.js'
+import {leida,FACHADAS,LOCALES} from '../src/copias.js'
 import {turnos} from '../src/acabado/piloto/obra.js'
 
 // Un dibujante de mentira: apunta qué se pide y qué se dibuja.
@@ -58,4 +60,23 @@ test('un barrido de fondo reparte incluso la lectura de la escena y termina en o
  pasa(113)
  assert.deepEqual(pedidas,[modelo])
  pasa(5);assert.deepEqual(pedidas,[modelo,final])
+})
+test('lo que espera a su sombreador no suelta los índices, que aún no han subido',()=>{
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(),de=new Map(),subidos=[]
+ const renderer={info:{programs:[]},properties:{get:m=>de.get(m)??{}},getContext:()=>null,setOpaqueSort(){},
+   renderBufferDirect(c,s,g){subidos.push(g.index.array.length)},
+   render(s,c){s.traverse(o=>{if(o.isMesh)this.renderBufferDirect(c,s,o.geometry,o.material,o,null)})},
+   compile(q){q.traverse(o=>de.set(o.material,{currentProgram:{listo:false,isReady(){return this.listo}}}))}}
+ const a=warmPrograms(renderer,scene,camera)
+ llamadas(renderer,scene,{movil:true})
+ const cuadro=()=>{turnos.cuadro();a.paso();renderer.render(scene,camera)}
+ for(let i=0;i<95;i++)cuadro()
+ const sector=new T.Group(),casa=new T.Mesh(new T.BoxGeometry(),new T.MeshBasicMaterial()),{index}=casa.geometry
+ sector.name='Sector 1,2';sector.add(casa);casa.position.z=-120;scene.add(sector);scene.updateMatrixWorld()
+ leida(casa,FACHADAS);leida(casa,LOCALES)
+ for(let i=0;i<5;i++)cuadro()
+ assert.deepEqual(subidos,[]);assert.equal(index.array.length,36)
+ de.get(casa.material).currentProgram.listo=true
+ for(let i=0;i<3;i++)cuadro()
+ assert.equal(subidos[0],36,'La primera vez sube entera');assert.equal(index.array.length,0,'Y luego suelta su copia')
 })
