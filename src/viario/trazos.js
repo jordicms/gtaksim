@@ -82,12 +82,12 @@ export function trazos({viario:v,paint,strip}){
    }
  }
  // Raya continua que sigue al bordillo, por fuera de la rigola.
- function orilla(id,k,a,b,{sep=.45,w=.12}={}){
+ function orilla(id,k,a,b,{sep=.45,w=.12,c}={}){
    const r=run(id),[lo,hi]=a===undefined?[0,r.length]:[r.chain(a),r.chain(b)].sort((x,y)=>x-y)
    for(let s=lo;s<hi-.05;s+=2.4){
      const e=Math.min(hi,s+2.4),m=(s+e)/2
      if(r.marks.some(t=>Math.abs(t.s-m)<3.4)||r.openings.some(o=>(!o.k||o.k===k)&&m>o.lo-.6&&m<o.hi+.6))continue
-     linea(r.at(s,k*(edge(r,s,k)-sep)),r.at(e,k*(edge(r,e,k)-sep)),w)
+     linea(r.at(s,k*(edge(r,s,k)-sep)),r.at(e,k*(edge(r,e,k)-sep)),w,c)
    }
  }
  return {run,linea,flecha,marca,barra,rumbo,alto,ceda,treinta,aspa,zigzag,cebreado,banda,orilla}

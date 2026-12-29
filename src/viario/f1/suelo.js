@@ -15,6 +15,8 @@ export function dibuja(view){
  for(const [id,a,b]of reparte(view.viario,v.jaumes,2335,2545))for(const k of [-1,1])banda(id,k,a,b)
  alto(v.senia,-138,-3.6,3.6);alto(v.sigaleroMar,-227,-3.6,3.6);alto(v.senia,-206,-3.4,3.4);alto(v.sigaleroCarriles,-719,-3.4,2.4)
  alto(v.quevedo,-650.5,-2.4,2.6);alto(v.viver,-779.4,-2.4,2.8);alto(v.espada,2095,-2.8,2.8);alto(v.mechain,-1018,-3,2.4)
+ // Enric Valor y el Mas dels Andreus salen a Florida.
+ alto(v.enric,-519,-3.4,3.2);barra(v.andreus,-499,-1.9,1.9)
  // Resaltos del camí del Cigaler, a los dos lados del paso de la vía.
  for(const x of [-962.6,-1010])for(const d of [0,1.5])barra(v.cigaler,x-d,-2.4,3,.45)
  for(const x of [-60,-150])rumbo(v.sigaleroMar,x,0)
