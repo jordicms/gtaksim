@@ -1,4 +1,4 @@
-import {bloque,villa,vanos,entre,lados,corto,mar,torre,por,F} from './taller.js'
+import {bloque,villa,vanos,entre,lados,corto,mar,rumbo,torre,por,F} from './taller.js'
 // Grupo 1 · franja del mar, de la avenida de Mohíno a Rafael Balaguer.
 const BLANCO='#f5f3ec',CREMA='#ecdfc0',HUESO='#efe8d6',PARDO='#6b4430',MARRON='#8a5f48',ROJO='#a8463c'
 
@@ -65,4 +65,10 @@ bloque(3800,F,{tone:'#ecdfc0',trim:MARRON,franja:MARRON,azotea:'#b5705f',hierro:
 bloque(3801,F,{tone:'#f4f4f1',trim:'#f4f4f1',liso:true,azotea:'#9a8f88',baranda:'vidrio',hierro:'#6fb0ae',v:'#5d6469',hoja:'vidrio',dentro:'#e4e4e0',
  cara:torre('T3','H1.4 V1.1',{desde:4.6}),terraza:{slab:'#f4f4f1'}})
 bloque(3803,F,{tone:'#eee0c2',trim:'#4f78a4',azotea:'#a87f72',hierro:'#4f78a4',dentro:'#e2d2ae',tapia:BLANCO,remate:['ático',.8,3,'#4f78a4'],
- cara:torre('T3.2','V1.2 V.7x.9'),locales:[10502],anejo:{tone:BLANCO,hueco:'~N2.6'}})
+ // Las dos torres de los toldos azules (vista pública de 2024): el azul va en el
+ // antepecho de las terrazas, que doblan la esquina del mar.
+ peto:1.02,frente:'#2f56a3',cara:r=>r.length>6.5?rumbo(r.mira)==='e'?{b:'~N2.6',a:'T4.4 V.9x1.1 V.9x1.1 T5.2',hondo:1.4}
+   :rumbo(r.mira)==='s'?{b:'~N2.6',a:entre(r,'T3.2','V1.2 V.7x.9',4.4),hondo:1.4}
+   :rumbo(r.mira)==='n'?{b:'~R1.1',a:'T3.6 '+entre(r,'V.8x1','V.8x1 V.7x.9',5),hondo:1.3}:{b:'~R1.1',a:entre(r,'V1.2','V1.2 V.7x.9',4.4)}
+   :r.length>3.4?{b:'R1.1',a:mar(r)?'T3.2':'V1.2 v.6',hondo:1.4}:corto(r),
+ locales:[10502],anejo:{tone:BLANCO,hueco:'~N2.6'}})

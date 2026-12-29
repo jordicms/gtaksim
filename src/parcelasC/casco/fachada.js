@@ -146,7 +146,10 @@ function floor(face,run,text,n,s,last){
      case 'K':f.boxes.push([t,w,s.fondo??.62,color(o.c??s.mirador??tinta.blanco),n,n,'galeria']);break
      case 'T':f.loggias.push({t,w,d:s.hondo??1.25,from:n,to:n,guard:1.02,kind:s.baranda??'barras',rail:color(s.hierro??tinta.negro),
        inside:color(s.dentro??s.tone),lining:color(s.dentro??s.tone),blind:kind,bay:Math.max(1,Math.round(w/2.1)),
-       ...(s.peto?{wall:s.peto}:{}),...(s.arco?{arc:[s.arco]}:{})});break
+       ...(s.peto?{wall:s.peto}:{}),...(s.arco?{arc:[s.arco]}:{})})
+       // `frente` pinta el antepecho de la terraza, sin barandilla ni piezas aparte.
+       if(s.frente)(f.frentes??=[]).push([t,w,color(s.frente),undefined,n,+(n+(s.peto??.13)/3.07).toFixed(3)])
+       break
      case 'W':f.loggias.push({t,w,d:s.porche??1.6,from:0,to:0,walkIn:true,guard:0,wall:0,soffit:.26,lining:color(s.dentro??s.tone),inside:color(s.dentro??s.tone),
        slots:s.diafano?[]:w<2.6?[[.5,1.05,.08,2.3,'portal',color(q)]]:[[.27,Math.min(1.05,w*.3),.08,2.3,'portal',color(q)],[.7,Math.min(1.7,w*.34),.9,2.2,kind,color(v)]]});break
      case 'P':put('portal',.06,2.4,q);break
@@ -360,6 +363,7 @@ function componer(lotes,salida,cp,source,s){
        }
        spec.loggias=merged.sort((a,b)=>a.t-b.t)
      }
+     if(f.frentes)spec.strips=[...f.frentes,...spec.strips??[]]
      for(const [e,piece]of roof)if(e===i)Object.assign(spec,piece)
      if(first){
        const near=datum&&span(datum,v.ring[0])<(own.lejos??30)?datum:(done.find(r=>r.c==='f'||r.c==='s')??done[0])?.mid

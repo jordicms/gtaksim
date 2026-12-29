@@ -1,5 +1,6 @@
 import {box,seto,tube,ball} from './art.js'
 import {offset} from './ratlla.js'
+import {counters} from './shopStands.js'
 
 const white='#fbfaf3',iron='#42403c',sky='#245489',bronze='#764638'
 const navy='#253556',cream='#ead4ba',aqua='#427576',green='#508049',sand='#d6b98a',lime='#9baf50'
@@ -121,6 +122,13 @@ function columbretes({plan:{stops:{columbretes:p}},local,letter}){
      }
      local(p,ball,'#ffe9b9',x,z,2.608,.091,.114,.091)
    }
+ }
+ // La caseta da la espalda al paseo: tablas blancas y zócalo de madera, estimado.
+ const [cx,cz,ca]=counters.columbretes,caseta=[cx,cz,half-ca]
+ for(const [x,z,w,l] of [[-4.04,0,.07,5.14],[-2,2.54,4.1,.07],[-2,-2.54,4.1,.07]]){
+   local(caseta,box,white,x,z,1.96,w,2.9,l)
+   local(caseta,box,'#dbab72',x,z,.27,w+.02,.6,l+.02)
+   for(const y of [1.1,1.7,2.3,2.9])local(caseta,box,'#cfd6d6',x,z,y,w+.02,.03,l+.02)
  }
  for(const x of [9.603,.788]){
    letter('Columbretes',offset(p,x,0),3.282,4.246,.618,x>5?half:-half,white,sky)

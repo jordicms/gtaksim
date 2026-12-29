@@ -1,8 +1,8 @@
 import {betweenRocas,betweenVistamar} from './estates.js'
-import {Batch,box,tube,ball,contactPatch,label} from './art.js'
+import {Batch,box,seto,tube,ball,contactPatch,label} from './art.js'
 import {bassot,solids,startBassot,endBassot,bay,junction,stopZ,beachZ} from './bassot.js'
 import {lineX,random} from './geo.js'
-import {endRatlla,inRatlla,cycleAt,ratllaSolids,square,pavement} from './ratlla.js'
+import {footprint,endRatlla,inRatlla,cycleAt,ratllaSolids,square,pavement} from './ratlla.js'
 import {ratlla} from './ratllaView.js'
 import {crossingSign,acero,chapa} from './coastProps.js'
 
@@ -50,6 +50,17 @@ export function mohinoFrontage(){
  }
  return runs
 }
+// Coches en fila del lado de tierra, vistos desde la calle en noviembre de 2024.
+// Los huecos son los cruces, las puertas y los dos tramos con el bordillo libre;
+// qué plazas están ocupadas es estimado. En Z 3514 deja su coche quien llega al Bassot.
+const puertas=[2877,3006,3042,3106.5,3163,3248,3278.7,3291,3309,3336.6,3365,3465,3506,3514,3552,3589,3626,3652]
+export function* plazas(crosses){
+ for(let z=2856,i=0;z<endBassot-3;i++,z+=5.6){
+   if([z-2.8,z,z+2.8].some(access)||z>3116&&z<3145||z>3389&&z<3452||
+     puertas.some(t=>Math.abs(t-z)<3.9)||crosses.some(t=>Math.abs(t-z)<5.4))continue
+   yield {z,d:-2.91,occupied:i%5!==1&&i%3!==2,seed:((i*43+11)%127)/127}
+ }
+}
 export const crossings=map=>map.crossings.filter(p=>isCoastCrossing(...p)).map(p=>p[1])
 export function coastCrossings(map){
  const at=crossSection(map)
@@ -72,6 +83,11 @@ export function promenadeGround(map,obstacles,parked=[]){
  }
  const crosses=crossings(map)
  solids(at,obstacles,sections(crosses))
+ for(const {z,d,occupied,seed} of plazas(crosses))if(occupied){
+   const [x,t,a]=at(z,d)
+   parked.push({p:[x,t],a:-a,v:0,parked:true,seed})
+   obstacles.push({p:footprint([x,t,a],1.88,4.52),heliopolis:'parking',parked:true})
+ }
  ratllaSolids(at,obstacles,parked,crosses)
  const rows=square(at),plaza=[...rows.map(r=>r[0]),...rows.reverse().map(r=>r[3])]
  return ([x,z])=>{
@@ -207,6 +223,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   place(tube,ink,z,d+1.16,4.53,.32,.11,.32)
   const [x,v]=at(z,d+1.16);lights.push([x,height(x,v)+4.34,v])
  }
+ for(const {z} of plazas(crosses))b(white,z-2.8,-2.87,.025,1.9,.014,.11)
  // Distinct enclosures on the inland side. Keep the two side street mouths open.
  for(let z=2884;z<3137;z+=1){
   if(access(z)||Math.abs(z-3006)<1.75||Math.abs(z-3042)<1.9)continue
@@ -219,14 +236,19 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
    b('#b5b6b1',z,d,2.08,.18,.094,1.22)
    continue
   }
-  const lattice=z>=3000&&z<3039||z>3077,metal=z>=3039&&z<3077
-  b(z>3077?'#ae6346':lattice?'#ebe4d7':stone,z,d,.404,.31,1,1.22)
+  if(z>=3000&&z<3039){
+   b('#ece7da',z,d,.3,.26,.8,1.22)
+   place(seto,'#64854c',z,d-.3,1.35,.7,1.4,1.22)
+   if(z%9===1)spot(pine,z,-8.25,6+rng()*3)
+   continue
+  }
+  const lattice=z>3077,metal=z>=3039&&z<3077
+  b(lattice?'#ae6346':stone,z,d,.404,.31,1,1.22)
   b('#e6d3bd',z,d,.959,.36,.113,1.2)
   if(z%3===0)b(white,z,d,1,.36,2.1,.29)
   if(lattice){
-   const c=z>3077?white:'#bd7757'
-   for(let i=0;i<5;i++)b(c,z,d,1.01+i*.209,.14,.065,1.22)
-   for(let i=0;i<5;i++)b(c,z+i*.2-.4,d,1.44,.14,.82,.057)
+   for(let i=0;i<5;i++)b(white,z,d,1.01+i*.209,.14,.065,1.22)
+   for(let i=0;i<5;i++)b(white,z+i*.2-.4,d,1.44,.14,.82,.057)
    place(plants.Seto,'#91a36c',z,d-.64,1.74,1.08,1.03,1.17)
   }else if(metal){
    for(let i=0;i<9;i++)b(ink,z+i/9-.44,d,1.45,.12,1.55,.097)
@@ -240,12 +262,19 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  for(const {a,b:end,z} of mohinoFrontage()){
    const d=-6.08,len=(end-a)*1.181
    const c=z<3250?'#eadfcf':'#e0dbca'
+   if(z<3163){
+     // Tapia blanca lisa pasada la puerta del 206.
+     b('#efece2',z,d,.84,.26,1.68,len);b(white,z,d,1.71,.32,.08,len)
+   }else if(z>3301&&z<3311){
+     b('#efece2',z,d,.3,.26,.8,len);place(seto,'#64854c',z,d-.3,1.35,.7,1.4,len)
+   }else{
    b('#a58770',z,d,.14,.26,.61,len)
    b('#cdb69e',z,d,.43,.31,.076,len)
    b(c,z,d,.96,.095,1.05,len)
    for(let j=0;j<9;j++)b('#faf6ed',z,d+.065,.5+j*.119,.071,.074,len)
    b('#b5977b',a,d,.66,.29,1.68,.22)
    b('#eee2ce',a,d,1.53,.34,.11,.31)
+   }
    b('#7b934b',z,-9.41,-.162,6.49,.18,len)
    if(z<3200||z>3250)place(plants.Seto,'#83984d',z,-6.89,1.1,1.06,1.13,2.1)
    if(Math.floor(a-3142)%20===0)spot(palm,z,-10.51,7.8+1.4*Math.sin(z))
