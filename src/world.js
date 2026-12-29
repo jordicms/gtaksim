@@ -357,7 +357,8 @@ export function* mundoPorPartes(scene,map,height,props,options={}){
   }
   for(let z=-1680;z<4250;z+=19){
     const x=edge(z)-24
-    if(Math.abs(edge(z-4)-edge(z+4))<5&&rng()>.32&&!beachLink(x,z))palm(x,z,6+rng()*4)
+    // Entre València y el Voramar la orilla no tiene palmeras (agosto de 2024): el sorteo se gasta igual.
+    if(Math.abs(edge(z-4)-edge(z+4))<5&&rng()>.32&&!beachLink(x,z))z< -1080?pasa(29):palm(x,z,6+rng()*4)
   }
   for(const z of map.street?[]:[905,1020,1085]){
     const a=nearRoad(main,-132,z,r=>!r.walk)

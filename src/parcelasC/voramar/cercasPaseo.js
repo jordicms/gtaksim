@@ -1,4 +1,5 @@
 import {cerca,hoja,porton} from './cercas.js'
+import {post} from '../../parcelasB5/huecos.js'
 
 // Cierres al Passeig Marítim de Pilar Coloma, de sur a norte. Leídos en las
 // panorámicas de septiembre de 2018 (P…) y en las fotografías catastrales (F…).
@@ -45,10 +46,14 @@ const manzana=[
  ...cerca(1707,0,'P7',{hasta:38.6,...estacas,pilar:[3.4,.46,2.1,crema,barro,'bola'],huecos:[porton(7.3,2.5,1.95,madera,'liston',{single:false})],numeros:[[5.5,1.6,'2',.14,'#2e4f8f',blanco]]}),
  ...cerca(1707,0,'F1707',{id:'calle',desde:38.6,wall:[1,.28,'#e2bd8d',null,'#c98a68'],top:[1,'liston',madera,1.9],noRim:true,pilar:[4.6,.44,2.05,'#e2bd8d',barro,'bola'],huecos:[hoja(68,1.2,1.85,madera,'liston')]})
 ]
-// CP 1663 · Villa Elisa: murete crema con verja oscura, dos machones de piedra y
-// cancela verde ante el porche. Deja libres los dos pasos del paseo, en 2,7 y 69,2 m. Las adelfas del lado sur van en coastal.js.
+// CP 1663 · Villa Elisa, por las panorámicas de agosto de 2024: verja baja de rombos con
+// su cancela ante el porche, entre machones de piedra; a los lados, murete y barrotes. Deja libres
+// los dos pasos del paseo, en 2,7 y 69,2 m. Las adelfas van en coastal.js.
+const machon=u=>post(u,.75,2.05,'#ddceb2','#c9b893','bola'),flanco={wall:[.5,.3,'#e6dcc6'],...rejaBaja('#2f3d39',1.05)}
 const elisa=[
- ...cerca(1663,0,'V2024',{desde:4.5,hasta:67.4,wall:[.5,.3,'#e6dcc6'],...rejaBaja('#2f3d39',1.05),seto:[1.35,.7,.5,.3],pilar:[0,.75,2.05,'#ddceb2','#c9b893'],huecos:[porton(36.6,3.4,1.7,'#35524b','barras',{single:false})]})
+ ...cerca(1663,0,'V2024',{desde:4.5,hasta:28.2,...flanco,piers:[machon(23.3)]}),
+ ...cerca(1663,0,'V2024',{id:'porche',desde:28.2,hasta:43.9,wall:[.1,.2,'#d8d0bf'],top:[1.1,'tijera','#35524b',1.1],noRim:true,seto:[.5,.8,.4,.05],huecos:[porton(36.6,3.4,1.3,'#35524b','tijera',{single:false})]}),
+ ...cerca(1663,0,'V2024',{id:'norte',desde:43.9,hasta:67.4,...flanco,piers:[machon(.4),machon(23.1)]})
 ]
 export const limitesPaseo=[...torres,...villas,...norte,...manzana,...elisa]
 void verde

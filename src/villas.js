@@ -29,6 +29,9 @@ const portico=z=>Math.abs(z+364)<10.3||Math.abs(z+827.9)<10.3||Math.abs(z+1601.3
 const enlosado=z=>z< -994.1&&z> -1000.6||z< -1105.9&&z> -1120.9||z< -1130.5&&z> -1144.7
 const arriate=z=>z< -156&&z> -1647&&!court(z)&&!terrace(z)&&!portico(z)&&!davalos(z)&&!news(z)&&
   gates.every(t=>Math.abs(t-z)>5.23)
+// Palmeras de abanico plantadas en la arena, en dos grupos junto a las duchas. [z, distancia al eje, altura]
+const arena=[[-1363.4,6.3,4.6],[-1364.2,8.8,4],[-1361.7,8.4,7.3],[-1371.9,6.7,3.2],[-1370.8,7.9,4.6],
+ [-1605.6,9.6,8],[-1598.4,11.6,4.4],[-1595.9,9.1,3],[-1593.6,10.6,4]]
 export const lawn=z=>arriate(z)&&!enlosado(z)
 export const exit=(z,margin=0)=>openings.some(t=>Math.abs(t-z)<2.33+margin)
 export const shoreWall=z=>murete(z)??4.64+Math.max(0,1.98*(Math.cos(Math.PI*Math.min(1,Math.abs(z+1173.3)/26))+1),
@@ -61,9 +64,9 @@ export function villasPlan(map,obstacles=[]){
  }
  for(const z of stair)paths.push({id:'mar'+z,w:2.88,p:[at(z),at(z,shoreWall(z)+3.6)]})
  const segments=[]
- for(const {p,w} of paths)for(let i=1;i<p.length;i++){
+ for(const {id,p,w} of paths)for(let i=1;i<p.length;i++){
    const a=p[i-1],b=p[i]
-   segments.push({a,b,w:w/2,lo:Math.min(a[1],b[1])-w/2,hi:Math.max(a[1],b[1])+w/2})
+   segments.push({id,a,b,w:w/2,lo:Math.min(a[1],b[1])-w/2,hi:Math.max(a[1],b[1])+w/2})
  }
  function nearPath(x,z,r=.5){
    if(z< -1720||z> -66||x< -168||x>138)return false
@@ -127,10 +130,16 @@ export function villasPlan(map,obstacles=[]){
    if(kind==='drinking_water')place('tap',z,3.37,.37,.31)
    if(kind==='tree')place('palm',z,Math.min(x-road(z),-4.12),.51,.51,7.1+rng()*1.7)
  }
+ // Farolas sobre las dos franjas crema, enfrentadas; al norte de Z −1480, al
+ // tresbolillo. Una de cada dos lleva papelera negra (panorámicas de agosto de 2024).
+ const papelera=[]
+ function lamp(z,k){
+   place('lamp',z,2.68*k,.224)
+   if(Math.round(z/19.3)%2)papelera.push([z,k])
+ }
  for(let z=-1645;z< -80;z+=19.3){
    if(plantilla.some(t=>Math.abs(t-z)<3.33)||terrace(z)||portico(z)||news(z)||davalos(z))continue
-   const t=farola(z)
-   place('lamp',t,Math.min(3.51,shoreWall(t)-.57),.224)
+   lamp(farola(z),1)
  }
  for(let z=-1650;z< -126;z+=11.47){
    if(!arriate(z)||mapped.some(([,p])=>Math.abs(z-p[1])<3.41))continue
@@ -140,12 +149,28 @@ export function villasPlan(map,obstacles=[]){
      place('seat',z+3.42,-3.13,.72,2.06)
  }
  // Flanquean la explanada de los puestos y la terraza de Dávalos.
- for(const z of [-896.5,-870.2,-673,-657])place('lamp',z,3.51,.224)
+ for(const z of [-896.5,-870.2,-673,-657])lamp(z,1)
+ for(const z of [-1589.7,-1610.5])lamp(z,1)
+ for(const z of [-1583.5,-1602.6,-1622])lamp(z,-1)
+ // Las del lado de las villas esquivan los accesos y los bancos.
+ for(let z=-1645;z< -80;z+=19.3){
+   const base=z< -1480?z+9.65:z
+   if(base< -1575)continue
+   const t=[0,1.7,-1.7,3.2,-3.2].map(d=>base+d).find(t=>arriate(t)&&
+     links.every(id=>!segments.some(l=>l.id===id&&segment(...at(t,-2.68),l.a,l.b).d<l.w+.9))&&
+     props.every(v=>v.kind!=='seat'||dist(v.p,at(t,-2.68))>1.4))
+   if(t!==undefined)lamp(t,-1)
+ }
+ for(const [z,k] of papelera)place('bin',z-.4,2.68*k,.4)
  for(const z of [-891.8,-877.1,-868.4,-678.4,-653.4])place('palm',z,-4.18,.52,.52,6.91+rng()*1.41)
  // Seasonal installations and features observed on the two promenades.
  for(const [z,d] of [[-151,-3.54],[-1418,11.27]])place('hut',z,d,2.66,3.64)
  // Aseos públicos de rayas: Artola 12, Coloma 31 y el adaptado, en la arena sobre su tarima.
  for(const [z,d] of [[-554.9,-3.27],[-998.4,-3.9],[-834,6.05]])place('aseo',z,d,1.9,2.2)
+ // Atriles de los paneles y duchas de madera junto al murete.
+ for(const [z,d] of [[-1358.5,-3.7],[-1588.4,-3.1]])place('atril',z,d,.62,.86)
+ for(const [z,d] of [[-1362.4,7.1],[-1597.3,7.7]])place('ducha',z,d,.24)
+ for(const [z,d,h] of arena)place('abanico',z,d,.44,.44,h)
  for(const z of [-1156.4,-1190.2])place('candelabra',z,shoreWall(z)-.73,.32)
  for(const z of [-186,-207])for(const d of [23,32])place('post',z,d,.128,.128,1,0)
  for(const z of [-1442,-1448,-1454])place('sail',z,17.4,2.14,5.1,1,-1.34)
