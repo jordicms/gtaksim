@@ -16,7 +16,8 @@ export const enteras=new Set([entra,sale,avenida])
 export const calles=new Map([
  [vilaroig,[4,0,0,'b1']],[camino,[4.4,0,0,'b1']],
  // Dos ramales de un carril, con la gota pintada entre ellos, y la calle de dos carriles.
- [entra,[4.2,0,2.6,'b1']],[sale,[3.8,0,1.2,'b1']],[avenida,[7,2.6,1.2,'b1']]
+ // Sus aceras las pone src/ratllaSur.js.
+ [entra,[4.2,0,0,'b1']],[sale,[3.8,0,0,'b1']],[avenida,[7,0,0,'b1']]
 ])
 // Del eje del mapa al borde del asfalto: [metros, distancia], izquierda y derecha.
 const vila=[[0,2.69],[3,2.69],[13,3.5],[35,3.3],[58,2.6],[90,2.3],[130,2.25],[210,2.2],[270,2.1],[330,2.05],[371,2]]
