@@ -91,6 +91,20 @@ export function oliverMetge({batch,props,plants,height,strip,paving,asphalt,pain
  }
  for(const [x,z,w] of olivos)batch.add(props.Olivo,0xffffff,x,height(x,z)-.05,z,w,w*.95,w,z)
  marcas({viario,strip,paint})
+ botones({viario,strip,paving})
+}
+
+// Pavimento rojo de aviso a los dos lados del paso del aparcamiento, visto en la calle en 2024.
+function botones({viario,strip,paving}){
+ const r=viario.runs.get(23958106)
+ if(!r)return
+ for(const [k,de,ancho,a,b] of [[1,.25,1.55,-1074.2,-1067.8],[-1,.25,.95,-1073.4,-1068.2]]){
+   const s0=r.chain(a),s1=r.chain(b),n=Math.ceil(Math.abs(s1-s0)/.4)
+   for(let i=0;i<n;i++){
+     const s=s0+(s1-s0)*i/n,t=s0+(s1-s0)*(i+1)/n,d=k*(r.w/2+de+ancho/2),p=r.at(s,d),q=r.at(t,d),[x,z]=r.at((s+t)/2,d)
+     strip(paving,p,q,ancho,0,Math.max(viario.pavement(x,z),viario.pavement(...p),viario.pavement(...q))+.016,'#96675d',.02)
+   }
+ }
 }
 
 // Bordillos amarillos y zigzag leídos en las mismas fotos.

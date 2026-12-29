@@ -10,6 +10,11 @@ Una calle se cierra con dos comparaciones con la foto pública y ninguna diferen
 - **Torre y Voramar:** Doctor Jorge Comín, València, Micalet con el club de tenis Torremar y la plaza del Voramar.
 - **Tercera comparación del centro:** Leopoldo Querol, Mestre Cubells, García Sangüesa, les Oliveres, Desert, Miquel Peris, Évian-les-Bains y la Comba ante el colegio.
 - **Calles largas:** Avinguda del Ferrocarril, Avinguda de la Mediterrània, Ausiàs March, Carles Sarthou Carreres, Violant de Casalduch, Frares y Romerets.
+- **Últimas filas del casco:** cada una con lo que le faltaba.
+  - Santa Rita: el bajo del primer edificio de la izquierda pasa de ladrillo rojo a beis; lo confirman la calle y la foto del Catastro de 2017.
+  - La Mar: zócalos y tapias en ocre, rosado y arena, según las mismas dos fuentes.
+  - Ajuntament: pavimento rojo a los dos lados del paso del aparcamiento de Metge Segarra, X −1071.
+  - Moscatell: la tapia vieja es de verdad un muro viejo, ahora en tono de ladrillo desconchado. Los coches quedan como estimados.
 
 ### Dado por estimado en las cerradas
 
@@ -25,6 +30,8 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | València | El paso privado | Su foto cae en Conde Bau |
 | Micalet | El sitio del segundo poste; el seto de la finca por Barcelona | El poste se ve al fondo; el seto no sale en ninguna foto útil |
 | Évian-les-Bains | Sin coches al norte entre la plaza y X −920 | La ortofoto solo los enseña más al este |
+| Moscatell | Coches solo a un lado; en la foto los hay a los dos | La calzada del plano mide 4,4 m: otra fila dejaría la calle sin acera |
+| Ajuntament | La ladera de detrás, con menos matas y una tapia más alta que en la foto | Se deja fuera: arreglar la ladera del todo pide cambiar el relieve |
 | La Comba, colegio | Sin coches, contenedores, vallas ni balizas en la banda sur | El juego forma ahí la cola de la entrada |
 | Mediterrània | Sin fila este entre Z −22 y 18; valla baja al oeste en Z 300 | La fila no cabe con el eje del plano; la valla es del mapa y no se distingue en la ortofoto |
 | Ausiàs March | Las farolas del aparcamiento y los tres contenedores, algo corridos | Las farolas no se ven; los contenedores van donde hay dos plazas libres |
@@ -39,11 +46,7 @@ No se vuelve sobre ello: o no cabe en el plano o no se ve en ninguna foto.
 | Calle | Comparaciones | Lo que falta |
 |---|---|---|
 | Ramón Muntaner | 2 | Confirmar si las farolas son altas y de brazo doble |
-| Ajuntament | 2 | El monte arbolado de detrás y el pavimento rojo de botones del paso de Metge Segarra |
 | Mossén Elíes | 2 | La fila de coches a levante, junto al pabellón |
-| Moscatell | 2 | Más coches donde ahora no cabe la acera; la tapia vieja está en duda |
-| Santa Rita | 2 | El color del primer edificio de la izquierda: rojo en el juego, beis en la foto |
-| La Mar | 2 | Colores de las tapias |
 
 ## Sin referencia válida
 
