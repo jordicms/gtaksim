@@ -48,7 +48,9 @@ pon(4042,'F','Apòstol',lamas(),'p G')
 pon(4045,'E','Apòstol|Mohino',seta(),'p')
 pon(4165,'F','Xert|Apòstol',lamas(cal,gris),'p G')
 pon(4161,'F','Apòstol|Delicias',barras(crema,'#8a5f48'),'p p G')
-pon([4166,4169,4159],'E','Delicias|Apòstol|Ferrandis',barras(),'p')
+// Tapia blanca, larga y lisa, vista desde el paseo en noviembre de 2024.
+pon(4166,'F','Ferrandis',tapia(cal,1.987),'p')
+pon([4169,4159],'E','Delicias|Apòstol|Ferrandis',barras(),'p')
 // La pista de tenis: murete gris y malla verde.
 pon(4168,'E','Delicias|Apòstol|Ferrandis',{muro:[.413,.213,'#b9b8b2'],reja:[2.213,'alambre','#4f6b57',2.613],hoja:['#4f6b57','alambre',2.013]},'p')
 pon(4167,'F','Delicias|Apòstol|Ferrandis',lamas(cal,'#33507c'),'p p G',{abierto:[[0,.45,.98]]})

@@ -111,10 +111,10 @@ export function perfil(map,survey,[z0,z1]){
  // Frente de los restaurantes y los bloques, con sus huecos.
  for(let z=2884;z<3137;z++){
    if(bocaSur(z)||Math.abs(z-3006)<1.75||Math.abs(z-3042)<1.9||z>=2909&&z<=2956||z>=3019&&z<=3026||betweenRocas(z))continue
-   cierres.push([z-.5,z+.5,-6.08,-1,z<2964?'pantalla':z>3077?'celosia-roja':z>=3000&&z<3039?'celosia':z>=3039?'reja':'listones'])
+   cierres.push([z-.5,z+.5,-6.08,-1,z<2964?'pantalla':z>3077?'celosia-roja':z>=3000&&z<3039?'recorte':z>=3039?'reja':'listones'])
  }
- for(const {a,b} of mohinoFrontage())cierres.push([a,b,-6.08,-1,'mohino'])
- for(const {a,b,style} of cierresBassot())cierres.push([a,b,-6.08,-1,{slats:'mohino',hedge:'seto',balusters:'balaustres',rails:'reja'}[style]])
+ for(const {a,b,z} of mohinoFrontage())cierres.push([a,b,-6.08,-1,z<3163?'tapia-lisa':z>3301&&z<3311?'recorte':'mohino'])
+ for(const {a,b,style} of cierresBassot())cierres.push([a,b,-6.08,-1,{recorte:'recorte-ocre',hedge:'seto',balusters:'balaustres',malla:'malla-verde'}[style]])
  for(const {a,b,style} of cierresRatlla())cierres.push([a,b,-6.29,-1,{white:'balaustres',brick:'ladrillo',rail:'reja-gris',garden:'listones-seto',malla:'malla-verde',muro:'muro-liso'}[style]])
  return {at,pasos,tramos,muro,cierres:cierres.filter(([a,b])=>dentro(a,b))}
 }

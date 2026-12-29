@@ -112,8 +112,9 @@ const ESTILOS={
  // Entre Z 432 y 476, al oeste: seto sobre un zócalo de ladrillo rosado.
  'zocalo-rosado':{base:[.71,O.plaqueta,'#c48a78'],seto:1.95},
  gate:{chapa:'#5f6468'},slats:{chapa:'#7d7f7f'},
- pantalla:{base:[.35,O.liso,'#d8d2c4'],panel:[.35,2.1,'#eceae2']},celosia:{base:[1,O.liso,'#ebe4d7'],rejilla:'#bd7757',seto:1.9},'celosia-roja':{base:[1,O.plaqueta,'#a8614a'],rejilla:'#f1ede2',seto:1.9},reja:{base:[.95,O.liso,'#dcc7a9'],barras:[1.02,2.1,hierro],seto:1.7},
+ pantalla:{base:[.35,O.liso,'#d8d2c4'],panel:[.35,2.1,'#eceae2']},'celosia-roja':{base:[1,O.plaqueta,'#a8614a'],rejilla:'#f1ede2',seto:1.9},reja:{base:[.95,O.liso,'#dcc7a9'],barras:[1.02,2.1,hierro],seto:1.7},
  listones:{base:[.92,O.liso,'#d1b695'],listones:[7,1.1,.143,'#99523a']},mohino:{base:[.47,O.liso,'#b39c80'],listones:[9,.56,.118,'#f1ede2'],seto:1.6},seto:{base:[.92,O.liso,'#e9decb'],barras:[1,1.6,hierro],seto:1.8},
+ recorte:{base:[.8,O.liso,'#ece7da'],seto:2.05},'recorte-ocre':{base:[.9,O.liso,'#d9b98a'],seto:2.05},'tapia-lisa':{base:[1.72,O.liso,cal]},
  'malla-verde':{base:[.82,O.liso,'#eeeae0'],barras:[.88,1.44,'#3f5a49'],seto:1.6},'muro-liso':{base:[1.2,O.liso,'#eeeae0'],seto:1.7},
  balaustres:{base:[.85,O.liso,'#e8d9c1'],balaustres:1.45,seto:1.75},ladrillo:{base:[.8,O.plaqueta,'#a85e42'],listones:[6,.95,.159,'#ece6d6'],seto:1.7},'reja-gris':{base:[.8,O.liso,'#e8d9c1'],barras:[.88,1.85,'#6c7d7e'],seto:1.7},'listones-seto':{base:[.8,O.liso,'#e8d9c1'],listones:[6,.95,.159,'#79543f'],seto:1.7}
 }
