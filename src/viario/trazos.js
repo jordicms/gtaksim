@@ -35,12 +35,12 @@ export function trazos({viario:v,paint,strip}){
    const r=run(id),s=r.chain(n),k=vuelta?-1:1
    for(let d=a+.35;d<b-.2;d+=.72)for(const j of [-1,1])linea(r.at(s-k*.55,d),r.at(s,d+j*.24),.12)
  }
- // Círculo de velocidad con el 30 dentro, de unos tres metros.
- function treinta(id,n,d,vuelta=false){
+ // Círculo de velocidad con el 30, o el 40, dentro, de unos tres metros.
+ function treinta(id,n,d,vuelta=false,decena=3){
    const r=run(id),s=r.chain(n),c=r.at(s,d),g=r.angle(s)+(vuelta?Math.PI:0)
    const aro=i=>move(c,g+i*Math.PI/12,1.4)
    for(let i=0;i<24;i++)linea(aro(i),aro(i+1),.17)
-   const glifos=[[[0,1],[1,1],[1,.5],[.3,.5],[1,.5],[1,0],[0,0]],[[0,0],[0,1],[1,1],[1,0],[0,0]]]
+   const glifos=[decena===4?[[0,1],[0,.45],[1,.45],[1,1],[1,0]]:[[0,1],[1,1],[1,.5],[.3,.5],[1,.5],[1,0],[0,0]],[[0,0],[0,1],[1,1],[1,0],[0,0]]]
    glifos.forEach((l,i)=>{
      const q=([x,z])=>move(c,g,(z-.5)*1.5,(i-.5)*.86+(x-.5)*.56)
      for(let j=1;j<l.length;j++)linea(q(l[j-1]),q(l[j]),.14)
@@ -82,12 +82,12 @@ export function trazos({viario:v,paint,strip}){
    }
  }
  // Raya continua que sigue al bordillo, por fuera de la rigola.
- function orilla(id,k,a,b,{sep=.45,w=.12}={}){
+ function orilla(id,k,a,b,{sep=.45,w=.12,c}={}){
    const r=run(id),[lo,hi]=a===undefined?[0,r.length]:[r.chain(a),r.chain(b)].sort((x,y)=>x-y)
    for(let s=lo;s<hi-.05;s+=2.4){
      const e=Math.min(hi,s+2.4),m=(s+e)/2
      if(r.marks.some(t=>Math.abs(t.s-m)<3.4)||r.openings.some(o=>(!o.k||o.k===k)&&m>o.lo-.6&&m<o.hi+.6))continue
-     linea(r.at(s,k*(edge(r,s,k)-sep)),r.at(e,k*(edge(r,e,k)-sep)),w)
+     linea(r.at(s,k*(edge(r,s,k)-sep)),r.at(e,k*(edge(r,e,k)-sep)),w,c)
    }
  }
  return {run,linea,flecha,marca,barra,rumbo,alto,ceda,treinta,aspa,zigzag,cebreado,banda,orilla}

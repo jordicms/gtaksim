@@ -11,7 +11,8 @@ H2 va de X −3600 a −2880 y de Z 2880 a 3600: 33 vías.
 | Timonet, Mola, Cassim, Sírio, Teuladins, Quinta | Igual, con su ancho entre fincas. |
 | Costa de les Perdius | Empieza donde acaba la acera del club, con su misma sección. |
 | Mimosas y Melodia | En X −2880 toman poco a poco los 4,4 m del mapa. |
-| Coches | 53 filas donde los enseña la ortofoto. |
+| Coches | 67 filas donde los enseña la ortofoto. |
+| Marcas | Eje, bordes, bandas y 40 en la Parreta; alto en Riu Ebre, ceda en Ample y dos plazas amarillas en Terrerola. Las demás calles, solo los pasos de peatones. |
 
 **Ladera.** Andròmeda se inclinaba un 30 % de lado a lado. `src/viario/h2/rasante.js` corta la calle con la cota del terreno en su eje y vuelve a la ladera a 12,5 m. Lo usan la calzada, las aceras, los muros y el suelo.
 

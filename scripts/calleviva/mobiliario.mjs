@@ -57,6 +57,8 @@ const acera=(r,s,k,ancho)=>{const a=edge(r,s,k),b=outer(r,s,k),libre=b-a;return 
 
 // Contenedores: una batería de cuatro junto al bordillo, cerca de un cruce y en
 // calles donde aún se pasa. Una cada 230 m, como pide el servicio de recogida.
+// Los leídos en una calle y puestos a mano: a menos de cien metros no se inventa otra batería.
+const leidos=LOTES.flatMap(l=>V[l].sites.filter(s=>s.kind==='container').map(s=>s.p))
 const baterias=[]
 for(const {l,r}of todas){
  if(r.length<34||!nombre.get(r.id))continue
@@ -70,8 +72,11 @@ for(const {l,r}of todas){
    baterias.push({l,r,s,a,ps,c:r.at(s,k*d),coste:Math.min(s,r.length-s)+(avenida(r)?0:12)})
  }
 }
-for(const b of baterias.sort((p,q)=>p.coste-q.coste))if(lejos('container',b.c,230))
- b.ps.forEach((p,i)=>pon(b.l,'container',p,b.a,['gray','gray','yellow','blue'][i]))
+for(const b of baterias.sort((p,q)=>p.coste-q.coste))if(lejos('container',b.c,230)){
+ // La batería que sobra guarda su sitio, para que las demás calles no cambien.
+ if(leidos.some(p=>dist(p,b.c)<100))puestos.push(['container',b.c])
+ else b.ps.forEach((p,i)=>pon(b.l,'container',p,b.a,['gray','gray','yellow','blue'][i]))
+}
 
 // Señales: STOP donde una calle sale a una avenida; ceda en las demás salidas a
 // una calle con nombre más larga. Se omite si ya hay otra señal cerca.

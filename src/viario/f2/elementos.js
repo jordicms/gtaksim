@@ -1,9 +1,11 @@
 import {edge,outer} from '../curbs.js'
 import * as v from './secciones.js'
+import {muebles} from './playa.js'
 
 const cada=(a,b,paso)=>{if(a===b)return [a];const n=Math.max(1,Math.round(Math.abs(b-a)/paso));return Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)}
-export function elementos({run,row,sign}){
+export function elementos({run,row,sign,place}){
  const farolas=(id,k,a,b,paso=26,d='tapia')=>row(run(id),k,d,'lamp',cada(a,b,paso))
+ muebles({run,row,place})
  farolas(v.ribaltaSur,1,2712,2828);farolas(v.ribalta,1,3206,2866,28)
  farolas(v.apostol,-1,-131.3,241.4);farolas(v.fleming,1,134,-172,27)
  farolas(v.pobla,-1,-150,-112,24);farolas(v.pobla,-1,-86,46,26);farolas(v.xert,1,166,14,28);farolas(v.xertMar,1,230,182,24)

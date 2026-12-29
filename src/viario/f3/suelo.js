@@ -3,6 +3,7 @@ import {trazos,firmeSinAcera} from '../trazos.js'
 import {dibujaIsletas} from '../glorieta.js'
 import * as v from './secciones.js'
 import {pintaFleming} from './fleming.js'
+import {pintaPlaya} from './playa.js'
 import {dibujaMediana} from './mediana.js'
 
 export function dibuja(view){
@@ -13,7 +14,7 @@ export function dibuja(view){
  for(const p of v.cunas)for(let i=1;i<p.length-1;i++)view.asphalt.tri(en(p[0]),en(p[i]),en(p[i+1]),'#ffffff')
  dibujaIsletas(v.isletas,view)
  const {alto,treinta,marca,barra,cebreado,linea,banda,orilla}=trazos(view)
- pintaFleming(view)
+ pintaFleming(view);pintaPlaya(view)
  // Apòstol Santiago: raya continua del lado del mar, que deja una senda junto a la tapia.
  orilla(v.apostol,-1)
  banda(v.mohinoC,1,88,-8);banda(v.mohinoC,-1,88,12)
@@ -34,9 +35,10 @@ export function dibuja(view){
  }
  gota([[893.7,4281],[889.2,4297.6],[895,4295]],9);gota([[903.4,4335.4],[900,4323.4],[905,4320.8]],8)
  linea([871.5,4317.6],[881.8,4313.6]);linea([881.8,4313.6],[888.6,4321.4],.3)
- // El Serradal: borde continuo a la izquierda y discontinuo ante el arcén.
+ // El Serradal: eje y borde izquierdo continuos, y trazos anchos ante el arcén, uno cada 5,3 m.
+ marca(v.serradalS,0,{a:3480,b:4566,paso:5,corta:1})
  marca(v.serradalS,-2.5,{a:3480,b:4566})
- for(const [a,b,d]of [[4566,4370,2.9],[4370,4170,3.2],[4170,3970,3.4],[3970,3700,3.6],[3700,3530,3.1]])marca(v.serradalS,d,{a,b,trazo:1,paso:2})
+ for(const [a,b,d]of [[4566,4370,2.9],[4370,4170,3.2],[4170,3970,3.4],[3970,3700,3.6],[3700,3530,3.1]])marca(v.serradalS,d,{a,b,trazo:1.9,paso:5.3,w:.2})
  for(const z of [4115,4104.5,4099.5])barra(v.serradalS,z,-2.4,.2,.5)
  for(const z of [4139.5,4134.5,4124])barra(v.serradalS,z,.4,3.2,.5)
 }

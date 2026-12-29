@@ -1,5 +1,5 @@
 import {kit,white,ivory,wood,ink} from './hotelGardens.js'
-import {club,clubGround,ebre} from './bancales.js'
+import {club,clubGround} from './bancales.js'
 import {streetFrame} from './coastProps.js'
 import {tileRoofs} from './tileRoofs.js'
 import {patioProps} from './miradorGarden.js'
@@ -149,13 +149,13 @@ function fixtures(view,item,net){
  }else fence(view,f,item,net.wire)
 }
 
-function bothStreets(view,clubSide){
- const {floor}=kit(view,clubSide?club:ebre)
- const [a,b]=clubSide?[-17.63,50.48]:[-45.221,52.73],l=b-a,x=(a+b)/2
+// Delante del club, la acera y la banda pintada. Riu Ebre es asfalto de lado a lado.
+function clubStreet(view){
+ const {floor}=kit(view,club)
+ const [a,b]=[-17.63,50.48],l=b-a,x=(a+b)/2
  floor('#c7beb0',x,-3.117,l,1.72,.046,'#c2b7a4')
  floor('#e3dcc7',x,-2.253,l,.14,.062)
  floor('#a6a197',x,3.414,l,2.41,.016)
- if(!clubSide)return
  floor('#eab537',x,-2.071,l,.089,.032)
  for(let i=0;i<6;i++)floor(white,25.89,-1.79+i*.707,3.71,.368,.053)
  const f=kit(view,terrerola)
@@ -169,10 +169,9 @@ export function montornesView(input,plan,material){
    if(origin===club){
      clubhouse(view,material,tiles)
      arcos(view,tiles)
-     bothStreets(view,true)
+     clubStreet(view)
    }else{
      ebreHouses(view,tiles)
-     bothStreets(view,false)
    }
  }
  for(const item of plan.items)fixtures(view,item,net)
