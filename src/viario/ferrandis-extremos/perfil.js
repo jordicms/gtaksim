@@ -41,6 +41,11 @@ function seccionCorte(a,b){
  return L
 }
 const estiloCorte={rail:'reja-corte',green:'hedge',slats:'lamas-corte',white:'blanco-corte',stone:'piedra-corte'}
+// Bordillo del carril al sur: dos escalones de piedra rojiza, vistos en noviembre de
+// 2024. En los pasos se queda en uno bajo.
+export const escalon=[-.3,.42]
+const doble=(L,borde,paso,h)=>paso?L.push(['canto',borde(-.1),0,h],['teja',borde(-.1),borde(.1),h]):
+ L.push(['canto',borde(escalon[0]),0,.1],['teja',borde(escalon[0]),borde(.02),.1],['teja',borde(.02),borde(escalon[1]),.23])
 // Junto a cada paso el carril va en rojo; el resto es hormigón gris.
 const carril=(pasos,z)=>cerca(pasos,z,5)?'rojo':'gris'
 function seccionMedia(a,b,pasos){
@@ -51,10 +56,11 @@ function seccionMedia(a,b,pasos){
  }
  // Los dos bordes siguen la isleta de la parada, como el suelo del juego.
  const orilla=d=>k.map(q=>2.28+1.86*q+d),dentro=d=>k.map(q=>2.28+3.99*q+d),paseo=d=>k.map(q=>4.8+3.99*q+d)
- L.push(['canto',orilla(-.1),0,.141],['teja',orilla(-.1),orilla(.1),.141])
- const franja=Math.min(...k)>.06
- if(franja)L.push(['acera',orilla(.1),dentro(0),.112])
- L.push([carril(pasos,z),franja?dentro(0):orilla(.1),paseo(-.1),.112],['bordillo',paseo(-.1),paseo(.1),.141])
+ // El primer trozo casa con el bordillo del tramo central.
+ const bajo=paso||z<2808,e=bajo?.1:escalon[1];doble(L,orilla,bajo,.141)
+ const franja=Math.min(...k)>.25
+ if(franja)L.push(['acera',orilla(e),dentro(0),.112])
+ L.push([carril(pasos,z),franja?dentro(0):orilla(e),paseo(-.1),.112],['bordillo',paseo(-.1),paseo(.1),.141])
  if(paso)L.push(['botones',paseo(.1),paseo(1),.15],['paseo',paseo(1),12.24,.132])
  else L.push(['paseo',paseo(.1),12.24,.132])
  return L
@@ -66,11 +72,11 @@ function seccionSur({a,b,near,side},z,pasos){
    L.push(...near?[['botones',lado(-.18),-5.23,.042],['canto',-5.23,.042,.118],['acera',-5.23,-6.32,.118]]:[['acera',lado(-.18),-6.32,.118]])
  }
  const i=t=>cycleAt(t)-1.2,d=t=>cycleAt(t)+1.2
- L.push(['canto',en(t=>curbAt(t)-.1),0,.127],['teja',en(t=>curbAt(t)-.1),en(t=>curbAt(t)+.1),.127])
+ const e=near?.1:escalon[1];doble(L,d=>en(t=>curbAt(t)+d),near,.127)
  // Donde el carril se pega al bordillo no queda franja de acera entre los dos.
- const franja=Math.min(i(a)-curbAt(a),i(b)-curbAt(b))>.12
- if(franja)L.push(['acera',en(t=>curbAt(t)+.1),en(i),.112])
- L.push([carril(pasos,z),en(franja?i:t=>curbAt(t)+.1),en(t=>d(t)-.08),.112],['bordillo',en(t=>d(t)-.08),en(t=>d(t)+.06),.139])
+ const franja=Math.min(i(a)-curbAt(a),i(b)-curbAt(b))>e+.02
+ if(franja)L.push(['acera',en(t=>curbAt(t)+e),en(i),.112])
+ L.push([carril(pasos,z),en(franja?i:t=>curbAt(t)+e),en(t=>d(t)-.08),.112],['bordillo',en(t=>d(t)-.08),en(t=>d(t)+.06),.139])
  if(near)L.push(['botones',en(t=>d(t)+.06),en(t=>d(t)+.86),.15],['paseo',en(t=>d(t)+.86),12.32,.132])
  else L.push(['paseo',en(t=>d(t)+.06),12.32,.132])
  return L
@@ -109,6 +115,6 @@ export function perfil(map,survey,[z0,z1]){
  }
  for(const {a,b} of mohinoFrontage())cierres.push([a,b,-6.08,-1,'mohino'])
  for(const {a,b,style} of cierresBassot())cierres.push([a,b,-6.08,-1,{slats:'mohino',hedge:'seto',balusters:'balaustres',rails:'reja'}[style]])
- for(const {a,b,style} of cierresRatlla())cierres.push([a,b,-6.29,-1,{white:'balaustres',brick:'ladrillo',rail:'reja-gris',garden:'listones-seto'}[style]])
+ for(const {a,b,style} of cierresRatlla())cierres.push([a,b,-6.29,-1,{white:'balaustres',brick:'ladrillo',rail:'reja-gris',garden:'listones-seto',malla:'malla-verde',muro:'muro-liso'}[style]])
  return {at,pasos,tramos,muro,cierres:cierres.filter(([a,b])=>dentro(a,b))}
 }
