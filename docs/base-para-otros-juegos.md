@@ -2,14 +2,110 @@
 
 29 de diciembre de 2026. Cómo pueden otros juegos (vista desde arriba, con niebla, estilo dibujo animado) usar Benicàssim sin las misiones de Brisa, y qué falta para separarla del todo. Las cuentas salen de los `import` del juego compilado sobre `a0af086b`.
 
-**Hechos los pasos 1 y 2:** la prueba `test/frontera.test.mjs` y la entrada `src/ciudad.js`. Los pasos 3 a 7 esperan a que lo decida el usuario.
+**Hechos los pasos 1, 2 y 3:** la prueba `test/frontera.test.mjs`, la entrada `src/ciudad.js` y el corte de las 16 importaciones. Los pasos 4 a 7 esperan a que lo decida el usuario.
+
+**Hay dos maneras de usar la ciudad:** un recorte, que es una carpeta de archivos (apartado 0), o `src/ciudad.js`, que es la ciudad de Brisa funcionando (apartado 2).
 
 ## En resumen
 
-- **La ciudad ya está casi suelta.** El mapa y el suelo no importan `sim.js` en ningún sitio. Hay 16 importaciones de la ciudad hacia el juego por cortar, y casi todas piden una función pequeña o una lista de puntos.
+- **La ciudad ya está casi suelta.** El mapa y el suelo no importan `sim.js` en ningún sitio. Tampoco importa ya nada del juego, salvo en los archivos que llevan de los dos y están sin partir (`sim.js`, `render.js`, `litoral.js`).
 - **Lo difícil son dos archivos:** `src/sim.js`, que junta los choques con las misiones, y `src/render.js`, que junta el dibujo de la ciudad con el coche, las cámaras y las marcas de misión.
 - **Separar no hará la ciudad más ligera.** De 13 MB de programa, lo que es solo juego son unos 0,2 MB. Lo que se gana es orden y una entrada que no cambia. La memoria del iPhone es otro trabajo.
 - **Orden recomendado:** primero la entrada, sobre el código de hoy. Después se corta por detrás, sin que los otros juegos lo noten.
+
+## 0. Un recorte para otro juego
+
+```bash
+node scripts/recorte.mjs --sitio="Sant Tomàs" --radio=150 --salida=/ruta/del/juego/ciudad
+```
+
+```bash
+node scripts/recorte.mjs --zona=-1600,-420,-760,60 --nivel=mallas --salida=/ruta/del/juego/ciudad
+```
+
+El sitio puede ser un barrio, un comercio o una calle. Sirve en todo el término, y `--zona=todo` saca la ciudad entera. Hace falta Chrome para pintar las láminas; con `--sin-laminas`, no. Las demás opciones están al principio de `scripts/recorte.mjs`.
+
+### Cuál conviene
+
+| | Recorte de datos | Recorte de mallas | `src/ciudad.js` |
+|---|---|---|---|
+| Quién dibuja | El juego, a su estilo | El juego, con las paredes ya hechas | Brisa |
+| Se ve como | Lo que haga el juego | Brisa a media distancia | Brisa, con materiales, luz y vegetación |
+| Va bien para | Vista desde arriba, dibujo propio, mapas, webs | Una acción en unas pocas calles, con luz propia | Pasear por toda la ciudad como en Brisa |
+| Necesita three.js | No | No, aunque es lo cómodo | Sí, la versión de Brisa |
+| Choques | Con los contornos, los hace el juego | Igual | Hechos |
+| Para subir de versión | Se repite la orden | Se repite la orden | Se cambia la versión fijada y se compila |
+
+En la duda, el recorte: pesa poco, no ata al código de Brisa y no gasta más memoria que lo que el juego cargue.
+
+### Qué sale
+
+- `recorte.json`: número de formato, versión de la ciudad, créditos, zona, comercios, láminas y la lista de baldosas.
+- `baldosas/i_j.json`: lo de cada cuadrado de 180 m. Son los mismos sectores de Brisa, así que dos recortes que se tocan casan.
+- `baldosas/i_j.bin.gz`: sus mallas, solo en ese nivel.
+- `singular-N.bin.gz`: la iglesia, la torre, el Voramar y las villas que haya en la zona.
+- Las láminas en WebP y `leer.js`, que lo lee todo y no necesita nada más.
+
+```js
+import {abreRecorte} from './ciudad/leer.js'
+const ciudad=await abreRecorte('./ciudad/')
+for(const b of ciudad.cerca(x,z,200)){       // solo las baldosas próximas
+  const datos=await ciudad.datos(b),mallas=await ciudad.mallas(b)
+}
+ciudad.altura(x,z)                            // el terreno, donde ya hay datos
+```
+
+Los créditos de `recorte.json` hay que enseñarlos en el juego, el primero siempre a la vista. El mapa es de OpenStreetMap (ODbL).
+
+**En cada baldosa de datos** (las listas vacías no salen; metros y radianes):
+
+| Lista | Qué lleva |
+|---|---|
+| `edificios` | Contorno `p`, alto `h`, cota `base`, plantas, huecos, caras de calle `frentes`, color si se conoce y `locales`: qué comercio hay en cada tramo de cara. `vuela`: empieza en alto. `singular`: lo tapa su malla aparte. `aparte`: en Brisa tiene dibujo propio |
+| `calles`, `vias`, `muros`, `costa` | Líneas cortadas justo en el borde de la baldosa. Las calles, con nombre, tipo y ancho |
+| `suelos`, `piscinas`, `pasos` | Parques, campos y pistas; piscinas; pasos de peatones |
+| `arboles`, `muebles`, `aparcados`, `toldos` | Sitio, tipo y giro. Los coches, sin modelo |
+| `piezas`, `caras`, `rotulos`, `pinturas` | Lo hecho a mano en el Ajuntament, el teatro, el Moll y Pérez Bayer |
+| `singulares` | Dónde va cada edificio singular y su archivo |
+| `suelo` | Altura del terreno en centímetros, cada 6 m |
+
+**En las mallas**, cada capa (`tops`, `town`, `skin`, `shops`, `gallery`, `carpentry`) se dibuja con la lámina de su nombre; `tops` va solo con color. En las láminas, lo medio transparente es cristal. Dos avisos:
+
+- `skin` repite plantas dentro de una lámina con varias filas. Hay que elegir la fila en el sombreador, con los números de `pisos`: `fila=floor(v/porLamina)`, y la V buena es `1-(fila+.984-.968*fract(v))/filas`.
+- `detalle` son piezas sueltas de once números: forma (0 una caja de un metro; 1 el balcón), color, sitio, tamaño y giros en orden YXZ. El balcón y el banco van en `comunes.bin.gz`.
+
+### Cuánto ocupa
+
+En MB. Los datos, comprimidos como los envía un servidor web. Con 30 m de ciudad alrededor, salvo Walking Fibers, que pide 48.
+
+| Zona | Casas | Baldosas | Datos | Láminas | Total datos | Mallas | Láminas | Total mallas |
+|---|---|---|---|---|---|---|---|---|
+| Benidoom, 113 × 137 m | 450 | 6 | 0,06 | 0,44 | **0,6** | 0,85 | 2,25 | **3,2** |
+| Walking Fibers, 840 × 480 m | 2.183 | 28 | 0,25 | 1,35 | **1,7** | 3,86 | 3,73 | **7,8** |
+| Heliòpolis, 250 m alrededor | 729 | 14 | 0,06 | 0,08 | **0,1** | 3,38 | 1,56 | **5,0** |
+| Montornés, 250 m alrededor | 754 | 20 | 0,13 | 0,01 | **0,1** | 3,66 | 1,46 | **5,3** |
+| Ciudad entera | 22.784 | 1.249 | 4,79 | 2,93 | **8,7** | 88,92 | 4,48 | **98,2** |
+
+- El nivel de mallas incluye también los datos. En los totales entran además los edificios singulares (0,1 MB la iglesia, 0,9 MB todos).
+- Con la ciudad entera un juego no baja los 98 MB: solo `recorte.json`, las láminas y las baldosas próximas. La mayor pesa 1,33 MB de mallas y la mitad pesan menos de 0,1.
+- La ciudad entera tarda minuto y medio en salir. Las demás, unos segundos.
+
+### Los dos juegos que ya la usan
+
+Benidoom y Walking Fibers tienen su propio programa de recorte, que importa archivos internos nuestros. `test/juegos.test.mjs` vigila esos nombres. Comparado con lo que tienen publicado:
+
+- **Walking Fibers:** salen todas sus casas menos una, que ha cambiado de contorno desde su versión.
+- **Benidoom:** las mismas capas, con un 1 % de diferencia como mucho en el número de puntos.
+
+Pasarse al recorte es cambiar su programa por la orden y leer estos nombres. No se ha hecho: es cosa de cada juego.
+
+### Qué no lleva
+
+- **Suelo dibujado.** Van las calles con su ancho y la altura del terreno. El juego pinta calzadas, aceras y playa.
+- **El detalle de cerca de Brisa** en las fachadas, ni sus materiales.
+- **Obras a mano de fuera del centro** (el parque Aquarama, las gradas, las pérgolas): sale su volumen, si el Catastro lo tiene. La estación sale en los datos con su contorno, y en las mallas falta. También faltan ahí las casas marcadas `aparte`.
+- **Árboles plantados por regla** en el monte y los campos. Van los medidos en la ortofoto y los de las calles.
+- **Gente, tráfico y modelos de coche.**
 
 ## 1. Inventario
 
@@ -40,18 +136,21 @@ Nombres que engañan:
 | `vehicles.js`, `contact.js`, `impactView.js`, `aircraft.js` | Medidas y color de los aparcados, avionetas quietas | Garaje, golpes, avioneta que vuela |
 | `viario/traffic.js`, `paseo.js`, `art.js` | Semáforos, líneas de paso, aceras, piezas | Carriles y frenadas; bancos que se rompen |
 
-### Lo que hay que cortar
+### Lo que se ha cortado
 
-Importaciones de la ciudad hacia el juego:
+Eran 16 importaciones de la ciudad hacia el juego. No queda ninguna, y `test/frontera.test.mjs` no deja que vuelvan. El juego sigue encontrando cada nombre donde estaba.
 
-| Quién | Qué pide | Arreglo |
-|---|---|---|
-| `viario/parking.js`, `filasCasco.js`, `c8/plan.js` | `trips` (185 KB) y `venues`, para no aparcar sobre una llegada | Una lista de puntos en `src/llegadas.js`, que usen los dos |
-| `corte.js`, `viario/parking.js`, `ferrocarril.js`, `acabado/coches` | Modelo, medidas y color de `vehicles` | Un archivo de coches aparcados |
-| `viario/sites.js` | `parkedAt` de `contact` | Con el anterior |
-| `viario/route.js`, `lote.js`, `plan.js`, `signs.js` | Semáforos y líneas de paso de `viario/traffic`; `ahead` de `pursuit` | Pasarlas al lado de la ciudad |
-| `art.js` | `bindProp` de `impactView` | Que el juego lo enganche desde fuera |
-| `pinar.js` | `clubAircraft` de `aircraft` | Separar las avionetas quietas |
+| Qué pedía la ciudad | Dónde está ahora |
+|---|---|
+| Los viajes y los interiores, para no aparcar sobre una llegada | `src/llegadas.js`, con los puntos en `data/llegadas.json` |
+| Modelo, medidas, color y choque de los coches parados | `src/coches.js` |
+| Semáforos | `src/viario/semaforos.js` |
+| Por dónde anda la gente | `src/viario/peatones.js` |
+| El punto de delante en un recorrido (`ahead`) | `src/geo.js` |
+| Las avionetas aparcadas | `src/avioneta.js` |
+| Apuntar bancos y papeleras que se derriban | Lo hace el registro que pasa el juego, con `engancha` |
+
+`data/llegadas.json` sale de los viajes con `npm run llegadas`, que va dentro de `npm run comercios`. Si se añade un viaje y no se pasa, la prueba lo dice.
 
 Hay otra dependencia que no sale en los `import`: el dibujo recibe `s`, el estado entero de la partida. `render.js` lee 28 cosas suyas, y muchas no existirán en otro juego (`photos`, `lab`, `race`, `tour`, `job`). Es el corte más largo.
 
@@ -108,9 +207,9 @@ Cada paso es una entrega y Brisa queda jugable al acabarlo. Conviene empezar con
 
 | | Paso | Pruebas que lo protegen | Riesgo |
 |---|---|---|---|
-| 1 ✓ | **Poner la frontera.** Una prueba que lee los `import` y lleva la lista de excepciones de hoy. Solo puede encoger | La propia prueba | Ninguno |
+| 1 ✓ | **Poner la frontera.** Una prueba que lee los `import` y llevaba la lista de excepciones. Ya está vacía | La propia prueba | Ninguno |
 | 2 ✓ | **Entrada y `ciudad.json`** sobre el código de hoy, con centro, cámara, niebla y alcance propios | `entrada`, `loading`, `graphics-game`, `momentos`, `stream` y `node scripts/entrada.mjs` | Bajo. Brisa no la usa todavía |
-| 3 | **Cortar las 16 importaciones** | `trazado`, `streets`, `familias`, `viario-continuidad`, `shops`, `nord`, `vehicles`, `airfield` | Bajo. Las listas tienen que salir en el mismo orden: si no, cambian los aparcados |
+| 3 ✓ | **Cortar las 16 importaciones** | `trazado`, `streets`, `familias`, `viario-continuidad`, `shops`, `nord`, `vehicles`, `airfield` | Bajo. Las listas tienen que salir en el mismo orden: si no, cambian los aparcados |
 | 4 | **Partir `sim.js`:** choques, puentes, red, aparcados y hora a la ciudad. `simulation()` los recibe hechos | `trazado`, `game`, `contact`, `carretera`, `traffic`, `sin-trafico`, `trips` y `npm run conduccion` | **Alto.** Las respuestas del trazado se guardan al compilar y se leen por orden al abrir. Lo que salga de `simulation()` tiene que seguir dentro de esa lectura: si no, se recalcula y tarda más, o falla al abrir |
 | 5 | **Partir `render.js`:** la ciudad dibuja con centro, hora, tiempo y vida. Coche, cámaras, ruta e interiores pasan a una capa del juego | `graphics-game`, `acabado-piloto`, `acabado-coches`, `gente`, `daylight`, `antelar`, `envios`, y fotos iguales en seis sitios | **Alto.** El orden en cada cuadro importa: luz, acabado, sombras |
 | 6 | **Brisa entra por `src/ciudad.js`.** `main.js` deja de montar la ciudad por su cuenta | `npm run check` y los recorridos de publicar | Medio. Toca el arranque del móvil: hay que probarlo en un iPhone |

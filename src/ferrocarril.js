@@ -1,6 +1,6 @@
 import {footprint,offset} from './ratlla.js'
 import {railGarage} from './civic.js'
-import {polestar} from './vehicles.js'
+import {polestar} from './coches.js'
 
 // Pavement coordinates, X towards the next door, +Z out to the road.
 // The entrance is the left unit of a pair of surveyed 6.2 m garage bays.

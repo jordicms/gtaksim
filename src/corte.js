@@ -2,7 +2,7 @@ import {clamp,dist,lineX,move,segment} from './geo.js'
 import {footprint,localPoint} from './ratlla.js'
 import {jardinesSur,surveyedReturn} from './parcelasA/retornos.js'
 import {avenidaMedida} from './parcelasB5/sur/avenida.js'
-import {trafficModel} from './vehicles.js'
+import {trafficModel} from './coches.js'
 
 // Z decreases towards the Torreón. Positive normal offsets face the sea.
 // Share the joins with the residential strip and the small turning circle.

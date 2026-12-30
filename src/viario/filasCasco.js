@@ -1,6 +1,6 @@
 import {buildingIndex,dist,segment} from '../geo.js'
 import {bayWidth} from '../town.js'
-import {trips} from '../trips.js'
+import {aPie,enCoche} from '../llegadas.js'
 import {correCoche,dejoCoche} from './corridos.js'
 
 // Coches que faltaban en tres calles del casco: en las fotos de noviembre de 2024 las
@@ -39,7 +39,7 @@ export function llenaFilas(map,obstacles,parked){
      if(![-2,0,2].every(s=>!solido(...en(t+s,d),1.02)))continue
      if(dejoCoche(...en(de,d),5.4,1)||parked.some(v=>dist(v.p,p)<5.4)||map.crossings.some(q=>dist(q,p)<5.4))continue
      if(map.roads.some(q=>q!==r&&!q.walk&&q.p.some((c,j)=>j&&segment(...p,q.p[j-1],c).d<q.w*.5+3.2)))continue
-     if(trips.some(v=>!v.street&&!v.shop&&(v.walk&&dist(v.walk,p)<3||v.point&&dist(v.point,p)<5)))continue
+     if(aPie.some(q=>dist(q,p)<3)||enCoche.some(q=>dist(q,p)<5))continue
      const m=Math.round(n*10)+k*291
      parked.push({p,a:Math.atan2(u[0],-u[1])+Math.PI,v:0,parked:true,seed:((Math.abs(m)*43+11)%97)/97*.98})
      obstacles.push({parked:true,p:[en(t-2.14,d-.94),en(t+2.14,d-.94),en(t+2.14,d+.94),en(t-2.14,d+.94)]})

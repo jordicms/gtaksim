@@ -1,16 +1,7 @@
-import {dist,diff,yaw} from './geo.js'
+import {ahead,dist,diff,yaw} from './geo.js'
 import {steeringGain} from './vehicles.js'
+export {ahead}
 
-// Look ahead in metres, including across short links of the polyline.
-export function ahead(path,i,q,reach){
- let aim=[q.x,q.z]
- for(let j=i+1;j<path.length;j++){
-   const d=dist(aim,path[j])
-   if(d>reach)return aim.map((v,k)=>v+(path[j][k]-v)*reach/d)
-   reach-=d;aim=path[j]
- }
- return aim
-}
 export function steer(s,path,i,q,speed){
   const car=s.vehicle,aim=ahead(path,i,q,3.6)
   const angle=diff(yaw(s.car,aim),s.angle)

@@ -1,20 +1,21 @@
 import {dist} from './geo.js'
+import {puertas} from './llegadas.js'
 
 // The door is expressed in the map's metric frame. The interiors are
 // independent, fictional sets in local metres. +Z leads back to the street.
 export const venues=[
- {id:'estacion',name:'Estació',label:'Estació de Benicàssim',door:[-1552.8,-32.2],facing:-1.464,
+ {id:'estacion',name:'Estació',label:'Estació de Benicàssim',door:puertas.estacion,facing:-1.464,
   title:'La consigna',half:[6.5,7.2],spawn:[0,5],person:'Mar',role:'Jefa de estación',seed:.68,
   host:[0,-4.04],fixtures:[['locker','Abrir la consigna',[5.75,-1.18]]],
   solids:[['desk',0,-3.38,4.7,.74],['back',0,-5.7,5.3,.51],['lockers',5.88,-1.18,.88,4.58],
     ['bench',-4.95,2.54,1.05,3.5],['bench',-4.95,-2.17,1.05,3.5],['bench',4.95,3.78,1.05,2.98],
     ['plant',-5.06,5.55,.93,.93],['plant',5.13,-5,.93,.93]]},
- {id:'teatre',name:'Teatre',label:'Teatre Municipal',door:[-918.52,-269.81],facing:0,
+ {id:'teatre',name:'Teatre',label:'Teatre Municipal',door:puertas.teatre,facing:0,
   title:'La sala',half:[6.8,8.35],spawn:[0,5.98],person:'Júlia',role:'Técnica de sala',seed:.54,
   host:[2.02,3.86],fixtures:[['lights','Mesa de luces',[-2.08,4.06]]],
   solids:[['stage',0,-6.03,13.6,4.6],['console',-2.55,3.94,2.74,.94],
    ...[-1,1].flatMap(k=>Array.from({length:5},(_,i)=>['row',3.3*k,-2.37+i*1.08,4.05,.72]))]},
- {id:'moll',name:'Moll del Raïm',label:'Moll del Raïm',door:[-811.9,-108.14],facing:1.487,
+ {id:'moll',name:'Moll del Raïm',label:'Moll del Raïm',door:puertas.moll,facing:1.487,
   title:'La galería',half:[6.15,8.26],spawn:[0,5.98],person:'Vicent',role:'Ilustrador',seed:.33,
   host:[-1.42,3.16],fixtures:[['mar','La orilla',[5.79,-.67]],['cima','El Bartolo',[0,-7.76]],['poble','El pueblo',[-5.79,-.67]]],
   solids:[['desk',-2.09,3.77,3.32,.68],['table',0,-1.7,1.74,2.32],
