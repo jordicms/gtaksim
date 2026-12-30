@@ -2,7 +2,7 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
-**Ahora mismo** la ciudad está cerrada, a falta de la prueba larga en dos teléfonos. Lo que viene después está en [Pendiente](#pendiente-a-30-de-diciembre-de-2026).
+**Ahora mismo** la ciudad está cerrada desde el 30 de diciembre de 2026 (`e75c3a67`). Lo que viene después está en [Pendiente](#pendiente-a-30-de-diciembre-de-2026).
 
 ## Prioridades de desarrollo
 
@@ -25,7 +25,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Pendiente, a 30 de diciembre de 2026
 
-El 61 % de lo construido tiene el acabado completo y el 38 %, el ligero, que es el elegido para las zonas menos transitadas; el 1 % restante no se ve desde la calle. Lo que queda se ordena en tres fases. **De la 1 solo falta la prueba en el teléfono.** Las misiones actuales quedan aparcadas: se probarán otras ideas de juego sobre la base.
+El 61 % de lo construido tiene el acabado completo y el 38 %, el ligero, que es el elegido para las zonas menos transitadas; el 1 % restante no se ve desde la calle. Lo que queda se ordena en tres fases. **La 1 está cerrada.** Las misiones actuales quedan aparcadas: se probarán otras ideas de juego sobre la base.
 
 #### Fase 1 · Cerrar la ciudad
 
@@ -38,7 +38,7 @@ El 61 % de lo construido tiene el acabado completo y el 38 %, el ligero, que es 
 | 5 | Edificios que seguían con el dibujo antiguo | Hecho. Queda el 1 %, que no se ve desde la calle |
 | 6 | Listas de lo que no se ve: 138 calles | Hecho |
 | 7 | Fluidez al llegar a un sitio y en el paseo largo | Memoria del iPhone rebajada. Las medidas de fluidez están en pausa |
-| 8 | **Probarla en un teléfono real** | Aguantó una vez en el iPhone el 29 de diciembre. Falta la prueba larga, en iPhone y en Android |
+| 8 | **Probarla en un teléfono real** | Hecho: el usuario probó la versión de cierre el 30 de diciembre y aguantó muy bien |
 
 **Se da por cerrada cuando** cada zona ha pasado dos comparaciones con la ciudad real y no le quedan diferencias seguras, pasan `npm run check` y los ocho recorridos, y se juegan 20 minutos seguidos en un iPhone y en un Android sin reinicio.
 
