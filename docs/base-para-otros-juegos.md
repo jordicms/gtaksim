@@ -4,7 +4,7 @@
 
 **Hechos los pasos 1, 2 y 3:** la prueba `test/frontera.test.mjs`, la entrada `src/ciudad.js` y el corte de las 16 importaciones. Los pasos 4 a 7 esperan a que lo decida el usuario.
 
-**Hay dos maneras de usar la ciudad:** un recorte, que es una carpeta de archivos (apartado 0), o `src/ciudad.js`, que es la ciudad de Brisa funcionando (apartado 2).
+**Hay tres maneras de usar la ciudad:** un [sector](sectores.md), listo para cualquier motor, con el suelo, los árboles y las obras ya puestos; un recorte, que es una carpeta de datos o de mallas para three.js (apartado 0), o `src/ciudad.js`, que es la ciudad de Brisa funcionando (apartado 2).
 
 ## En resumen
 
@@ -100,6 +100,8 @@ Benidoom y Walking Fibers tienen su propio programa de recorte, que importa arch
 Pasarse al recorte es cambiar su programa por la orden y leer estos nombres. No se ha hecho: es cosa de cada juego.
 
 ### Qué no lleva
+
+El suelo, la estación, las obras a mano y los árboles del monte sí van en los [sectores](sectores.md).
 
 - **Suelo dibujado.** Van las calles con su ancho y la altura del terreno. El juego pinta calzadas, aceras y playa.
 - **El detalle de cerca de Brisa** en las fachadas, ni sus materiales.

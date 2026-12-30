@@ -35,6 +35,26 @@ const laminas={
  mural:()=>mural(merchants,2048,Math.round(2048*2.113/23.737)),
  rosa:()=>mural(berries,768,Math.round(768*2.892/6.829))
 }
+// Las mismas láminas para un GLB: JPG con el cristal pintado de azul oscuro, o PNG si son caladas.
+// Las fachadas repiten plantas dentro de una lámina con varias filas, y eso un GLB no sabe
+// hacerlo: sale una imagen por fila.
+const suma=l=>{const m=lienzo(16,16),c=m.getContext('2d');c.drawImage(l,0,0,16,16);const a=c.getImageData(0,0,16,16).data,r=[0,0,0];for(let i=0;i<a.length;i+=4)for(let k=0;k<3;k++)r[k]+=(a[i+k]/255)**2.2/256;return r}
+window.laminaGlb=(tipo,datos,{filas=1,calada=false,calidad=.84,ancho}={})=>{
+ const l=tipo==='skin'?residentialAtlas(false).image:laminas[tipo](datos??{}),alto=l.height/filas,e=Math.min(1,(ancho??4096)/l.width),mime=calada?'image/png':'image/jpeg'
+ return Array.from({length:filas},(_,f)=>{
+   const m=lienzo(Math.round(l.width*e),Math.round(alto*e)),c=m.getContext('2d')
+   if(!calada){c.fillStyle='#28465a';c.fillRect(0,0,m.width,m.height)}
+   c.drawImage(l,0,f*alto,l.width,alto,0,0,m.width,m.height)
+   // Lo medio transparente es cristal: se queda con su color, sin agujero.
+   if(calada){
+     const a=c.getImageData(0,0,m.width,m.height).data
+     for(let i=3;i<a.length;i+=4)a[i]=a[i]<51?0:255
+     let t='';for(let i=0;i<a.length;i+=32768)t+=String.fromCharCode(...a.subarray(i,i+32768))
+     return {tipo:mime,calada,media:suma(m),ancho:m.width,alto:m.height,bytes:btoa(t)}
+   }
+   return {tipo:mime,calada,media:suma(m),ancho:m.width,alto:m.height,bytes:m.toDataURL(mime,calidad).split(',')[1]}
+ })
+}
 window.lamina=(tipo,datos,calidad)=>{
  const l=laminas[tipo](datos??{})
  return {ancho:l.width,alto:l.height,webp:l.toDataURL('image/webp',calidad).split(',')[1]}

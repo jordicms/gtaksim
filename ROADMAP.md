@@ -78,10 +78,12 @@ Hoy todo está en un solo programa. La mayor parte de la ciudad ya no sabe nada 
 |---|---|---|
 | 1 | Separar tres partes: **ciudad** (mapa, edificios, suelo, luz, hora), **movimiento** (a pie, bici, coche, tráfico, choques, cámara y mandos) y **juego** (misiones, dinero, textos y menús) | Una prueba falla si la ciudad o el movimiento usan algo del juego |
 | 2 | Una entrada única para los juegos: arrancar, colocar al jugador, poner objetos y personajes, saber dónde está y qué toca, y pintar una ruta | Un paseo libre funciona usando solo esa entrada |
-| 3 | Sitios con nombre fijo («estacio», «voramar», «torre») y no por coordenadas | Mover una puerta o una acera no rompe ningún juego |
+| 3 | Sitios con nombre fijo («estacion», «voramar», «torre») y no por coordenadas | Hecho en los [sectores](docs/sectores.md). Falta en `src/ciudad.js` |
 | 4 | Versiones numeradas, lista de cambios y una prueba que cada juego pasa contra la versión nueva | Se publica la base 1.0 |
 | 5 | Llevar la base a un repositorio nuevo. Las fotos ya no están, pero el historial de este sigue pesando 1,6 GB | Un juego nuevo se descarga solo lo que usa, unos 80 MB |
 | 6 | Revisar licencias y créditos: OpenStreetMap, Catastro, modelos de coches y nombres de comercios reales | Cada juego muestra los créditos que le tocan |
+
+Para otros motores están los [sectores](docs/sectores.md): diez trozos de ciudad con sitios reconocibles y uno con lo que queda entre ellos, en GLB y con una ficha de juego. Falta usarlos en un juego de verdad y abrirlos en Unity, Godot y Unreal.
 
 La base conserva un **paseo libre** sencillo. Sirve para enseñarla y para probar cada cambio.
 
